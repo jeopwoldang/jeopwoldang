@@ -1053,7 +1053,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   const dlFileLabel = (o, key) => {
     const p = String(key || '').split(':');
     if (p[0] === 'gift' || p[0] === 'gift2') {
-      const who = p[0] === 'gift2' ? '2번째 분 · ' : '';
+      const twoUp = (o.items || []).some(i => giftsOf(i).length > 1);
+      const who = p[0] === 'gift2' ? '2번째 분 · ' : (twoUp ? '1번째 분 · ' : '');
       return `${who}사은품 · ${GIFT_THEME_KO[p[1]] || p[1] || ''}${p[2] ? ' · ' + elemLabel(p[2]) : ''}`;
     }
     if (p[0] === 'diary') return '굿노트 다이어리' + (p[1] ? ' · ' + p[1] : '');

@@ -2315,7 +2315,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             "@type": "Product",
             "@id": "https://jeopwoldang.com/store/#new2027",
             "name": "2027 정미년(丁未年) 신년운세",
-            "description": "2027년 정미년 한 해의 총운과 핵심 키워드, 1~12월 월별 운세(움직일 달·조심할 달), 재물·직장/사업·연애/대인·건강 분야별 흐름, 정미년 개운법을 약 60페이지로 담은 1인 전용 신년운세 분석지 PDF. 정가 34,900원이며, 2026년 12월 한 달 진짜 마지막 할인으로 28,900원(17% 할인)에 판매합니다. 2027년 1월 1일부터 정가 34,900원이 적용됩니다.",
+            "description": "2027년 정미년 한 해의 총운과 핵심 키워드, 1~12월 월별 운세(움직일 달·조심할 달), 재물·직장/사업·연애/대인·건강 분야별 흐름, 정미년 개운법을 약 60페이지로 담은 1인 전용 신년운세 분석지 PDF. 정가 34,900원이며, 2026년 12월 한 달 진짜 마지막 할인으로 28,900원(12월 한정)에 판매합니다. 2027년 1월 1일부터 정가 34,900원이 적용됩니다.",
             "image": "https://jeopwoldang.com/store/assets/card_newyear.jpg",
             "category": "신년운세",
             "brand": {
@@ -2357,7 +2357,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               {
                 "@type": "PropertyValue",
                 "name": "할인",
-                "value": "2026년 12월 1일~12월 31일 진짜 마지막 할인 28,900원(정가 34,900원 · 17% 할인 · 쿠폰 없이 적용) · 2027년 1월 1일부터 정가 34,900원"
+                "value": "2026년 12월 1일~12월 31일 진짜 마지막 할인 28,900원(정가 34,900원 · 12월 한정 · 쿠폰 없이 적용) · 2027년 1월 1일부터 정가 34,900원"
               }
             ]
           }
@@ -3376,7 +3376,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <button class="ntc-card" type="button" data-notice="dec-sale" aria-haspopup="dialog">
         <span class="ntc-card__top"><span class="ntc-card__tag">마지막 할인</span><span class="ntc-card__date">2026.12.01</span></span>
         <span class="ntc-card__title">🔥 26년 12월 찐막 할인! 2027 신년운세 28,900원 (27년 1월 1일 칼같이 정가 34,900원)</span>
-        <span class="ntc-card__sum"><b>26년 12월 찐막 할인</b>입니다. 정가 34,900원인 2027 신년운세를 <b>12월 한 달만 28,900원</b>(17% 할인)에 드리고, 11월 할인을 놓친 분들 요청으로 마지막 연장한 것이라 <b>27년 1월 1일 00:00부터는 칼같이 정가 34,900원</b>을 받습니다. 쿠폰 없이 주문서 금액이 바로 28,900원입니다.</span>
+        <span class="ntc-card__sum"><b>26년 12월 찐막 할인</b>입니다. 정가 34,900원인 2027 신년운세를 <b>12월 한 달만 28,900원</b>(12월 한정)에 드리고, 11월 할인을 놓친 분들 요청으로 마지막 연장한 것이라 <b>27년 1월 1일 00:00부터는 칼같이 정가 34,900원</b>을 받습니다. 쿠폰 없이 주문서 금액이 바로 28,900원입니다.</span>
         <span class="ntc-card__more">자세히 보기</span>
       </button>
       <button class="ntc-card" type="button" data-notice="gift-wallpaper" aria-haspopup="dialog">
@@ -4519,6 +4519,8 @@ PRODUCTS.push({
 const won = n => n.toLocaleString('ko-KR') + '원';
 /* 정가 대비 할인율(%) — 1원도 가격을 바꾸지 않고 표기만 계산한다 */
 const pct = p => (p && p.orig && p.orig > p.price) ? (p.off || Math.round((1 - p.price / p.orig) * 100)) : 0;
+/* 2027 신년운세는 할인율(%) 대신 '12월 한정'으로 표기 — 다른 상품의 10% 표기는 그대로 둔다 */
+const pctLabel = p => (p && p.id === 'new2027') ? '12월 한정' : `${pct(p)}%`;
 /* 받침에 맞는 목적격 조사 */
 function eul(word){
   const ch = String(word).trim().slice(-1);
@@ -4714,8 +4716,8 @@ function personPick(ids){
                 <button class="optb" data-persons="2" aria-pressed="false">${lab[1]}</button>
               </div>
               <div class="prices">
-                <span class="prow is-on" data-persons="1"><span class="prow__top">${lab[0]} <s>${won(byId(ids[0]).orig)}</s></span><span class="prow__deal"><b>${won(byId(ids[0]).price)}</b><em class="pcut">${pct(byId(ids[0]))}%</em></span></span>
-                <span class="prow" data-persons="2"><span class="prow__top">${lab[1]} <s>${won(byId(ids[1]).orig)}</s></span><span class="prow__deal"><b>${won(byId(ids[1]).price)}</b><em class="pcut">${pct(byId(ids[1]))}%</em></span></span>
+                <span class="prow is-on" data-persons="1"><span class="prow__top">${lab[0]} <s>${won(byId(ids[0]).orig)}</s></span><span class="prow__deal"><b>${won(byId(ids[0]).price)}</b><em class="pcut">${pctLabel(byId(ids[0]))}</em></span></span>
+                <span class="prow" data-persons="2"><span class="prow__top">${lab[1]} <s>${won(byId(ids[1]).orig)}</s></span><span class="prow__deal"><b>${won(byId(ids[1]).price)}</b><em class="pcut">${pctLabel(byId(ids[1]))}</em></span></span>
               </div>
             </div>`;
 }
@@ -4727,7 +4729,7 @@ function fslideHTML(f){
   const price = f.dual
     ? personPick(f.ids)
     : (first.orig
-        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b><em class="pcut">${pct(first)}%</em><span class="sale">${f.sale || ''}</span></div>`
+        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b><em class="pcut">${pctLabel(first)}</em><span class="sale">${f.sale || ''}</span></div>`
         : `<div class="fcard__price fcard__price--row"><b>${won(first.price)}</b></div>`);
   return `<article class="fslide" id="${f.key}"${f.dual ? ` data-card="${f.key}"` : ''} aria-roledescription="슬라이드" aria-label="${f.name}">
     <button class="fslide__media" ${openAttr} aria-label="${f.name} 상세 보기">
@@ -5219,7 +5221,7 @@ function paintProduct(){
           ${tk ? `<span class="pd__tier">${tierLabel(pdId, pdQty)}</span>` : ''}
           ${p.orig ? `<s>${won(p.orig)}</s>` : ''}
           <b>${won(p.type === 'wall' ? DEV[pdDev].price : p.price)}</b>
-          ${p.orig ? `<em class="pcut">${pct(p)}%</em>` : ''}`}
+          ${p.orig ? `<em class="pcut">${pctLabel(p)}</em>` : ''}`}
         </div>
         ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}
         ${p.type === 'diary' ? `<div class="pd__cover">
@@ -5283,7 +5285,7 @@ const NOTICES = {
     date: '2026.12.01',
     title: '🔥 26년 12월 찐막 할인! 2027 신년운세 28,900원 (27년 1월 1일 칼같이 정가 34,900원)',
     body: `
-      <p><b>🔥 26년 12월 찐막 할인!</b> 2027 정미년 신년운세, <b>26년 12월 한 달이 진짜 마지막 할인</b>입니다. 정가 34,900원인 분석지를 <b>28,900원</b>(17% 할인)에 바로 구매하실 수 있습니다. <b>쿠폰 코드 없이</b> 주문서에 표시되는 결제 금액이 28,900원입니다.</p>
+      <p><b>🔥 26년 12월 찐막 할인!</b> 2027 정미년 신년운세, <b>26년 12월 한 달이 진짜 마지막 할인</b>입니다. 정가 34,900원인 분석지를 <b>28,900원</b>(12월 한정)에 바로 구매하실 수 있습니다. <b>쿠폰 코드 없이</b> 주문서에 표시되는 결제 금액이 28,900원입니다.</p>
       <p class="ntc-lead">11월 할인이 끝나자마자 <b>월급날(5일)을 기다리시던 분</b>의 요청이 와서, <b>26년 12월 한 달만</b> 28,900원으로 찐막 연장했습니다. <b>27년 1월 1일부터는 칼같이 정가 34,900원</b>을 받습니다. 이번에는 놓치지 마세요.</p>
       <div class="ntc-shots">
         <figure class="ntc-shot">
@@ -5297,7 +5299,7 @@ const NOTICES = {
       </div>
       <div class="ntc-detail__box">
         <p><b>기간</b> · 26년 12월 1일 ~ 26년 12월 31일 (12월 한 달만)</p>
-        <p><b>혜택</b> · 정가 34,900원 → <b>28,900원</b> (6,000원 · 17% 할인) · 별도 쿠폰 없이 즉시 할인 · 횟수 제한 없음</p>
+        <p><b>혜택</b> · 정가 34,900원 → <b>28,900원</b> (6,000원 · 12월 한정) · 별도 쿠폰 없이 즉시 할인 · 횟수 제한 없음</p>
         <p><b>안내</b> · <b>27년 1월 1일 00:00부터 정가 34,900원</b>으로 전환됩니다. 1월에는 할인 없이 정가로 판매합니다.</p>
       </div>
       <h4>구매 방법</h4>

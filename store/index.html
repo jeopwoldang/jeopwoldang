@@ -5061,12 +5061,12 @@ function giftSlotHTML(i, n){
   return `<div class="giftslot">
     ${n > 1 ? `<div class="giftslot__h"><span class="giftslot__n">${i + 1}</span><b>${i === 0 ? '첫 번째 분' : '두 번째 분'} 사은품</b><em>${i === 0 ? '주문서에 먼저 적히는 분' : '주문서에 두 번째로 적히는 분'}의 배경화면</em></div>` : ''}
     <span class="pd__walllab">${n > 1 ? `${i + 1}번째 분 · 테마` : '1. 테마'} · ${th.count} 중 1종</span>
-    <div class="giftgrid">${GIFT_THEMES.map(t => `<button type="button" class="giftcard" data-giftslot="${i}" data-gifttheme="${t.key}" aria-pressed="${t.key === th.key}" aria-label="${i + 1}번째 분 ${t.name} ${t.count} 테마 선택">
+    <div class="giftgrid">${GIFT_THEMES.map(t => `<button type="button" class="giftcard" data-giftslot="${i}" data-gifttheme="${t.key}" aria-pressed="${t.key === th.key}" aria-label="${n > 1 ? `${i + 1}번째 분 ` : ''}${t.name} ${t.count} 테마 선택">
       <span class="giftcard__img"><img src="${t.thumb}" alt="" loading="lazy"></span>
       <span class="giftcard__nm">${t.name}</span><span class="giftcard__ct">${t.count}</span>
     </button>`).join('')}</div>
     <span class="pd__walllab">${n > 1 ? `${i + 1}번째 분 · 세부 디자인` : '2. 세부 디자인'} · ${th.word} 1종</span>
-    <div class="covgrid ${ohaeng ? 'covgrid--wall' : 'covgrid--zodiac'}">${items.map(x => `<button type="button" class="covbtn ${ohaeng ? 'covbtn--wall' : 'covbtn--zodiac'}" data-giftslot="${i}" data-giftitem="${x.key}" aria-pressed="${x.key === w.key}" aria-label="${i + 1}번째 분 ${x.full} 사은품 선택">
+    <div class="covgrid ${ohaeng ? 'covgrid--wall' : 'covgrid--zodiac'}">${items.map(x => `<button type="button" class="covbtn ${ohaeng ? 'covbtn--wall' : 'covbtn--zodiac'}" data-giftslot="${i}" data-giftitem="${x.key}" aria-pressed="${x.key === w.key}" aria-label="${n > 1 ? `${i + 1}번째 분 ` : ''}${x.full} 사은품 선택">
       <span class="covbtn__img"><img src="${x.sm}" alt="" loading="lazy"></span>
       <span class="covbtn__nm">${x.name}</span>
     </button>`).join('')}</div>

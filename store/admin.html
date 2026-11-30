@@ -2304,7 +2304,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const st = cpState(c);
     const color = st.k === 'ok' ? 'var(--ok)' : st.k === 'used' ? 'var(--sub)' : 'var(--err)';
     return `<tr>
-      <td><b style="font-family:var(--mono,monospace);letter-spacing:.06em">${esc(c.code)}</b></td>
+      <td><b style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em">${esc(c.code)}</b>${c.is_public ? '<br><span style="font-size:10.5px;color:var(--acc-d);font-weight:600">공용 코드 · 1인 1회</span>' : ''}</td>
       <td>${esc(c.label || '—')}</td>
       <td>${cpDate(c.issued_at)}</td>
       <td>${c.used_at ? cpDate(c.used_at) + (c.used_order_id ? `<br><span style="font-size:11px;color:var(--mut)">${esc(c.used_order_id)}</span>` : '') : '—'}</td>

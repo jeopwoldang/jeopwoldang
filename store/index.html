@@ -1372,8 +1372,9 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
 .ntc-detail li::before{content:"";position:absolute;left:1px;top:.75em;width:5px;height:5px;border-radius:50%;background:rgba(242,216,155,.8)}
 .ntc-detail b{color:#FBEFD0;font-weight:700}
 .ntc-detail__box{margin:18px 0 8px;padding:16px 18px 6px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(242,216,155,.2)}
-.ntc-shot{margin:6px 0 18px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.ntc-shot img{display:block;width:100%;max-width:340px;height:auto;border-radius:14px;border:1px solid rgba(242,216,155,.32);box-shadow:0 22px 44px -30px rgba(0,0,0,.9);background:#0b0b0f}
+.ntc-shots{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 18px}
+.ntc-shot{margin:0;flex:1 1 240px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ntc-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(242,216,155,.32);box-shadow:0 22px 44px -30px rgba(0,0,0,.9);background:#0b0b0f}
 .ntc-shot figcaption{font-size:11px;color:var(--mut);letter-spacing:-.01em}
 .ntc-lead{margin:0 0 6px;font-size:13.5px;line-height:1.85;color:#E8DEF8}
 .ntc-lead b{color:var(--gold);font-weight:700}
@@ -2969,8 +2970,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
 <!-- ===== 상단 공지 ===== -->
 <div class="topbar">
-  <button class="topbar__link" type="button" data-open="new2027" aria-haspopup="dialog" aria-label="12월 한 달 진짜 마지막 할인 — 2027 신년운세 28,900원, 1월 1일부터 정가 34,900원 안내 보기">
-    <span class="topbar__txt"><b>🔥 12월 한 달 진짜 마지막 할인</b><span class="dot">·</span>2027 신년운세 <b>28,900원</b><span class="topbar__extra"><span class="dot">·</span>1/1부터 정가 34,900원</span></span>
+  <button class="topbar__link" type="button" data-open="new2027" aria-haspopup="dialog" aria-label="26년 12월 찐막 할인 — 2027 신년운세 28,900원, 27년 1월 1일부터 칼같이 정가 34,900원 안내 보기">
+    <span class="topbar__txt"><b>🔥 26년 12월 찐막 할인!</b><span class="dot">·</span>2027 신년운세 <b>28,900원</b><span class="topbar__extra"><span class="dot">·</span>27년 1월 1일 칼같이 정가 34,900원</span></span>
     <span class="topbar__go">자세히 <em aria-hidden="true">›</em></span>
   </button>
 </div>
@@ -3372,8 +3373,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <div class="ntc-list" data-rev>
       <button class="ntc-card" type="button" data-notice="dec-sale" aria-haspopup="dialog">
         <span class="ntc-card__top"><span class="ntc-card__tag">마지막 할인</span><span class="ntc-card__date">2026.12.01</span></span>
-        <span class="ntc-card__title">🔥 12월 한 달 진짜 마지막 할인 · 2027 신년운세 28,900원 (1월 1일부터 정가 34,900원)</span>
-        <span class="ntc-card__sum">정가 34,900원인 2027 신년운세를 <b>12월 한 달만 28,900원</b>(17% 할인)에 드립니다. 11월 할인을 놓친 분들 요청으로 마지막 연장한 것이라, <b>2027년 1월 1일 00:00부터는 칼같이 정가 34,900원</b>으로 돌아갑니다. 쿠폰 코드 없이 주문서 금액이 바로 28,900원입니다.</span>
+        <span class="ntc-card__title">🔥 26년 12월 찐막 할인! 2027 신년운세 28,900원 (27년 1월 1일 칼같이 정가 34,900원)</span>
+        <span class="ntc-card__sum"><b>26년 12월 찐막 할인</b>입니다. 정가 34,900원인 2027 신년운세를 <b>12월 한 달만 28,900원</b>(17% 할인)에 드리고, 11월 할인을 놓친 분들 요청으로 마지막 연장한 것이라 <b>27년 1월 1일 00:00부터는 칼같이 정가 34,900원</b>을 받습니다. 쿠폰 없이 주문서 금액이 바로 28,900원입니다.</span>
         <span class="ntc-card__more">자세히 보기</span>
       </button>
       <button class="ntc-card" type="button" data-notice="gift-wallpaper" aria-haspopup="dialog">
@@ -3932,7 +3933,7 @@ const PRODUCTS = [
 
   { id:'new2027', cat:'saju', type:'saju', persons:1, timeRequired:false,
     name:'2027 정미년 신년운세', price:28900, orig:34900, photo:'assets/card_newyear.jpg',
-    sale:'🔥 12월 한 달 진짜 마지막 할인 · 2027년 1월 1일부터 정가 34,900원',
+    sale:'🔥 26년 12월 찐막 할인 · 27년 1월 1일부터 칼같이 정가 34,900원',
     cover:{hanja:'丁未', en:'2027 NEW YEAR', top:'NEW YEAR · 2027', sub:'정미년 신년운세', variant:'sun'},
     short:'내년 이직·재물·인간관계, 언제 밀고 언제 멈춰야 후회 없을지 12달로 미리 짚어 드립니다',
     desc:'2027년, 뭘 시작해야 할지 모르겠다면 달력보다 먼저 봐야 할 건 내 사주입니다. 정미년 한 해의 흐름을 1월부터 12월까지 달마다 풀어, 돈이 붙는 달과 조심해야 할 달, 이직·이사 같은 큰 이동의 타이밍을 미리 짚어 드립니다. 11년 경력 사주명리사가 내 명식에 맞춰 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석을 약 60페이지로 정리해, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
@@ -4676,10 +4677,10 @@ function mediaHTML(p, mini=false){
 
 /* ---------- 인기 상품 (2027 신년운세 · 종합 사주 2종) ---------- */
 const FEATURED = [
-  { key:'newyear', badge:'🔥 12월 마지막 할인', name:'2027 신년운세', tab:'2027 신년운세', cat:'New Year 2027',
+  { key:'newyear', badge:'🔥 12월 찐막 할인', name:'2027 신년운세', tab:'2027 신년운세', cat:'New Year 2027',
     lines:['내년 이직·재물·인간관계','언제 밀고 언제 멈출지','12달로 미리 짚는 60p'],
-    spec:'<b>12월 한 달 진짜 마지막 할인</b> · 28,900원 (정가 34,900원) · <b>2027년 1월 1일부터 정가 34,900원</b><br>맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송',
-    sale:'12월 한 달만 · 2027년 1월 1일부터 정가 34,900원',
+    spec:'<b>26년 12월 찐막 할인</b> · 28,900원 (정가 34,900원) · <b>27년 1월 1일부터 칼같이 정가 34,900원</b><br>맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송',
+    sale:'26년 12월 한 달만 · 27년 1월 1일부터 정가 34,900원',
     img:'assets/card_newyear.jpg', ids:['new2027'] },
   { key:'saju', badge:'인기 상품', name:'종합 사주 분석지', tab:'종합 사주', cat:'Saju Reading',
     alt:'달빛 아래 놓인 사주명리 양장본',
@@ -5278,14 +5279,20 @@ function openCart(){ renderCart(); openOverlay('#cartOverlay'); }
 const NOTICES = {
   'dec-sale': {
     date: '2026.12.01',
-    title: '🔥 12월 한 달 진짜 마지막 할인 · 2027 신년운세 28,900원 (1월 1일부터 정가 34,900원)',
+    title: '🔥 26년 12월 찐막 할인! 2027 신년운세 28,900원 (27년 1월 1일 칼같이 정가 34,900원)',
     body: `
-      <p>2027 정미년 신년운세, <b>12월 한 달이 진짜 마지막 할인</b>입니다. 정가 34,900원인 분석지를 <b>28,900원</b>(17% 할인)에 바로 구매하실 수 있습니다. <b>쿠폰 코드 없이</b> 주문서에 표시되는 결제 금액이 28,900원입니다.</p>
-      <p class="ntc-lead">11월 할인이 끝나자마자 <b>월급날(5일)을 기다리시던 분</b>의 요청이 와서, <b>진짜 12월 한 달만</b> 28,900원으로 마지막 연장했습니다. <b>1월 1일부터는 칼같이 정가 34,900원</b>을 받습니다. 이번에는 놓치지 마세요.</p>
-      <figure class="ntc-shot">
-        <img src="assets/notice-dec-last-sale.jpg" alt="카카오톡 상담 캡처 — 월급날까지 할인 연장을 부탁하는 손님에게 12월 한 달만 28,900원으로 마지막 연장하고 1월부터는 정가 34,900원을 받는다고 답한 대화" width="631" height="2048" loading="lazy">
-        <figcaption>실제 카카오톡 상담 캡처 · 12월 한 달 한정 마지막 연장</figcaption>
-      </figure>
+      <p><b>🔥 26년 12월 찐막 할인!</b> 2027 정미년 신년운세, <b>26년 12월 한 달이 진짜 마지막 할인</b>입니다. 정가 34,900원인 분석지를 <b>28,900원</b>(17% 할인)에 바로 구매하실 수 있습니다. <b>쿠폰 코드 없이</b> 주문서에 표시되는 결제 금액이 28,900원입니다.</p>
+      <p class="ntc-lead">11월 할인이 끝나자마자 <b>월급날(5일)을 기다리시던 분</b>의 요청이 와서, <b>26년 12월 한 달만</b> 28,900원으로 찐막 연장했습니다. <b>27년 1월 1일부터는 칼같이 정가 34,900원</b>을 받습니다. 이번에는 놓치지 마세요.</p>
+      <div class="ntc-shots">
+        <figure class="ntc-shot">
+          <img src="assets/notice-dec-last-sale-1.jpg" alt="카카오톡 상담 캡처 1 — 월급날(5일)까지 할인을 연장해 달라는 손님의 부탁과, 11월에 뭘 했냐고 되묻는 접월당의 답" width="631" height="1168" loading="lazy">
+          <figcaption>1 · 손님의 부탁</figcaption>
+        </figure>
+        <figure class="ntc-shot">
+          <img src="assets/notice-dec-last-sale-2.jpg" alt="카카오톡 상담 캡처 2 — 딱 12월 한 달만 28,900원으로 찐막 연장하고, 27년 1월 1일부터는 정가 34,900원을 받는다고 답한 대화" width="631" height="880" loading="lazy">
+          <figcaption>2 · 12월 한 달만, 27년 1월 1일부터 정가</figcaption>
+        </figure>
+      </div>
       <div class="ntc-detail__box">
         <p><b>기간</b> · 2026.12.01 ~ 2026.12.31 (12월 한 달만)</p>
         <p><b>혜택</b> · 정가 34,900원 → <b>28,900원</b> (6,000원 · 17% 할인) · 별도 쿠폰 없이 즉시 할인 · 횟수 제한 없음</p>

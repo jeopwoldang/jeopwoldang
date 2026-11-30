@@ -852,7 +852,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 
       <section class="panel" aria-label="이용권 발급">
         <div class="panel__head">
-          <div class="stpanel__title">이용권 발급 <span>2027 신년운세 28,900원 이용권 · 6,000원 할인 · 1인 1회 · 2027.01.31까지</span></div>
+          <div class="stpanel__title">이용권 발급 <span>2027 신년운세 28,900원 이용권 · 6,000원 할인 · 1인 1회 · 2026.12.31까지</span></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:4px 2px 0">
           <label style="flex:1 1 280px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)">
@@ -867,7 +867,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
           </button>
         </div>
         <div id="cpIssued" hidden style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--acc-bd);background:var(--acc-bg);font-size:12.5px;color:var(--ink-2);line-height:1.8"></div>
-        <p class="sthint">카카오채널 <b>친구추가 웰컴 메시지</b>에 넣는 공용 코드가 기본입니다(예: <b>JWDFRIEND</b> · 6,000원 할인 · 2027.01.31까지 · 이메일/전화번호 1인 1회). 여기서는 특정 손님에게 따로 드릴 <b>개별 1회용 코드</b>를 만들 수 있습니다. 손님이 주문서 「이용권 쿠폰」 칸에 넣으면 2027 신년운세 결제 금액이 <b>34,900원 → 28,900원</b>으로 바뀝니다.</p>
+        <p class="sthint">2026년 12월은 쿠폰 없이 2027 신년운세를 <b>28,900원(정가 34,900원 · 17% 할인)</b>에 바로 판매하고, <b>2027년 1월 1일부터 정가 34,900원</b>으로 전환합니다. 쿠폰 입력칸은 지금 주문서에 없으며, 이 화면은 나중에 쿠폰 이벤트를 다시 열 때 쓰는 <b>개별 1회용 코드</b> 발급용입니다(사이트에 쿠폰 입력칸을 다시 넣어야 손님이 쓸 수 있습니다).</p>
       </section>
 
       <section class="panel" aria-label="발급한 이용권 목록">
@@ -2278,7 +2278,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   }
 
   /* ============================================================
-     이용권 쿠폰 — 2027 신년운세 카카오채널 친구추가 이벤트 (6,000원 할인)
+     이용권 쿠폰 — 2027 신년운세 6,000원 할인 코드 (현재 주문서 쿠폰 입력칸 없음 · 나중 이벤트용)
      public.coupons 테이블은 관리자(authenticated)만 읽고 쓸 수 있고,
      손님 페이지는 RPC(jwd_coupon_check · jwd_coupon_use)로만 사용 여부를 확인한다.
      ============================================================ */
@@ -2323,8 +2323,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const used = coupons.filter(c => cpState(c).k === 'used').length;
     const exp = coupons.filter(c => ['exp', 'stop'].includes(cpState(c).k)).length;
     $('#cpKpis').innerHTML = [
-      `<article class="kpi"><div class="kpi__top">${icoToday || ''}<span class="kpi__lab">발급한 이용권</span></div><div class="kpi__val">${coupons.length}<small>장</small></div><div class="kpi__sub">카카오채널 친구추가 이벤트</div></article>`,
-      `<article class="kpi kpi--gold"><div class="kpi__top">${icoMoney || ''}<span class="kpi__lab">사용 가능</span></div><div class="kpi__val">${avail}<small>장</small></div><div class="kpi__sub">6,000원 할인 · 2027.01.31까지</div></article>`,
+      `<article class="kpi"><div class="kpi__top">${icoToday || ''}<span class="kpi__lab">발급한 이용권</span></div><div class="kpi__val">${coupons.length}<small>장</small></div><div class="kpi__sub">6,000원 할인 코드 · 나중 이벤트용</div></article>`,
+      `<article class="kpi kpi--gold"><div class="kpi__top">${icoMoney || ''}<span class="kpi__lab">사용 가능</span></div><div class="kpi__val">${avail}<small>장</small></div><div class="kpi__sub">6,000원 할인 · 2026.12.31까지</div></article>`,
       `<article class="kpi"><div class="kpi__top">${icoMake || ''}<span class="kpi__lab">사용됨</span></div><div class="kpi__val">${used}<small>장</small></div><div class="kpi__sub">28,900원 결제에 쓰인 코드</div></article>`,
       `<article class="kpi"><div class="kpi__top">${icoWait || ''}<span class="kpi__lab">만료·중지</span></div><div class="kpi__val">${exp}<small>장</small></div><div class="kpi__sub">기간 지남 또는 중지</div></article>`,
     ].join('');
@@ -2370,7 +2370,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       if (box){
         box.hidden = false;
         box.innerHTML = `새 이용권 코드 <b style="font-size:15px;letter-spacing:.08em;color:var(--acc-d);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(code)}</b>${label ? ` · ${esc(label)}` : ''}<br>
-          <span style="color:var(--sub)">2027 신년운세 28,900원 이용권 · 6,000원 할인 · 1회용 · 2027.01.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
+          <span style="color:var(--sub)">2027 신년운세 28,900원 이용권 · 6,000원 할인 · 1회용 · 2026.12.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
           <button class="btn btn--ghost btn--sm" type="button" data-cpact="copy" data-cpcode="${esc(code)}" style="margin-left:8px">복사</button>`;
       }
       if ($('#cpLabel')) $('#cpLabel').value = '';

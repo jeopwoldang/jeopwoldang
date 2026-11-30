@@ -4702,11 +4702,12 @@ function paintCoupon(){
   if(coupon && hasNew2027()){
     msg.textContent = '';
     ok.hidden = false;
+    ok.className = 'cpn__ok';
     ok.innerHTML = `<span>🎫 <b>${coupon.code}</b> · 4,900원 할인 적용</span><span>결제 금액 30,000원</span><button type="button" data-coupon-clear>해제</button>`;
     if(input) input.value = coupon.code;
     if(btn){ btn.textContent = '적용됨'; btn.disabled = true; }
   } else {
-    ok.hidden = true; ok.innerHTML = '';
+    ok.hidden = true; ok.className = ''; ok.innerHTML = '';
     if(btn){ btn.textContent = '쿠폰 적용'; btn.disabled = false; }
     if(coupon && !hasNew2027()){
       msg.className = 'cpn__msg is-err';

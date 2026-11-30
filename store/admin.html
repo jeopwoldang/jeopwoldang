@@ -857,7 +857,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:4px 2px 0">
           <label style="flex:1 1 280px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)">
             발급 메모 (누구 · 어떤 후기인지)
-            <input id="cpLabel" type="text" maxlength="60" placeholder="예) 김*연 님 블로그 후기" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(216,192,255,.3);background:rgba(255,255,255,.05);color:#FAF7FF;font-size:13px">
+            <input id="cpLabel" type="text" maxlength="60" placeholder="예) 김*연 님 블로그 후기" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px">
           </label>
           <button class="btn btn--gold btn--sm" type="button" id="cpIssue">
             <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>이용권 만들기
@@ -866,7 +866,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
             <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>새로고침
           </button>
         </div>
-        <div id="cpIssued" hidden style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,216,155,.42);background:rgba(242,216,155,.08);font-size:12.5px;color:#FBEFD0;line-height:1.8"></div>
+        <div id="cpIssued" hidden style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--acc-bd);background:var(--acc-bg);font-size:12.5px;color:var(--ink-2);line-height:1.8"></div>
         <p class="sthint">코드를 손님에게 카카오채널·메일로 그대로 보내 주세요. 손님이 주문서 「이용권 쿠폰」 칸에 넣으면 2027 신년운세 결제 금액이 <b>34,900원 → 30,000원</b>으로 바뀝니다. 코드는 1회만 쓸 수 있고, 사용된 코드는 다시 쓸 수 없습니다.</p>
       </section>
 
@@ -2302,7 +2302,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   }
   function cpRow(c){
     const st = cpState(c);
-    const color = st.k === 'ok' ? '#8FD3A8' : st.k === 'used' ? '#B9A9DC' : '#E3A6A6';
+    const color = st.k === 'ok' ? 'var(--ok)' : st.k === 'used' ? 'var(--sub)' : 'var(--err)';
     return `<tr>
       <td><b style="font-family:var(--mono,monospace);letter-spacing:.06em">${esc(c.code)}</b></td>
       <td>${esc(c.label || '—')}</td>
@@ -2369,8 +2369,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const box = $('#cpIssued');
       if (box){
         box.hidden = false;
-        box.innerHTML = `새 이용권 코드 <b style="font-size:15px;letter-spacing:.08em">${esc(code)}</b>${label ? ` · ${esc(label)}` : ''}<br>
-          <span style="color:#D9CBF1">2027 신년운세 30,000원 이용권 · 1회 한정 · 2027.03.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
+        box.innerHTML = `새 이용권 코드 <b style="font-size:15px;letter-spacing:.08em;color:var(--acc-d);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(code)}</b>${label ? ` · ${esc(label)}` : ''}<br>
+          <span style="color:var(--sub)">2027 신년운세 30,000원 이용권 · 1회 한정 · 2027.03.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
           <button class="btn btn--ghost btn--sm" type="button" data-cpact="copy" data-cpcode="${esc(code)}" style="margin-left:8px">복사</button>`;
       }
       if ($('#cpLabel')) $('#cpLabel').value = '';

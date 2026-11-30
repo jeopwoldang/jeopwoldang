@@ -6038,7 +6038,7 @@ async function dlGetFile(key){
   const st = dlState.order;
   if(!st) return;
   try{
-    const data = await dlPost('order-download', { order_id: st.id, phone4: st.phone4, name: st.name, file: key });
+    const data = await dlPost('order-download', { order_id: st.id, phone4: st.phone4, name: st.name, token: dlState.token || null, file: key });
     if(!data || data.ok !== true){
       /* 한도 소진·동시 요청으로 실패해도 파일별 남은 횟수를 최신으로 다시 그립니다 */
       if(data && data.order){

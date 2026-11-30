@@ -1337,8 +1337,8 @@ input.input::placeholder{color:#b3ab9d}
         },
         {
           "@type": "PropertyValue",
-          "name": "후기 이벤트",
-          "value": "2026년 12월 구매 후기 작성 시 2027 신년운세 3만원 이용권(4,900원 할인 쿠폰) 증정 · 1회 한정 · 2027년 3월 31일까지"
+          "name": "친구추가 이벤트",
+          "value": "2026년 12월 1일~2027년 1월 31일 카카오채널 친구추가 시 2027 신년운세 28,900원(6,000원 할인 쿠폰) · 이메일 기준 1인 1회"
         }
       ]
     },
@@ -1469,7 +1469,7 @@ input.input::placeholder{color:#b3ab9d}
     <p class="cta-sub">1인 전용 · 입금 확인 즉시 분석 시작<br>평균 6시간 · 최대 12시간 내 PDF 분석지 이메일 발송</p>
     <p class="deadline">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6v4.8l3 1.8"/></svg>
-      🎁 12월 후기 작성 시 · <b>2027 신년운세 3만원 이용권</b> 증정 (지인 양도 가능)
+      🎁 카카오채널 친구추가 시 · <b>2027 신년운세 28,900원</b> (12~1월 한정)
     </p>
 
     <ul class="trust">
@@ -1612,12 +1612,12 @@ input.input::placeholder{color:#b3ab9d}
           <span class="prod-note"><b>1인 전용 단건 분석지</b><br>입금 확인 즉시 분석 시작 · 평균 6시간(최대 12시간) 내 PDF 이메일 발송</span>
         </div>
 
-        <!-- 이용권 쿠폰 (12월 구매 후기 이벤트) -->
+        <!-- 이용권 쿠폰 (카카오채널 친구추가 이벤트) -->
         <div class="cpn-box" id="couponBox">
           <div class="cpn-lab">이용권 쿠폰 <span>선택</span></div>
-          <p class="cpn-hint">12월 후기 이벤트로 받으신 이용권이 있으면 코드를 넣어 주세요. <b>34,900원 → 30,000원</b>(4,900원 할인) · 1회 한정 · 유효기간 2027년 3월 31일까지.</p>
+          <p class="cpn-hint">카카오채널 <b>친구추가 이벤트</b> 쿠폰 코드가 있으면 넣어 주세요. <b>34,900원 → 28,900원</b>(6,000원 할인) · 이메일 기준 1인 1회 · 유효기간 2027년 1월 31일까지.</p>
           <div class="cpn-row">
-            <input class="input" id="couponCode" name="couponCode" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="예) JWD27-7F3K-92QA" aria-describedby="couponMsg">
+            <input class="input" id="couponCode" name="couponCode" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="예) JWDFRIEND" aria-describedby="couponMsg">
             <button type="button" class="cpn-apply" id="couponApply">쿠폰 적용</button>
           </div>
           <div class="cpn-ok" id="couponOk" hidden></div>
@@ -1872,13 +1872,14 @@ input.input::placeholder{color:#b3ab9d}
 
   var $ = function(id){ return document.getElementById(id); };
   var form = $("sajuForm");
-  /* ---------- 이용권 쿠폰 (2026년 12월 구매 후기 이벤트) ----------
+  /* ---------- 이용권 쿠폰 (카카오채널 친구추가 이벤트) ----------
      코드 검증·1회 사용 처리는 Supabase RPC(jwd_coupon_check · jwd_coupon_use)가 한다. */
   var COUPON_REASON = {
     invalid: "사용할 수 없는 코드입니다. 코드를 다시 확인해 주세요.",
-    used: "이미 사용된 이용권입니다. 쿠폰은 1회만 사용할 수 있습니다.",
-    expired: "유효기간(2027년 3월 31일)이 지난 이용권입니다.",
-    revoked: "사용이 중지된 이용권입니다. 카카오채널 ‘접월당’으로 문의해 주세요."
+    used: "이미 사용된 쿠폰입니다. 쿠폰은 1인 1회만 사용할 수 있습니다.",
+    expired: "유효기간(2027년 1월 31일)이 지난 쿠폰입니다.",
+    revoked: "사용이 중지된 쿠폰입니다. 카카오채널 ‘접월당’으로 문의해 주세요.",
+    identity: "쿠폰을 쓰려면 신청서의 이메일 주소가 필요합니다. 입력 내용을 확인해 주세요."
   };
   function couponRpc(fn, body){
     if (!window.JWDOrders || !window.JWDOrders.rest) return Promise.reject(new Error("no-backend"));
@@ -1891,7 +1892,7 @@ input.input::placeholder{color:#b3ab9d}
     msg.className = "cpn-msg";
     if (PRODUCT.coupon){
       ok.hidden = false;
-      ok.innerHTML = "<span>🎫 <b>" + PRODUCT.coupon.code + "</b> · 4,900원 할인 적용</span><span>입금 금액 " + won(PRODUCT.amount) + "</span><button type=\"button\" id=\"couponClear\">해제</button>";
+      ok.innerHTML = "<span>🎫 <b>" + PRODUCT.coupon.code + "</b> · " + won(PRODUCT.coupon.discount) + " 할인 적용</span><span>입금 금액 " + won(PRODUCT.amount) + "</span><button type=\"button\" id=\"couponClear\">해제</button>";
       if (inp) inp.value = PRODUCT.coupon.code;
       if (btn){ btn.textContent = "적용됨"; btn.disabled = true; }
       var clr = $("couponClear");
@@ -1926,7 +1927,7 @@ input.input::placeholder{color:#b3ab9d}
     couponRpc("jwd_coupon_check", { p_code: code }).then(function(r){
       if (r && r.ok === true){
         msg.dataset.keep = "";
-        setCoupon({ code: r.code || code, discount: Number(r.discount) || 4900 });
+        setCoupon({ code: r.code || code, discount: Number(r.discount) || 6000 });
       } else {
         msg.className = "cpn-msg is-err";
         msg.textContent = COUPON_REASON[(r && r.reason) || "invalid"] || COUPON_REASON.invalid;
@@ -2145,7 +2146,7 @@ input.input::placeholder{color:#b3ab9d}
       email: mail.value,
       product: PRODUCT.name,
       plan: PRODUCT.label,
-      amount: PRODUCT.text + (PRODUCT.coupon ? " (정가 " + PRODUCT.listText + " · 이용권 " + PRODUCT.coupon.code + " 4,900원 할인 적용)" : " (정가)"),
+      amount: PRODUCT.text + (PRODUCT.coupon ? " (정가 " + PRODUCT.listText + " · 쿠폰 " + PRODUCT.coupon.code + " " + PRODUCT.coupon.discount.toLocaleString("ko-KR") + "원 할인 적용)" : " (정가)"),
       person1: personPayload(person.data),
       account: ACCOUNT.bank + " " + ACCOUNT.number + " (예금주 " + ACCOUNT.holder + ")",
       privacy_consent: "동의함 (" + new Date().toLocaleString("ko-KR") + ")",
@@ -2169,7 +2170,7 @@ input.input::placeholder{color:#b3ab9d}
     if (PRODUCT.coupon && PRODUCT.coupon.code){
       btnEl.disabled = true;
       btnEl.innerHTML = "이용권 확인 중…";
-      couponRpc("jwd_coupon_use", { p_code: PRODUCT.coupon.code, p_order_id: couponOrderRef() }).then(function(r){
+      couponRpc("jwd_coupon_use", { p_code: PRODUCT.coupon.code, p_order_id: couponOrderRef(), p_email: mail.value }).then(function(r){
         btnEl.disabled = false;
         btnEl.innerHTML = prevLabel;
         if (!r || r.ok !== true){
@@ -2189,7 +2190,7 @@ input.input::placeholder{color:#b3ab9d}
         var msg = $("couponMsg");
         if (msg){
           msg.className = "cpn-msg is-err";
-          msg.textContent = "이용권 확인에 실패했습니다. 잠시 후 다시 시도하시거나 카카오채널 ‘접월당’으로 문의해 주세요.";
+          msg.textContent = "쿠폰 확인에 실패했습니다. 잠시 후 다시 시도하시거나 카카오채널 ‘접월당’으로 문의해 주세요.";
         }
       });
       return;

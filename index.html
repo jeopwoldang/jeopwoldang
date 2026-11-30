@@ -1374,7 +1374,12 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
 .ntc-detail li::before{content:"";position:absolute;left:1px;top:.75em;width:5px;height:5px;border-radius:50%;background:rgba(242,216,155,.8)}
 .ntc-detail b{color:#FBEFD0;font-weight:700}
 .ntc-detail__box{margin:18px 0 8px;padding:16px 18px 6px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(242,216,155,.2)}
-.ntc-detail__foot{margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(216,192,255,.16);font-size:12px;color:var(--mut)}
+.ntc-shot{margin:6px 0 18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ntc-shot img{display:block;width:100%;max-width:340px;height:auto;border-radius:14px;border:1px solid rgba(242,216,155,.32);box-shadow:0 22px 44px -30px rgba(0,0,0,.9);background:#0b0b0f}
+.ntc-shot figcaption{font-size:11px;color:var(--mut);letter-spacing:-.01em}
+.ntc-lead{margin:0 0 6px;font-size:13.5px;line-height:1.85;color:#E8DEF8}
+.ntc-lead b{color:var(--gold);font-weight:700}
+.ntc-detail__foot{margin:22px 0 0,padding-top:16px;border-top:1px solid rgba(216,192,255,.16);font-size:12px;color:var(--mut)}
 .ntc-detail__foot a{color:var(--gold);border-bottom:1px solid rgba(242,216,155,.35)}
 @media (max-width:768px){
   .ntc-list{grid-template-columns:1fr;gap:14px}
@@ -3370,7 +3375,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <button class="ntc-card" type="button" data-notice="dec-sale" aria-haspopup="dialog">
         <span class="ntc-card__top"><span class="ntc-card__tag">마지막 할인</span><span class="ntc-card__date">2026.12.01</span></span>
         <span class="ntc-card__title">🔥 12월 한 달 진짜 마지막 할인 · 2027 신년운세 28,900원 (1월 1일부터 정가 34,900원)</span>
-        <span class="ntc-card__sum">정가 34,900원인 2027 신년운세를 <b>12월 한 달만 28,900원</b>(17% 할인)에 드립니다. 쿠폰 코드 없이 주문서 금액이 28,900원으로 결제되고, <b>2027년 1월 1일 00:00부터는 정가 34,900원</b>으로 전환됩니다.</span>
+        <span class="ntc-card__sum">정가 34,900원인 2027 신년운세를 <b>12월 한 달만 28,900원</b>(17% 할인)에 드립니다. 11월 할인을 놓친 분들 요청으로 마지막 연장한 것이라, <b>2027년 1월 1일 00:00부터는 칼같이 정가 34,900원</b>으로 돌아갑니다. 쿠폰 코드 없이 주문서 금액이 바로 28,900원입니다.</span>
         <span class="ntc-card__more">자세히 보기</span>
       </button>
       <button class="ntc-card" type="button" data-notice="gift-wallpaper" aria-haspopup="dialog">
@@ -5278,6 +5283,11 @@ const NOTICES = {
     title: '🔥 12월 한 달 진짜 마지막 할인 · 2027 신년운세 28,900원 (1월 1일부터 정가 34,900원)',
     body: `
       <p>2027 정미년 신년운세, <b>12월 한 달이 진짜 마지막 할인</b>입니다. 정가 34,900원인 분석지를 <b>28,900원</b>(17% 할인)에 바로 구매하실 수 있습니다. <b>쿠폰 코드 없이</b> 주문서에 표시되는 결제 금액이 28,900원입니다.</p>
+      <p class="ntc-lead">11월 할인이 끝나자마자 <b>월급날(5일)을 기다리시던 분</b>의 요청이 와서, <b>진짜 12월 한 달만</b> 28,900원으로 마지막 연장했습니다. <b>1월 1일부터는 칼같이 정가 34,900원</b>을 받습니다. 이번에는 놓치지 마세요.</p>
+      <figure class="ntc-shot">
+        <img src="/store/assets/notice-dec-last-sale.jpg" alt="카카오톡 상담 캡처 — 월급날까지 할인 연장을 부탁하는 손님에게 12월 한 달만 28,900원으로 마지막 연장하고 1월부터는 정가 34,900원을 받는다고 답한 대화" width="631" height="2048" loading="lazy">
+        <figcaption>실제 카카오톡 상담 캡처 · 12월 한 달 한정 마지막 연장</figcaption>
+      </figure>
       <div class="ntc-detail__box">
         <p><b>기간</b> · 2026.12.01 ~ 2026.12.31 (12월 한 달만)</p>
         <p><b>혜택</b> · 정가 34,900원 → <b>28,900원</b> (6,000원 · 17% 할인) · 별도 쿠폰 없이 즉시 할인 · 횟수 제한 없음</p>

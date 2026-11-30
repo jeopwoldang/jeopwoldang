@@ -172,6 +172,36 @@ section[id],article[id],div[id].anchor,.fcard[id]{scroll-margin-top:calc(var(--h
 .topbar__link:hover .topbar__go,
 .topbar__link:focus-visible .topbar__go{background:linear-gradient(135deg,rgba(242,216,155,.32),rgba(140,100,220,.24));border-color:rgba(242,216,155,.85);transform:translateY(-1px)}
 .topbar__go em{font-style:normal;font-size:1.05em;line-height:1;transform:translateY(-1px)}
+button.topbar__link{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+
+/* ---------- 이용권 쿠폰 ---------- */
+.cpn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cpn input{
+  flex:1 1 190px;min-width:0;padding:11px 13px;border-radius:11px;
+  border:1px solid rgba(216,192,255,.3);background:rgba(255,255,255,.05);
+  color:#FAF7FF;font-family:var(--sans);font-size:13px;letter-spacing:.09em;text-transform:uppercase;
+}
+.cpn input::placeholder{color:rgba(255,255,255,.32);letter-spacing:.05em;text-transform:none}
+.cpn input:focus{outline:none;border-color:rgba(242,216,155,.6);background:rgba(255,255,255,.08)}
+.cpn__btn{
+  flex:none;padding:11px 17px;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(242,216,155,.55);background:rgba(242,216,155,.13);
+  color:#FBEFD0;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;
+}
+.cpn__btn:hover{background:rgba(242,216,155,.22)}
+.cpn__msg{margin-top:9px;font-size:11.5px;line-height:1.75;color:#C3B4E4}
+.cpn__msg.is-ok{color:#EFD8A6}
+.cpn__msg.is-err{color:#F4A9A9}
+.cpn__ok{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px;padding:11px 13px;
+  border-radius:11px;border:1px solid rgba(242,216,155,.42);background:rgba(242,216,155,.09);
+  font-size:12px;color:#FBEFD0;
+}
+.cpn__ok b{color:#FDF8FF;font-weight:600}
+.cpn__ok button{
+  margin-left:auto;background:none;border:1px solid rgba(216,192,255,.35);border-radius:999px;
+  color:#D9CBF1;font-size:11px;padding:3px 10px;cursor:pointer;font-family:var(--sans);
+}
 
 /* ---------- 헤더 ---------- */
 .hdr{
@@ -2162,7 +2192,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       "@id": "https://jeopwoldang.com/#webpage",
       "url": "https://jeopwoldang.com/",
       "name": "접월당 蝶月堂 — 종합사주·자미두수·2027 신년운세·작명·택일·굿노트 다이어리",
-      "description": "접월당 공식 스토어. 11년 경력 사주명리 상담가가 1:1로 해석·검수한 종합 사주분석지(1인 39,800원·2인 70,000원), 자미두수 명반 분석지(1인 49,800원·2인 90,000원), 2027 정미년 신년운세(11월 한정 19,800원), 2027 사주 개운 굿노트 다이어리(19,800·29,000·49,000원), 작명·택일 5종(80,000~1,100,000원)을 PDF로 이메일 발송합니다. 카카오채널 ‘접월당’에서 실시간 1:1 채팅 사주 상담(10분 10,000원·20분 18,000원·30분 25,000원)과 실시간 1:1 전화 사주 상담(10분 15,000원·20분 25,000원·30분 30,000원)도 진행합니다. 평균 6시간 · 최대 12시간 내 발송.",
+      "description": "접월당 공식 스토어. 11년 경력 사주명리 상담가가 1:1로 해석·검수한 종합 사주분석지(1인 39,800원·2인 70,000원), 자미두수 명반 분석지(1인 49,800원·2인 90,000원), 2027 정미년 신년운세(정가 34,900원), 2027 사주 개운 굿노트 다이어리(19,800·29,000·49,000원), 작명·택일 5종(80,000~1,100,000원)을 PDF로 이메일 발송합니다. 카카오채널 ‘접월당’에서 실시간 1:1 채팅 사주 상담(10분 10,000원·20분 18,000원·30분 25,000원)과 실시간 1:1 전화 사주 상담(10분 15,000원·20분 25,000원·30분 30,000원)도 진행합니다. 평균 6시간 · 최대 12시간 내 발송.",
       "inLanguage": "ko-KR",
       "isPartOf": {
         "@id": "https://jeopwoldang.com/#website"
@@ -2292,7 +2322,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             "@type": "Product",
             "@id": "https://jeopwoldang.com/store/#new2027",
             "name": "2027 정미년(丁未年) 신년운세",
-            "description": "2027년 정미년 한 해의 총운과 핵심 키워드, 1~12월 월별 운세(움직일 달·조심할 달), 재물·직장/사업·연애/대인·건강 분야별 흐름, 정미년 개운법을 약 60페이지로 담은 1인 전용 신년운세 분석지 PDF. 11월 한정 특가이며 12월 1일부터 정가 34,900원이 적용됩니다.",
+            "description": "2027년 정미년 한 해의 총운과 핵심 키워드, 1~12월 월별 운세(움직일 달·조심할 달), 재물·직장/사업·연애/대인·건강 분야별 흐름, 정미년 개운법을 약 60페이지로 담은 1인 전용 신년운세 분석지 PDF. 정가 34,900원입니다.",
             "image": "https://jeopwoldang.com/store/assets/card_newyear.jpg",
             "category": "신년운세",
             "brand": {
@@ -2301,14 +2331,13 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             },
             "offers": {
               "@type": "Offer",
-              "price": 19800,
+              "price": 34900,
               "priceCurrency": "KRW",
               "availability": "https://schema.org/InStock",
               "url": "https://jeopwoldang.com/store/",
               "seller": {
                 "@id": "https://jeopwoldang.com/#business"
-              },
-              "priceValidUntil": "2026-11-30"
+              }
             },
             "additionalProperty": [
               {
@@ -2329,12 +2358,12 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               {
                 "@type": "PropertyValue",
                 "name": "정가",
-                "value": "34,900원 (2026-12-01부터 적용)"
+                "value": "34,900원"
               },
               {
                 "@type": "PropertyValue",
-                "name": "특가 기간",
-                "value": "2026년 11월 한정"
+                "name": "후기 이벤트",
+                "value": "2026년 12월 구매 후기 작성 시 2027 신년운세 3만원 이용권(4,900원 할인 쿠폰) 증정 · 1회 한정 · 2027년 3월 31일까지"
               }
             ]
           }
@@ -2949,10 +2978,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
 <!-- ===== 상단 공지 ===== -->
 <div class="topbar">
-  <a class="topbar__link" href="/2027/" data-open="new2027" aria-label="2027 정미년 신년운세 19,800원 상품 상세 보기">
-    <span class="topbar__txt"><b>蝶月堂 11월 한정</b><span class="dot">·</span>2027 정미년 신년운세 <b>19,800원</b><span class="topbar__extra"><span class="dot">·</span>12월 1일부터 정가 34,900원</span></span>
-    <span class="topbar__go">바로가기 <em aria-hidden="true">›</em></span>
-  </a>
+  <button class="topbar__link" type="button" data-notice="review-event" aria-haspopup="dialog" aria-label="12월 구매 후기 이벤트 — 2027 신년운세 3만원 이용권 증정 안내 보기">
+    <span class="topbar__txt"><b>🎁 12월 후기 작성 시</b><span class="dot">·</span>2027 신년운세 <b>3만원 이용권</b> 증정<span class="topbar__extra"><span class="dot">·</span>지인 양도 가능</span></span>
+    <span class="topbar__go">자세히 <em aria-hidden="true">›</em></span>
+  </button>
 </div>
 
 <!-- ===== 헤더 ===== -->
@@ -3082,7 +3111,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <ul>
           <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원 (정가 44,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
           <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원 (정가 78,000원). 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
-          <li><a href="/2027/">2027 정미년 신년운세</a> — 19,800원 (11월 한정, 12월 1일부터 정가 34,900원). 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함.</li>
+          <li><a href="/2027/">2027 정미년 신년운세</a> — 34,900원. 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함. (12월 구매 후기 이벤트로 3만원 이용권 증정)</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원 (정가 55,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 90,000원 (정가 100,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
           <li>2027 사주 개운 굿노트 다이어리 · 기본형 — 19,800원 (정가 22,000원). A4 가로 16페이지 PDF, 굿노트·노타빌리티용, 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내·파일별 최대 10회), 투명 PNG 스티커 24종 포함.</li>
@@ -3350,6 +3379,12 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <p class="lead">주문·발송·사은품처럼 꼭 확인하셔야 하는 소식을 모았습니다. 카드를 누르면 자세한 내용이 열립니다.</p>
     </div>
     <div class="ntc-list" data-rev>
+      <button class="ntc-card" type="button" data-notice="review-event" aria-haspopup="dialog">
+        <span class="ntc-card__top"><span class="ntc-card__tag">이벤트</span><span class="ntc-card__date">2026.12.01</span></span>
+        <span class="ntc-card__title">🎁 12월 구매 후기 이벤트 (2027 신년운세 3만원 이용권 · 지인 양도 가능)</span>
+        <span class="ntc-card__sum">후기를 남겨 주시면 정가 34,900원인 2027 신년운세를 30,000원에 이용할 수 있는 4,900원 할인 이용권(쿠폰 코드)을 드립니다. 본인 재구매와 지인 양도 모두 가능하며, 쿠폰 1회 한정 · 유효기간 2027년 3월 31일까지입니다.</span>
+        <span class="ntc-card__more">자세히 보기</span>
+      </button>
       <button class="ntc-card" type="button" data-notice="gift-wallpaper" aria-haspopup="dialog">
         <span class="ntc-card__top"><span class="ntc-card__tag">사은품 안내</span><span class="ntc-card__date">2026.11.30</span></span>
         <span class="ntc-card__title">🎁 종합사주분석 구매 시 개운 배경화면 1인 1종 · 2인 2종 무료 증정 안내</span>
@@ -3662,6 +3697,17 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     </div>
 
     <div class="fgroup">
+      <div class="fgroup__title"><i></i>이용권 쿠폰 <span style="font-family:var(--sans);font-size:11.5px;color:var(--mut);font-weight:400;letter-spacing:0">— 선택</span></div>
+      <p class="fgroup__hint">2027 신년운세 <b>후기 이벤트 이용권</b>을 받으셨다면 코드를 넣어 주세요. 정가 34,900원 → <b>30,000원</b>(4,900원 할인). 쿠폰 1회 한정 · 유효기간 2027년 3월 31일까지.</p>
+      <div class="cpn">
+        <input type="text" id="couponCode" name="couponCode" placeholder="예) JWD27-7F3K-92QA" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="couponMsg" aria-label="이용권 쿠폰 코드">
+        <button type="button" class="cpn__btn" id="couponApply">쿠폰 적용</button>
+      </div>
+      <div id="couponOk" hidden></div>
+      <p class="cpn__msg" id="couponMsg"></p>
+    </div>
+
+    <div class="fgroup">
       <div class="fgroup__title"><i></i>주문자 정보</div>
       <p class="fgroup__hint">분석지·작명서 파일을 받으실 이메일을 정확히 적어주세요.</p>
       <div class="row2">
@@ -3905,7 +3951,7 @@ const PRODUCTS = [
     meta:[['분량','약 120페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 (2인·궁합 질문 포함)'],['사은품','개운 배경화면 2종 무료(모바일) — 두 분 각각 1종씩, 오행 개운 · 수채화 밤 · 달빛 · 민화풍 중 테마와 세부 디자인 선택 · 개별 구매 불가']] },
 
   { id:'new2027', cat:'saju', type:'saju', persons:1, timeRequired:false,
-    name:'2027 정미년 신년운세', price:19800, orig:34900, badge:'11월 한정', photo:'/store/assets/card_newyear.jpg',
+    name:'2027 정미년 신년운세', price:34900, photo:'/store/assets/card_newyear.jpg',
     cover:{hanja:'丁未', en:'2027 NEW YEAR', top:'NEW YEAR · 2027', sub:'정미년 신년운세', variant:'sun'},
     short:'내년 이직·재물·인간관계, 언제 밀고 언제 멈춰야 후회 없을지 12달로 미리 짚어 드립니다',
     desc:'2027년, 뭘 시작해야 할지 모르겠다면 달력보다 먼저 봐야 할 건 내 사주입니다. 정미년 한 해의 흐름을 1월부터 12월까지 달마다 풀어, 돈이 붙는 달과 조심해야 할 달, 이직·이사 같은 큰 이동의 타이밍을 미리 짚어 드립니다. 11년 경력 사주명리사가 내 명식에 맞춰 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석을 약 60페이지로 정리해, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
@@ -4627,6 +4673,83 @@ function saveCart(){ try{ localStorage.setItem('jwd_cart', JSON.stringify(cart))
 const cartCount = () => cart.reduce((n,l) => n + l.qty, 0);
 const cartTotal = () => cart.reduce((n,l) => n + lineTotal(l), 0);
 
+/* ---------- 이용권 쿠폰 (2027 신년운세 후기 이벤트 · 4,900원 할인) ----------
+   코드 검증과 1회 사용 처리는 Supabase RPC(jwd_coupon_check · jwd_coupon_use)가 한다.
+   만료(2027-03-31)·사용 여부도 서버가 판정하므로 화면 조작으로 우회되지 않는다. */
+let coupon = null;                                  /* { code, discount } */
+const hasNew2027 = () => cart.some(l => l.id === 'new2027');
+const couponDiscount = () => (coupon && hasNew2027()) ? (Number(coupon.discount) || 0) : 0;
+const orderTotal = () => Math.max(0, cartTotal() - couponDiscount());
+const COUPON_REASON = {
+  invalid: '사용할 수 없는 코드입니다. 코드를 다시 확인해 주세요.',
+  used: '이미 사용된 이용권입니다. 쿠폰은 1회만 사용할 수 있습니다.',
+  expired: '유효기간(2027년 3월 31일)이 지난 이용권입니다.',
+  revoked: '사용이 중지된 이용권입니다. 카카오채널 ‘접월당’으로 문의해 주세요.',
+};
+async function couponRpc(fn, body){
+  if(!window.JWDOrders || !window.JWDOrders.rest) throw new Error('no-backend');
+  return window.JWDOrders.rest('rpc/' + fn, { method:'POST', body: JSON.stringify(body || {}) });
+}
+function couponRowHTML(){
+  if(!couponDiscount()) return '';
+  return `<div class="oitem"><div class="oitem__top">
+      <span class="oitem__name">🎫 이용권 할인 · ${coupon.code}</span>
+      <b class="oitem__price">-${won(couponDiscount())}</b>
+    </div></div>`;
+}
+function paintCoupon(){
+  const msg = $('#couponMsg'), ok = $('#couponOk'), input = $('#couponCode'), btn = $('#couponApply');
+  if(!msg || !ok) return;
+  msg.className = 'cpn__msg';
+  if(coupon && hasNew2027()){
+    msg.textContent = '';
+    ok.hidden = false;
+    ok.innerHTML = `<span>🎫 <b>${coupon.code}</b> · 4,900원 할인 적용</span><span>결제 금액 30,000원</span><button type="button" data-coupon-clear>해제</button>`;
+    if(input) input.value = coupon.code;
+    if(btn){ btn.textContent = '적용됨'; btn.disabled = true; }
+  } else {
+    ok.hidden = true; ok.innerHTML = '';
+    if(btn){ btn.textContent = '쿠폰 적용'; btn.disabled = false; }
+    if(coupon && !hasNew2027()){
+      msg.className = 'cpn__msg is-err';
+      msg.textContent = '이용권은 2027 신년운세 상품에만 사용할 수 있습니다. 장바구니에 2027 신년운세를 담아 주세요.';
+    } else if(!msg.dataset.keep){
+      msg.textContent = '';
+    }
+  }
+}
+async function applyCoupon(){
+  const input = $('#couponCode'), msg = $('#couponMsg');
+  if(!input || !msg) return;
+  const code = input.value.trim().toUpperCase();
+  if(!code){ msg.className = 'cpn__msg is-err'; msg.textContent = '쿠폰 코드를 입력해 주세요.'; return; }
+  if(!hasNew2027()){
+    msg.className = 'cpn__msg is-err';
+    msg.textContent = '이용권은 2027 신년운세 상품에만 사용할 수 있습니다. 장바구니에 상품을 담은 뒤 다시 시도해 주세요.';
+    return;
+  }
+  const btn = $('#couponApply');
+  if(btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+  try{
+    const r = await couponRpc('jwd_coupon_check', { p_code: code });
+    if(r && r.ok === true){
+      coupon = { code: (r.code || code), discount: Number(r.discount) || 4900 };
+      msg.dataset.keep = '';
+      paintCoupon();
+      renderOrderSummary();
+    } else {
+      msg.className = 'cpn__msg is-err';
+      msg.textContent = COUPON_REASON[(r && r.reason) || 'invalid'] || COUPON_REASON.invalid;
+      if(btn){ btn.disabled = false; btn.textContent = '쿠폰 적용'; }
+    }
+  }catch(e){
+    console.warn('[접월당] 쿠폰 확인 실패', e);
+    msg.className = 'cpn__msg is-err';
+    msg.textContent = '지금은 쿠폰을 확인할 수 없습니다. 잠시 후 다시 시도하시거나 카카오채널 ‘접월당’으로 문의해 주세요.';
+    if(btn){ btn.disabled = false; btn.textContent = '쿠폰 적용'; }
+  }
+}
+
 /* ---------- 렌더 조각 ---------- */
 function coverHTML(p, extra=''){
   const c = p.cover || {};
@@ -4694,8 +4817,8 @@ function fslideHTML(f){
   const price = f.dual
     ? personPick(f.ids)
     : (first.orig
-        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b><em class="pcut">${pct(first)}%</em><span class="sale">${f.sale || '11월 한정'}</span></div>`
-        : `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b><em class="pcut">${pct(first)}%</em></div>`);
+        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b><em class="pcut">${pct(first)}%</em><span class="sale">${f.sale || ''}</span></div>`
+        : `<div class="fcard__price fcard__price--row"><b>${won(first.price)}</b></div>`);
   return `<article class="fslide" id="${f.key}"${f.dual ? ` data-card="${f.key}"` : ''} aria-roledescription="슬라이드" aria-label="${f.name}">
     <button class="fslide__media" ${openAttr} aria-label="${f.name} 상세 보기">
       <img src="${f.img}" alt="${f.alt || f.name}" width="1448" height="1086" loading="lazy">
@@ -5245,6 +5368,31 @@ function openCart(){ renderCart(); openOverlay('#cartOverlay'); }
 
 /* ---------- 공지 (📢 공지) ---------- */
 const NOTICES = {
+  'review-event': {
+    date: '2026.12.01',
+    title: '🎁 12월 구매 후기 이벤트 (2027 신년운세 3만원 이용권 · 지인 양도 가능)',
+    body: `
+      <p>접월당 자사몰에서 구매하신 뒤 후기를 남겨 주신 분께, <b>2027 신년운세를 30,000원에 이용할 수 있는 이용권(4,900원 할인 쿠폰 코드)</b>을 드립니다. 정가 34,900원에서 4,900원이 빠진 금액입니다.</p>
+      <div class="ntc-detail__box">
+        <p><b>기간</b> · 2026.12.01 ~ 12.31 (후기 작성 기간)</p>
+        <p><b>대상</b> · 자사몰에서 구매한 뒤 후기를 작성해 주신 고객</p>
+        <p><b>혜택</b> · 정상가 34,900원인 2027 신년운세를 <b>30,000원</b>에 이용할 수 있는 4,900원 할인 이용권 발급 (본인 재구매·지인 양도 모두 가능)</p>
+        <p><b>이용 조건</b> · 쿠폰 1회 한정 사용 · 유효기간 <b>2027년 3월 31일</b>까지</p>
+      </div>
+      <h4>참여 방법</h4>
+      <ol>
+        <li>자사몰에서 상품을 받으신 뒤 후기를 작성해 주세요. (블로그·인스타·카카오채널 후기 모두 가능)</li>
+        <li>후기 캡처 또는 링크를 <b>카카오채널 ‘접월당’</b> 또는 <b>jeopwoldang@naver.com</b>으로 보내 주세요.</li>
+        <li>확인 후 <b>이용권 쿠폰 코드</b>를 발급해 드립니다. (보통 1~2일 내)</li>
+      </ol>
+      <h4>쿠폰 사용 방법</h4>
+      <p>2027 신년운세를 장바구니에 담고 주문서를 열면 <b>「이용권 쿠폰」</b> 칸이 있습니다. 발급받은 코드를 넣고 <b>쿠폰 적용</b>을 누르면 결제 금액이 34,900원에서 <b>30,000원</b>으로 바뀝니다. 코드는 주문할 때 <b>1회만</b> 사용할 수 있으며, 사용된 코드는 다시 쓸 수 없습니다.</p>
+      <div class="ntc-detail__box">
+        <p><b>유의</b> · 쿠폰은 2027 신년운세 상품에만 쓸 수 있고, 다른 상품에는 적용되지 않습니다.</p>
+        <p><b>유의</b> · 유효기간(2027.03.31)이 지나면 사용할 수 없습니다. 지인에게 양도하실 때도 같은 조건이 적용됩니다.</p>
+        <p><b>문의</b> · 카카오채널 ‘접월당’ / jeopwoldang@naver.com</p>
+      </div>`
+  },
   'gift-wallpaper': {
     date: '2026.11.30',
     title: '🎁 종합사주분석 구매 시 개운 배경화면 1인 1종 · 2인 2종 무료 증정 안내',
@@ -5681,6 +5829,18 @@ function switchElem(key, elem){
   if(pdId && byId(pdId) && byId(pdId).type === 'wall' && $('#pdOverlay').classList.contains('is-open')) paintProduct();
   toast(`배경화면을 ${wallLabel(elem)}${wallOf(elem, line.id).ro} 바꿨습니다`);
 }
+/* 주문 상품 합계·쿠폰 표시만 다시 그린다(입력값 유지) */
+function renderOrderSummary(){
+  const box = $('#orderItems');
+  if(box){
+    const rows = Array.from(box.querySelectorAll('.oitem')).filter(el => !el.dataset.couponRow);
+    box.querySelectorAll('[data-coupon-row]').forEach(el => el.remove());
+    if(couponDiscount()) box.insertAdjacentHTML('beforeend', couponRowHTML().replace('<div class="oitem">', '<div class="oitem" data-coupon-row="1">'));
+  }
+  const t = won(orderTotal());
+  if($('#orderTotal')) $('#orderTotal').textContent = t;
+  if($('#submitTotal')) $('#submitTotal').textContent = t;
+}
 function renderOrderForm(){
   const onePersonIds = ['saju1','ziwei1'];
   const hasOne = cart.some(l => onePersonIds.includes(l.id));
@@ -5726,8 +5886,10 @@ function renderOrderForm(){
     </div>`;
   }).join('') + (hasOne ? `
     <p class="fgroup__hint" style="margin:12px 0 0">※ 1인 상품(종합 사주분석지·자미두수 1인)은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 불가합니다. 궁합·2인 비교는 위에서 2인으로 바로 변경해 주세요.</p>` : '');
-  $('#orderTotal').textContent = won(cartTotal());
-  $('#submitTotal').textContent = won(cartTotal());
+  $('#orderItems').insertAdjacentHTML('beforeend', couponRowHTML());
+  $('#orderTotal').textContent = won(orderTotal());
+  $('#submitTotal').textContent = won(orderTotal());
+  paintCoupon();
   renderDigitalPayNotice();
 
   const blocks = [];
@@ -5868,7 +6030,8 @@ function collectOrder(){
     phone: $('#buyerPhone').value.trim(),
     email: $('#buyerEmail').value.trim(),
     payer: $('#payerName').value.trim(),
-    total: cartTotal(),
+    total: orderTotal(),
+    coupon: couponDiscount() ? { code: coupon.code, discount: couponDiscount() } : null,
     payMethod: document.querySelector('input[name="payMethod"]:checked')?.value || 'bank',
     agree: { privacy:$('#agreePrivacy').checked, refund:$('#agreeRefund').checked, age:$('#agreeAge').checked },
   };
@@ -5893,6 +6056,9 @@ function buildMessage(o, no){
       i.gifts.forEach((g, k) => lines.push(`   🎁 사은품${i.gifts.length > 1 ? ` ${k + 1}` : ''}(0원): ${g.text} — ${g.files}`));
     }
   });
+  if(o.coupon){
+    lines.push(`🎫 이용권 할인: ${o.coupon.code} (-${o.coupon.discount.toLocaleString('ko-KR')}원 · 2027 신년운세 3만원 이용권)`);
+  }
   lines.push(`합계: ${o.total.toLocaleString('ko-KR')}원`);
   if(o.births.length){
     lines.push('');
@@ -5944,7 +6110,7 @@ function buildOrderRecord(o, no){
     customer:{ name:o.buyer, phone:o.phone, email:o.email, payer:o.payer },
     births, hasBirth:births.length > 0,
     persons:births.reduce((m, b) => Math.max(m, b.persons), 0),
-    memo: '',
+    memo: o.coupon ? `이용권 쿠폰 ${o.coupon.code} · ${o.coupon.discount.toLocaleString('ko-KR')}원 할인` : '',
     source:'shop', agree:o.agree,
   };
 }
@@ -6139,6 +6305,19 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- 결제 수단 UI ---------- */
+/* 이벤트 — 이용권 쿠폰 */
+$('#couponApply')?.addEventListener('click', applyCoupon);
+$('#couponCode')?.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applyCoupon(); } });
+$('#orderForm')?.addEventListener('click', e => {
+  if(e.target.closest && e.target.closest('[data-coupon-clear]')){
+    coupon = null;
+    const input = $('#couponCode'); if(input) input.value = '';
+    const msg = $('#couponMsg'); if(msg){ msg.dataset.keep = ''; msg.textContent = ''; }
+    paintCoupon(); renderOrderSummary();
+    toast('이용권 쿠폰을 해제했습니다');
+  }
+});
+
 function payMethodValue(){
   return document.querySelector('input[name="payMethod"]:checked')?.value || 'bank';
 }
@@ -6270,6 +6449,25 @@ $('#orderForm').addEventListener('submit', async e => {
 
   const o = collectOrder();
   const no = orderNo();
+
+  /* 이용권 쿠폰은 주문번호를 붙여 서버에서 1회 사용 처리한다. 실패하면 주문을 진행하지 않는다. */
+  if(o.coupon && o.coupon.discount > 0){
+    try{
+      const r = await couponRpc('jwd_coupon_use', { p_code: o.coupon.code, p_order_id: no });
+      if(!r || r.ok !== true){
+        coupon = null;
+        renderOrderSummary();
+        paintCoupon();
+        toast(COUPON_REASON[(r && r.reason) || 'invalid'] || COUPON_REASON.invalid);
+        return;
+      }
+    }catch(err){
+      console.warn('[접월당] 쿠폰 사용 처리 실패', err);
+      toast('이용권 확인에 실패했습니다. 잠시 후 다시 시도하시거나 카카오채널로 문의해 주세요.');
+      return;
+    }
+  }
+
   const message = buildMessage(o, no);
   const isCard = o.payMethod === 'card';
   const btn = $('#submitOrder');

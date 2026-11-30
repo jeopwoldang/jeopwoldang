@@ -1052,7 +1052,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   const GIFT_THEME_KO = { 'gift-ohaeng': '오행 개운', 'gift-watercolor': '수채화 밤 12지신', 'gift-night': '달빛 일러스트 12지신', 'gift-minhwa': '민화풍 12지신' };
   const dlFileLabel = (o, key) => {
     const p = String(key || '').split(':');
-    if (p[0] === 'gift') return `사은품 · ${GIFT_THEME_KO[p[1]] || p[1] || ''}${p[2] ? ' · ' + elemLabel(p[2]) : ''}`;
+    if (p[0] === 'gift' || p[0] === 'gift2') {
+      const who = p[0] === 'gift2' ? '2번째 분 · ' : '';
+      return `${who}사은품 · ${GIFT_THEME_KO[p[1]] || p[1] || ''}${p[2] ? ' · ' + elemLabel(p[2]) : ''}`;
+    }
     if (p[0] === 'diary') return '굿노트 다이어리' + (p[1] ? ' · ' + p[1] : '');
     const it = (o.items || []).find(i => String(i.id) === p[0]);
     const nm = it ? (it.name || p[0]) : p[0];
@@ -1410,18 +1413,34 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
              : i.device === 'mobile' ? ' · 모바일용' : '';
     return (op && !nm.includes(op) ? `${nm} (${op})` : nm) + dv;
   }
-  /* 종합사주 사은품(개운 배경화면 1종 · 0원) — 저장된 주문 데이터에서 읽는다 */
-  function giftOf(i) { return (i && i.gift) || null; }
-  function giftText(i) { const g = giftOf(i); return g ? (g.text || [g.themeName, g.itemName, g.deviceLabel].filter(Boolean).join(' · ')) : ''; }
-  function giftFiles(i) { const g = giftOf(i); return g ? (g.files || '') : ''; }
+  /* 종합사주 사은품(개운 배경화면 · 0원) — 저장된 주문 데이터에서 읽는다(1인 1종 · 2인 2종) */
+  function giftsOf(i) {
+    if (!i) return [];
+    if (Array.isArray(i.gifts) && i.gifts.length) return i.gifts.filter(Boolean);
+    return i.gift ? [i.gift] : [];
+  }
+  function giftOf(i) { return giftsOf(i)[0] || null; }
+  const giftOneText = g => (g && (g.text || [g.themeName, g.itemName, g.deviceLabel].filter(Boolean).join(' · '))) || '';
+  function giftText(i) {
+    const gs = giftsOf(i);
+    if (!gs.length) return '';
+    return gs.map((g, k) => (gs.length > 1 ? `${k + 1}번째 분 ` : '') + giftOneText(g)).join(' / ');
+  }
+  function giftFiles(i) {
+    const gs = giftsOf(i);
+    if (!gs.length) return '';
+    const fs = gs.map(g => g.files || '').filter(Boolean);
+    return fs.length ? [...new Set(fs)].join(' / ') : '';
+  }
 
   function rowHTML(o) {
     const c = o.customer || {};
     const items = o.items || [];
     const first = items[0];
     const more = items.length > 1 ? `<span class="tag">외 ${items.length - 1}건</span>` : '';
-    const giftTag = first && giftOf(first)
-      ? `<span class="tag tag--gift" title="사은품 · ${esc(giftText(first))}">🎁 ${esc(giftText(first))}</span>` : '';
+    const gsFirst = first ? giftsOf(first) : [];
+    const giftTag = gsFirst.length
+      ? `<span class="tag tag--gift" title="사은품 · ${esc(giftText(first))}">🎁 사은품${gsFirst.length > 1 ? ` ${gsFirst.length}종` : ''} · ${esc(gsFirst.map(giftOneText).join(' / '))}</span>` : '';
     const birthTag = o.hasBirth && o.births && o.births.length
       ? `<span class="tag tag--birth">출생정보 ${o.births.length}명</span>` : '';
     const sampleTag = o.sample ? '<span class="tag tag--sample">샘플</span>' : (o.test ? '<span class="tag tag--test">테스트</span>' : '');
@@ -1538,7 +1557,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         : '   · 추천 3안과 각 안의 사주 적합도·수리·자원오행·한자 풀이를 담은 작명서 PDF를 첨부했습니다.')
       else if (i.type === 'event') L.push('   · 2027 신년운세 약 60페이지 PDF를 첨부했습니다. 7일 안에 블로그·스레드·자사몰 중 한 곳에 후기를 남기고 링크를 보내주시면 참가비 10,000원을 전액 계좌로 환급해 드립니다.');
       else if (i.type === 'wall') L.push(`   · 고르신 ${elemLabel(i.elem)} 1종의 9:16 배경화면 PNG 원본(941×1672)입니다. 아래 다운로드 링크에서 받으시거나, 무통장 입금 건은 입금 확인 후 받으실 수 있습니다. 사진 앱에서 잠금화면·홈화면 배경으로 지정하시면 됩니다.`);
-      if (giftOf(i)) L.push(`   · 🎁 사은품: ${giftText(i)} — ${giftFiles(i) || '배경화면 원본'} 파일은 결제 확인 후 스토어 「디지털 굿즈 다운로드 / 내 주문 조회」에서 받으실 수 있습니다(0원 증정 · 결제 확인 후 3일·파일별 최대 ${o.downloadMax || DL_MAX}회).`);
+      const gi = giftsOf(i);
+      gi.forEach((g, k) => L.push(`   · 🎁 사은품${gi.length > 1 ? ` ${k + 1}(${k === 0 ? '1번째 분' : '2번째 분'})` : ''}: ${giftOneText(g)} — ${g.files || '배경화면 원본'} 파일은 결제 확인 후 스토어 「디지털 굿즈 다운로드 / 내 주문 조회」에서 받으실 수 있습니다(0원 증정 · 결제 확인 후 3일·파일별 최대 ${o.downloadMax || DL_MAX}회).`));
     });
     const askables = items.filter(i => (i.type === 'saju' || i.type === 'ziwei') && i.id !== 'new2027');
     if (items.some(i => i.type === 'event')) {
@@ -1549,7 +1569,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     if (dlItems.length) {
       L.push('');
       L.push('■ 디지털 굿즈 다운로드 안내');
-      dlItems.forEach(i => L.push(`- ${itemLabel(i)}${i.elem ? ` · ${elemLabel(i.elem)}` : ''}${i.cover ? ` · ${i.cover} 표지` : ''}${giftOf(i) ? ` · 🎁 사은품 ${giftText(i)}` : ''}`));
+      dlItems.forEach(i => L.push(`- ${itemLabel(i)}${i.elem ? ` · ${elemLabel(i.elem)}` : ''}${i.cover ? ` · ${i.cover} 표지` : ''}${giftsOf(i).length ? ` · 🎁 사은품 ${giftText(i)}` : ''}`));
       if (dlLink(o)) {
         L.push(`다운로드 링크: ${dlLink(o)}`);
         L.push(`주문번호 ${o.id} · 다운로드 가능 기간은 결제(입금) 확인 후 3일(72시간), 다운로드 횟수는 파일마다 각각 최대 ${o.downloadMax || DL_MAX}회입니다. 한 파일을 다 받아도 다른 파일은 그대로 남습니다. 기간 안에 꼭 저장해 주세요.`);
@@ -1603,22 +1623,25 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       <thead><tr><th>상품</th><th>수량</th><th>금액</th></tr></thead>
       <tbody>${items.map(i => `
         <tr>
-          <td class="nm">${esc(i.name)}${i.option ? `<em>${esc(i.option)}</em>` : ''}${giftOf(i) ? `<em class="gifttd">🎁 ${esc(giftText(i))} · 0원</em>` : ''}</td>
+          <td class="nm">${esc(i.name)}${i.option ? `<em>${esc(i.option)}</em>` : ''}${giftsOf(i).map((g, k, arr) => `<em class="gifttd">🎁 사은품${arr.length > 1 ? ` ${k + 1}` : ''} · ${esc(giftOneText(g))} · 0원</em>`).join('')}</td>
           <td>${i.qty}</td>
           <td class="pr">${won(i.amount != null ? i.amount : i.price * i.qty)}</td>
         </tr>`).join('')}</tbody>`;
-    /* 사은품(개운 배경화면 1종) — 어떤 그림을 어떤 기기로 보내야 하는지 바로 보이게 */
-    const gifts = items.filter(i => giftOf(i));
+    /* 사은품(개운 배경화면 · 1인 1종 · 2인 2종) — 한 장씩 줄을 나눠 어떤 그림을 보내는지 바로 보이게 */
+    const gifts = items.filter(i => giftsOf(i).length);
     const gb = $('#dtGifts');
     if (gb) {
       gb.hidden = !gifts.length;
-      gb.innerHTML = gifts.map(i => `
+      gb.innerHTML = gifts.map(i => {
+        const gs = giftsOf(i);
+        return gs.map((g, k) => `
         <div class="giftbox__row">
-          <span class="giftbox__k">🎁 사은품</span>
-          <b>${esc(giftText(i))}</b>
-          <em>0원${giftFiles(i) ? ` · ${esc(giftFiles(i))}` : ''}</em>
-          <span class="giftbox__to">결제(입금) 확인 후 사이트에서 다운로드</span>
+          <span class="giftbox__k">🎁 사은품${gs.length > 1 ? ` ${k + 1}` : ''}</span>
+          <b>${esc(giftOneText(g))}</b>
+          <em>0원${g.files ? ` · ${esc(g.files)}` : ''}</em>
+          <span class="giftbox__to">${esc(i.name)} · 결제(입금) 확인 후 사이트에서 다운로드</span>
         </div>`).join('');
+      }).join('');
     }
     $('#dtTotal').textContent = won(o.total);
 

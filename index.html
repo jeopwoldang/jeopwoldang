@@ -7320,6 +7320,9 @@ document.addEventListener('dragstart', e => {
 /* 상단 슬림 롤링 띠 — 2개 문구가 3.8초마다 위로 슬라이드 */
 (function () {
   var rows = [].slice.call(document.querySelectorAll('.tkbar__row'));
+  if (!rows.length) return;
+  /* 문구를 지우고 한 줄만 남길 때 is-on 이 빠져 띠가 비지 않도록 첫 줄을 표시 */
+  if (!rows.some(function (r) { return r.classList.contains('is-on'); })) rows[0].classList.add('is-on');
   if (rows.length < 2) return;
   /* 움직임 최소화 설정에서도 두 문구(모달·카카오채널)는 모두 닿을 수 있게 전환은 하되,
      슬라이드 애니메이션은 CSS(prefers-reduced-motion)에서 끄고 7초로 느리게 바꾼다 */

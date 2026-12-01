@@ -820,6 +820,22 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .paydl{margin:4px 0 16px;padding:13px 15px;border:1px solid rgba(242,216,155,.4);border-radius:12px;background:rgba(242,216,155,.08)}
 .paydl b{display:block;font-size:13px;color:var(--gold);margin-bottom:6px}
 .paydl span{display:block;font-size:12px;line-height:1.75;color:var(--ink)}
+/* ---------- 내 구매내역 조회 ---------- */
+.myordbtn{display:inline-flex;align-items:center;height:36px;padding:0 13px;margin-right:6px;border:1px solid rgba(242,216,155,.42);border-radius:999px;background:rgba(242,216,155,.07);color:#F6E3B8;font-size:12px;letter-spacing:.02em;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.myordbtn:hover{background:rgba(242,216,155,.16);border-color:rgba(242,216,155,.7);color:#fff}
+@media (max-width:1120px){.myordbtn{display:none}}
+.myord__lead{font-size:12.5px;line-height:1.85;color:var(--mut);margin-bottom:14px}
+.myord__msg{font-size:12.5px;line-height:1.8;color:var(--mut);margin:16px 0 0}
+.myord__msg b{color:var(--gold)}
+.myord__row{border:1px solid rgba(216,192,255,.16);border-radius:12px;padding:12px 14px;margin-top:10px;background:rgba(255,255,255,.03)}
+.myord__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.myord__top b{font-size:12.5px;letter-spacing:.03em;color:var(--ink)}
+.myord__st{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(242,216,155,.45);color:var(--gold);white-space:nowrap}
+.myord__items{font-size:12.5px;line-height:1.7;color:var(--ink);margin-top:6px}
+.myord__meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mut);margin-top:6px}
+.myord__dl{margin-top:10px;font-size:12px;height:34px}
+.myord__foot{font-size:11.5px;line-height:1.9;color:var(--mut);margin-top:18px;padding-top:14px;border-top:1px solid rgba(216,192,255,.14)}
+.mnav__note{display:block;font-size:11px;color:rgba(226,214,250,.6);margin-top:2px}
 .oitem__cover{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:7px}
 .oitem__coverlab{font-size:10.5px;letter-spacing:.12em;color:var(--gold-d)}
 .oitem__cover .ptoggle button{font-size:10.5px;padding:3px 8px}
@@ -3350,17 +3366,15 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#products" data-nav="saju">종합사주</a>
-      <a href="#products" data-nav="newyear">신년운세</a>
-      <a href="#love" data-nav="love">연애·재회</a>
-      <a href="#ziwei" data-nav="ziwei">자미두수</a>
-      <a href="#digital" data-nav="digital">디지털 굿즈</a>
-      <a href="#naming" data-nav="naming">작명·택일</a>
       <a href="#notice" data-cat="notice">공지</a>
+      <a href="#products" data-cat="newyear">신년운세</a>
+      <a href="#products" data-cat="saju">사주</a>
+      <a href="#ziwei" data-cat="ziwei">자미두수</a>
+      <a href="#digital" data-cat="digital">디지털 굿즈</a>
+      <a href="#naming" data-cat="naming">작명택일</a>
       <a href="#consult">상담신청</a>
-      <a href="#faq">이용안내</a>
-      <a href="#dl" data-dl-open>다운로드</a>
     </nav>
+    <button class="myordbtn" id="myOrderOpen" type="button" aria-haspopup="dialog" aria-controls="myOrderOverlay">내 구매내역</button>
     <button class="cartbtn" id="cartOpen" aria-label="장바구니 열기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg>
       <span class="cartbtn__n" id="cartCount" data-empty="true">0</span>
@@ -3383,20 +3397,19 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <p class="mnav__kick">SHOP</p>
         <nav class="mnav__list" aria-label="상품 메뉴">
           <a href="#products" data-mnav data-mnav-cat="all">전체 상품</a>
-          <a href="#products" data-mnav data-mnav-slide="1">종합사주</a>
-          <a href="#products" data-mnav data-mnav-slide="0">신년운세</a>
-          <a href="#love" data-mnav data-mnav-cat="love">연애 · 재회</a>
+          <a href="#notice" data-mnav data-mnav-cat="notice">공지</a>
+          <a href="#products" data-mnav data-mnav-cat="newyear">신년운세</a>
+          <a href="#products" data-mnav data-mnav-cat="saju">사주 <span class="mnav__note">종합사주 · 연애운 · 재회운</span></a>
           <a href="#ziwei" data-mnav data-mnav-cat="ziwei">자미두수</a>
           <a href="#digital" data-mnav data-mnav-cat="digital">디지털 굿즈</a>
           <a href="#diary" class="mnav__sub" data-mnav data-mnav-cat="digital" data-mnav-dig="diary">굿노트 다이어리</a>
-          <a href="#naming" data-mnav data-mnav-cat="naming">작명 · 택일</a>
+          <a href="#naming" data-mnav data-mnav-cat="naming">작명택일</a>
         </nav>
         <p class="mnav__kick">SERVICE</p>
         <nav class="mnav__list" aria-label="서비스 메뉴">
-          <a href="#dl" data-dl-open data-mnav>주문조회 · 다운로드</a>
-          <a href="#consult" data-mnav>1:1 상담신청</a>
-          <a href="#notice" data-mnav data-mnav-cat="notice">📢 공지</a>
-          <a href="#faq" data-mnav>이용안내</a>
+          <a href="#consult" data-mnav>상담신청</a>
+          <a href="#myorder" data-mnav data-myorder>내 구매내역</a>
+          <a href="#dl" data-dl-open data-mnav>다운로드</a>
           <a href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener" data-mnav-close>고객센터</a>
         </nav>
         <a class="mnav__cta" href="#consult" data-mnav>1:1 상담 문의하기</a>
@@ -3494,22 +3507,22 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div id="catshop">
   <div class="catbar" id="catbar" role="tablist" aria-label="상품 카테고리">
     <button class="catbar__b catbar__b--all" type="button" role="tab" data-cat="all" aria-selected="false">전체보기</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="saju" aria-selected="false">종합사주</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="notice" aria-selected="false">📢 공지</button>
     <button class="catbar__b" type="button" role="tab" data-cat="newyear" aria-selected="false">신년운세</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="love" aria-selected="false">연애·재회</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="saju" aria-selected="false">사주</button>
     <button class="catbar__b" type="button" role="tab" data-cat="ziwei" aria-selected="false">자미두수</button>
     <button class="catbar__b" type="button" role="tab" data-cat="digital" aria-selected="false">디지털 굿즈</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명·택일</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="notice" aria-selected="false">📢 공지</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
-  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 상품 여섯 카테고리를 한 번에 보려면 <b>전체보기</b>, 공지사항은 <b>📢 공지</b>를 눌러 주세요.</p>
+  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>종합사주·연애운·재회운</b>이 함께 들어 있습니다.</p>
 
 <!-- ===== 연애운 · 재회운 (본인 1인 기준 전용 분석지) ===== -->
-<section class="sec catsec" id="love" data-catsec="love" style="padding-top:0">
+<section class="sec catsec" id="love" data-catsec="saju" style="padding-top:0">
   <div class="wrap">
     <div class="shead" data-rev>
       <div>
-        <span class="kicker">Love &amp; Reunion</span>
+        <span class="kicker">Saju · Love &amp; Reunion</span>
         <h2 class="h2">연애운 · <em>재회운</em></h2>
       </div>
       <p class="lead">연애와 재회는 인생 전체를 보는 종합 사주와 결이 다릅니다. <b>연애운 전용</b>은 타고난 연애 기질과 매력 포인트, 내 사주가 부르는 인연의 특징과 직업군, 앞으로 1년의 만남·고백 타이밍을 짚고, <b>재회운 전용</b>은 상대방 생년월일시 없이 내 원국과 대운·세운만으로 이별의 원인과 재회 가능성, 연락·재회 골든 타이밍을 짚습니다. 두 상품 모두 <b>본인 1인 기준</b>이고, 받으신 뒤 10일간 카카오채널로 1:1 추가 질문을 받습니다.</p>
@@ -3821,13 +3834,13 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
   <div class="catbar catbar--foot" role="tablist" aria-label="상품 카테고리 (아래)">
     <button class="catbar__b catbar__b--all" type="button" role="tab" data-cat="all" aria-selected="false">전체보기</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="saju" aria-selected="false">종합사주</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="notice" aria-selected="false">📢 공지</button>
     <button class="catbar__b" type="button" role="tab" data-cat="newyear" aria-selected="false">신년운세</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="love" aria-selected="false">연애·재회</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="saju" aria-selected="false">사주</button>
     <button class="catbar__b" type="button" role="tab" data-cat="ziwei" aria-selected="false">자미두수</button>
     <button class="catbar__b" type="button" role="tab" data-cat="digital" aria-selected="false">디지털 굿즈</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명·택일</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="notice" aria-selected="false">📢 공지</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
 </div>
 <!-- ===== 카테고리 전환 끝 ===== -->
@@ -4022,6 +4035,9 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </div>
     </div>
     <div class="ftr__links">
+      <button type="button" data-myorder>내 구매내역</button>
+      <button type="button" data-dl-open>다운로드</button>
+      <a href="#faq">이용안내</a>
       <button type="button" data-open-terms="terms">이용약관</button>
       <button type="button" data-open-terms="privacy">개인정보처리방침</button>
       <button type="button" data-open-terms="refund">환불규정</button>
@@ -4068,6 +4084,27 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body" id="dlBody"></div>
+  </div>
+</div>
+
+<!-- ===== 내 구매내역 조회 (이메일) ===== -->
+<div class="ov" id="myOrderOverlay" role="dialog" aria-modal="true" aria-labelledby="myOrderTitle">
+  <div class="sheet sheet--modal">
+    <div class="sheet__head">
+      <span class="sheet__title" id="myOrderTitle">내 구매내역</span>
+      <button class="sheet__close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet__body">
+      <form id="myOrderForm">
+        <p class="myord__lead">주문하실 때 적어 주신 <b>이메일 주소</b>로 조회합니다. 주문일시·상품·결제금액·진행 상태를 확인하실 수 있습니다.</p>
+        <div class="field"><label for="myOrderEmail">이메일 주소 <span class="req">*</span></label>
+          <input type="email" id="myOrderEmail" name="email" autocomplete="email" inputmode="email" placeholder="order@example.com" required></div>
+        <div class="errtxt" id="myOrderErr" style="display:none"></div>
+        <button class="btn btn--gold btn--block" type="submit" id="myOrderGo" style="margin-top:12px">구매내역 조회하기</button>
+      </form>
+      <div id="myOrderResult" aria-live="polite"></div>
+      <p class="myord__foot">디지털 굿즈 파일은 <b>주문번호 + 연락처 뒤 4자리</b>로 받으실 수 있습니다. <button type="button" class="linklike" data-dl-open>다운로드 창 열기</button><br>조회가 안 되거나 급하신 건은 <a href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 ‘접월당’</a> 으로 주문자 성함·연락처와 함께 문의해 주세요.</p>
+    </div>
   </div>
 </div>
 
@@ -5256,7 +5293,9 @@ function initCarousel(){
 /* ---------- 카테고리 전환: 인기 상품 밖 카테고리는 고를 때만 펼친다 ----------
    기본 홈 = 인기 상품(신년운세·종합사주)만. 카테고리를 고르면 그 섹션만 열리고,
    '전체보기'를 고르면 자미두수·디지털 굿즈·작명·택일이 모두 펼쳐진다. */
-const CAT_SECTION = { love:'#love', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
+const CAT_SECTION = { saju:'#love', love:'#love', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
+/* 카테고리별로 펼칠 섹션 — 사주는 인기 상품(종합사주) + 연애운·재회운을 함께 연다 */
+const CAT_OPEN = { saju:['saju'], love:['saju'], ziwei:['ziwei'], digital:['digital'], naming:['naming'], notice:['notice'] };
 const CAT_SLIDE = { newyear:0, saju:1 };        /* 인기 상품 슬라이드 순서 */
 let catNow = 'home';
 let catLock = false;                            /* 카테고리를 고른 뒤에는 자동 회전을 멈춘다 */
@@ -5278,19 +5317,19 @@ function openCatSections(keys){
 }
 function setCat(key, opt){
   opt = opt || {};
-  const k = ['saju','newyear','love','ziwei','digital','naming','notice','all'].indexOf(key) >= 0 ? key : 'home';
+  if(key === 'love') key = 'saju';                 /* 연애·재회는 사주 카테고리로 통합(예전 링크 호환) */
+  const k = ['saju','newyear','ziwei','digital','naming','notice','all'].indexOf(key) >= 0 ? key : 'home';
   catNow = k;
-  if(k === 'all') openCatSections(['love','ziwei','digital','naming']);
-  else if(CAT_SECTION[k]) openCatSections([k]);
-  else openCatSections([]);
+  if(k === 'all') openCatSections(['saju','ziwei','digital','naming']);
+  else openCatSections(CAT_OPEN[k] || []);
   if(k !== 'digital' && typeof setDigFilter === 'function' && typeof digNow !== 'undefined' && digNow !== 'all') setDigFilter('all', {scroll:false});
   if(CAT_SLIDE[k] !== undefined){ catLock = true; goSlide(CAT_SLIDE[k], false); }
   paintCatbar();
   if(opt.scroll === false) return;
   if(opt.anchor){ const a = $(opt.anchor); if(a){ scrollToNode(a, opt.smooth); return; } }
+  if(CAT_SLIDE[k] !== undefined){ scrollToNode($('#products'), opt.smooth); return; }
   if(CAT_SECTION[k]){ scrollToNode($(CAT_SECTION[k]), opt.smooth); return; }
   if(k === 'all'){ scrollToNode($('#catshop'), opt.smooth); return; }
-  if(CAT_SLIDE[k] !== undefined){ scrollToNode($('#products'), opt.smooth); return; }
 }
 /* 디지털 굿즈 하위 분류 — 전체 / 모바일·태블릿 배경화면 / 굿노트 다이어리 */
 let digNow = 'all';
@@ -5326,7 +5365,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-cat]');
   if(!b) return;
   e.preventDefault();
-  setCat(b.dataset.cat);            /* 전체보기 · 종합사주 · 신년운세 · 자미두수 · 디지털 굿즈 · 작명·택일 */
+  if(b.dataset.cat === 'consult'){                 /* 상담신청 탭은 카테고리를 바꾸지 않고 상담 섹션으로 이동 */
+    const c = $('#consult');
+    if(c) scrollToNode(c);
+    return;
+  }
+  setCat(b.dataset.cat);            /* 전체보기 · 공지 · 신년운세 · 사주 · 자미두수 · 디지털 굿즈 · 작명택일 */
 });
 window.addEventListener('hashchange', () => { catFromHash(); });
 function setPersons(kind, n){
@@ -6809,6 +6853,89 @@ const qnaNoteHTML = () => `<div class="paydl"><b>10일 추가 질문 안내</b>
   }
   openDownload(no, tok || '');
 })();
+
+/* ---------- 내 구매내역 조회 (이메일) — 2026-12-01 ----------
+   anon 키로는 orders 를 직접 읽을 수 없으므로(RLS·권한 차단),
+   Supabase SECURITY DEFINER 함수 public.order_lookup(p_email) 으로만
+   본인 주문 요약(주문번호·일시·상품명·금액·상태)을 받아 온다. */
+const moEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const moWon = n => (Number(n) || 0).toLocaleString('ko-KR') + '원';
+function moWhen(v){
+  if(!v) return '—';
+  const d = new Date(v);
+  if(isNaN(d.getTime())) return String(v).slice(0, 16);
+  return d.toLocaleString('ko-KR', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+}
+async function myOrderLookup(email){
+  const cfg = window.JWD_CFG || {};
+  const base = String(cfg.SUPABASE_URL || '').replace(/\/+$/, '');
+  const key = String(cfg.SUPABASE_ANON_KEY || '').trim();
+  if(!base || !key) throw new Error('no-backend');
+  const res = await fetch(base + '/rest/v1/rpc/order_lookup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key },
+    body: JSON.stringify({ p_email: email }),
+  });
+  const data = await res.json().catch(() => null);
+  if(!res.ok){
+    const err = new Error((data && (data.message || data.hint)) || ('HTTP ' + res.status));
+    err.notReady = res.status === 404 || (data && data.code === 'PGRST202');
+    throw err;
+  }
+  return Array.isArray(data) ? data : [];
+}
+function myOrderRowHTML(r){
+  const items = Array.isArray(r.items) ? r.items : [];
+  const names = items.map(i => {
+    const q = Number(i && i.qty) > 1 ? ` ×${Number(i.qty)}` : '';
+    return moEsc((i && (i.name || i.id)) || '상품') + q;
+  }).join(' · ');
+  const dl = r.has_downloads
+    ? `<button class="btn btn--ghost myord__dl" type="button" data-dl-order="${moEsc(r.order_id)}">디지털 파일 받기</button>` : '';
+  return `<article class="myord__row">
+    <div class="myord__top"><b>${moEsc(r.order_id)}</b><span class="myord__st">${moEsc(r.status || '접수')}</span></div>
+    <p class="myord__items">${names || '상품 정보 없음'}</p>
+    <div class="myord__meta"><span>${moWhen(r.created_at)}</span><span>${moWon(r.total_amount)}</span><span>${moEsc(r.payment_method || '')}</span></div>
+    ${dl}
+  </article>`;
+}
+function openMyOrders(){
+  openOverlay('#myOrderOverlay');
+  setTimeout(() => { const i = $('#myOrderEmail'); if(i && !i.value) i.focus(); }, 80);
+}
+$('#myOrderOpen').addEventListener('click', openMyOrders);
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-myorder]');
+  if(!t) return;
+  e.preventDefault();
+  openMyOrders();
+});
+$('#myOrderForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#myOrderEmail').value.trim();
+  const err = $('#myOrderErr'), out = $('#myOrderResult'), btn = $('#myOrderGo');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    err.textContent = '이메일 주소를 정확히 적어 주세요.';
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+  btn.disabled = true; btn.textContent = '조회 중…';
+  out.innerHTML = '<p class="myord__msg">구매내역을 확인하고 있습니다…</p>';
+  try{
+    const rows = await myOrderLookup(email);
+    out.innerHTML = rows.length
+      ? `<p class="myord__msg">총 <b>${rows.length}건</b>의 주문이 있습니다.</p>` + rows.map(myOrderRowHTML).join('')
+      : '<p class="myord__msg">이 이메일로 접수된 주문이 없습니다. 주문서에 적으신 이메일과 같은지 확인해 주세요.</p>';
+  }catch(ex){
+    out.innerHTML = (ex && ex.notReady)
+      ? '<p class="myord__msg">구매내역 조회 기능을 준비 중입니다. 급하시면 카카오채널 ‘접월당’으로 주문자 성함·연락처와 함께 문의해 주세요.</p>'
+      : '<p class="myord__msg">조회하지 못했습니다. 잠시 후 다시 시도하시거나 카카오채널 ‘접월당’으로 문의해 주세요.</p>';
+  }finally{
+    btn.disabled = false; btn.textContent = '구매내역 조회하기';
+  }
+});
+
 $$('[data-paid-home]').forEach(b => b.addEventListener('click', () => {
   $('#paidView').classList.remove('is-open');
   document.body.classList.remove('lock');

@@ -1998,6 +1998,221 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 .mnav__list a.mnav__sub::before{content:"└";margin:0;color:rgba(242,216,155,.6);font-size:11px}
 .mnav__list a.mnav__sub::after{margin-left:auto}
 @media (max-width:560px){ .devgrid{grid-template-columns:1fr} .devbtn{padding:10px 12px} }
+
+/* =====================================================================
+   첫 화면 자동 팝업 (v3 — 12월말까지 / 신년운세 마지막할인)
+   ===================================================================== */
+
+/* 실사이트 반영 보정: 카드에 포커스가 잡혀도 테두리 링이 보이지 않게 */
+.jp__card:focus,
+.jp__card:focus-visible{outline:none}
+/* =====================================================================
+   접월당 자사몰 — 첫 화면 자동 팝업 시안 (미리보기 전용)
+   실제 사이트 토큰(--bg, --gold, --purple, --serif …)을 그대로 사용합니다.
+   ===================================================================== */
+.jp{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
+}
+.jp[hidden]{display:none}
+.jp__scrim{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(96,62,172,.34), transparent 70%),
+    rgba(9,5,22,.74);
+  backdrop-filter:blur(10px) saturate(120%);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);
+}
+.jp__card{
+  position:relative;
+  width:min(600px,100%);
+  max-height:calc(100vh - 48px);
+  overflow:hidden;
+  border-radius:26px;
+  border:1px solid rgba(242,216,155,.30);
+  background:
+    radial-gradient(115% 72% at 50% -12%, rgba(242,216,155,.13), transparent 56%),
+    radial-gradient(90% 70% at 104% -4%, rgba(150,108,230,.34), transparent 62%),
+    linear-gradient(168deg,#241847 0%,#1a1130 46%,#120b22 100%);
+  box-shadow:
+    0 50px 120px -46px rgba(0,0,0,.98),
+    0 0 0 1px rgba(255,255,255,.03),
+    inset 0 1px 0 rgba(242,216,155,.16);
+  animation:jpIn .5s cubic-bezier(.22,.9,.28,1) both;
+}
+@keyframes jpIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+/* 위쪽 금빛 실 */
+.jp__hair{
+  position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(242,216,155,.85) 32%,rgba(251,239,208,1) 50%,rgba(242,216,155,.85) 68%,transparent);
+  opacity:.85;
+}
+/* 달빛 나비 워터마크 */
+.jp__bfly{
+  position:absolute;right:-52px;top:-56px;width:132px;height:132px;
+  fill:var(--gold,#F2D89B);opacity:.045;pointer-events:none;
+  transform:rotate(-14deg);
+}
+.jp__x{
+  position:absolute;right:16px;top:14px;z-index:3;
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;color:#D9CBB4;
+  border:1px solid rgba(242,216,155,.26);
+  background:rgba(255,255,255,.03);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.jp__x:hover{background:rgba(242,216,155,.14);color:#FBEFD0;border-color:rgba(242,216,155,.5)}
+
+.jp__head{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:17px 64px 17px 26px;border-bottom:1px solid rgba(242,216,155,.14);
+  background:rgba(242,216,155,.028);
+}
+.jp__brand{font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;color:#EADFC8}
+.jp__brand i{font-style:normal;color:var(--gold,#F2D89B);letter-spacing:.2em;margin-left:6px;font-size:12px}
+
+
+.jp__body{position:relative;padding:24px 34px 22px}
+
+/* 12월말까지 표식 — 제목 안의 골드 배지 (v3: 느낌표 제거) */
+.jp__urgent{
+  display:inline-flex;align-items:center;margin:0;
+  padding:6px 14px 7px 14px;border-radius:999px;
+  font-family:var(--serif);font-weight:800;font-size:13.5px;line-height:1.25;letter-spacing:.04em;
+  color:#2A1B44;
+  background:linear-gradient(135deg,#FCEBC6,#E6C68F 52%,#CFA96C);
+  box-shadow:0 10px 24px -14px rgba(224,178,100,.95), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.jp__title > .jp__urgent{margin:0 0 10px}
+
+.jp__title{
+  margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
+  color:#FBF7FF;line-height:1.22;text-shadow:0 4px 26px rgba(8,3,24,.6);
+}
+.jp__title b{display:block;font-weight:500;font-size:17px;letter-spacing:.08em;color:#E7D9BE;margin-bottom:4px}
+.jp__title strong{
+  display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#FFFBEE 0%,#F6E3B8 58%,#E3C48F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.jp__sub{margin:10px 0 0;font-size:13px;line-height:1.7;color:#C9BBE6;letter-spacing:-.01em}
+.jp__sub b{color:#F6E3B8;font-weight:600}
+
+/* 가격 */
+.jp__price{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;
+  margin:17px 0 0;padding:13px 20px 15px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(242,216,155,.10),rgba(48,36,94,.34));
+  border:1px solid rgba(242,216,155,.24);
+}
+.jp__was{grid-column:1;font-size:12.5px;color:#A99BC8;letter-spacing:.02em}
+.jp__was s{color:#C0B2DC;text-decoration-thickness:1px;text-underline-offset:2px}
+.jp__now{
+  grid-column:1/-1;
+  font-family:var(--serif);font-weight:800;font-size:46px;line-height:1.08;letter-spacing:-.03em;
+  color:#FDEFCE;text-shadow:0 6px 30px rgba(224,178,100,.34);
+}
+.jp__now em{font-style:normal;font-size:19px;font-weight:600;margin-left:3px;letter-spacing:0;color:#EBD6A9}
+/* '26년 12월 한 달만' — 할인 폭 문구 대신 기간만 남긴 태그 (금색 채움은 CTA에만 남긴다) */
+.jp__only{
+  grid-column:2;grid-row:1;justify-self:end;
+  padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  color:#F7E4BB;
+  background:linear-gradient(135deg,rgba(242,216,155,.17),rgba(140,100,220,.12));
+  border:1px solid rgba(242,216,155,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+/* 마감 경고 */
+.jp__warn{
+  display:block;
+  margin:11px 0 0;padding:10px 15px;border-radius:12px;
+  font-size:12.5px;line-height:1.6;color:#EDE2C9;
+  background:rgba(255,255,255,.04);
+  border-left:2px solid rgba(242,216,155,.9);
+}
+.jp__warn b{color:#FBEFD0;font-weight:700}
+
+/* 캡처 + 요약 */
+.jp__grid{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;margin:15px 0 0}
+.jp__shot{margin:0;display:flex;flex-direction:column;gap:7px}
+.jp__shot img{
+  display:block;width:100%;height:auto;border-radius:12px;
+  border:1px solid rgba(242,216,155,.34);background:#0b0b0f;
+  box-shadow:0 18px 34px -26px rgba(0,0,0,.95);
+}
+.jp__shot figcaption{font-size:10px;line-height:1.45;color:#9E8FC2;text-align:center;letter-spacing:-.02em}
+.jp__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.jp__list li{
+  position:relative;padding-left:14px;font-size:12.5px;line-height:1.6;color:#D6C9F0;letter-spacing:-.01em;
+}
+.jp__list li::before{
+  content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;
+  background:rgba(242,216,155,.85);
+}
+.jp__list b{color:#FBEFD0;font-weight:600}
+
+/* CTA */
+.jp__cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:18px 0 0;height:54px;border-radius:999px;
+  font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#2A1B44;
+  background:linear-gradient(135deg,#FDF1D4 0%,#F2D89B 42%,#DDB36F 100%);
+  border:1px solid rgba(255,247,228,.7);
+  box-shadow:0 18px 36px -20px rgba(224,178,100,.95), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.jp__cta:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 24px 44px -20px rgba(224,178,100,1), inset 0 1px 0 rgba(255,255,255,.8)}
+.jp__cta span{font-size:1.15em;line-height:1;transform:translateY(-1px)}
+
+/* 하단 */
+.jp__foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:14px;padding-top:14px;border-top:1px solid rgba(216,192,255,.14);
+}
+.jp__today{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;color:#B3A3D6;letter-spacing:-.01em;
+}
+.jp__today:hover{color:#D9CBF1}
+.jp__box{
+  width:14px;height:14px;border-radius:4px;flex:none;
+  border:1px solid rgba(216,192,255,.45);background:rgba(255,255,255,.04);
+  display:grid;place-items:center;
+}
+.jp__today.is-on .jp__box{background:linear-gradient(135deg,#FCEBC6,#DFBB84);border-color:rgba(242,216,155,.8)}
+.jp__today.is-on .jp__box::after{content:"";width:6px;height:3px;border-left:1.6px solid #2A1B44;border-bottom:1.6px solid #2A1B44;transform:rotate(-45deg) translateY(-1px)}
+.jp__close{
+  padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;color:#D9CBF1;
+  border:1px solid rgba(216,192,255,.3);background:rgba(255,255,255,.03);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.jp__close:hover{background:rgba(242,216,155,.12);border-color:rgba(242,216,155,.5);color:#FBEFD0}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:560px){
+  .jp{padding:14px}
+  .jp__card{border-radius:20px;max-height:calc(100dvh - 28px)}
+  .jp__bfly{width:104px;height:104px;right:-34px;top:-40px}
+  .jp__head{padding:14px 56px 14px 18px}
+  .jp__brand{font-size:12px}
+  .jp__body{padding:18px 20px 18px}
+  .jp__urgent{font-size:12px;padding:5px 11px 6px 11px;letter-spacing:.03em}
+  .jp__title strong{font-size:27px;line-height:1.24}
+  .jp__sub{font-size:12px;margin-top:8px}
+  .jp__price{margin-top:14px;padding:12px 15px 14px;gap:1px 10px}
+  .jp__now{font-size:38px}
+  .jp__now em{font-size:15px}
+  .jp__only{font-size:10.5px;padding:3px 9px}
+  .jp__warn{font-size:11.5px;padding:10px 12px;margin-top:10px}
+  .jp__grid{grid-template-columns:1fr;gap:12px;margin-top:13px}
+  .jp__shot{display:none}
+  .jp__list{gap:6px}
+  .jp__list li{font-size:12px;line-height:1.55}
+  .jp__cta{height:50px;font-size:14.5px;margin-top:16px}
+  .jp__foot{margin-top:12px;padding-top:12px}
+  .jp__today,.jp__close{font-size:11.5px}
+}
 </style>
 
 <!-- Schema.org 구조화 데이터 (GEO/AEO) — 접월당 · 판매 상품 · FAQ -->
@@ -6962,6 +7177,112 @@ document.addEventListener('dragstart', e => {
   const img = e.target.closest ? e.target.closest(PROT_IMG) : null;
   if(img){ e.preventDefault(); }
 });
+</script>
+
+<!-- ===== 첫 화면 자동 팝업 (v3 — 12월말까지 / 신년운세 마지막할인) ===== -->
+<div class="jp" id="jpRoot">
+  <div class="jp__scrim" data-jp-close></div>
+  <div class="jp__card" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="jpTitle" aria-describedby="jpSub">
+    <span class="jp__hair" aria-hidden="true"></span>
+    <svg class="jp__bfly" viewBox="0 0 48 48" aria-hidden="true"><use href="#bfly"/></svg>
+    <button class="jp__x" type="button" data-jp-close aria-label="팝업 닫기">✕</button>
+
+    <header class="jp__head">
+      <span class="jp__brand">접월당<i>蝶月堂</i></span>
+    </header>
+
+    <div class="jp__body">
+      <h2 class="jp__title" id="jpTitle">
+        <span class="jp__urgent">12월말까지</span>
+        <strong>신년운세 마지막할인</strong>
+      </h2>
+      <p class="jp__sub" id="jpSub">2027 정미년 분석지 · 약 60페이지 PDF · 1인 전용</p>
+
+      <div class="jp__price">
+        <span class="jp__was">정가 <s>34,900원</s></span>
+        <span class="jp__only">26년 12월 한 달만</span>
+        <span class="jp__now">28,900<em>원</em></span>
+      </div>
+
+      <p class="jp__warn"><b>27년 1월 1일 00:00</b>부터는 칼같이 정가 34,900원</p>
+
+      <div class="jp__grid">
+        <figure class="jp__shot">
+          <img src="/store/assets/notice-dec-last-sale-2.jpg" alt="카카오톡 상담 캡처 — 딱 12월 한 달만 28,900원, 27년 1월 1일부터는 정가 34,900원" width="631" height="880" loading="eager">
+          <figcaption>실제 상담 캡처</figcaption>
+        </figure>
+        <ul class="jp__list">
+          <li><b>1~12월 월별 운세</b> + 재물·직장·연애·건강</li>
+          <li><b>11년 경력</b> 사주명리사가 직접 해석·검수</li>
+          <li>결제 후 <b>평균 6시간</b>(최대 12시간) 내 메일 발송</li>
+        </ul>
+      </div>
+
+      <a class="jp__cta" href="#products" data-jp-close data-open="new2027">28,900원 바로 보기 <span aria-hidden="true">›</span></a>
+
+      <div class="jp__foot">
+        <button class="jp__today" type="button" data-jp-today aria-pressed="false"><span class="jp__box" aria-hidden="true"></span>오늘 하루 보지 않기</button>
+        <button class="jp__close" type="button" data-jp-close>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 첫 화면 자동 팝업 — 닫기 · 오늘 하루 보지 않기(자정까지) · CTA(상품 모달) */
+(function () {
+  var root = document.getElementById('jpRoot');
+  if (!root) return;
+  var KEY = 'jwd_popup_dec_sale_hide_until';
+  var today = root.querySelector('[data-jp-today]');
+  var card = root.querySelector('.jp__card');
+  var lockCls = 'lock';
+
+  function midnight() {
+    var d = new Date();
+    d.setHours(24, 0, 0, 0);   /* 오늘 자정(내일 00:00)까지 */
+    return d.getTime();
+  }
+
+  var hidden = false;
+  try {
+    var until = Number(localStorage.getItem(KEY) || 0);
+    if (until > Date.now()) hidden = true;
+  } catch (e) {}
+
+  if (hidden) {
+    root.hidden = true;
+  } else {
+    document.body.classList.add(lockCls);
+    if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function close(hideToday) {
+    if (hideToday) {
+      try { localStorage.setItem(KEY, String(midnight())); } catch (e) {}
+    }
+    root.hidden = true;
+    /* CTA로 상품 모달이 함께 열리는 경우엔 스크롤 잠금을 유지한다 */
+    if (!document.querySelector('.ov.is-open')) document.body.classList.remove(lockCls);
+  }
+
+  if (today) {
+    today.addEventListener('click', function () {
+      var on = today.classList.toggle('is-on');
+      today.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) close(true);
+    });
+  }
+
+  root.querySelectorAll('[data-jp-close]').forEach(function (el) {
+    el.addEventListener('click', function () { close(false); });
+  });
+
+  /* CTA 는 이 스크립트가 먼저 닫고, 사이트의 클릭 위임(data-open)이 상품 모달을 연다 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !root.hidden) close(false);
+  });
+})();
 </script>
 </body>
 </html>

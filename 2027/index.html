@@ -1115,6 +1115,12 @@ input.input::placeholder{color:#b3ab9d}
 .lastcall b{color:#FFE7BC; font-weight:800}
 .lastcall .sep{opacity:.45}
 .lastcall span{align-self:center}
+/* 모바일·좁은 화면: 줄바꿈 때 구분점(·)이 줄 끝에 홀로 남지 않게 */
+@media (max-width:660px){
+  .lastcall .sep{display:none}
+  .deadline{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 6px; text-align:center}
+  .deadline .sep{display:none}
+}
 .prod .prod-sale{
   display:flex; align-items:center; gap:7px; flex-wrap:wrap;
   margin:10px 0 0; padding:9px 12px; border-radius:11px;
@@ -1469,7 +1475,7 @@ input.input::placeholder{color:#b3ab9d}
     <p class="cta-sub">1인 전용 · 입금 확인 즉시 분석 시작<br>평균 6시간 · 최대 12시간 내 PDF 분석지 이메일 발송</p>
     <p class="deadline">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6v4.8l3 1.8"/></svg>
-      🔥 26년 12월 찐막 할인 · <b>27년 1월 1일부터 칼같이 정가 34,900원</b>
+      <span>🔥 26년 12월 찐막 할인</span><span class="sep" aria-hidden="true">·</span><b>27년 1월 1일부터 칼같이 정가 34,900원</b>
     </p>
 
     <ul class="trust">

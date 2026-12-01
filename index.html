@@ -6726,7 +6726,7 @@ async function startPayApp(o, no){
   await loadPayApp();
   /* 결제 완료 화면에서 '10일 추가 질문' 안내를 띄울지 — 결제창에서 돌아온 뒤에도 알 수 있게 남긴다 */
   try{ localStorage.setItem('jwd_qna_' + no, hasQnA(o) ? '1' : '0'); }catch(e){ /* 저장 실패 시 안내만 생략 */ }
-  const back = location.origin + '/store/?order_download=' + encodeURIComponent(no) + '&amt=' + encodeURIComponent(o.total);
+  const back = location.origin + '/store/?order_download=' + encodeURIComponent(no) + '&amt=' + encodeURIComponent(o.total) + (hasQnA(o) ? '&q=1' : '');
   PayApp.setDefault({
     userid: CFG.PAY.userid,
     shopname: CFG.PAY.shopname,
@@ -6775,8 +6775,8 @@ const qnaNoteHTML = () => `<div class="paydl"><b>10일 추가 질문 안내</b>
   /* 분석지 주문이면 결제 완료 화면에 10일 추가 질문 안내를 함께 보여 준다 */
   const qset = $('#paidQnA');
   if(qset){
-    let needQna = false;
-    try{ needQna = localStorage.getItem('jwd_qna_' + no) === '1'; }catch(e){}
+    let needQna = q.get('q') === '1';
+    try{ needQna = needQna || localStorage.getItem('jwd_qna_' + no) === '1'; }catch(e){}
     qset.innerHTML = needQna ? qnaNoteHTML() : '';
   }
   const box = $('#paidDigital');

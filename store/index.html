@@ -6604,7 +6604,12 @@ async function dlPost(path, body){
     body: JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
-  if(!res.ok) throw new Error(data.message || data.error || ('HTTP ' + res.status));
+  if(!res.ok){
+    /* 서버가 내려준 안내(예: '주문을 찾지 못했습니다')는 고객에게 그대로 보여 준다 */
+    const err = new Error(data.message || data.error || ('HTTP ' + res.status));
+    err.serverMessage = (data && (data.message || data.error)) || '';
+    throw err;
+  }
   return data;
 }
 function dlShowError(msg){
@@ -6630,7 +6635,7 @@ async function dlLookup(pre){
     dlState.order.files = data.order.files || [];
     $('#dlBody').innerHTML = dlResultHTML(data.order);
   }catch(e){
-    dlShowError('다운로드 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    dlShowError((e && e.serverMessage) || '다운로드 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
   }finally{
     if(btn){ btn.disabled = false; btn.textContent = '주문 조회하기'; }
   }

@@ -174,6 +174,43 @@ section[id],article[id],div[id].anchor,.fcard[id]{scroll-margin-top:calc(var(--h
 .topbar__go em{font-style:normal;font-size:1.05em;line-height:1;transform:translateY(-1px)}
 button.topbar__link{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit}
 
+/* ---------- 상단 슬림 롤링 띠 (v4 — 다크 네이비 + 골드 1px, 2개 문구 3.8초 전환) ---------- */
+.topbar.tkbar{
+  height:36px;padding:0;
+  background:#0A0F2E;
+  border-bottom:1px solid rgba(242,216,155,.13);
+  color:#EDE7DC;font-size:11.5px;letter-spacing:.01em;
+  overflow:hidden;backdrop-filter:none;-webkit-backdrop-filter:none;
+  z-index:210;   /* 팝업 스크림(z-index 200) 위에서도 띠가 보이도록 */
+}
+.tkbar__view{position:relative;display:block;height:100%;width:100%;max-width:560px;margin:0 auto;overflow:hidden}
+.tkbar__row{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;opacity:0;transform:translateY(105%);
+  transition:opacity .42s ease, transform .55s cubic-bezier(.22,.9,.28,1);
+  font-size:11.5px;line-height:1;color:inherit;text-decoration:none;pointer-events:none;
+}
+.tkbar__row.is-on{opacity:1;transform:translateY(0);pointer-events:auto}
+.tkbar__row.is-out{opacity:0;transform:translateY(-105%)}
+.tkbar__row b{color:#F6E3B8;font-weight:700;letter-spacing:.01em}
+.tkbar__row:hover b{color:#FFEFC9}
+.tkbar__ar{font-style:normal;margin-left:2px;color:rgba(242,216,155,.8);font-size:1.1em;line-height:1;transform:translateY(-.5px)}
+.tkbar__k{
+  width:4.5px;height:4.5px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#FCEBC6,#DDB36F);
+  box-shadow:0 0 8px rgba(242,216,155,.7);
+}
+@media (min-width:900px){
+  .topbar.tkbar{height:40px;font-size:12.5px}
+  .tkbar__row{font-size:12.5px;gap:8px}
+}
+@media (max-width:420px){
+  .tkbar__row{font-size:10.8px;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tkbar__row{transition:none}
+}
+
 /* ---------- 헤더 ---------- */
 .hdr{
   position:sticky;top:0;z-index:50;
@@ -2000,34 +2037,34 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 @media (max-width:560px){ .devgrid{grid-template-columns:1fr} .devbtn{padding:10px 12px} }
 
 /* =====================================================================
-   첫 화면 자동 팝업 (v3 — 12월말까지 / 신년운세 마지막할인)
+   첫 화면 자동 팝업 (v4 — 초슬림 컴팩트 / 12월말까지 · 신년운세 마지막할인)
+   v3(600px·화면 66~83% 점유) → v4(392px·화면 44~47% 점유, 스크림 옅게)
+   톤 유지: 보라 카드 + 골드 포인트 / 느낌표·쿠폰·횟수·6천원·연장 문구 없음
    ===================================================================== */
 
 /* 실사이트 반영 보정: 카드에 포커스가 잡혀도 테두리 링이 보이지 않게 */
 .jp__card:focus,
 .jp__card:focus-visible{outline:none}
-/* =====================================================================
-   접월당 자사몰 — 첫 화면 자동 팝업 시안 (미리보기 전용)
-   실제 사이트 토큰(--bg, --gold, --purple, --serif …)을 그대로 사용합니다.
-   ===================================================================== */
+
 .jp{
-  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;
 }
 .jp[hidden]{display:none}
 .jp__scrim{
   position:absolute;inset:0;
   background:
-    radial-gradient(60% 50% at 50% 42%, rgba(96,62,172,.34), transparent 70%),
-    rgba(9,5,22,.74);
-  backdrop-filter:blur(10px) saturate(120%);
-  -webkit-backdrop-filter:blur(10px) saturate(120%);
+    radial-gradient(62% 52% at 50% 40%, rgba(96,62,172,.22), transparent 72%),
+    rgba(9,5,22,.46);
+  backdrop-filter:blur(2.5px) saturate(108%);
+  -webkit-backdrop-filter:blur(2.5px) saturate(108%);
 }
 .jp__card{
   position:relative;
-  width:min(600px,100%);
-  max-height:calc(100vh - 48px);
+  width:min(392px,100%);
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
   overflow:hidden;
-  border-radius:26px;
+  border-radius:20px;
   border:1px solid rgba(242,216,155,.30);
   background:
     radial-gradient(115% 72% at 50% -12%, rgba(242,216,155,.13), transparent 56%),
@@ -2042,20 +2079,20 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 @keyframes jpIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
 /* 위쪽 금빛 실 */
 .jp__hair{
-  position:absolute;left:0;right:0;top:0;height:2px;
+  position:absolute;left:0;right:0;top:0;height:1.5px;
   background:linear-gradient(90deg,transparent,rgba(242,216,155,.85) 32%,rgba(251,239,208,1) 50%,rgba(242,216,155,.85) 68%,transparent);
-  opacity:.85;
+  opacity:.7;
 }
 /* 달빛 나비 워터마크 */
 .jp__bfly{
-  position:absolute;right:-52px;top:-56px;width:132px;height:132px;
-  fill:var(--gold,#F2D89B);opacity:.045;pointer-events:none;
+  position:absolute;right:-26px;top:-30px;width:86px;height:86px;
+  fill:var(--gold,#F2D89B);opacity:.05;pointer-events:none;
   transform:rotate(-14deg);
 }
 .jp__x{
-  position:absolute;right:16px;top:14px;z-index:3;
-  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  font-size:13px;color:#D9CBB4;
+  position:absolute;right:10px;top:8px;z-index:3;
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;color:#D9CBB4;
   border:1px solid rgba(242,216,155,.26);
   background:rgba(255,255,255,.03);
   transition:background .2s,color .2s,border-color .2s;
@@ -2064,154 +2101,150 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
 .jp__head{
   position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:17px 64px 17px 26px;border-bottom:1px solid rgba(242,216,155,.14);
+  padding:9px 44px 9px 16px;border-bottom:1px solid rgba(242,216,155,.14);
   background:rgba(242,216,155,.028);
 }
-.jp__brand{font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;color:#EADFC8}
-.jp__brand i{font-style:normal;color:var(--gold,#F2D89B);letter-spacing:.2em;margin-left:6px;font-size:12px}
+.jp__brand{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:#EADFC8}
+.jp__brand i{font-style:normal;color:var(--gold,#F2D89B);letter-spacing:.16em;margin-left:4px;font-size:9.5px}
 
+.jp__body{position:relative;padding:12px 16px 12px}
 
-.jp__body{position:relative;padding:24px 34px 22px}
-
-/* 12월말까지 표식 — 제목 안의 골드 배지 (v3: 느낌표 제거) */
+/* 12월말까지 표식 — 제목 안의 골드 배지 */
 .jp__urgent{
   display:inline-flex;align-items:center;margin:0;
-  padding:6px 14px 7px 14px;border-radius:999px;
-  font-family:var(--serif);font-weight:800;font-size:13.5px;line-height:1.25;letter-spacing:.04em;
+  padding:4px 9px 4.5px 9px;border-radius:999px;
+  font-family:var(--serif);font-weight:800;font-size:10.5px;line-height:1.25;letter-spacing:.03em;
   color:#2A1B44;
   background:linear-gradient(135deg,#FCEBC6,#E6C68F 52%,#CFA96C);
   box-shadow:0 10px 24px -14px rgba(224,178,100,.95), inset 0 1px 0 rgba(255,255,255,.65);
 }
-.jp__title > .jp__urgent{margin:0 0 10px}
+.jp__title > .jp__urgent{margin:0 0 6px}
 
 .jp__title{
   margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
   color:#FBF7FF;line-height:1.22;text-shadow:0 4px 26px rgba(8,3,24,.6);
 }
-.jp__title b{display:block;font-weight:500;font-size:17px;letter-spacing:.08em;color:#E7D9BE;margin-bottom:4px}
 .jp__title strong{
-  display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;
+  display:block;font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.18;
   background:linear-gradient(180deg,#FFFBEE 0%,#F6E3B8 58%,#E3C48F 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-fill-color:transparent;
 }
-.jp__sub{margin:10px 0 0;font-size:13px;line-height:1.7;color:#C9BBE6;letter-spacing:-.01em}
+.jp__sub{margin:5px 0 0;font-size:11px;line-height:1.45;color:#B6A5D8;letter-spacing:-.01em}
 .jp__sub b{color:#F6E3B8;font-weight:600}
 
-/* 가격 */
+/* 가격 — 한 줄: 정가 34,900원 → 28,900원 */
 .jp__price{
-  display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;
-  margin:17px 0 0;padding:13px 20px 15px;border-radius:16px;
+  display:flex;align-items:baseline;justify-content:flex-start;gap:0 7px;
+  margin:9px 0 0;padding:8px 12px 10px;border-radius:12px;
   background:linear-gradient(180deg,rgba(242,216,155,.10),rgba(48,36,94,.34));
   border:1px solid rgba(242,216,155,.24);
 }
-.jp__was{grid-column:1;font-size:12.5px;color:#A99BC8;letter-spacing:.02em}
+.jp__was{font-size:11.5px;color:#A99BC8;letter-spacing:.02em;white-space:nowrap}
+.jp__was::after{content:"→";margin-left:9px;color:rgba(242,216,155,.75);font-size:11px}
 .jp__was s{color:#C0B2DC;text-decoration-thickness:1px;text-underline-offset:2px}
 .jp__now{
-  grid-column:1/-1;
-  font-family:var(--serif);font-weight:800;font-size:46px;line-height:1.08;letter-spacing:-.03em;
+  font-family:var(--serif);font-weight:800;font-size:27px;line-height:1;letter-spacing:-.03em;
   color:#FDEFCE;text-shadow:0 6px 30px rgba(224,178,100,.34);
 }
-.jp__now em{font-style:normal;font-size:19px;font-weight:600;margin-left:3px;letter-spacing:0;color:#EBD6A9}
-/* '26년 12월 한 달만' — 할인 폭 문구 대신 기간만 남긴 태그 (금색 채움은 CTA에만 남긴다) */
-.jp__only{
-  grid-column:2;grid-row:1;justify-self:end;
-  padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;
-  color:#F7E4BB;
-  background:linear-gradient(135deg,rgba(242,216,155,.17),rgba(140,100,220,.12));
-  border:1px solid rgba(242,216,155,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-}
+.jp__now em{font-style:normal;font-size:12.5px;font-weight:600;margin-left:1px;letter-spacing:0;color:#EBD6A9}
 
 /* 마감 경고 */
 .jp__warn{
   display:block;
-  margin:11px 0 0;padding:10px 15px;border-radius:12px;
-  font-size:12.5px;line-height:1.6;color:#EDE2C9;
+  margin:7px 0 0;padding:6px 10px;border-radius:8px;
+  font-size:11px;line-height:1.45;color:#EDE2C9;
   background:rgba(255,255,255,.04);
   border-left:2px solid rgba(242,216,155,.9);
 }
 .jp__warn b{color:#FBEFD0;font-weight:700}
 
-/* 캡처 + 요약 */
-.jp__grid{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;margin:15px 0 0}
-.jp__shot{margin:0;display:flex;flex-direction:column;gap:7px}
-.jp__shot img{
-  display:block;width:100%;height:auto;border-radius:12px;
-  border:1px solid rgba(242,216,155,.34);background:#0b0b0f;
-  box-shadow:0 18px 34px -26px rgba(0,0,0,.95);
-}
-.jp__shot figcaption{font-size:10px;line-height:1.45;color:#9E8FC2;text-align:center;letter-spacing:-.02em}
-.jp__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+/* 요약 2줄 */
+.jp__list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
 .jp__list li{
-  position:relative;padding-left:14px;font-size:12.5px;line-height:1.6;color:#D6C9F0;letter-spacing:-.01em;
+  position:relative;padding-left:11px;font-size:11px;line-height:1.5;color:#D6C9F0;letter-spacing:-.01em;
 }
 .jp__list li::before{
-  content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;
+  content:"";position:absolute;left:1px;top:.55em;width:3.5px;height:3.5px;border-radius:50%;
   background:rgba(242,216,155,.85);
 }
 .jp__list b{color:#FBEFD0;font-weight:600}
 
 /* CTA */
 .jp__cta{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  margin:18px 0 0;height:54px;border-radius:999px;
-  font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#2A1B44;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin:11px 0 0;height:44px;border-radius:999px;
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#2A1B44;
   background:linear-gradient(135deg,#FDF1D4 0%,#F2D89B 42%,#DDB36F 100%);
   border:1px solid rgba(255,247,228,.7);
   box-shadow:0 18px 36px -20px rgba(224,178,100,.95), inset 0 1px 0 rgba(255,255,255,.7);
   transition:transform .2s,box-shadow .2s,filter .2s;
 }
 .jp__cta:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 24px 44px -20px rgba(224,178,100,1), inset 0 1px 0 rgba(255,255,255,.8)}
-.jp__cta span{font-size:1.15em;line-height:1;transform:translateY(-1px)}
+.jp__cta span{font-size:1.05em;line-height:1;transform:translateY(-1px)}
 
 /* 하단 */
 .jp__foot{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:14px;padding-top:14px;border-top:1px solid rgba(216,192,255,.14);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:9px 0 0;padding-top:9px;border-top:1px solid rgba(216,192,255,.14);
 }
 .jp__today{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:12px;color:#B3A3D6;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;color:#B3A3D6;letter-spacing:-.01em;
 }
 .jp__today:hover{color:#D9CBF1}
 .jp__box{
-  width:14px;height:14px;border-radius:4px;flex:none;
+  width:12px;height:12px;border-radius:3px;flex:none;
   border:1px solid rgba(216,192,255,.45);background:rgba(255,255,255,.04);
   display:grid;place-items:center;
 }
 .jp__today.is-on .jp__box{background:linear-gradient(135deg,#FCEBC6,#DFBB84);border-color:rgba(242,216,155,.8)}
-.jp__today.is-on .jp__box::after{content:"";width:6px;height:3px;border-left:1.6px solid #2A1B44;border-bottom:1.6px solid #2A1B44;transform:rotate(-45deg) translateY(-1px)}
+.jp__today.is-on .jp__box::after{content:"";width:5px;height:2.5px;border-left:1.4px solid #2A1B44;border-bottom:1.4px solid #2A1B44;transform:rotate(-45deg) translateY(-1px)}
 .jp__close{
-  padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;color:#D9CBF1;
+  padding:7px 13px;border-radius:999px;font-size:11.5px;font-weight:600;color:#D9CBF1;
   border:1px solid rgba(216,192,255,.3);background:rgba(255,255,255,.03);
   transition:background .2s,border-color .2s,color .2s;
 }
 .jp__close:hover{background:rgba(242,216,155,.12);border-color:rgba(242,216,155,.5);color:#FBEFD0}
 
-/* ---------- 모바일 ---------- */
-@media (max-width:560px){
-  .jp{padding:14px}
-  .jp__card{border-radius:20px;max-height:calc(100dvh - 28px)}
-  .jp__bfly{width:104px;height:104px;right:-34px;top:-40px}
-  .jp__head{padding:14px 56px 14px 18px}
-  .jp__brand{font-size:12px}
-  .jp__body{padding:18px 20px 18px}
-  .jp__urgent{font-size:12px;padding:5px 11px 6px 11px;letter-spacing:.03em}
-  .jp__title strong{font-size:27px;line-height:1.24}
-  .jp__sub{font-size:12px;margin-top:8px}
-  .jp__price{margin-top:14px;padding:12px 15px 14px;gap:1px 10px}
-  .jp__now{font-size:38px}
-  .jp__now em{font-size:15px}
-  .jp__only{font-size:10.5px;padding:3px 9px}
-  .jp__warn{font-size:11.5px;padding:10px 12px;margin-top:10px}
-  .jp__grid{grid-template-columns:1fr;gap:12px;margin-top:13px}
-  .jp__shot{display:none}
-  .jp__list{gap:6px}
-  .jp__list li{font-size:12px;line-height:1.55}
-  .jp__cta{height:50px;font-size:14.5px;margin-top:16px}
-  .jp__foot{margin-top:12px;padding-top:12px}
-  .jp__today,.jp__close{font-size:11.5px}
+/* ---------- 낮은 화면(짧은 세로) — 카드가 화면 절반을 넘지 않게 압축 ---------- */
+@media (max-height:820px){
+  .jp{padding:12px}
+  .jp__card{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:18px}
+  .jp__bfly{width:78px;height:78px;right:-24px;top:-28px}
+  .jp__x{width:26px;height:26px;font-size:10px;right:8px;top:7px}
+  .jp__head{padding:7px 38px 7px 14px}
+  .jp__brand{font-size:10.5px}
+  .jp__body{padding:10px 14px}
+  .jp__urgent{font-size:10px;padding:3px 8px 3.5px}
+  .jp__title > .jp__urgent{margin:0 0 5px}
+  .jp__title strong{font-size:20px;line-height:1.15}
+  .jp__sub{margin-top:4px;font-size:10.5px;line-height:1.4}
+  .jp__price{margin-top:7px;padding:6px 11px 8px;border-radius:11px}
+  .jp__was{font-size:11px}
+  .jp__now{font-size:25px}
+  .jp__now em{font-size:11.5px}
+  .jp__warn{margin-top:6px;padding:5px 9px;border-radius:7px;font-size:10.5px;line-height:1.4}
+  .jp__list{margin-top:6px}
+  .jp__list li{font-size:10.5px;line-height:1.45}
+  .jp__cta{margin-top:9px;height:42px;font-size:13px}
+  .jp__foot{margin-top:7px;padding-top:7px}
+  .jp__today{font-size:11px}
+  .jp__close{padding:6px 12px;font-size:11px}
+}
+@media (max-height:700px){
+  .jp{padding:10px}
+  .jp__card{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .jp__body{padding:9px 13px}
+  .jp__title strong{font-size:19px}
+  .jp__sub{font-size:10px}
+  .jp__price{margin-top:6px;padding:5px 10px 7px}
+  .jp__now{font-size:23px}
+  .jp__warn{margin-top:5px;padding:4px 8px;font-size:10px}
+  .jp__list{margin-top:5px}
+  .jp__list li{font-size:10px;line-height:1.4}
+  .jp__cta{margin-top:8px;height:40px;font-size:12.5px}
+  .jp__foot{margin-top:6px;padding-top:6px}
 }
 </style>
 
@@ -3185,12 +3218,18 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   </defs>
 </svg>
 
-<!-- ===== 상단 공지 ===== -->
-<div class="topbar">
-  <button class="topbar__link" type="button" data-open="new2027" aria-haspopup="dialog" aria-label="26년 12월 찐막 할인 — 2027 신년운세 28,900원, 27년 1월 1일부터 칼같이 정가 34,900원 안내 보기">
-    <span class="topbar__txt"><b>🔥 26년 12월 찐막 할인!</b><span class="dot">·</span>2027 신년운세 <b>28,900원</b><span class="topbar__extra"><span class="dot">·</span>27년 1월 1일 칼같이 정가 34,900원</span></span>
-    <span class="topbar__go">자세히 <em aria-hidden="true">›</em></span>
-  </button>
+<!-- ===== 상단 슬림 롤링 띠 (2개 문구 3.8초 자동 전환) ===== -->
+<div class="topbar tkbar" id="tkBar">
+  <div class="tkbar__view">
+    <a class="tkbar__row is-on" href="#products" data-open="new2027" aria-haspopup="dialog"
+       aria-label="신년운세 12월 마지막할인 — 2027 신년운세 28,900원 안내 보기">
+      <i class="tkbar__k" aria-hidden="true"></i>신년운세 <b>12월 마지막할인</b><em class="tkbar__ar" aria-hidden="true">›</em>
+    </a>
+    <a class="tkbar__row" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener"
+       aria-label="1대1 채팅·전화 상담은 카카오채널에서 가능합니다 — 접월당 카카오채널 열기">
+      <i class="tkbar__k" aria-hidden="true"></i>1대1 채팅·전화 상담은 <b>카카오채널에서</b> 가능합니다<em class="tkbar__ar" aria-hidden="true">›</em>
+    </a>
+  </div>
 </div>
 
 <!-- ===== 헤더 ===== -->
@@ -7179,7 +7218,7 @@ document.addEventListener('dragstart', e => {
 });
 </script>
 
-<!-- ===== 첫 화면 자동 팝업 (v3 — 12월말까지 / 신년운세 마지막할인) ===== -->
+<!-- ===== 첫 화면 자동 팝업 (v4 초슬림 — 12월말까지 / 신년운세 마지막할인) ===== -->
 <div class="jp" id="jpRoot">
   <div class="jp__scrim" data-jp-close></div>
   <div class="jp__card" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="jpTitle" aria-describedby="jpSub">
@@ -7200,23 +7239,15 @@ document.addEventListener('dragstart', e => {
 
       <div class="jp__price">
         <span class="jp__was">정가 <s>34,900원</s></span>
-        <span class="jp__only">26년 12월 한 달만</span>
         <span class="jp__now">28,900<em>원</em></span>
       </div>
 
       <p class="jp__warn"><b>27년 1월 1일 00:00</b>부터는 칼같이 정가 34,900원</p>
 
-      <div class="jp__grid">
-        <figure class="jp__shot">
-          <img src="/store/assets/notice-dec-last-sale-2.jpg" alt="카카오톡 상담 캡처 — 딱 12월 한 달만 28,900원, 27년 1월 1일부터는 정가 34,900원" width="631" height="880" loading="eager">
-          <figcaption>실제 상담 캡처</figcaption>
-        </figure>
-        <ul class="jp__list">
-          <li><b>1~12월 월별 운세</b> + 재물·직장·연애·건강</li>
-          <li><b>11년 경력</b> 사주명리사가 직접 해석·검수</li>
-          <li>결제 후 <b>평균 6시간</b>(최대 12시간) 내 메일 발송</li>
-        </ul>
-      </div>
+      <ul class="jp__list">
+        <li><b>1~12월 월별 운세</b> + 재물·직장·연애·건강</li>
+        <li><b>11년 경력</b> 직접 해석·검수 · <b>평균 6시간</b> 내 메일 발송</li>
+      </ul>
 
       <a class="jp__cta" href="#products" data-jp-close data-open="new2027">28,900원 바로 보기 <span aria-hidden="true">›</span></a>
 
@@ -7282,6 +7313,28 @@ document.addEventListener('dragstart', e => {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !root.hidden) close(false);
   });
+})();
+</script>
+
+<script>
+/* 상단 슬림 롤링 띠 — 2개 문구가 3.8초마다 위로 슬라이드 */
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('.tkbar__row'));
+  if (rows.length < 2) return;
+  /* 움직임 최소화 설정에서도 두 문구(모달·카카오채널)는 모두 닿을 수 있게 전환은 하되,
+     슬라이드 애니메이션은 CSS(prefers-reduced-motion)에서 끄고 7초로 느리게 바꾼다 */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0;
+  setInterval(function () {
+    var cur = rows[i];
+    cur.classList.remove('is-on'); cur.classList.add('is-out');
+    i = (i + 1) % rows.length;
+    var next = rows[i];
+    next.classList.remove('is-out');
+    void next.offsetWidth;
+    next.classList.add('is-on');
+    setTimeout(function () { cur.classList.remove('is-out'); }, 700);
+  }, calm ? 7000 : 3800);
 })();
 </script>
 </body>

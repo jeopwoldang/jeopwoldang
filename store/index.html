@@ -832,7 +832,9 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .mailnote__ico{flex:0 0 auto;font-size:18px;line-height:1.35}
 .mailnote__t{font-size:13px;font-weight:700;color:#F6E3B8;line-height:1.6}
 .mailnote__d{margin-top:4px;font-size:12px;line-height:1.8;color:#D6C9EF}
-.mailnote__d b{color:#FBF7FF;font-weight:600;word-break:break-all}
+.mailnote__d b{color:#FBF7FF;font-weight:600}
+.mailnote__a{margin-top:6px;font-size:11.5px;line-height:1.7;color:#BFB0DE}
+.mailnote__a b{color:#F6E3B8;font-weight:600;word-break:break-all}
 .mnav__note{display:block;font-size:11px;color:rgba(226,214,250,.6);margin-top:2px}
 .oitem__cover{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:7px}
 .oitem__coverlab{font-size:10.5px;letter-spacing:.12em;color:var(--gold-d)}
@@ -1606,6 +1608,7 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .mailnote{margin-top:18px;padding:13px 14px;gap:9px}
   .mailnote__t{font-size:12.5px}
   .mailnote__d{font-size:11.5px}
+  .mailnote__a{font-size:11px}
 }
 /* ================= v5 모바일 압축 ================= */
 @media (max-width:980px){
@@ -4252,7 +4255,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <span class="mailnote__ico" aria-hidden="true">📩</span>
       <div>
         <div class="mailnote__t">결제 확인 안내는 이메일로 보내드립니다</div>
-        <div class="mailnote__d">입금이 확인되면 주문 확인 메일을 <b id="doneMailAddr">받으실 이메일</b>로 보내드립니다. 분석지·파일도 같은 이메일로 보내드리니, 메일이 보이지 않으면 스팸함도 확인해 주세요.</div>
+        <div class="mailnote__d">입금이 확인되면 주문 확인 메일을 보내드립니다. 분석지·파일도 같은 이메일로 보내드립니다.</div>
+        <div class="mailnote__a">받는 주소 <b id="doneMailAddr">받으실 이메일</b> · 메일이 안 보이면 스팸함도 확인해 주세요</div>
       </div>
     </div>
 
@@ -4297,7 +4301,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <span class="mailnote__ico" aria-hidden="true">📩</span>
       <div>
         <div class="mailnote__t">결제 확인 안내는 이메일로 보내드립니다</div>
-        <div class="mailnote__d">결제가 확인되면 <b>[접월당] 결제가 확인되었습니다</b> 제목의 메일을 <b id="paidMailAddr">입력하신 이메일</b>로 보내드립니다. 몇 분 안에 도착하지 않으면 스팸함도 확인해 주세요.</div>
+        <div class="mailnote__d">결제가 확인되면 <b>[접월당] 결제가 확인되었습니다</b> 제목으로 결제 확인 메일을 보내드립니다.</div>
+        <div class="mailnote__a">받는 주소 <b id="paidMailAddr">입력하신 이메일</b> · 메일이 안 보이면 스팸함도 확인해 주세요</div>
       </div>
     </div>
 

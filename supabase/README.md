@@ -5,11 +5,27 @@
 
 | 함수 | 하는 일 |
 | --- | --- |
-| `payapp-feedback` | 페이앱 결제 통보(feedbackurl) 수신 → 연동키·해시·금액 검증 → `결제완료` 전환 + 3일(72시간) 다운로드 권한 발급, 결제완료 확정 시 알리고(ALIGO) 단문 SMS로 결제 확인 안내 1회 발송 |
+| `payapp-feedback` | 페이앱 결제 통보(feedbackurl) 수신 → 연동키·해시·금액 검증 → `결제완료` 전환 + 3일(72시간) 다운로드 권한 발급, 결제완료 확정 시 고객 이메일로 결제 확인 안내 메일(네이버 SMTP) 1회 · 알리고(ALIGO) 단문 SMS 1회 발송 |
 
 ## payapp-feedback
 
 필수 시크릿: `PAYAPP_LINKKEY`, `PAYAPP_LINKVAL`, `PAYAPP_REQUESTKEY` (`PAYAPP_USERID` 기본값 `jeopwoldang`)
+
+### 결제완료 안내 메일 (네이버 메일 SMTP)
+
+시크릿: `MAIL_FROM`(예 `jeopwoldang@naver.com`), `SMTP_USER`(보통 `MAIL_FROM`과 같음), `SMTP_PASS`(네이버 **애플리케이션 비밀번호**)
+선택: `MAIL_FROM_NAME`(기본 `접월당`), `SMTP_HOST`(기본 `smtp.naver.com`), `SMTP_PORT`(기본 `465`), `MAIL_TEST_TO`
+
+- `MAIL_FROM`·`SMTP_USER`·`SMTP_PASS` 세 값이 모두 있어야 메일을 보냅니다. 없으면 결제 처리만 하고 조용히 건너뜁니다(`notify_skip_no_channel`).
+- 네이버 SMTP는 **SSL 465(implicit TLS)** 만 사용합니다. 587(STARTTLS)·25는 이 클라이언트가 지원하지 않아 `smtp_port_needs_starttls`로 기록하고 실패합니다.
+- 비밀번호는 네이버 로그인 비밀번호가 아니라 **ID → 보안설정 → 2단계 인증 → 애플리케이션 비밀번호**에서 발급한 값입니다(2단계 인증 필수).
+- `MAIL_TEST_TO`를 넣으면 실제 고객 주소 대신 그 주소로만 보냅니다(연동 확인용). 확인 뒤에는 지웁니다.
+- 메일: 제목 `[접월당] 결제가 확인되었습니다`, 본문에 주문번호·상품·결제금액·결제일시, 평균 6시간·최대 12시간 발송 안내, 카카오채널 `접월당` 문의 링크, 디지털 굿즈 주문이면 3일·파일별 10회 다운로드 안내.
+- 같은 결제 통보가 여러 번 와도 `paid_at`을 처음 여는 호출 한 번만 보냅니다. 결과는 `payapp_feedback_log`에 `mail_sent`·`mail_fail`·`mail_skip_no_email`·`notify_skip_dup`·`notify_skip_no_channel`로 남습니다.
+- 메일 발송이 실패해도 결제 확인·다운로드 토큰 발급·페이앱 응답(SUCCESS)에는 영향이 없습니다.
+
+### 알리고 단문 SMS
+
 선택 시크릿: `ALIGO_API_KEY`, `ALIGO_USER_ID`, `ALIGO_SENDER`, `ALIGO_TESTMODE`
 
 - `ALIGO_*` 세 값이 모두 있어야 문자를 보냅니다. 하나라도 비어 있으면 결제 처리만 하고 문자는 조용히 건너뜁니다.

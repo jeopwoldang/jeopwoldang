@@ -112,6 +112,25 @@ textarea.psrc:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--go
 }
 .samplebar.is-on{display:block}
 
+/* ---------- 인사말 · 마무리 글 입력 (접이식) ---------- */
+.greet summary{
+  list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;
+  font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--navy);letter-spacing:.04em;
+}
+.greet summary::-webkit-details-marker{display:none}
+.greet summary::after{content:"＋";margin-left:auto;font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:600}
+.greet[open] summary::after{content:"－"}
+.greet summary .hint{font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:0}
+.greet__inner{margin-top:11px}
+.greet__blk + .greet__blk{margin-top:12px;padding-top:11px;border-top:1px dashed #E3D8C5}
+.greet__h{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.greet__h b{font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--gold)}
+.greet__h .greet__badge{font-size:10px;color:var(--mut);letter-spacing:0}
+.greet__h .part__clear{margin-left:auto}
+textarea.greet__ta{min-height:118px;font-size:11.5px;line-height:1.72}
+textarea.greet__ta--epi{min-height:136px}
+.greet__tip{margin:6px 0 0;font-size:10.5px;line-height:1.62;color:var(--mut)}
+
 /* ---------- 유형 선택 ---------- */
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .modeb{
@@ -275,6 +294,39 @@ h1.cover__title{
 .toc__pnm{font-family:var(--serif);font-size:11pt;font-weight:700;color:var(--navy);letter-spacing:.01em;line-height:1.45}
 .toc__row--ch{padding-left:7mm;padding-top:2.2mm;padding-bottom:2.2mm}
 .toc__row--ch .toc__no{width:10mm;letter-spacing:.08em}
+
+/* ---------- 들어가는 글 · 마치는 글 (표지 다음 · 맨 끝의 편지 페이지) ---------- */
+.page--matter{background:#FAF7F2}
+.page--matter .page__frame{inset:12mm;border:1.3px solid rgba(184,150,90,.55)}
+.page--matter .page__frame::before{content:"";position:absolute;inset:2.6mm;border:1px solid rgba(184,150,90,.24)}
+.matter{position:absolute;inset:0;padding:32mm 30mm 26mm;display:flex;flex-direction:column;justify-content:space-between}
+.matter__label{display:flex;align-items:center;justify-content:center;gap:5mm;white-space:nowrap}
+.matter__label i{display:block;width:13mm;height:1px;background:rgba(184,150,90,.5);flex:0 0 auto}
+.matter__label span{font-family:var(--disp);font-size:8.2pt;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;padding-left:.32em}
+.matter__label b{font-family:var(--serif);font-size:9.2pt;font-weight:600;letter-spacing:.26em;color:#8A6A2F;padding-left:.26em}
+.matter__orn{display:flex;align-items:center;justify-content:center;gap:3.4mm;margin-top:7mm}
+.matter__orn i{display:block;width:11mm;height:1px;background:rgba(184,150,90,.42)}
+.matter__orn b{display:block;width:3.4mm;height:3.4mm;border:1px solid var(--gold);transform:rotate(45deg)}
+.matter__body{flex:0 0 auto;padding:4mm 0 0}
+.matter__p{
+  font-family:var(--serif);font-size:10.4pt;line-height:2.02;color:#2C3038;letter-spacing:.004em;
+  margin:0 0 5.4mm;text-align:justify;word-break:keep-all;overflow-wrap:break-word;
+}
+.matter__p:last-child{margin-bottom:0}
+.matter__p.is-salut{font-size:11.8pt;letter-spacing:.05em;color:var(--navy);margin-bottom:8mm}
+.matter__note{margin:8mm 0 0;padding:5.4mm 6.6mm;background:#F6F0E4;border:1px solid rgba(184,150,90,.4);border-left:2.4px solid var(--gold)}
+.matter__note p{margin:0;font-family:var(--sans);font-size:9.3pt;line-height:1.9;color:#5A5346;letter-spacing:.01em}
+.matter__sign{display:flex;align-items:center;justify-content:flex-end;gap:4.5mm;padding-top:8mm}
+.matter__sign i{display:block;width:16mm;height:1px;background:rgba(184,150,90,.5)}
+.matter__sign b{font-family:var(--serif);font-size:9.4pt;font-weight:500;letter-spacing:.16em;color:#5C574E}
+.matter__sign--seal{flex-direction:row-reverse}
+.matter__seal{
+  width:13mm;height:13mm;border:1.3px solid #B4483C;border-radius:3px;color:#B4483C;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:8pt;
+  letter-spacing:.05em;line-height:1.1;text-align:center;opacity:.9;flex:0 0 auto;
+}
+.matter__pg{position:absolute;left:0;right:0;bottom:14mm;text-align:center;font-family:var(--disp);
+  font-size:9pt;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
 
 /* ---------- 본문 블록 ---------- */
 .page__body > *{margin:0}
@@ -474,6 +526,29 @@ table.tbl tbody tr:nth-child(even) td:first-child{background:#F8EFDC}
     </section>
 
     <section class="pblock">
+      <details class="greet" id="greetBox">
+        <summary>인사말 · 마무리 글 <span class="hint">유형별 기본 문구가 자동으로 들어갑니다</span></summary>
+        <div class="greet__inner">
+          <div class="greet__blk">
+            <div class="greet__h">
+              <b>들어가는 글</b><span class="greet__badge">표지 다음 · 2쪽</span>
+              <button type="button" class="part__clear" data-greset="pro">기본값</button>
+            </div>
+            <textarea class="psrc greet__ta" id="prologue" spellcheck="false" placeholder="비우면 들어가는 글 페이지가 빠집니다."></textarea>
+          </div>
+          <div class="greet__blk">
+            <div class="greet__h">
+              <b>마치는 글</b><span class="greet__badge">맨 마지막 쪽</span>
+              <button type="button" class="part__clear" data-greset="epi">기본값</button>
+            </div>
+            <textarea class="psrc greet__ta greet__ta--epi" id="epilogue" spellcheck="false" placeholder="비우면 마치는 글 페이지가 빠집니다."></textarea>
+          </div>
+          <p class="greet__tip">문단은 빈 줄로 나눕니다. 칸을 비우면 그 페이지가 통째로 빠지고, 유형을 바꾸면 해당 유형의 기본 문구가 다시 채워집니다(직접 고친 글은 그대로 둡니다).</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="pblock">
       <h2>표지 정보</h2>
       <div class="person">
         <div class="person__h">본인</div>
@@ -550,6 +625,9 @@ const MODES = {
     art:'assets/cover_magnolia', artAlt:'금빛 선으로 그린 백목련과 나비 — 연애운 표지',
     desc:'본인 한 분의 사주로 보는 솔로 연애운 분석지',
     tocNote:'<b>읽는 법</b> — 내 명식에서 연애와 인연에 해당하는 자리만 골라 순서대로 짚었습니다. 급한 마음에 결론부터 보고 싶다면 <b>3-1 향후 1년, 만남과 고백의 시기</b>와 <b>4-1 연애 개운법</b>을 먼저 펴 보셔도 좋습니다.',
+    /* 들어가는 글 · 마치는 글 — 유형을 바꾸면 입력창에 이 글이 채워진다(수정한 글은 지키고, '기본값'으로 되돌린다) */
+    greet:'안녕하세요, 접월당입니다.\n\n사랑은 마음만으로는 풀리지 않는 타이밍과 기운의 흐름이 있습니다.\n이 분석지는 타고난 연애 본능과 인연의 결, 그리고 앞으로 마주할 사랑의 시기를 사주 명리학의 시선으로 차분히 짚어드리기 위해 준비했습니다.\n\n지금의 고민이 잦아들고, 나에게 꼭 맞는 인연과 건강한 사랑을 만나는 데 작은 이정표가 되기를 바랍니다.',
+    clos:'끝까지 읽어 주셔서 감사합니다.\n\n사주는 정해진 틀에 나를 가두는 도구가 아니라, 내 안의 매력과 인연의 타이밍을 알고 더 좋은 선택을 내릴 수 있도록 돕는 지도입니다.\n이 분석지가 지금의 마음을 다독이고, 좋은 사랑으로 나아가는 데 힘이 되기를 바랍니다.\n\n받으신 날부터 10일간 추가 질문은 접월당 카카오채널로 편하게 말씀해 주세요.\n접월당 드림 (jeopwoldang.com)',
     subs:{
       1:['타고난 사랑의 결','내 명식으로 읽는 연애의 본질'],
       2:['인연이 오는 자리','어떤 사람이, 어디서 오는가'],
@@ -565,6 +643,8 @@ const MODES = {
     art:'assets/cover_moonlight', artAlt:'수채 월광 아래 마주 보는 두 나비 — 궁합운 표지',
     desc:'두 사람의 명식으로 보는 2인 궁합 분석지',
     tocNote:'<b>읽는 법</b> — 두 사람의 명식을 나란히 놓고, 성격과 감정의 결이 어디서 맞고 어디서 어긋나는지 순서대로 짚었습니다. 급한 마음에 결론부터 보고 싶다면 <b>3-1 갈등 포인트와 화해법</b>과 <b>4-1 결혼과 장기 인연</b>을 먼저 펴 보셔도 좋습니다.',
+    greet:'안녕하세요, 접월당입니다.\n\n서로 다른 두 사람이 만나 같은 시간을 걸어간다는 것은 참 귀하고도 섬세한 인연입니다.\n이 분석지는 두 분의 사주 원국이 만났을 때 피어나는 조화와 어긋나는 지점, 그리고 함께 오래 걸어가기 위한 마음의 지도를 사주 명리학의 시선으로 차분히 풀어드리기 위해 준비했습니다.\n\n서로를 더 깊이 이해하고, 두 분만의 온도로 단단한 인연을 가꾸어 나가는 데 따뜻한 이정표가 되기를 바랍니다.',
+    clos:'끝까지 읽어 주셔서 감사합니다.\n\n궁합은 좋고 나쁨을 단정 짓는 답안지가 아니라, 서로의 다름을 이해하고 가장 현명하게 맞춰가는 방법을 알려주는 지도입니다.\n이 분석지가 두 분이 서로를 바라보는 시선을 더욱 따뜻하고 깊게 만드는 데 힘이 되기를 바랍니다.\n\n받으신 날부터 10일간 추가 질문은 접월당 카카오채널로 편하게 말씀해 주세요.\n접월당 드림 (jeopwoldang.com)',
     subs:{
       1:['두 사람의 명식','기질과 감정이 만나는 지점'],
       2:['합과 충','두 사람 사이의 기운 읽기'],
@@ -580,6 +660,8 @@ const MODES = {
     art:'assets/cover_moon_butterflies', artAlt:'수목 보름달과 마주 보는 두 나비 — 재회운 표지',
     desc:'헤어진 두 사람의 명식으로 보는 재회 분석지',
     tocNote:'<b>읽는 법</b> — 이별이 온 이유와 상대방의 지금 마음, 다시 이어질 수 있는지와 그 시기를 순서대로 짚었습니다. 결론부터 보려면 <b>2-2 재회 가능성</b>과 <b>3-1 연락과 재회의 골든 타이밍</b>을 먼저 펴 보셔도 좋습니다.',
+    greet:'안녕하세요, 접월당입니다.\n\n이별 뒤에는 미련과 후회, 그리고 다시 이어질 수 있을지에 대한 수많은 질문이 남기 마련입니다.\n이 분석지는 사주 원국과 대운·세운의 흐름 속에서 이별의 원인과 인연의 여운, 그리고 움직여야 할 타이밍을 차분히 짚어드리기 위해 준비했습니다.\n\n조급한 마음을 잠시 내려놓고, 지금 나에게 가장 후회 없는 선택이 무엇인지 확인하는 시간이 되기를 바랍니다.',
+    clos:'끝까지 읽어 주셔서 감사합니다.\n\n재회이든 새로운 출발이든, 중요한 것은 흔들리는 감정에 휩쓸리지 않고 내 중심과 타이밍을 지키는 일입니다.\n이 분석지가 지금의 답답한 마음을 정리하고 다음 걸음을 내딛는 데 단단한 기준이 되기를 바랍니다.\n\n받으신 날부터 10일간 추가 질문은 접월당 카카오채널로 편하게 말씀해 주세요.\n접월당 드림 (jeopwoldang.com)',
     subs:{
       1:['이별의 자리','명식으로 읽는 헤어짐의 이유'],
       2:['상대의 지금','다시 이어질 수 있는가'],
@@ -1446,6 +1528,61 @@ function buildTocPage(items){
   return { page: sh.page, rows, sh };
 }
 
+/* ---------- 들어가는 글 · 마치는 글 ----------
+   클로드가 쓴 글처럼 접월당이 건네는 편지 한 장. 문단은 빈 줄로 나누고,
+   마무리 글의 '받으신 날부터 10일간 … 카카오채널' 줄은 안내 상자로,
+   '접월당 드림' 줄은 하단 서명으로 따로 세운다. */
+function splitMatter(text){
+  const groups = String(text || '').replace(/\r\n?/g, '\n').split(/\n{2,}/)
+    .map(s => s.trim()).filter(Boolean);
+  const paras = [];
+  let sign = '';
+  groups.forEach(g => {
+    const lines = g.split('\n').map(s => s.trim()).filter(Boolean);
+    const keep = [];
+    lines.forEach(ln => {
+      if(!sign && /^접월당\s*드림/.test(ln)){
+        sign = ln.replace(/\s*[\(（]\s*(?:www\.)?jeopwoldang\.com\s*[\)）]\s*$/i, '').trim();
+        return;
+      }
+      keep.push(ln);
+    });
+    if(!keep.length) return;
+    paras.push({ lines:keep, note: keep.some(ln => /10\s*일/.test(ln) && /카카오\s*채널/.test(ln)) });
+  });
+  return { paras, sign };
+}
+function buildMatterPage(kind, text){
+  const page = document.createElement('div');
+  page.className = 'page page--matter page--' + kind;
+  const prop = kind === 'prologue';
+  const label = `<i></i><span>${prop ? 'Prologue' : 'Epilogue'}</span><b>${prop ? '들어가는 글' : '마치는 글'}</b><i></i>`;
+  const { paras, sign } = splitMatter(text);
+  const bodyHTML = paras.map((p, i) => {
+    if(p.note) return `<div class="matter__note">${p.lines.map(ln => `<p>${inline(ln)}</p>`).join('')}</div>`;
+    return `<p class="matter__p${prop && i === 0 ? ' is-salut' : ''}">${p.lines.map(ln => inline(ln)).join('<br>')}</p>`;
+  }).join('');
+  let signHTML;
+  if(prop){
+    signHTML = '<div class="matter__sign matter__sign--seal"><span class="matter__seal">蝶月<br>堂</span><b>접월당 蝶月堂</b></div>';
+  }else{
+    let st = sign || '접월당 드림';
+    if(!/jeopwoldang\.com/i.test(st)) st += ' · jeopwoldang.com';
+    signHTML = `<div class="matter__sign"><i></i><b>${inline(st)}</b></div>`;
+  }
+  page.innerHTML = `<div class="page__frame"></div>
+    <div class="matter">
+      <div class="matter__top">
+        <div class="matter__label">${label}</div>
+        <div class="matter__orn"><i></i><b></b><i></i></div>
+      </div>
+      <div class="matter__body">${bodyHTML}</div>
+      ${signHTML}
+    </div>
+    <div class="matter__pg"></div>`;
+  return { page, pg: page.querySelector('.matter__pg') };
+}
+
 /* ============================================================
    6. 전체 렌더
    ============================================================ */
@@ -1662,9 +1799,18 @@ function render(){
     return;
   }
 
+  /* 들어가는 글 — 표지(1쪽) 다음, 목차 앞 */
+  const proTxt = $('#prologue').value.trim();
+  const epiTxt = $('#epilogue').value.trim();
+  let proPage = null;
+  if(proTxt){
+    proPage = buildMatterPage('prologue', proTxt);
+    stage.appendChild(proPage.page);
+  }
+
   /* 목차 */
   let toc = null;
-  base = tocItems.length ? 2 : 1;
+  base = 1 + (proPage ? 1 : 0) + (tocItems.length ? 1 : 0);   /* 본문 앞 페이지 수 — 본문 시작 = base+1 */
   if(tocItems.length){
     toc = buildTocPage(tocItems);
     stage.appendChild(toc.page);
@@ -1717,10 +1863,19 @@ function render(){
     placeBlock(el, { keepWith: b.kind === 'h3' ? contentH * 0.08 : 0, section:cfg().headMark + ' · ' + (placements[placements.length - 1] ? placements[placements.length - 1].num + ' ' + placements[placements.length - 1].title : '') });
   }
 
+  /* 마치는 글 — 맨 마지막 한 장 */
+  let epiPage = null;
+  if(epiTxt){
+    epiPage = buildMatterPage('epilogue', epiTxt);
+    stage.appendChild(epiPage.page);
+  }
+
   /* 페이지 번호 · 목차 채우기 */
-  const total = (toc ? 1 : 0) + bodyPages.length + 1;
+  const total = base + bodyPages.length + (epiPage ? 1 : 0);
+  if(proPage && proPage.pg) proPage.pg.textContent = `2 / ${total}`;
+  if(epiPage && epiPage.pg) epiPage.pg.textContent = `${total} / ${total}`;
   if(toc){
-    toc.sh.pg.textContent = `2 / ${total}`;
+    toc.sh.pg.textContent = `${base} / ${total}`;
     placements.forEach((p, i) => {
       const idx = bodyPages.findIndex(sh => sh.body && p.el && sh.body.contains(p.el));
       p.no = idx >= 0 ? base + idx + 1 : '';
@@ -2124,6 +2279,7 @@ function saveDraft(){
       n1:$('#n1').value, g1:$('#g1').value, b1:$('#b1').value,
       n2:$('#n2').value, g2:$('#g2').value, b2:$('#b2').value,
       rel:$('#rel').value, breakup:$('#breakup').value, date:$('#date').value,
+      pro:$('#prologue').value, epi:$('#epilogue').value,
       src:getSrc(), parts:PART_IDS.map(n => partBox(n).value),
       sample:$('#samplebar').classList.contains('is-on'),
     }));
@@ -2137,6 +2293,8 @@ function loadDraft(){
   $('#n1').value = d.n1 || ''; $('#g1').value = d.g1 || '여성'; $('#b1').value = d.b1 || '';
   $('#n2').value = d.n2 || ''; $('#g2').value = d.g2 || '남성'; $('#b2').value = d.b2 || '';
   $('#rel').value = d.rel || ''; $('#breakup').value = d.breakup || ''; $('#date').value = d.date || '';
+  $('#prologue').value = (typeof d.pro === 'string') ? d.pro : (MODES[MODE].greet || '');
+  $('#epilogue').value = (typeof d.epi === 'string') ? d.epi : (MODES[MODE].clos || '');
   if(Array.isArray(d.parts)){
     PART_IDS.forEach((n, i) => partBox(n).value = d.parts[i] || '');
     updateCounts();
@@ -2173,13 +2331,29 @@ function applyModeChrome(){
       : '# PART ' + n + '. …\n\n여기에 클로드가 쓴 PART ' + n + '을 붙여넣으세요.';
   });
 }
+/* ---------- 인사말 · 마무리 글 ----------
+   유형을 바꾸면 그 유형의 기본 문구로 바꿔 채운다. 다만 손으로 고친 글은
+   (어느 유형의 기본값과도 다르면) 건드리지 않고, '기본값' 버튼으로만 되돌린다. */
+function matterBox(kind){ return kind === 'pro' ? $('#prologue') : $('#epilogue'); }
+function isStockMatter(kind){
+  const v = String(matterBox(kind).value || '').trim();
+  if(!v) return false;                 /* 빈 칸은 일부러 뺀 것으로 보고 그대로 둔다 */
+  return Object.keys(MODES).some(k => String(kind === 'pro' ? MODES[k].greet : MODES[k].clos).trim() === v);
+}
+function fillMatter(force){
+  const M = cfg();
+  if(force || isStockMatter('pro')) $('#prologue').value = M.greet || '';
+  if(force || isStockMatter('epi')) $('#epilogue').value = M.clos || '';
+}
+
 function setMode(m, opts){
   if(!MODES[m] || m === MODE) { applyModeChrome(); return; }
   const wasSample = $('#samplebar').classList.contains('is-on');
   const hasText = !!getSrc().trim();
   MODE = m;
   applyModeChrome();
-  /* 샘플이거나 빈 칸일 때만 그 유형의 샘플로 바뀐다 — 작업 중인 글은 지키다 */
+  fillMatter();                       /* 손대지 않은 칸은 새 유형의 기본 문구로 */
+  /* 샘플이거나 빈 칸일 때만 그 유형의 샘플로 바뀐다 — 작업 중인 글은 지킨다 */
   if(wasSample || !hasText){
     loadSample(m);
   }else{
@@ -2187,6 +2361,17 @@ function setMode(m, opts){
   }
 }
 $$('.modeb').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+
+/* 인사말 · 마무리 칸 — 입력하면 다시 조판, '기본값'은 지금 유형의 기본 문구로 */
+['prologue','epilogue'].forEach(id => $('#' + id).addEventListener('input', scheduleRender));
+$$('[data-greset]').forEach(btn => btn.addEventListener('click', () => {
+  fillMatterOne(btn.dataset.greset);
+  scheduleRender();
+}));
+function fillMatterOne(kind){
+  const M = cfg();
+  matterBox(kind).value = (kind === 'pro' ? M.greet : M.clos) || '';
+}
 
 ['n1','g1','b1','n2','g2','b2','rel','breakup','date'].forEach(id => {
   $('#' + id).addEventListener('input', scheduleRender);
@@ -2233,6 +2418,7 @@ $('#btnClear').addEventListener('click', () => {
   ['n1','b1','n2','b2','rel','breakup'].forEach(id => $('#' + id).value = '');
   $('#g1').value = '여성'; $('#g2').value = '남성';
   PART_IDS.forEach(n => partBox(n).value = '');
+  fillMatter(true);
   updateCounts();
   $('#samplebar').classList.remove('is-on');
   $('#date').value = todayText();
@@ -2265,6 +2451,7 @@ ready.then(() => {
   if(!loadDraft()){
     MODE = 'gunghap';
     applyModeChrome();
+    fillMatter(true);
     $('#date').value = todayText();
     loadSample(MODE);
   }else{

@@ -249,10 +249,11 @@ const ENV = {
   const plain = parts.find((p) => p.includes("text/plain")) ?? "";
   const html = parts.find((p) => p.includes("text/html")) ?? "";
   const plainBody = b64decode((plain.split("\r\n\r\n")[1] ?? "").replace(/--.*$/s, ""));
-  check("메일 본문(텍스트): 인사·확인 문구", plainBody.includes("심송이님, 안녕하세요") && plainBody.includes("결제확인 되셨습니다. 정성스레 해석 및 분석하여 예쁘게 분석지로 만들어 드리겠습니다."), plainBody.slice(0, 60));
+  check("메일 본문(텍스트): 인사·확인 문구", plainBody.includes("심송이님, 안녕하세요") && plainBody.includes("접월당을 찾아주셔서 감사합니다.\n소중한 결제 확인이 정상적으로 완료되었습니다.\n보내주신 생년월일시를 바탕으로 사주 흐름을 꼼꼼히 살피고, 정성스럽게 해석하여 보기 좋은 맞춤 분석지로 만들어 보내드리겠습니다."), plainBody.slice(0, 80));
   check("메일 본문(텍스트): 주문정보", plainBody.includes("JWD-20261202-1001") && plainBody.includes("39,800원") && plainBody.includes("입금확인일시"));
   const htmlBody = b64decode((html.split("\r\n\r\n")[1] ?? "").replace(/--.*$/s, ""));
-  check("메일 본문(HTML): 확인 문구", htmlBody.includes("결제확인 되셨습니다"));
+  check("메일 본문(HTML): 확인 문구", htmlBody.includes("접월당을 찾아주셔서 감사합니다.") && htmlBody.includes("소중한 결제 확인이 정상적으로 완료되었습니다.") && htmlBody.includes("보내주신 생년월일시를 바탕으로 사주 흐름을 꼼꼼히 살피고, 정성스럽게 해석하여 보기 좋은 맞춤 분석지로 만들어 보내드리겠습니다."));
+  check("메일 본문: 옛 문구 없음", !plainBody.includes("결제확인 되셨습니다") && !htmlBody.includes("결제확인 되셨습니다") && !htmlBody.includes("정성스레"));
 }
 
 /* 3) 같은 주문을 한 번 더 입금확인 — 메일 재발송 없음 */

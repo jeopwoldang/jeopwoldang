@@ -291,7 +291,7 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
   const items = mo.items.map((i) => i.label);
   const digital = mo.hasDigital;
 
-  const preview = "결제확인 되셨습니다. 평균 6시간, 최대 12시간 안에 분석지를 보내드립니다.";
+  const preview = "결제 확인이 정상적으로 완료되었습니다. 평균 6시간, 최대 12시간 안에 분석지를 보내드립니다.";
   const line = (k: string, v: string) =>
     `<tr><td style="padding:7px 0;color:#7a6f86;font-size:13px;white-space:nowrap;vertical-align:top;width:86px">${esc(k)}</td>` +
     `<td style="padding:7px 0;color:#2b2438;font-size:14px;line-height:1.55">${v}</td></tr>`;
@@ -326,9 +326,11 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
     </td></tr>
     <tr><td style="padding:26px 26px 8px">
       <div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#2b2438;line-height:1.4">결제가 확인되었습니다</div>
-      <div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;color:#5c5368;margin-top:10px;line-height:1.7">${esc(honorific(mo.customerName))}, 안녕하세요. 접월당입니다.</div>
+      <div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;color:#5c5368;margin-top:10px;line-height:1.7">${esc(honorific(mo.customerName))}, 안녕하세요.</div>
       <div style="margin-top:18px;padding:16px 18px;background:#faf5ea;border-left:3px solid #b8925a;border-radius:6px;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;color:#3a3048;line-height:1.8">
-        결제확인 되셨습니다. 정성스레 해석 및 분석하여 예쁘게 분석지로 만들어 드리겠습니다.
+        접월당을 찾아주셔서 감사합니다.<br>
+        소중한 결제 확인이 정상적으로 완료되었습니다.<br>
+        보내주신 생년월일시를 바탕으로 사주 흐름을 꼼꼼히 살피고, 정성스럽게 해석하여 보기 좋은 맞춤 분석지로 만들어 보내드리겠습니다.
       </div>
     </td></tr>
     <tr><td style="padding:18px 26px 0">
@@ -361,9 +363,11 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
 </body></html>`;
 
   const textBody = [
-    `${honorific(mo.customerName)}, 안녕하세요. 접월당입니다.`,
+    `${honorific(mo.customerName)}, 안녕하세요.`,
     "",
-    "결제확인 되셨습니다. 정성스레 해석 및 분석하여 예쁘게 분석지로 만들어 드리겠습니다.",
+    "접월당을 찾아주셔서 감사합니다.",
+    "소중한 결제 확인이 정상적으로 완료되었습니다.",
+    "보내주신 생년월일시를 바탕으로 사주 흐름을 꼼꼼히 살피고, 정성스럽게 해석하여 보기 좋은 맞춤 분석지로 만들어 보내드리겠습니다.",
     "",
     "[주문 정보]",
     `· 주문번호: ${mo.id}`,

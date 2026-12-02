@@ -684,7 +684,7 @@ function buildCover(meta){
           <span class="cperson__meta">${esc([p2.gender, p2.birth].filter(Boolean).join(' · ') || '생년월일시')}</span>
         </div>
       </div>
-      ${meta.rel ? `<p class="cover__rel">현재 관계 · ${esc(meta.rel)}</p>` : ''}
+      ${meta.rel ? `<p class="cover__rel">${esc(meta.rel)}</p>` : ''}
     </div>
     <div class="cover__foot">
       <span class="cover__date">${esc(meta.date || '')}</span>
@@ -771,9 +771,10 @@ function render(){
     if(b.kind === 'h2'){
       const room = contentH - used;
       const h = (() => { current.body.appendChild(el); const x = blockH(el); current.body.removeChild(el); return x; })();
-      if(room < h + contentH * 0.18 && used > 0) newPage(b.text);
+      if(room < h + contentH * 0.12 && used > 0) newPage(b.text);
+      const atTop = used === 0;                   /* 페이지 맨 위에서 시작하는 장만 머리글에 적는다 */
       currentSection = b.text;
-      if(current.sec) current.sec.textContent = '宮合 · ' + b.text;
+      if(atTop && current.sec) current.sec.textContent = '宮合 · ' + b.text;
       current.body.appendChild(el);
       used += blockH(el);
       placements.push({ title:b.text, no: base + bodyPages.length });

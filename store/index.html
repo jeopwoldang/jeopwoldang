@@ -3611,7 +3611,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <span class="fcard__cat">Saju Reading · 1인 · 2인</span>
           <h3 class="fcard__name" data-open="saju1" data-open-saju>종합 사주 분석지</h3>
           <p class="fcard__lines">내 사주가 어디서 새는지<br>재물·직업·관계·시기까지<br>한 번에 짚는 종합 리포트</p>
-          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · <b>10일 추가 질문 포함</b></p>
           <p class="fcard__gift">🎁 구매 사은품: 개운 배경화면 1인 1종 · 2인 2종 무료 증정</p>
           <div class="fcard__foot">
             <div class="fcard__price">
@@ -3663,7 +3663,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <span class="fcard__cat">Gunghap Saju · 커플</span>
           <h3 class="fcard__name" data-open="gunghap">궁합운 (커플)</h3>
           <p class="fcard__lines">두 사람의 명식을 겹쳐<br>어디서 끌리고 어디서 부딪히는지,<br>결혼까지 갈 수 있는지 짚는 리포트</p>
-          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · <b>10일 추가 질문 포함</b></p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>50,000원</b></div>
             <button class="addbtn" data-add="gunghap">담기</button>
@@ -4556,6 +4556,8 @@ PRODUCTS.push({
   meta:[['기준','본인 + 헤어진 상대방 2인 기준'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['필요 정보','두 분 이름·성별·양/음력 생년월일·태어난 시간 (상대방은 아는 만큼만 · 모르면 비워 두셔도 됩니다)']],
   notice:'※ 본인과 헤어진 상대방, 두 분의 출생 정보를 적어 주세요. 상대방 생년월일을 모르시면 아는 만큼만 적으시거나 비워 두셔도 됩니다. 헤어진 시기와 상황을 함께 적어 주시면 더 정확하게 짚어 드립니다.',
   birthHint:'재회운은 본인과 헤어진 상대방, 두 분의 사주로 풉니다. 상대방 정보를 모르시면 비워 두셔도 됩니다.',
+  orderExtraTitle:'재회운 · 헤어진 상황',
+  orderExtraHint:'헤어진 시기와 상황을 알려 주시면 이별의 흐름을 더 정확하게 짚어 드립니다.',
   orderExtra:[
     { k:'breakup', label:'헤어진 시기·상황', type:'text',
       ph:'예) 2026년 8월에 헤어졌고, 연락이 끊긴 지 3개월',
@@ -4577,6 +4579,8 @@ PRODUCTS.push({
   meta:[['기준','본인 + 상대방 2인 기준'],['분량','약 40페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['필요 정보','두 분 이름·성별·양/음력 생년월일·태어난 시간']],
   notice:'※ 본인과 상대방 두 분의 이름·성별·양/음력 생년월일·태어난 시간을 모두 적어 주세요. 주문서에 적어 주신 현재 관계와 궁금한 점을 분석지에 반영합니다.',
   birthHint:'두 분의 명식을 각각 세워 궁합을 봅니다. 본인과 상대방의 이름·성별·생년월일시를 모두 적어 주세요.',
+  orderExtraTitle:'궁합운 (커플) · 두 사람의 관계',
+  orderExtraHint:'지금 어떤 사이인지 알려 주시면 그 관계에 맞춰 두 분의 궁합을 풀어 드립니다.',
   orderExtra:[
     { k:'relation', label:'현재 관계', type:'select', req:true,
       opts:['썸·소개팅 중','연인','오래된 연인','부부','이별·재회 고민','짝사랑','친구·동료','동업·사업 파트너','가족'] },
@@ -6252,9 +6256,11 @@ function orderExtraBlock(p){
     return `<div class="field"><label>${el.label}${req}</label>
       <input type="text" data-x="${el.k}" data-label="${lbl}" placeholder="${el.ph || ''}"${reqAttr}>${hint}${err}</div>`;
   };
+  const title = p.orderExtraTitle || (p.name + ' · 두 사람의 관계');
+  const hint = p.orderExtraHint || '지금 어떤 사이인지 알려 주시면 그 관계에 맞춰 두 분의 궁합을 풀어 드립니다.';
   return `<div class="fgroup" data-oe="${p.id}">
-      <div class="fgroup__title"><i></i>${p.name} · 두 사람의 관계</div>
-      <p class="fgroup__hint">지금 어떤 사이인지 알려 주시면 그 관계에 맞춰 두 분의 궁합을 풀어 드립니다.</p>
+      <div class="fgroup__title"><i></i>${title}</div>
+      <p class="fgroup__hint">${hint}</p>
       ${p.orderExtra.map(one).join('')}
     </div>`;
 }
@@ -6271,7 +6277,7 @@ function birthBlock(p, n){
   return `
     <div class="fgroup" data-birth="${key}" data-type="${p.type}" data-time-required="${timeRequired ? '1' : '0'}"${optional ? ' data-optional="1"' : ''}>
       <div class="fgroup__title"><i></i>${titleName} · ${who}</div>
-      <p class="fgroup__hint">${birthHint(p)}${oneHint}${optional ? ' 상대방 정보를 모르시면 이름·생년월일을 비워 두셔도 됩니다.' : ''}</p>
+      <p class="fgroup__hint">${birthHint(p)}${oneHint}</p>
       <div class="row2">
         <div class="field"><label>이름 ${optional ? '' : '<span class="req">*</span>'}</label>
           <input type="text" data-f="name" placeholder="이름">
@@ -6290,7 +6296,7 @@ function birthBlock(p, n){
         <span class="errtxt">생년월일 8자리를 확인해 주세요.</span>
       </div>
       <div class="field">
-        <label>달력 기준 <span class="req">*</span></label>
+        <label>달력 기준 ${optional ? '' : '<span class="req">*</span>'}</label>
         <div class="seg">
           <label><input type="radio" name="cal-${key}" value="양력" data-f="cal" checked>양력</label>
           <label><input type="radio" name="cal-${key}" value="음력" data-f="cal">음력</label>

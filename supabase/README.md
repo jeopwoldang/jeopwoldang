@@ -5,11 +5,44 @@
 
 | 함수 | 하는 일 |
 | --- | --- |
-| `payapp-feedback` | 페이앱 결제 통보(feedbackurl) 수신 → 연동키·해시·금액 검증 → `결제완료` 전환 + 3일(72시간) 다운로드 권한 발급, 결제완료 확정 시 고객 이메일로 결제 확인 안내 메일(네이버 SMTP) 1회 · 알리고(ALIGO) 단문 SMS 1회 발송 |
+| `payapp-feedback` | 페이앱 결제 통보(feedbackurl) 수신 → 연동키·해시·금액 검증 → `결제완료` 전환 + 3일(72시간) 다운로드 권한 발급, 결제완료 확정 시 고객 이메일로 결제 확인 안내 메일(네이버 SMTP) 1회 · 알리고(ALIGO) 단문 SMS 1회 발송. **관리자 입금확인(JSON + 관리자 JWT)도 같은 함수가 처리** — 무통장 주문을 `입금확인`으로 바꾸며 같은 확인 메일을 1회 발송 |
+
+## 관리자 입금확인 (무통장)
+
+관리자센터(`store/admin.html`)에서 주문 상세의 `입금확인`을 누르면 이 함수를 관리자 JWT로 호출합니다.
+
+```http
+POST https://oxolhemvfmjabcxmxeuh.supabase.co/functions/v1/payapp-feedback
+Content-Type: application/json
+Authorization: Bearer <관리자 Supabase Auth access_token>
+apikey: <anon key>
+
+{ "action": "confirm_deposit", "order_id": "JWD-20261202-1234" }
+```
+
+- **인증**: `/auth/v1/user`로 토큰을 검증하고 **이메일이 `ADMIN_EMAIL`(기본 `jeopwoldang@naver.com`)과 같은 경우에만** 처리합니다. 그 밖에는 `401`. 자동화용으로 서비스 롤 키를 Bearer로 보내도 같은 권한으로 인정합니다.
+- **처리**: `status='입금확인'` + `history` 추가 + `paid_at`(입금 확인 시각) 기록. 디지털 굿즈 주문이면 결제완료와 같이 3일(72시간)·파일마다 10회 다운로드를 엽니다.
+- **메일 1회**: 발송 자격은 `paid_at`이 비어 있는 **첫 처리 한 번**입니다(`PATCH orders?id=…&paid_at=is.null` 조건부 UPDATE — 더블클릭·동시 호출에도 1통). 이미 `paid_at`이 있는 주문(카드 결제)·이미 확인한 주문은 상태만 바꾸고 메일을 다시 보내지 않습니다.
+- **다시 보내기**: `{ "action": "confirm_deposit", "order_id": "…", "resend": true }` — 상태·이력은 그대로 두고 메일만 다시 발송합니다(관리자센터 「확인 메일 다시 보내기」 버튼).
+- **응답**: `{ ok, order_id, status, mail: 'sent' | 'skipped' | 'failed', reason, download }`. `reason`은 `no_email`(고객 이메일 없음)·`already_confirmed`·SMTP 오류 코드입니다.
+- **로그**: `payapp_feedback_log`에 `admin_confirmed`·`admin_skip_dup`·`admin_skip_canceled`·`admin_auth_fail`·`mail_sent`·`mail_fail`(raw.channel = `admin`/`admin_resend`)로 남습니다.
+- 메일 본문은 페이앱 결제완료 메일과 같고, 결제일시 줄만 `입금확인일시`로 표기합니다.
+
+### 서버/스크립트에서 바로 호출하기 (루나)
+
+관리자센터에 로그인한 브라우저 세션의 access token을 그대로 쓰거나, `POST /auth/v1/token?grant_type=password`로 받은 토큰을 Bearer로 넣으면 됩니다.
+
+```sh
+curl -s -X POST "https://oxolhemvfmjabcxmxeuh.supabase.co/functions/v1/payapp-feedback" \
+  -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ADMIN_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"confirm_deposit","order_id":"JWD-20261202-1234"}'
+```
 
 ## payapp-feedback
 
 필수 시크릿: `PAYAPP_LINKKEY`, `PAYAPP_LINKVAL`, `PAYAPP_REQUESTKEY` (`PAYAPP_USERID` 기본값 `jeopwoldang`)
+선택: `ADMIN_EMAIL`(관리자 입금확인을 허용할 로그인 이메일, 기본 `jeopwoldang@naver.com`)
 
 ### 결제완료 안내 메일 (네이버 메일 SMTP)
 
@@ -44,6 +77,16 @@ curl -s -X PATCH "https://api.supabase.com/v1/projects/oxolhemvfmjabcxmxeuh/func
   -H "Content-Type: application/json" \
   -d "$(python3 -c 'import json;print(json.dumps({"body":open("supabase/functions/payapp-feedback/index.ts",encoding="utf-8").read(),"verify_jwt":False}))')"
 ```
+
+### 로컬 검증
+
+실제 소스를 그대로 불러와 가짜 Supabase REST·가짜 SMTP(SSL)로 돌리는 하네스가 있습니다.
+
+```sh
+deno run --allow-net --allow-env --allow-read --allow-write supabase/tests/admin-confirm-mail.harness.ts
+```
+
+관리자 인증(401)·입금확인·메일 1통·재클릭 시 중복 없음·경합·이메일 없음·SMTP 실패·취소 주문·디지털 굿즈 3일·resend·페이앱 웹훅 회귀까지 46개 항목을 확인합니다.
 
 ### 알리고 발송 서버 IP 주의
 

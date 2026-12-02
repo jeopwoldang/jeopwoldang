@@ -1,9 +1,18 @@
-// 접월당 蝶月堂 — 페이앱 결제 통보(feedbackurl) 수신 Edge Function
-// 페이앱 서버가 결제 승인·취소 시 POST(x-www-form-urlencoded)로 호출합니다.
-// userid · linkkey · linkval · hash · 결제금액을 모두 대조한 뒤에만
-// 주문을 '결제완료'로 바꾸고 3일(72시간) 다운로드 권한을 발급합니다.
-// 결제완료가 처음 확정될 때 고객 이메일로 안내 메일(네이버 SMTP)과
-// 알리고(Aligo) 단문 SMS를 각각 한 번 보냅니다.
+// 접월당 蝶月堂 — 페이앱 결제 통보(feedbackurl) 수신 + 관리자 입금확인 Edge Function
+//
+// [1] 페이앱 서버 → POST(x-www-form-urlencoded)
+//   userid · linkkey · linkval · hash · 결제금액을 모두 대조한 뒤에만
+//   주문을 '결제완료'로 바꾸고 3일(72시간) 다운로드 권한을 발급합니다.
+//   결제완료가 처음 확정될 때 고객 이메일로 안내 메일(네이버 SMTP)과
+//   알리고(Aligo) 단문 SMS를 각각 한 번 보냅니다.
+//
+// [2] 관리자센터(store/admin.html) → POST(application/json) + Authorization: Bearer <관리자 Supabase Auth JWT>
+//   무통장(계좌이체) 주문을 '입금대기'에서 '입금확인'으로 바꾸면서
+//   결제완료와 같은 확인 메일을 고객에게 1회 보냅니다.
+//   body: { action: "confirm_deposit", order_id: "JWD-...", resend?: true }
+//   · 관리자 이메일(ADMIN_EMAIL, 기본 jeopwoldang@naver.com)로 로그인한 JWT만 통과합니다.
+//   · 발송 자격은 paid_at(입금 확인 시각)이 비어 있는 첫 처리 한 번 — 동시 호출에도 1회만 나갑니다.
+//   · resend:true 는 메일만 다시 보냅니다(상태·이력은 그대로).
 //
 // 필요한 시크릿: PAYAPP_LINKKEY, PAYAPP_LINKVAL, PAYAPP_REQUESTKEY (PAYAPP_USERID는 선택)
 // 선택 시크릿: MAIL_FROM, MAIL_FROM_NAME, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_TEST_TO
@@ -32,6 +41,8 @@ const SMTP_PORT = Number((Deno.env.get("SMTP_PORT") ?? "465").trim()) || 465;
 const SMTP_USER = (Deno.env.get("SMTP_USER") ?? MAIL_FROM).trim();
 const SMTP_PASS = (Deno.env.get("SMTP_PASS") ?? "").trim();               // 네이버 애플리케이션 비밀번호
 const MAIL_TEST_TO = (Deno.env.get("MAIL_TEST_TO") ?? "").trim();         // 테스트: 모든 수신자를 이 주소로
+const ADMIN_EMAIL = (Deno.env.get("ADMIN_EMAIL") ?? "jeopwoldang@naver.com").trim().toLowerCase();
+const SB_ANON = (Deno.env.get("SUPABASE_ANON_KEY") ?? "").trim();          // 관리자 JWT 검증(/auth/v1/user)용
 const EHLO_NAME = "jeopwoldang.com";
 const SITE_URL = "https://jeopwoldang.com";
 const STORE_URL = "https://jeopwoldang.com/store/";
@@ -57,6 +68,10 @@ const CORS = {
 
 function text(body: string, status = 200) {
   return new Response(body, { status, headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
+}
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
 }
 
 async function sha256hex(s: string) {
@@ -241,6 +256,7 @@ type MailOrder = {
   items: { label: string }[];
   total: number;
   paidAt: string;
+  paidLabel: string;
   hasDigital: boolean;
 };
 
@@ -251,8 +267,16 @@ function itemLines(order: Record<string, unknown>) {
     const opt = String(it.option ?? "").trim();
     const qty = Number(it.qty ?? 1) || 1;
     const label = [name || "상품", opt ? `(${opt})` : "", qty > 1 ? `${qty}개` : ""].filter(Boolean).join(" ");
-    return { label, id: String(it.id ?? "") };
+    const gifts = Array.isArray(it.gifts) ? it.gifts as unknown[] : [];
+    // 사은품(개운 배경화면)이 붙은 주문도 다운로드 안내가 필요합니다
+    const gift = !!(it.gift || gifts.length);
+    return { label, id: String(it.id ?? ""), gift };
   });
+}
+
+/* 다운로드 대상 주문인지 — 기성 파일 ID 또는 사은품 동봉 */
+function hasDigitalGoods(order: Record<string, unknown>) {
+  return itemLines(order).some((i) => i.gift || isDigitalItem(i.id));
 }
 
 /* 고객 호칭 — 이름 끝이 '님'이면 한 번만 붙입니다 */
@@ -313,7 +337,7 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
         ${line("주문번호", esc(mo.id))}
         ${line("주문 상품", itemHtml || esc(items.join(", ")))}
         ${line("결제금액", `<b>${esc(won(mo.total))}</b>`)}
-        ${line("결제일시", esc(kstStamp(mo.paidAt)))}
+        ${line(mo.paidLabel, esc(kstStamp(mo.paidAt)))}
       </table>
     </td></tr>
     <tr><td style="padding:22px 26px 0">
@@ -345,7 +369,7 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
     `· 주문번호: ${mo.id}`,
     ...items.map((l) => `· 상품: ${l}`),
     `· 결제금액: ${won(mo.total)}`,
-    `· 결제일시: ${kstStamp(mo.paidAt)}`,
+    `· ${mo.paidLabel}: ${kstStamp(mo.paidAt)}`,
     "",
     "[발송 안내]",
     `분석지는 결제 후 평균 6시간, 최대 12시간 안에 작성해 ${toAddr} 으로 보내드립니다.`,
@@ -487,20 +511,29 @@ async function smtpSend(to: string, subject: string, textBody: string, htmlBody:
   }
 }
 
-/* 결제완료 안내 메일 — 실패해도 결제·다운로드·페이앱 응답에는 영향 없음 */
-async function notifyPaidMail(order: Record<string, unknown>, orderId: string, paidAt: string, mulNo: string) {
-  const base = { order_id: orderId, pay_state: 4, mul_no: mulNo || null };
+/* 확인 메일 발송 결과 — 관리자 호출은 이 값을 응답으로 돌려줍니다 */
+type MailOutcome = { status: "sent" | "failed" | "skipped"; reason?: string; to_domain?: string };
+
+/* 결제완료·입금확인 안내 메일 — 실패해도 결제·다운로드·호출 응답에는 영향 없음 */
+async function deliverConfirmMail(
+  order: Record<string, unknown>,
+  orderId: string,
+  paidAt: string,
+  opts: { mulNo?: string; channel: string; paidLabel?: string },
+): Promise<MailOutcome> {
+  const base = { order_id: orderId, pay_state: 4, mul_no: opts.mulNo || null };
   const customer = (order.customer ?? {}) as Record<string, unknown>;
   const customerEmail = validEmail(customer.email);
   const toAddr = MAIL_TEST_TO ? validEmail(MAIL_TEST_TO) : customerEmail;
+  const channel = opts.channel;
 
   if (!mailReady) {
-    await log({ ...base, result: "mail_skip_no_secret", raw: { has_from: !!MAIL_FROM, has_user: !!SMTP_USER, has_pass: !!SMTP_PASS } });
-    return;
+    await log({ ...base, result: "mail_skip_no_secret", raw: { channel, has_from: !!MAIL_FROM, has_user: !!SMTP_USER, has_pass: !!SMTP_PASS } });
+    return { status: "skipped", reason: "no_secret" };
   }
   if (!toAddr) {
-    await log({ ...base, result: "mail_skip_no_email", raw: { had_customer_email: !!customer.email, test_to: !!MAIL_TEST_TO } });
-    return;
+    await log({ ...base, result: "mail_skip_no_email", raw: { channel, had_customer_email: !!customer.email, test_to: !!MAIL_TEST_TO } });
+    return { status: "skipped", reason: "no_email" };
   }
 
   const items = itemLines(order);
@@ -510,7 +543,8 @@ async function notifyPaidMail(order: Record<string, unknown>, orderId: string, p
     items,
     total: Number(order.total_amount ?? 0),
     paidAt,
-    hasDigital: items.some((i) => isDigitalItem(i.id)),
+    paidLabel: opts.paidLabel ?? "결제일시",
+    hasDigital: items.some((i) => i.gift || isDigitalItem(i.id)),
   };
   const mail = buildMail(order, mo, MAIL_TEST_TO ? String(MAIL_TEST_TO) : customerEmail);
 
@@ -520,6 +554,7 @@ async function notifyPaidMail(order: Record<string, unknown>, orderId: string, p
       ...base,
       result: "mail_sent",
       raw: {
+        channel,
         to_domain: toAddr.split("@")[1] ?? "",
         test_redirect: !!MAIL_TEST_TO,
         subject: mail.subject,
@@ -527,22 +562,155 @@ async function notifyPaidMail(order: Record<string, unknown>, orderId: string, p
         digital: mo.hasDigital,
       },
     });
+    return { status: "sent", to_domain: toAddr.split("@")[1] ?? "" };
   } catch (e) {
     await log({
       ...base,
       result: "mail_fail",
       raw: {
+        channel,
         to_domain: toAddr.split("@")[1] ?? "",
         test_redirect: !!MAIL_TEST_TO,
         error: String((e as Error)?.message ?? e).slice(0, 200),
       },
     });
+    return { status: "failed", reason: String((e as Error)?.message ?? e).slice(0, 120) };
   }
+}
+
+/* 페이앱 결제완료 안내 메일 */
+async function notifyPaidMail(order: Record<string, unknown>, orderId: string, paidAt: string, mulNo: string) {
+  await deliverConfirmMail(order, orderId, paidAt, { mulNo, channel: "payapp" });
+}
+
+/* ================= 관리자 입금확인 (JSON) ================= */
+
+/* 관리자 Supabase Auth JWT 검증 — 아무나 호출해 메일을 보낼 수 없게 합니다.
+   · /auth/v1/user 로 토큰을 실제 검증하고, 이메일이 ADMIN_EMAIL 과 같아야 합니다.
+   · 자동화용으로 서비스 롤 키를 Bearer 로 보내는 호출도 같은 권한으로 인정합니다. */
+async function verifyAdmin(req: Request): Promise<{ ok: true; who: string } | { ok: false; reason: string }> {
+  const m = /^Bearer\s+(.+)$/i.exec((req.headers.get("authorization") ?? "").trim());
+  if (!m) return { ok: false, reason: "no_token" };
+  const tok = m[1].trim();
+  if (SR && tok === SR) return { ok: true, who: "service_role" };
+
+  const res = await fetch(SB_URL + "/auth/v1/user", {
+    headers: { apikey: SB_ANON || SR, Authorization: "Bearer " + tok },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) return { ok: false, reason: "invalid_token_" + res.status };
+  const user = await res.json().catch(() => null) as Record<string, unknown> | null;
+  const email = String(user?.email ?? "").trim().toLowerCase();
+  if (!email) return { ok: false, reason: "no_email" };
+  if (ADMIN_EMAIL && email !== ADMIN_EMAIL) return { ok: false, reason: "not_admin" };
+  return { ok: true, who: email };
+}
+
+async function handleAdmin(req: Request): Promise<Response> {
+  const auth = await verifyAdmin(req);
+  if (!auth.ok) {
+    await log({ order_id: null, result: "admin_auth_fail", raw: { reason: auth.reason } });
+    return json({ ok: false, error: "unauthorized", reason: auth.reason }, 401);
+  }
+
+  let body: Record<string, unknown> = {};
+  try {
+    const raw = await req.text();
+    if (raw) body = JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+
+  const action = String(body.action ?? "confirm_deposit");
+  if (action !== "confirm_deposit") return json({ ok: false, error: "unknown_action" }, 400);
+
+  const orderId = String(body.order_id ?? body.id ?? "").trim();
+  if (!orderId) return json({ ok: false, error: "order_id_required" }, 400);
+  const resend = body.resend === true;
+
+  const q = await sb(`orders?id=eq.${encodeURIComponent(orderId)}&select=id,status,history,total_amount,items,customer,payment_method,paid_at,download_token`);
+  const order = Array.isArray(q.data) && q.data.length ? q.data[0] as Record<string, unknown> : null;
+  if (!order) {
+    await log({ order_id: orderId, result: "admin_order_not_found", raw: { who: auth.who } });
+    return json({ ok: false, error: "order_not_found" }, 404);
+  }
+  if (order.status === "취소·환불") {
+    await log({ order_id: orderId, result: "admin_skip_canceled", raw: { who: auth.who } });
+    return json({ ok: false, error: "canceled" }, 409);
+  }
+
+  /* 메일만 다시 보내기 — 상태·이력은 건드리지 않습니다. */
+  if (resend) {
+    const out = await deliverConfirmMail(order, orderId, String(order.paid_at ?? new Date().toISOString()), {
+      channel: "admin_resend",
+      paidLabel: "입금확인일시",
+    });
+    return json({ ok: true, order_id: orderId, status: order.status, mail: out.status, reason: out.reason ?? null, resend: true });
+  }
+
+  const now = new Date();
+  const hist = Array.isArray(order.history) ? (order.history as Record<string, unknown>[]) : [];
+  const digital = hasDigitalGoods(order);
+  const patch: Record<string, unknown> = {
+    status: "입금확인",
+    history: [...hist, { status: "입금확인", at: now.toISOString(), via: "admin" }],
+  };
+  /* 결제완료와 같이 3일(파일마다 10회) 다운로드 권한을 입금확인 시점에 엽니다 */
+  if (digital && !order.download_token) {
+    patch.download_token = token();
+    patch.download_expires_at = new Date(now.getTime() + DL_DAYS * 86400000).toISOString();
+    patch.download_max_count = DL_MAX;
+    patch.download_count = 0;
+    patch.file_download_counts = {};
+  }
+
+  /* 발송 자격은 paid_at 을 처음 여는 한 호출 — 조건부 UPDATE 라 동시 호출·연타에도 1회만 통과합니다.
+     무통장 주문은 이때 paid_at 이 입금 확인 시각이 됩니다. */
+  const claim = await sb(`orders?id=eq.${encodeURIComponent(orderId)}&paid_at=is.null`, {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ ...patch, paid_at: now.toISOString() }),
+  });
+  const claimed = claim.ok && Array.isArray(claim.data) && claim.data.length === 1;
+
+  if (!claimed) {
+    /* 이미 paid_at 이 있는 주문(카드 결제 · 이미 확인한 주문) → 상태만 바꾸고 메일은 다시 보내지 않습니다 */
+    const r = await sb(`orders?id=eq.${encodeURIComponent(orderId)}`, {
+      method: "PATCH",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify(patch),
+    });
+    if (!r.ok) {
+      await log({ order_id: orderId, result: "admin_patch_fail", raw: { who: auth.who, status: r.status } });
+      return json({ ok: false, error: "patch_failed", status: r.status }, 500);
+    }
+    await log({ order_id: orderId, result: "admin_skip_dup", raw: { who: auth.who } });
+    return json({ ok: true, order_id: orderId, status: "입금확인", mail: "skipped", reason: "already_confirmed", download: !!patch.download_token });
+  }
+
+  const out = await deliverConfirmMail(order, orderId, now.toISOString(), {
+    channel: "admin",
+    paidLabel: "입금확인일시",
+  });
+  await log({ order_id: orderId, result: "admin_confirmed", raw: { who: auth.who, mail: out.status, mail_reason: out.reason ?? null, download: !!patch.download_token } });
+  return json({
+    ok: true,
+    order_id: orderId,
+    status: "입금확인",
+    mail: out.status,
+    reason: out.reason ?? null,
+    to_domain: out.to_domain ?? null,
+    download: !!patch.download_token,
+  });
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return text("SUCCESS");
+
+  /* 관리자센터 호출(JSON)과 페이앱 통보(form-urlencoded)를 본문 형식으로 나눕니다 */
+  const ctype = (req.headers.get("content-type") ?? "").toLowerCase();
+  if (ctype.includes("application/json")) return await handleAdmin(req);
 
   const raw = await req.text();
   const p = new URLSearchParams(raw);

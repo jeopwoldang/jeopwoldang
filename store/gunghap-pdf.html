@@ -42,9 +42,11 @@ body{
 }
 
 /* ---------- 상단 바 ---------- */
+/* 상단 바 — 반투명 + backdrop-filter 는 윈도우 크롬에서 스크롤 잔상(이중 겹침)을 만든다.
+   불투명 종이색으로 두고 필터를 쓰지 않는다. */
 .top{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:10px 18px;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);
+  padding:10px 18px;background:#FAF7F2;
   border-bottom:1px solid var(--line);
 }
 .top__brand{display:flex;align-items:baseline;gap:10px}
@@ -88,11 +90,21 @@ body{
 .wide{margin-top:10px}
 .rowline{display:flex;gap:8px}
 .rowline > label{flex:1}
-textarea#src{
-  width:100%;min-height:340px;resize:vertical;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
-  background:#fff;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--ink);
+/* ---------- 분석 글 — PART 별 입력칸 ---------- */
+.part + .part{margin-top:9px}
+.part__h{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.part__h b{font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--gold)}
+.part__n{margin-left:auto;font-size:10.5px;color:var(--mut);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.part__clear{
+  appearance:none;border:1px solid #E3D8C5;background:#FFFDF9;color:var(--mut);
+  font-family:var(--sans);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px;cursor:pointer;
 }
-textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gold)}
+.part__clear:hover{color:#8A6A2F;border-color:var(--gold-l)}
+textarea.psrc{
+  display:block;width:100%;min-height:92px;resize:vertical;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;font-family:var(--sans);font-size:12px;line-height:1.65;color:var(--ink);
+}
+textarea.psrc:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gold)}
 .tip{margin:9px 0 0;font-size:11px;line-height:1.65;color:var(--mut)}
 .samplebar{
   display:none;margin:0 0 10px;padding:8px 11px;border-radius:8px;font-size:11.5px;line-height:1.6;
@@ -112,14 +124,22 @@ textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gol
 .modeb.is-on{background:linear-gradient(180deg,#FFF9EC,#F6EAD2);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(184,150,90,.22)}
 .modeb.is-on small{color:#8A6A2F}
 
-/* ---------- 미리보기 ---------- */
+/* ---------- 미리보기 ----------
+   페이지 폭은 언제나 A4 원본(210mm) 고정. 화면이 좁을 때만 바깥 상자에
+   transform:scale(--fit) 로 배율을 건다. (CSS zoom 은 크롬 GPU 타일을 남겨
+   스크롤할 때 글자가 겹쳐 보이는 원인이 된다) 배율은 안쪽 상자에만 걸고
+   바깥 높이는 fitPreview() 가 실측해 맞춘다. */
 .preview{
-  flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:26px;
-  padding:4px 0 40px;zoom:var(--fit,1);
+  flex:1 1 auto;min-width:0;padding:4px 0 40px;contain:layout;
+}
+.preview__fit{
+  width:210mm;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;gap:26px;
+  transform:scale(var(--fit,1));transform-origin:top center;
 }
 .stage{position:absolute;left:-99999px;top:0;width:210mm}
 .empty{
-  width:210mm;min-height:120mm;display:flex;align-items:center;justify-content:center;
+  width:210mm;min-height:120mm;margin:0 auto;display:flex;align-items:center;justify-content:center;
   border:1px dashed var(--line);border-radius:12px;color:var(--mut);font-size:13px;background:var(--paper);
 }
 
@@ -130,7 +150,7 @@ textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gol
 }
 .page__frame{position:absolute;inset:15mm;border:1px solid rgba(184,150,90,.40);pointer-events:none}
 .page__frame::after{content:none}
-.page__inner{position:absolute;inset:0;padding:7mm 17mm 7mm;display:flex;flex-direction:column}
+.page__inner{position:absolute;inset:0;padding:8mm 18mm;display:flex;flex-direction:column}
 .page__head{
   flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;
   font-family:var(--serif);font-size:7.8pt;letter-spacing:.14em;color:#9C8F7B;text-transform:none;
@@ -139,7 +159,7 @@ textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gol
 .page__head .page__sec{font-family:var(--serif);font-size:7.8pt;letter-spacing:.14em;color:#9C8F7B;
   max-width:118mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .page__head .page__who{font-family:var(--serif);font-size:7.8pt;letter-spacing:.12em;color:#9C8F7B;flex:0 0 auto}
-.page__body{flex:1 1 auto;overflow:hidden;min-height:0;padding:12mm 7mm 4mm}
+.page__body{flex:1 1 auto;overflow:hidden;min-height:0;padding:10mm 6mm 7mm;overflow-wrap:break-word}
 .page__foot{
   position:relative;flex:0 0 auto;display:block;
   padding:0;border-top:0;margin:0;
@@ -153,11 +173,17 @@ textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gol
 .cover{position:absolute;inset:0;padding:22mm 20mm 18mm;display:flex;flex-direction:column;justify-content:space-between;
   background:var(--ivory)}
 
-/* 표지 일러스트 — 종이빛에 미리 곱해 둔 이미지 (화면과 인쇄가 같게) */
+/* 표지 일러스트 — 종이빛에 미리 곱해 둔 이미지 (화면과 인쇄가 같게)
+   transform(translate/scale)은 표지 위에 얹힌 글자와 함께 스크롤 잔상을 만들므로 쓰지 않는다.
+   확대·이동은 이미지 상자의 inset 만으로 처리한다(--art-inset 이 확대, --art-y 가 아래로 이동). */
 .cover__art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cover__art picture{display:block;width:100%;height:100%}
 .cover__art img{
-  display:block;width:100%;height:100%;object-fit:cover;
-  transform:translateY(var(--art-y,0%)) scale(var(--art-s,1));transform-origin:50% 50%;
+  display:block;position:absolute;object-fit:cover;object-position:50% 50%;
+  left:calc(-1 * var(--art-inset,0%));
+  top:calc(-1 * var(--art-inset,0%) + var(--art-y,0%));
+  width:calc(100% + 2 * var(--art-inset,0%));
+  height:calc(100% + 2 * var(--art-inset,0%));
 }
 .cover__veil{position:absolute;inset:0;pointer-events:none;
   background:
@@ -169,19 +195,19 @@ textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gol
 
 /* 연애운 — 금빛 백목련 선화 (시안 B) : 꽃잎 위로 제목이 앉으므로 제목·이름 자리에만 종이빛을 얹는다 */
 .cover--love{
-  --art-s:1.02;--art-y:6%;
+  --art-inset:1%;--art-y:6%;
   --veil:radial-gradient(54% 22% at 50% 41%,rgba(250,247,242,.96) 0%,rgba(250,247,242,.88) 55%,rgba(250,247,242,0) 100%),
          radial-gradient(56% 17% at 50% 58%,rgba(250,247,242,.95) 0%,rgba(250,247,242,.78) 58%,rgba(250,247,242,0) 100%);
 }
 /* 궁합운 — 수채 월광과 두 나비 (시안 C) : 달빛은 위에 남기고 이름 줄만 살짝 눌러 준다 */
 .cover--gunghap{
-  --art-s:1.04;--art-y:3%;
+  --art-inset:2%;--art-y:3%;
   --veil:radial-gradient(62% 26% at 50% 41%,rgba(250,247,242,.8) 0%,rgba(250,247,242,.5) 55%,rgba(250,247,242,0) 100%),
          radial-gradient(58% 15% at 50% 57%,rgba(250,247,242,.94) 0%,rgba(250,247,242,.74) 58%,rgba(250,247,242,0) 100%);
 }
 /* 재회운 — 수묵 보름달과 마주 보는 두 나비 (시안 A) : 달 안에 제목, 나비 위에 이름 */
 .cover--reunion{
-  --art-s:1.04;--art-y:3%;
+  --art-inset:2%;--art-y:3%;
   --veil:radial-gradient(62% 26% at 50% 41%,rgba(250,247,242,.8) 0%,rgba(250,247,242,.45) 60%,rgba(250,247,242,0) 100%),
          radial-gradient(66% 22% at 50% 58%,rgba(250,247,242,.96) 0%,rgba(250,247,242,.86) 58%,rgba(250,247,242,0) 100%);
 }
@@ -272,20 +298,20 @@ h1.cover__title{
 .partpage__rule::after{content:"";position:absolute;left:50%;top:-2.2px;width:5px;height:5px;margin-left:-2.5px;
   border:1px solid var(--gold);background:#FBF7EF;transform:rotate(45deg)}
 .partpage__sub{font-family:var(--serif);font-size:10.6pt;line-height:2.15;letter-spacing:.18em;color:#6B6357;margin:0}
-.sec__t{font-family:var(--serif);font-size:19pt;font-weight:700;letter-spacing:-.005em;color:var(--navy);line-height:1.34}
+.sec__t{font-family:var(--serif);font-size:18.5pt;font-weight:700;letter-spacing:-.005em;color:var(--navy);line-height:1.34}
 .h3{
-  font-family:var(--serif);font-size:12pt;font-weight:700;color:var(--navy-2);letter-spacing:.01em;
+  font-family:var(--serif);font-size:11.6pt;font-weight:700;color:var(--navy-2);letter-spacing:.01em;
   margin:0 0 2.6mm !important;padding:3.4mm 0 0 4.2mm;position:relative;line-height:1.5;
 }
 .h3::before{content:"";position:absolute;left:0;top:4.1mm;width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
-.h4{font-family:var(--sans);font-size:10.4pt;font-weight:700;color:var(--navy-2);margin:0 0 2mm !important;padding-top:2.6mm}
-.p{font-size:10.5pt;line-height:2.0;color:var(--ink);text-align:justify;word-break:keep-all;
-  margin:0 0 4mm !important}
+.h4{font-family:var(--sans);font-size:10.1pt;font-weight:700;color:var(--navy-2);margin:0 0 2mm !important;padding-top:2.6mm}
+.p{font-size:10.2pt;line-height:1.9;color:var(--ink);text-align:justify;word-break:keep-all;overflow-wrap:break-word;
+  margin:0 0 3.8mm !important}
 .p b,.li b,.quote b,.td b,.th b{font-weight:700;color:var(--navy)}
 .p em,.li em{font-style:normal;color:#8A6A2F;font-weight:600}
 .ul,.ol{margin:0 0 3.6mm !important;padding:0 0 .8mm;list-style:none}
-.li{position:relative;padding-left:4.8mm;font-size:10.4pt;line-height:1.9;color:var(--ink);
-  margin:0 0 1.9mm !important;word-break:keep-all}
+.li{position:relative;padding-left:4.8mm;font-size:10.1pt;line-height:1.86;color:var(--ink);
+  margin:0 0 1.9mm !important;word-break:keep-all;overflow-wrap:break-word}
 .ul .li::before{content:"";position:absolute;left:.6mm;top:.92em;width:1.5mm;height:1.5mm;border-radius:50%;
   background:var(--gold);opacity:.85}
 .ol{counter-reset:oli}
@@ -294,12 +320,12 @@ h1.cover__title{
   font-family:var(--disp);font-size:9.6pt;color:var(--gold);letter-spacing:.04em}
 .quote{
   margin:0 0 4mm !important;padding:4mm 5.2mm;background:#F5EFE3;border-left:2.2px solid var(--gold);
-  font-family:var(--serif);font-size:10.4pt;line-height:1.85;color:#3A3A34;
+  font-family:var(--serif);font-size:10.1pt;line-height:1.82;color:#3A3A34;overflow-wrap:break-word;
 }
 .quote .qline{margin:0}
 .quote .qline + .qline{margin-top:1.6mm}
 .tblwrap{margin:0 0 4.4mm !important}
-table.tbl{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.6;table-layout:fixed}
+table.tbl{width:100%;border-collapse:collapse;font-size:9.3pt;line-height:1.55;table-layout:fixed}
 table.tbl th,table.tbl td{
   padding:2.4mm 3mm;text-align:left;vertical-align:top;word-break:keep-all;
   border-bottom:1px solid #E9DFCC;
@@ -318,7 +344,9 @@ table.tbl td:first-child{color:#4A463E;font-weight:600}
   html,body{background:#fff}
   .top,.panel,.stage,.empty,.samplebar{display:none !important}
   .app{display:block;padding:0;margin:0;max-width:none}
-  .preview{display:block;padding:0;gap:0;zoom:1 !important}
+  .preview{display:block;padding:0;height:auto !important;contain:none}
+  .preview__fit{display:block;width:auto;transform:none !important}
+  .empty{display:none !important}
   .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
   .page:last-child{break-after:auto;page-break-after:auto}
 }
@@ -326,7 +354,6 @@ table.tbl td:first-child{color:#4A463E;font-weight:600}
 @media (max-width:1100px){
   .app{flex-direction:column;align-items:stretch}
   .panel{position:static;flex:1 1 auto;max-height:none;width:100%}
-  .preview{zoom:1}
 }
 </style>
 </head>
@@ -377,15 +404,33 @@ table.tbl td:first-child{color:#4A463E;font-weight:600}
     </section>
 
     <section class="pblock">
-      <h2>분석 글 <span class="hint">마크다운 붙여넣기</span></h2>
+      <h2>분석 글 <span class="hint">PART 별로 붙여넣기</span></h2>
       <p class="samplebar" id="samplebar">샘플이 표시되어 있습니다. 내용을 지우고 클로드가 쓴 분석 글을 붙여넣으세요.</p>
-      <textarea id="src" spellcheck="false" placeholder="# PART 1. 두 사람의 명식과 기질&#10;&#10;## 1-1. 두 사람의 명식 — 한눈에&#10;&#10;여기에 클로드가 쓴 분석 글을 붙여넣으세요."></textarea>
-      <p class="tip">`# PART 1. …` 은 파트 구분이 되고, `## 1-1. …` 은 그 파트의 장이 되어 목차에 계층으로 들어갑니다. 표(| … |) · 인용(&gt;) · 목록(-) · 굵게(**…**)를 그대로 붙여넣으면 됩니다.</p>
+      <div id="parts">
+        <div class="part">
+          <div class="part__h"><b>PART 1</b><span class="part__n" data-cnt="1">0자</span><button type="button" class="part__clear" data-clear="1">지우기</button></div>
+          <textarea class="psrc" id="src1" data-src="1" spellcheck="false" placeholder="# PART 1. …"></textarea>
+        </div>
+        <div class="part">
+          <div class="part__h"><b>PART 2</b><span class="part__n" data-cnt="2">0자</span><button type="button" class="part__clear" data-clear="2">지우기</button></div>
+          <textarea class="psrc" id="src2" data-src="2" spellcheck="false" placeholder="# PART 2. …"></textarea>
+        </div>
+        <div class="part">
+          <div class="part__h"><b>PART 3</b><span class="part__n" data-cnt="3">0자</span><button type="button" class="part__clear" data-clear="3">지우기</button></div>
+          <textarea class="psrc" id="src3" data-src="3" spellcheck="false" placeholder="# PART 3. …"></textarea>
+        </div>
+        <div class="part">
+          <div class="part__h"><b>PART 4</b><span class="part__n" data-cnt="4">0자</span><button type="button" class="part__clear" data-clear="4">지우기</button></div>
+          <textarea class="psrc" id="src4" data-src="4" spellcheck="false" placeholder="# PART 4. …"></textarea>
+        </div>
+      </div>
+      <p class="tip">`# PART 1. …` 은 파트 구분이 되고, `## 1-1. …` 은 그 파트의 장이 되어 목차에 계층으로 들어갑니다. 클로드가 준 파트를 해당 칸에 붙여넣으면 위에서부터 차례로 이어 붙여 조판합니다(네 파트를 PART 1 칸에 한꺼번에 붙여넣어도 그대로 조판됩니다). 표(| … |) · 인용(&gt;) · 목록(-) · 굵게(**…**)를 그대로 붙여넣으면 됩니다.</p>
     </section>
   </aside>
 
   <section class="preview" id="preview">
-    <div class="empty">왼쪽에 분석 글을 붙여넣으면 여기에 A4 분석지가 만들어집니다.</div>
+    <div class="empty" id="emptyNote">왼쪽에 분석 글을 붙여넣으면 여기에 A4 분석지가 만들어집니다.</div>
+    <div class="preview__fit" id="fit"></div>
   </section>
 </main>
 
@@ -509,6 +554,14 @@ function parseMarkdown(src){
     if((m = line.match(/^####+\s+(.*)$/))){
       blocks.push({ kind:'h4', text:m[1].trim() }); i++; continue;
     }
+    /* 기호 없이 붙여넣은 평문 — 마크다운이 빠진 채로 와도 파트·챕터를 알아본다
+       ("PART 1. …" / "1-1. …" 만 있는 줄) */
+    if((m = line.match(/^PART\s*([0-9]{1,2})\s*[.)．:·\-–—]?\s+(.+)$/i))){
+      blocks.push({ kind:'part', num:m[1], text:m[2].trim() }); i++; continue;
+    }
+    if((m = line.match(/^([0-9]{1,2})\s*[-–—]\s*([0-9]{1,2})\s*[.)．:·]?\s+(.+)$/))){
+      blocks.push({ kind:'h2', num:m[1] + '-' + m[2], text:m[3].trim() }); i++; continue;
+    }
     /* 구분선 */
     if(/^(-{3,}|\*{3,}|_{3,})$/.test(line)){ blocks.push({ kind:'hr' }); i++; continue; }
     /* 표 */
@@ -555,7 +608,7 @@ function parseMarkdown(src){
     while(i < lines.length){
       const t = lines[i].trim();
       if(!t) break;
-      if(/^(#{1,4}\s|>\s?|[-*+]\s+|\d{1,2}[.)]\s+)/.test(t)) break;
+      if(/^(#{1,4}\s|>\s?|[-*+]\s+|\d{1,2}[.)]\s+|PART\s*\d+\s*[.)．:·\-–—]?\s+|\d{1,2}\s*[-–—]\s*\d{1,2}\s*[.)．:·]?\s+)/i.test(t)) break;
       if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)) break;
       if(/^\s*\|/.test(lines[i])) break;
       p.push(t); i++;
@@ -648,6 +701,8 @@ function tableHTML(header, rows){
    ============================================================ */
 const stage = $('#stage');
 const preview = $('#preview');
+const fit = $('#fit');
+const emptyNote = $('#emptyNote');
 let contentH = 0;
 let current = null;             /* {page, body, sec, pg} */
 let used = 0;
@@ -693,7 +748,10 @@ function blockH(el){
 function measureContentH(){
   const sh = pageShell('body', '');
   stage.appendChild(sh.page);
-  const h = sh.body.clientHeight;
+  /* clientHeight 는 위·아래 패딩까지 포함한다 — 실제로 글이 앉을 수 있는
+     내용 상자 높이만 돌려줘야 마지막 줄이 금선을 넘지 않는다. */
+  const cs = getComputedStyle(sh.body);
+  const h = sh.body.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
   sh.page.remove();
   return h;
 }
@@ -977,6 +1035,169 @@ function buildTocPage(items){
 /* ============================================================
    6. 전체 렌더
    ============================================================ */
+/* ============================================================
+   6-0. 분석 글 — PART 별 칸을 하나의 글로 합치기
+   ============================================================ */
+const PART_IDS = [1,2,3,4];
+function partBox(n){ return $('#src' + n); }
+/* 클로드 답변 말미의 작업자 안내(■여기까지 PART 1입니다… ■검수하실 때 확인하실 점 …)는
+   고객용 분석지에 넣지 않는다. 글 앞쪽 본문이 아니라 말미에 있을 때만 잘라 낸다. */
+const WORKER_TAIL = [
+  /^여기까지\s*PART\s*\d*\s*(?:입니다|끝|입니다\.)/i,
+  /^여기까지\s*(?:입니다|끝)/i,
+  /^검수하실\s*때\s*확인하실\s*점/,
+  /^검수\s*(?:시|할\s*때)\s*확인/, 
+  /^확인하실\s*점/,
+  /^자체\s*점검/,
+];
+function stripWorkerTail(t){
+  const txt = String(t || '');
+  if(!txt.trim()) return txt;
+  const lines = txt.split('\n');
+  const total = txt.length;
+  let pos = 0, cut = -1;
+  for(let i = 0; i < lines.length; i++){
+    const s = lines[i].trim().replace(/^[-*+>#\s]+/, '').replace(/\*\*/g, '').trim();
+    if(WORKER_TAIL.some(re => re.test(s)) && pos > total * 0.5){ cut = i; break; }
+    pos += lines[i].length + 1;
+  }
+  if(cut < 0) return txt;
+  /* 안내 뒤에 본문 챕터가 이어지면(진짜 안내 블록이 아니면) 건드리지 않는다 */
+  if(lines.slice(cut).some(l => /^#{1,4}\s+/.test(l.trim()))) return txt;
+  let head = lines.slice(0, cut);
+  while(head.length && (/^\s*(-{3,}|\*{3,}|_{3,})?\s*$/.test(head[head.length - 1]))) head.pop();
+  return head.join('\n');
+}
+/* 네 칸을 위에서부터 빈 줄 하나로 이어 붙인다. */
+function getSrc(){
+  return PART_IDS.map(n => stripWorkerTail(partBox(n).value).trim()).filter(Boolean).join('\n\n');
+}
+/* PART 경계로 나눠 각 칸에 담는다 — 한 칸에 몰아넣은 글도 다시 나뉜다. 경계가 없으면 PART 1 칸에 통째로. */
+function setSrc(text){
+  const t = String(text || '').replace(/\r\n?/g, '\n');
+  PART_IDS.forEach(n => partBox(n).value = '');
+  const marks = [];
+  const re = /^[ \t]*#[ \t]*PART[ \t]*([0-9]+)/gim;
+  let m;
+  while((m = re.exec(t))) marks.push({ at:m.index, n:parseInt(m[1], 10) });
+  if(!marks.length){
+    partBox(1).value = t.trim();
+    updateCounts();
+    return;
+  }
+  const head = t.slice(0, marks[0].at).trim();
+  marks.forEach((cur, i) => {
+    const chunk = t.slice(cur.at, i + 1 < marks.length ? marks[i + 1].at : t.length).trim();
+    if(!chunk) return;
+    const n = (cur.n >= 1 && cur.n <= 4) ? cur.n : 1;
+    const box = partBox(n);
+    box.value = box.value ? box.value + '\n\n' + chunk : chunk;
+  });
+  if(head) partBox(1).value = partBox(1).value ? head + '\n\n' + partBox(1).value : head;
+  updateCounts();
+}
+function updateCounts(){
+  PART_IDS.forEach(n => {
+    const el = document.querySelector(`[data-cnt="${n}"]`);
+    if(el) el.textContent = partBox(n).value.length.toLocaleString('ko-KR') + '자';
+  });
+}
+
+/* ============================================================
+   6-1. 클로드 웹에서 드래그해 복사하면 마크다운 기호가 빠진다
+   → 붙여넣을 때 서식(HTML)을 마크다운으로 되돌리고,
+     기호 없이 온 평문도 파서가 파트·챕터로 알아본다.
+   ============================================================ */
+const MD_MARK_RE = /^[ \t]*(#{1,4}[ \t]|PART[ \t]*\d+|\d{1,2}[ \t]*[-–—][ \t]*\d{1,2}[ \t]*[.)．:·])/gim;
+function mdMarks(t){ return (String(t || '').match(MD_MARK_RE) || []).length; }
+
+function htmlToMd(html){
+  let doc;
+  try{ doc = new DOMParser().parseFromString(html, 'text/html'); }catch(e){ return ''; }
+  const out = [];
+  const soft = s => String(s || '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
+
+  function inline(node){
+    if(node.nodeType === 3) return soft(node.nodeValue);
+    if(node.nodeType !== 1) return '';
+    const tag = node.tagName.toLowerCase();
+    if(tag === 'br') return '\n';
+    const inner = Array.from(node.childNodes).map(inline).join('');
+    if(tag === 'strong' || tag === 'b'){
+      /* 구글 독스는 글전체를 <b style="font-weight:normal"> 로 감싼다 */
+      const st = (node.getAttribute('style') || '').replace(/\s/g, '').toLowerCase();
+      if(st.includes('font-weight:normal')) return inner;
+      const t = inner.trim();
+      return t ? '**' + t + '**' : inner;
+    }
+    if(tag === 'em' || tag === 'i'){ const t = inner.trim(); return t ? '*' + t + '*' : inner; }
+    if(tag === 'code') return '`' + inner + '`';
+    if(tag === 'a') return inner;
+    return inner;
+  }
+
+  function tableToMd(tbl){
+    const rows = Array.from(tbl.querySelectorAll('tr')).map(tr =>
+      Array.from(tr.children).map(td => soft(td.textContent).replace(/\|/g, '\\|').trim()));
+    if(!rows.length) return '';
+    const cols = Math.max(...rows.map(r => r.length));
+    const pad = r => { const a = r.slice(); while(a.length < cols) a.push(''); return a; };
+    const line = r => '| ' + pad(r).join(' | ') + ' |';
+    return [line(rows[0]), line(pad([]).map(() => '---'))]
+      .concat(rows.slice(1).map(line)).join('\n');
+  }
+
+  const BLOCK = /^(h[1-6]|p|div|ul|ol|li|table|blockquote|pre|hr|br)$/;
+  function walk(parent){
+    Array.from(parent.childNodes).forEach(node => {
+      if(node.nodeType === 3){
+        const t = soft(node.nodeValue).trim();
+        if(t) out.push(t);
+        return;
+      }
+      if(node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if(/^h[1-6]$/.test(tag)){
+        const lv = Math.min(4, parseInt(tag[1], 10));
+        const t = inline(node).replace(/\n+/g, ' ').trim();
+        if(t) out.push('#'.repeat(lv) + ' ' + t);
+        return;
+      }
+      if(tag === 'ul' || tag === 'ol'){
+        Array.from(node.children).filter(li => li.tagName.toLowerCase() === 'li').forEach(li => {
+          const t = inline(li).replace(/\n+/g, ' ').trim();
+          if(t) out.push('- ' + t);
+        });
+        return;
+      }
+      if(tag === 'table'){ const t = tableToMd(node); if(t) out.push(t); return; }
+      if(tag === 'blockquote'){
+        const t = inline(node).split('\n').map(s => s.trim()).filter(Boolean).map(s => '> ' + s).join('\n');
+        if(t) out.push(t);
+        return;
+      }
+      if(tag === 'hr'){ out.push('---'); return; }
+      if(tag === 'pre'){ const t = node.textContent.trim(); if(t) out.push(t); return; }
+      if(tag === 'br') return;
+      const hasBlockChild = Array.from(node.children).some(c => BLOCK.test(c.tagName.toLowerCase()));
+      if(hasBlockChild){ walk(node); return; }
+      const t = inline(node).replace(/\n{2,}/g, '\n').trim();
+      if(t) out.push(t);
+    });
+  }
+  walk(doc.body || doc.documentElement);
+  return out.join('\n\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* 같은 칸에 이어 넣기 — 커서 자리에 넣고 입력 이벤트를 직접 알린다 */
+function insertAtCaret(box, text){
+  const s = box.selectionStart == null ? box.value.length : box.selectionStart;
+  const e = box.selectionEnd == null ? s : box.selectionEnd;
+  if(typeof box.setRangeText === 'function') box.setRangeText(text, s, e, 'end');
+  else box.value = box.value.slice(0, s) + text + box.value.slice(e);
+  box.dispatchEvent(new Event('input', { bubbles:true }));
+}
+
 function readMeta(){
   return {
     p1: { name:$('#n1').value.trim(), gender:$('#g1').value, birth:$('#b1').value.trim() },
@@ -988,16 +1209,17 @@ function readMeta(){
 }
 function render(){
   stage.innerHTML = '';
-  preview.innerHTML = '';
+  fit.innerHTML = '';
+  emptyNote.hidden = true;
   secNo = 0;
   bodyPages = [];
   placements = [];
   current = null;
   used = 0;
-  contentH = measureContentH() - 8;            /* 반올림으로 한 줄이 잘리지 않게 8px 여유 */
+  contentH = measureContentH() - 14;            /* 반올림으로 한 줄이 잘리지 않게 14px 안전 여유 */
   currentSection = cfg().title + ' ' + cfg().hanja;
 
-  const src = $('#src').value;
+  const src = getSrc();
   const blocks = normalizeChapters(parseMarkdown(src));
   const meta = readMeta();
   const M = cfg();
@@ -1017,8 +1239,8 @@ function render(){
   stage.appendChild(cover);
 
   if(!hasBody){                                   /* 글이 비면 표지 미리보기만 */
-    preview.innerHTML = '';
-    preview.appendChild(cover);
+    fit.innerHTML = '';
+    fit.appendChild(cover);
     $('#pageStat').textContent = '표지 미리보기';
     fitPreview();
     return;
@@ -1075,22 +1297,35 @@ function render(){
   });
 
   /* 미리보기로 옮기기 */
-  preview.innerHTML = '';
-  Array.from(stage.children).forEach(ch => preview.appendChild(ch));
+  fit.innerHTML = '';
+  Array.from(stage.children).forEach(ch => fit.appendChild(ch));
   $('#pageStat').textContent = hasBody
-    ? `${total}쪽 · ${$('#src').value.length.toLocaleString('ko-KR')}자`
+    ? `${total}쪽 · ${src.length.toLocaleString('ko-KR')}자`
     : '—';
   fitPreview();
 }
 
-/* 화면 폭에 맞춰 미리보기 축소 */
+/* 화면 폭에 맞춰 미리보기 배율을 줄인다.
+   페이지 폭은 A4 원본(210mm) 그대로 두고, 안쪽 상자에만 transform:scale 을 건다.
+   바깥 높이는 줄어든 만큼 실측해 채워 두어야 스크롤 끝이 어긋나지 않는다. */
+const PAGE_W = 210 * 96 / 25.4;          /* 210mm ≈ 793.7px */
+let fitZ = 1, fitRaf = 0, fitW = 0;
 function fitPreview(){
   const avail = preview.clientWidth;
-  const pageW = preview.querySelector('.page') ? preview.querySelector('.page').offsetWidth : 794;
-  if(!avail || !pageW) return;
-  const z = Math.min(1, Math.max(0.45, (avail - 4) / pageW));
-  const now = parseFloat(preview.style.getPropertyValue('--fit')) || 0;
-  if(Math.abs(now - z) > 0.008) preview.style.setProperty('--fit', z.toFixed(3));
+  if(!avail) return;
+  fitW = avail;
+  const z = Math.min(1, Math.max(0.36, (avail - 10) / PAGE_W));
+  if(Math.abs(z - fitZ) > 0.004){
+    fitZ = z;
+    preview.style.setProperty('--fit', z.toFixed(3));
+  }
+  if(!fit.firstElementChild) return;
+  const boxH = Math.round(fit.offsetHeight * fitZ);
+  if(Math.abs((parseFloat(preview.style.height) || 0) - boxH) > 2) preview.style.height = boxH + 'px';
+}
+function scheduleFit(){
+  if(fitRaf) return;
+  fitRaf = requestAnimationFrame(() => { fitRaf = 0; fitPreview(); });
 }
 
 /* ============================================================
@@ -1403,7 +1638,7 @@ function loadSample(mode){
   $('#n2').value = S.n2; $('#g2').value = S.g2; $('#b2').value = S.b2;
   $('#rel').value = S.rel; $('#breakup').value = S.breakup;
   $('#date').value = todayText();
-  $('#src').value = S.text;
+  setSrc(S.text);
   $('#samplebar').classList.add('is-on');
   render();
   saveDraft();
@@ -1415,7 +1650,8 @@ function saveDraft(){
       mode:MODE,
       n1:$('#n1').value, g1:$('#g1').value, b1:$('#b1').value,
       n2:$('#n2').value, g2:$('#g2').value, b2:$('#b2').value,
-      rel:$('#rel').value, breakup:$('#breakup').value, date:$('#date').value, src:$('#src').value,
+      rel:$('#rel').value, breakup:$('#breakup').value, date:$('#date').value,
+      src:getSrc(), parts:PART_IDS.map(n => partBox(n).value),
       sample:$('#samplebar').classList.contains('is-on'),
     }));
   }catch(e){}
@@ -1423,12 +1659,17 @@ function saveDraft(){
 function loadDraft(){
   let d = null;
   try{ d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); }catch(e){}
-  if(!d || (!d.src && !d.n1)) return false;
+  if(!d || (!d.src && !d.n1 && !(d.parts && d.parts.some(Boolean)))) return false;
   MODE = MODES[d.mode] ? d.mode : 'gunghap';
   $('#n1').value = d.n1 || ''; $('#g1').value = d.g1 || '여성'; $('#b1').value = d.b1 || '';
   $('#n2').value = d.n2 || ''; $('#g2').value = d.g2 || '남성'; $('#b2').value = d.b2 || '';
   $('#rel').value = d.rel || ''; $('#breakup').value = d.breakup || ''; $('#date').value = d.date || '';
-  $('#src').value = d.src || '';
+  if(Array.isArray(d.parts)){
+    PART_IDS.forEach((n, i) => partBox(n).value = d.parts[i] || '');
+    updateCounts();
+  }else{
+    setSrc(d.src || '');
+  }
   $('#samplebar').classList.toggle('is-on', !!d.sample);
   return true;
 }
@@ -1448,16 +1689,21 @@ function applyModeChrome(){
   $('#rowBreakup').hidden = (MODE !== 'reunion');
   $('#brandSub').textContent = M.label + ' PDF 생성기 · 작업자용';
   document.title = M.label + ' PDF 생성기 · 접월당';
-  $('#src').placeholder = (MODE === 'love'
+  const ex = (MODE === 'love'
     ? '# PART 1. 나의 사주와 연애 기질\n\n## 1-1. 타고난 연애 기질 — 나는 어떻게 사랑하는가'
     : (MODE === 'reunion'
       ? '# PART 1. 두 사람의 명식과 이별의 원인\n\n## 1-1. 두 사람의 명식 — 한눈에'
-      : '# PART 1. 두 사람의 명식과 기질\n\n## 1-1. 두 사람의 명식 — 한눈에')) + '\n\n여기에 클로드가 쓴 분석 글을 붙여넣으세요.';
+      : '# PART 1. 두 사람의 명식과 기질\n\n## 1-1. 두 사람의 명식 — 한눈에'));
+  PART_IDS.forEach(n => {
+    partBox(n).placeholder = n === 1
+      ? ex + '\n\n여기에 클로드가 쓴 PART 1을 붙여넣으세요.'
+      : '# PART ' + n + '. …\n\n여기에 클로드가 쓴 PART ' + n + '을 붙여넣으세요.';
+  });
 }
 function setMode(m, opts){
   if(!MODES[m] || m === MODE) { applyModeChrome(); return; }
   const wasSample = $('#samplebar').classList.contains('is-on');
-  const hasText = !!$('#src').value.trim();
+  const hasText = !!getSrc().trim();
   MODE = m;
   applyModeChrome();
   /* 샘플이거나 빈 칸일 때만 그 유형의 샘플로 바뀐다 — 작업 중인 글은 지키다 */
@@ -1469,24 +1715,52 @@ function setMode(m, opts){
 }
 $$('.modeb').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
 
-['n1','g1','b1','n2','g2','b2','rel','breakup','date','src'].forEach(id => {
-  $('#' + id).addEventListener('input', () => {
-    if(id === 'src') $('#samplebar').classList.remove('is-on');
-    scheduleRender();
-  });
+['n1','g1','b1','n2','g2','b2','rel','breakup','date'].forEach(id => {
+  $('#' + id).addEventListener('input', scheduleRender);
   $('#' + id).addEventListener('change', scheduleRender);
 });
+/* PART 칸 — 입력하면 글자수 갱신 + 미리보기 다시 조판 */
+PART_IDS.forEach(n => {
+  const box = partBox(n);
+  /* 서식(HTML)으로 복사해 온 글은 마크다운으로 되살려 넣는다 */
+  box.addEventListener('paste', ev => {
+    const cd = ev.clipboardData;
+    if(!cd) return;
+    const html = cd.getData('text/html');
+    if(!html) return;
+    const plain = cd.getData('text/plain') || '';
+    const md = htmlToMd(html);
+    if(!md) return;
+    /* 평문이 이미 더 낫다면(마크다운 기호가 더 많다면) 그대로 둔다 */
+    if(mdMarks(md) <= mdMarks(plain) && mdMarks(plain) > 0) return;
+    ev.preventDefault();
+    insertAtCaret(box, stripWorkerTail(md).trim());
+  });
+  box.addEventListener('input', () => {
+    updateCounts();
+    $('#samplebar').classList.remove('is-on');
+    scheduleRender();
+  });
+  document.querySelector(`[data-clear="${n}"]`).addEventListener('click', () => {
+    if(!box.value.trim()) return;
+    box.value = '';
+    updateCounts();
+    $('#samplebar').classList.remove('is-on');
+    scheduleRender();
+  });
+});
 $('#btnSample').addEventListener('click', () => {
-  if($('#src').value.trim() && !$('#samplebar').classList.contains('is-on')){
+  if(getSrc().trim() && !$('#samplebar').classList.contains('is-on')){
     if(!confirm('지금 입력한 내용을 ' + cfg().label + ' 샘플로 바꿀까요? (작성 중인 글이 사라집니다)')) return;
   }
   loadSample(MODE);
 });
 $('#btnClear').addEventListener('click', () => {
-  if($('#src').value.trim() && !confirm('입력한 내용을 모두 지울까요?')) return;
+  if(getSrc().trim() && !confirm('입력한 내용을 모두 지울까요?')) return;
   ['n1','b1','n2','b2','rel','breakup'].forEach(id => $('#' + id).value = '');
   $('#g1').value = '여성'; $('#g2').value = '남성';
-  $('#src').value = '';
+  PART_IDS.forEach(n => partBox(n).value = '');
+  updateCounts();
   $('#samplebar').classList.remove('is-on');
   $('#date').value = todayText();
   render(); saveDraft();
@@ -1502,8 +1776,16 @@ function todayText(){
 }
 
 /* 시작 */
-window.addEventListener('resize', () => { fitPreview(); });
-if('ResizeObserver' in window){ new ResizeObserver(fitPreview).observe(preview); }
+window.addEventListener('resize', scheduleFit);
+if('ResizeObserver' in window){
+  /* 배율이 걸리는 자기 자신이 아니라 바깥 상자(.app)의 폭만 본다 — 재관찰 루프·잔상 방지 */
+  const ro = new ResizeObserver(entries => {
+    const w = Math.round(entries[0].contentRect.width);
+    if(w === Math.round(fitW)) return;
+    scheduleFit();
+  });
+  ro.observe(preview.parentElement || preview);
+}
 
 const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
 ready.then(() => {

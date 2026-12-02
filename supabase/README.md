@@ -53,7 +53,7 @@ curl -s -X POST "https://oxolhemvfmjabcxmxeuh.supabase.co/functions/v1/payapp-fe
 - 네이버 SMTP는 **SSL 465(implicit TLS)** 만 사용합니다. 587(STARTTLS)·25는 이 클라이언트가 지원하지 않아 `smtp_port_needs_starttls`로 기록하고 실패합니다.
 - 비밀번호는 네이버 로그인 비밀번호가 아니라 **ID → 보안설정 → 2단계 인증 → 애플리케이션 비밀번호**에서 발급한 값입니다(2단계 인증 필수).
 - `MAIL_TEST_TO`를 넣으면 실제 고객 주소 대신 그 주소로만 보냅니다(연동 확인용). 확인 뒤에는 지웁니다.
-- 메일: 제목 `[접월당] 결제가 확인되었습니다`, 본문에 주문번호·상품·결제금액·결제일시, 평균 6시간·최대 12시간 발송 안내, 카카오채널 `접월당` 문의 링크, 디지털 굿즈 주문이면 3일·파일별 10회 다운로드 안내.
+- 메일: 제목 `[접월당] 결제가 확인되었습니다`, 인사 뒤 안내 박스에 `접월당을 찾아주셔서 감사합니다.` / `소중한 결제 확인이 정상적으로 완료되었습니다.` / `보내주신 생년월일시를 바탕으로 사주 흐름을 꼼꼼히 살피고, 정성스럽게 해석하여 보기 좋은 맞춤 분석지로 만들어 보내드리겠습니다.`, 이어서 주문번호·상품·결제금액·결제일시, 평균 6시간·최대 12시간 발송 안내, 카카오채널 `접월당` 문의 링크, 디지털 굿즈 주문이면 3일·파일별 10회 다운로드 안내.
 - 같은 결제 통보가 여러 번 와도 `paid_at`을 처음 여는 호출 한 번만 보냅니다. 결과는 `payapp_feedback_log`에 `mail_sent`·`mail_fail`·`mail_skip_no_email`·`notify_skip_dup`·`notify_skip_no_channel`로 남습니다.
 - 메일 발송이 실패해도 결제 확인·다운로드 토큰 발급·페이앱 응답(SUCCESS)에는 영향이 없습니다.
 
@@ -86,7 +86,7 @@ curl -s -X PATCH "https://api.supabase.com/v1/projects/oxolhemvfmjabcxmxeuh/func
 deno run --allow-net --allow-env --allow-read --allow-write supabase/tests/admin-confirm-mail.harness.ts
 ```
 
-관리자 인증(401)·입금확인·메일 1통·재클릭 시 중복 없음·경합·이메일 없음·SMTP 실패·취소 주문·디지털 굿즈 3일·resend·페이앱 웹훅 회귀까지 46개 항목을 확인합니다.
+관리자 인증(401)·입금확인·메일 1통·재클릭 시 중복 없음·경합·이메일 없음·SMTP 실패·취소 주문·디지털 굿즈 3일·resend·페이앱 웹훅 회귀까지 47개 항목을 확인합니다.
 
 ### 알리고 발송 서버 IP 주의
 

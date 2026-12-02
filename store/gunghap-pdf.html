@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>궁합운 PDF 생성기 · 접월당</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="접월당 작업자용 — 궁합운 분석 글(마크다운)을 붙여넣으면 접월당 감성의 A4 분석지로 조판해 PDF로 인쇄합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ============================================================
+   궁합운 PDF 생성기 — 접월당 작업자용 (메뉴 비노출)
+   왼쪽: 표지 정보 · 분석 글 / 오른쪽: A4 실시간 조판 미리보기
+   인쇄(브라우저 PDF 저장) 한 번으로 A4 PDF가 나온다.
+   ============================================================ */
+:root{
+  --ivory:#FAF7F2;
+  --paper:#FFFDF9;
+  --navy:#1E2433;
+  --navy-2:#2C3446;
+  --ink:#242A38;
+  --gold:#B8965A;
+  --gold-l:#D9C093;
+  --gold-soft:#EFE4CF;
+  --line:#E6DCC9;
+  --mut:#857B6C;
+  --panel:#F4EFE6;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --disp:"Cormorant Garamond","Noto Serif KR",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ivory);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+
+/* ---------- 상단 바 ---------- */
+.top{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.top__brand{display:flex;align-items:baseline;gap:10px}
+.top__brand b{font-family:var(--serif);font-size:17px;letter-spacing:.08em;color:var(--navy)}
+.top__brand span{font-size:12px;letter-spacing:.02em;color:var(--mut)}
+.top__meta{margin-left:auto;font-size:11.5px;color:var(--mut);letter-spacing:.02em}
+.top__acts{display:flex;gap:7px;flex-wrap:wrap}
+.btn{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--navy);
+  font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.01em;
+  padding:8px 14px;border-radius:8px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(30,36,51,.5)}
+.btn--ghost{background:transparent;color:var(--mut)}
+.btn--gold{background:linear-gradient(135deg,#E7CF9F,#C6A56A);border-color:transparent;color:#231B10;font-weight:700}
+.btn--gold:hover{box-shadow:0 10px 22px -14px rgba(184,150,90,.95)}
+
+/* ---------- 레이아웃 ---------- */
+.app{display:flex;align-items:flex-start;gap:18px;padding:16px 18px 40px;max-width:1680px;margin:0 auto}
+.panel{
+  flex:0 0 372px;max-height:calc(100vh - 88px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
+  position:sticky;top:66px;
+}
+.pblock + .pblock{margin-top:16px;padding-top:14px;border-top:1px solid #E3D8C5}
+.pblock h2{
+  font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--navy);
+  margin:0 0 10px;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px;
+}
+.pblock h2 .hint{font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:0}
+.person{border:1px solid #E3D8C5;background:#FFFDF9;border-radius:10px;padding:10px 11px 11px}
+.person + .person{margin-top:9px}
+.person__h{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold);margin-bottom:7px}
+.person label,.wide{display:block;font-size:11px;font-weight:600;color:var(--navy-2);letter-spacing:.01em}
+.person label + label{margin-top:7px}
+.person input,.person select,.wide input{
+  display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;
+  background:#fff;font-family:var(--sans);font-size:12.5px;color:var(--ink);
+}
+.person input:focus,.person select:focus,.wide input:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gold)}
+.wide{margin-top:10px}
+.rowline{display:flex;gap:8px}
+.rowline > label{flex:1}
+textarea#src{
+  width:100%;min-height:340px;resize:vertical;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--ink);
+}
+textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gold)}
+.tip{margin:9px 0 0;font-size:11px;line-height:1.65;color:var(--mut)}
+.samplebar{
+  display:none;margin:0 0 10px;padding:8px 11px;border-radius:8px;font-size:11.5px;line-height:1.6;
+  background:#FBF1DC;border:1px solid #E9D6AE;color:#6C5427;
+}
+.samplebar.is-on{display:block}
+
+/* ---------- 미리보기 ---------- */
+.preview{
+  flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:26px;
+  padding:4px 0 40px;zoom:var(--fit,1);
+}
+.stage{position:absolute;left:-99999px;top:0;width:210mm}
+.empty{
+  width:210mm;min-height:120mm;display:flex;align-items:center;justify-content:center;
+  border:1px dashed var(--line);border-radius:12px;color:var(--mut);font-size:13px;background:var(--paper);
+}
+
+/* ---------- A4 페이지 ---------- */
+.page{
+  position:relative;width:210mm;height:297mm;background:var(--paper);overflow:hidden;
+  box-shadow:0 22px 50px -30px rgba(30,36,51,.55),0 2px 6px -2px rgba(30,36,51,.12);
+}
+.page__frame{position:absolute;inset:9mm;border:1px solid rgba(184,150,90,.30);pointer-events:none}
+.page__frame::after{content:"";position:absolute;inset:1.6mm;border:1px solid rgba(184,150,90,.14)}
+.page__inner{position:absolute;inset:0;padding:16mm 18mm 12mm;display:flex;flex-direction:column}
+.page__head{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--disp);font-size:8.4pt;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;
+  padding-bottom:2.4mm;border-bottom:1px solid rgba(184,150,90,.22);margin-bottom:5mm;
+}
+.page__head .page__sec{font-family:var(--serif);font-size:8.2pt;letter-spacing:.12em;color:var(--mut)}
+.page__body{flex:1 1 auto;overflow:hidden;min-height:0}
+.page__foot{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;
+  padding-top:2.6mm;border-top:1px solid rgba(184,150,90,.22);margin-top:4mm;
+  font-size:7pt;line-height:1.5;color:#A2988A;letter-spacing:.01em;
+}
+.page__pg{font-family:var(--disp);font-size:9pt;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+
+/* ---------- 표지 ---------- */
+.cover{position:absolute;inset:0;padding:22mm 20mm 18mm;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(120% 80% at 50% -10%,#FFFDF8 0%,var(--paper) 45%,#F7F1E7 100%)}
+.cover__top{display:flex;align-items:center;justify-content:center;gap:6mm;
+  font-family:var(--disp);font-size:9pt;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+.cover__top i{display:block;width:16mm;height:1px;background:rgba(184,150,90,.5)}
+.cover__mid{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cover__hanja{
+  font-family:var(--serif);font-size:20pt;font-weight:500;letter-spacing:.4em;color:var(--gold);
+  padding-left:.4em;margin-bottom:5mm;
+}
+h1.cover__title{
+  font-family:var(--serif);font-weight:700;font-size:52pt;letter-spacing:.12em;color:var(--navy);
+  margin:0;padding-left:.12em;line-height:1.05;
+}
+.cover__sub{font-family:var(--serif);font-size:11.5pt;letter-spacing:.24em;color:#5C574E;margin:6mm 0 0}
+.cover__rule{display:flex;align-items:center;gap:3mm;margin:8mm 0 0}
+.cover__rule i{display:block;width:22mm;height:1px;background:rgba(184,150,90,.55)}
+.cover__rule b{font-size:7pt;color:var(--gold);transform:rotate(45deg);display:block;width:5px;height:5px;border:1px solid var(--gold)}
+.cover__pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7mm;margin-top:16mm;width:100%}
+.cperson{display:flex;flex-direction:column;align-items:center;gap:2.4mm}
+.cperson__role{font-size:8pt;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.cperson__name{font-family:var(--serif);font-size:20pt;font-weight:600;color:var(--navy);letter-spacing:.06em}
+.cperson__meta{font-size:8.6pt;color:#6E675C;letter-spacing:.01em;line-height:1.6}
+.cover__join{display:flex;align-items:center;gap:2.4mm;color:var(--gold)}
+.cover__join i{display:block;width:7mm;height:1px;background:rgba(184,150,90,.45)}
+.cover__join b{font-family:var(--serif);font-size:13pt;font-weight:500;color:var(--gold)}
+.cover__rel{
+  margin:10mm 0 0;display:inline-block;padding:2.2mm 6mm;border:1px solid rgba(184,150,90,.4);border-radius:999px;
+  font-size:8.8pt;letter-spacing:.14em;color:#6A5B3C;background:rgba(255,253,248,.7);
+}
+.cover__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm}
+.cover__date{font-family:var(--disp);font-size:10pt;letter-spacing:.22em;color:var(--mut)}
+.cover__by{font-family:var(--serif);font-size:9pt;letter-spacing:.2em;color:#5C574E}
+.cover__seal{
+  width:14mm;height:14mm;border:1.4px solid #B4483C;border-radius:3px;color:#B4483C;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:8.6pt;
+  letter-spacing:.06em;line-height:1.1;text-align:center;opacity:.88;
+}
+
+/* ---------- 목차 ---------- */
+.toc__title{font-family:var(--serif);font-size:15pt;letter-spacing:.24em;color:var(--navy);margin:0 0 8mm;
+  display:flex;align-items:center;gap:5mm}
+.toc__title i{display:block;width:12mm;height:1px;background:rgba(184,150,90,.6)}
+.toc__row{display:flex;align-items:baseline;gap:3mm;padding:2.6mm 0;border-bottom:1px solid #F0E8DA}
+.toc__no{font-family:var(--disp);font-size:9pt;letter-spacing:.14em;color:var(--gold);width:9mm;flex:0 0 auto}
+.toc__nm{font-family:var(--serif);font-size:11pt;color:var(--navy-2);letter-spacing:.01em}
+.toc__dots{flex:1 1 auto;border-bottom:1px dotted #D9CDB6;transform:translateY(-1.2mm);margin:0 1mm}
+.toc__pg{font-family:var(--disp);font-size:10pt;letter-spacing:.1em;color:var(--mut);flex:0 0 auto}
+.toc__note{margin-top:12mm;padding:5mm 6mm;border-left:2px solid var(--gold);background:#F6F0E4;
+  font-size:8.8pt;line-height:1.8;color:#5F594E}
+.toc__note b{color:var(--navy)}
+
+/* ---------- 본문 블록 ---------- */
+.page__body > *{margin:0}
+.sec{
+  display:flex;align-items:baseline;gap:4mm;padding:1mm 0 3mm;margin-bottom:4.2mm !important;
+  border-bottom:1px solid rgba(184,150,90,.38);
+}
+.sec:first-child{padding-top:0}
+.sec__no{font-family:var(--disp);font-size:10.5pt;letter-spacing:.16em;color:var(--gold);flex:0 0 auto}
+.sec__t{font-family:var(--serif);font-size:18pt;font-weight:700;letter-spacing:-.005em;color:var(--navy);line-height:1.32}
+.h3{
+  font-family:var(--serif);font-size:12pt;font-weight:700;color:var(--navy-2);letter-spacing:.01em;
+  margin:0 0 2.6mm !important;padding:3.4mm 0 0 4.2mm;position:relative;line-height:1.5;
+}
+.h3::before{content:"";position:absolute;left:0;top:4.1mm;width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
+.h4{font-family:var(--sans);font-size:10.4pt;font-weight:700;color:var(--navy-2);margin:0 0 2mm !important;padding-top:2.6mm}
+.p{font-size:10.5pt;line-height:1.92;color:var(--ink);text-align:justify;word-break:keep-all;
+  margin:0 0 3.4mm !important}
+.p b,.li b,.quote b,.td b,.th b{font-weight:700;color:var(--navy)}
+.p em,.li em{font-style:normal;color:#8A6A2F;font-weight:600}
+.ul,.ol{margin:0 0 3.6mm !important;padding:0 0 .8mm;list-style:none}
+.li{position:relative;padding-left:4.8mm;font-size:10.4pt;line-height:1.85;color:var(--ink);
+  margin:0 0 1.6mm !important;word-break:keep-all}
+.ul .li::before{content:"";position:absolute;left:.6mm;top:.92em;width:1.5mm;height:1.5mm;border-radius:50%;
+  background:var(--gold);opacity:.85}
+.ol{counter-reset:oli}
+.ol .li{padding-left:6.6mm}
+.ol .li::before{counter-increment:oli;content:counter(oli) ".";position:absolute;left:0;top:0;
+  font-family:var(--disp);font-size:9.6pt;color:var(--gold);letter-spacing:.04em}
+.quote{
+  margin:0 0 4mm !important;padding:4mm 5.2mm;background:#F5EFE3;border-left:2.2px solid var(--gold);
+  font-family:var(--serif);font-size:10.4pt;line-height:1.85;color:#3A3A34;
+}
+.quote .qline{margin:0}
+.quote .qline + .qline{margin-top:1.6mm}
+.tblwrap{margin:0 0 4.4mm !important}
+table.tbl{width:100%;border-collapse:collapse;font-size:9.5pt;line-height:1.6;table-layout:fixed}
+table.tbl th,table.tbl td{
+  padding:2.4mm 3mm;text-align:left;vertical-align:top;word-break:keep-all;
+  border-bottom:1px solid #E9DFCC;
+}
+table.tbl thead th{
+  background:#F1E8D7;color:var(--navy);font-weight:700;font-size:9.2pt;letter-spacing:.02em;
+  border-top:1.4px solid var(--gold);border-bottom:1px solid rgba(184,150,90,.55);
+}
+table.tbl tbody tr:nth-child(even) td{background:#FCF8F0}
+table.tbl td:first-child{color:#4A463E;font-weight:600}
+.hr{border:0;border-top:1px solid rgba(184,150,90,.4);margin:0 0 4.4mm !important;padding-top:2mm}
+
+/* ---------- 인쇄 ---------- */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  .top,.panel,.stage,.empty,.samplebar{display:none !important}
+  .app{display:block;padding:0;margin:0;max-width:none}
+  .preview{display:block;padding:0;gap:0;zoom:1 !important}
+  .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+@media (max-width:1100px){
+  .app{flex-direction:column;align-items:stretch}
+  .panel{position:static;flex:1 1 auto;max-height:none;width:100%}
+  .preview{zoom:1}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__brand"><b>접월당 蝶月堂</b><span>궁합운 PDF 생성기 · 작업자용</span></div>
+  <div class="top__meta" id="pageStat">—</div>
+  <div class="top__acts">
+    <button type="button" class="btn" id="btnSample">샘플 불러오기</button>
+    <button type="button" class="btn btn--ghost" id="btnClear">비우기</button>
+    <button type="button" class="btn btn--gold" id="btnPrint">PDF 저장(인쇄)</button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="panel">
+    <section class="pblock">
+      <h2>표지 정보</h2>
+      <div class="person">
+        <div class="person__h">본인</div>
+        <label>이름<input type="text" id="n1" placeholder="김하늘" autocomplete="off"></label>
+        <div class="rowline">
+          <label>성별<select id="g1"><option>여성</option><option>남성</option></select></label>
+          <label>생년월일시<input type="text" id="b1" placeholder="1990.02.04 · 오전 9시 30분" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="person">
+        <div class="person__h">상대방</div>
+        <label>이름<input type="text" id="n2" placeholder="이도현" autocomplete="off"></label>
+        <div class="rowline">
+          <label>성별<select id="g2"><option>남성</option><option>여성</option></select></label>
+          <label>생년월일시<input type="text" id="b2" placeholder="1988.11.21 · 오후 3시" autocomplete="off"></label>
+        </div>
+      </div>
+      <label class="wide">현재 관계<input type="text" id="rel" placeholder="연인 · 3년째" autocomplete="off"></label>
+      <label class="wide">작성일<input type="text" id="date" autocomplete="off"></label>
+    </section>
+
+    <section class="pblock">
+      <h2>분석 글 <span class="hint">마크다운 붙여넣기</span></h2>
+      <p class="samplebar" id="samplebar">샘플이 표시되어 있습니다. 내용을 지우고 클로드가 쓴 분석 글을 붙여넣으세요.</p>
+      <textarea id="src" spellcheck="false" placeholder="## 1. 두 사람의 명식&#10;&#10;여기에 클로드가 쓴 궁합 분석 글을 붙여넣으세요."></textarea>
+      <p class="tip">`## 소제목`은 장이 되어 목차에 자동으로 들어갑니다. 표(| … |) · 인용(&gt;) · 목록(-) · 굵게(**…**)를 그대로 붙여넣으면 됩니다.</p>
+    </section>
+  </aside>
+
+  <section class="preview" id="preview">
+    <div class="empty">왼쪽에 분석 글을 붙여넣으면 여기에 A4 분석지가 만들어집니다.</div>
+  </section>
+</main>
+
+<div class="stage" id="stage" aria-hidden="true"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   1. 작은 도우미
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const STORE_KEY = 'jwd_gunghap_draft_v1';
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+/* 인라인 마크다운 — **굵게**, *강조*, `코드` 정도만 */
+function inline(s){
+  let t = esc(s);
+  t = t.replace(/`([^`]+)`/g, '<b>$1</b>');
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  t = t.replace(/__([^_]+)__/g, '<b>$1</b>');
+  t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return t;
+}
+/* 장 번호 꾸밈말 제거: "1." "01." "Ⅰ." "제1장" 등 */
+function stripNo(t){
+  return String(t).replace(/^\s*(?:제\s*)?(?:\d{1,2}|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+)\s*(?:장|편)?\s*[.)．:·-]?\s+/, '').trim();
+}
+
+/* ============================================================
+   2. 마크다운 → 블록
+   ============================================================ */
+function parseMarkdown(src){
+  const lines = String(src || '').replace(/\r\n?/g, '\n').split('\n');
+  const blocks = [];
+  let i = 0;
+  const isBlank = l => !l.trim();
+  const isTableStart = k => /^\s*\|/.test(lines[k] || '') && /^\s*\|?[\s:-]*-[-\s:|]*\|?\s*$/.test(lines[k + 1] || '');
+
+  while(i < lines.length){
+    const raw = lines[i];
+    const line = raw.trim();
+    if(isBlank(raw)){ i++; continue; }
+
+    /* 제목 */
+    let m;
+    if((m = line.match(/^#\s+(.*)$/))){
+      blocks.push({ kind:'h1', text:m[1].trim() }); i++; continue;
+    }
+    if((m = line.match(/^##\s+(.*)$/))){
+      blocks.push({ kind:'h2', text:stripNo(m[1]) }); i++; continue;
+    }
+    if((m = line.match(/^###\s+(.*)$/))){
+      blocks.push({ kind:'h3', text:m[1].trim() }); i++; continue;
+    }
+    if((m = line.match(/^####+\s+(.*)$/))){
+      blocks.push({ kind:'h4', text:m[1].trim() }); i++; continue;
+    }
+    /* 구분선 */
+    if(/^(-{3,}|\*{3,}|_{3,})$/.test(line)){ blocks.push({ kind:'hr' }); i++; continue; }
+    /* 표 */
+    if(isTableStart(i)){
+      const header = splitRow(lines[i]);
+      const rows = [];
+      i += 2;
+      while(i < lines.length && /^\s*\|/.test(lines[i])){
+        rows.push(splitRow(lines[i])); i++;
+      }
+      blocks.push({ kind:'table', header, rows });
+      continue;
+    }
+    /* 인용 */
+    if(/^>\s?/.test(line)){
+      const q = [];
+      while(i < lines.length && /^>\s?/.test(lines[i].trim())){
+        q.push(lines[i].trim().replace(/^>\s?/, '')); i++;
+      }
+      blocks.push({ kind:'quote', lines:q });
+      continue;
+    }
+    /* 목록 */
+    if(/^[-*+]\s+/.test(line)){
+      const items = [];
+      while(i < lines.length && /^\s*[-*+]\s+/.test(lines[i])){
+        const mm = lines[i].match(/^(\s*)[-*+]\s+(.*)$/);
+        items.push({ text:mm[2], sub:mm[1].length >= 2 });
+        i++;
+      }
+      blocks.push({ kind:'ul', items });
+      continue;
+    }
+    if(/^\d{1,2}[.)]\s+/.test(line)){
+      const items = [];
+      while(i < lines.length && /^\s*\d{1,2}[.)]\s+/.test(lines[i])){
+        items.push(lines[i].replace(/^\s*\d{1,2}[.)]\s+/, '')); i++;
+      }
+      blocks.push({ kind:'ol', items });
+      continue;
+    }
+    /* 문단 */
+    const p = [];
+    while(i < lines.length){
+      const t = lines[i].trim();
+      if(!t) break;
+      if(/^(#{1,4}\s|>\s?|[-*+]\s+|\d{1,2}[.)]\s+)/.test(t)) break;
+      if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)) break;
+      if(/^\s*\|/.test(lines[i])) break;
+      p.push(t); i++;
+    }
+    if(p.length) blocks.push({ kind:'p', text:p.join(' ') });
+  }
+  return blocks;
+}
+function splitRow(line){
+  let s = line.trim();
+  s = s.replace(/^\|/, '').replace(/\|$/, '');
+  return s.split('|').map(c => c.trim());
+}
+
+/* ============================================================
+   3. 블록 → DOM
+   ============================================================ */
+let secNo = 0;
+function blockEl(b){
+  if(b.kind === 'h1') return null;           /* 표지 제목으로만 쓴다 */
+  if(b.kind === 'h2'){
+    secNo += 1;
+    const el = document.createElement('h2');
+    el.className = 'sec';
+    el.innerHTML = `<span class="sec__no">${String(secNo).padStart(2, '0')}</span><span class="sec__t">${inline(b.text)}</span>`;
+    el.dataset.title = b.text;
+    return el;
+  }
+  if(b.kind === 'h3'){
+    const el = document.createElement('h3'); el.className = 'h3'; el.innerHTML = inline(b.text); return el;
+  }
+  if(b.kind === 'h4'){
+    const el = document.createElement('h4'); el.className = 'h4'; el.innerHTML = inline(b.text); return el;
+  }
+  if(b.kind === 'p'){
+    const el = document.createElement('p'); el.className = 'p'; el.innerHTML = inline(b.text); return el;
+  }
+  if(b.kind === 'quote'){
+    const el = document.createElement('div'); el.className = 'quote';
+    el.innerHTML = b.lines.map(l => `<p class="qline">${inline(l)}</p>`).join('');
+    return el;
+  }
+  if(b.kind === 'ul'){
+    const el = document.createElement('ul'); el.className = 'ul';
+    el.innerHTML = b.items.map(it => `<li class="li${it.sub ? ' li--sub' : ''}">${inline(it.text)}</li>`).join('');
+    return el;
+  }
+  if(b.kind === 'ol'){
+    const el = document.createElement('ol'); el.className = 'ol';
+    el.innerHTML = b.items.map(t => `<li class="li">${inline(t)}</li>`).join('');
+    return el;
+  }
+  if(b.kind === 'hr'){
+    const el = document.createElement('hr'); el.className = 'hr'; return el;
+  }
+  if(b.kind === 'table'){
+    const wrap = document.createElement('div'); wrap.className = 'tblwrap';
+    wrap.innerHTML = tableHTML(b.header, b.rows);
+    return wrap;
+  }
+  return null;
+}
+function tableHTML(header, rows){
+  const h = header.map(c => `<th>${inline(c)}</th>`).join('');
+  const body = rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+  return `<table class="tbl"><thead><tr>${h}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+/* ============================================================
+   4. 페이지 조판
+   ============================================================ */
+const stage = $('#stage');
+const preview = $('#preview');
+let contentH = 0;
+let current = null;             /* {page, body, sec, pg} */
+let used = 0;
+let bodyPages = [];
+let placements = [];
+let currentSection = '궁합운 宮合';
+let base = 1;                   /* 표지=1, 목차가 있으면 2, 본문 시작 번호 = base+1 */
+
+function pageShell(kind, label){
+  const page = document.createElement('div');
+  page.className = 'page' + (kind === 'cover' ? ' page--cover' : '');
+  const frame = '<div class="page__frame"></div>';
+  if(kind === 'cover'){
+    page.innerHTML = frame + '<div class="cover"></div>';
+    return { page, body:null };
+  }
+  page.innerHTML = frame + `
+    <div class="page__inner">
+      <div class="page__head"><span>Jeopwoldang · 蝶月堂</span><span class="page__sec">${esc(label || '궁합운 宮合')}</span></div>
+      <div class="page__body"></div>
+      <div class="page__foot">
+        <span>※ 본 분석지는 사주명리 해석에 기반한 참고 자료이며, 미래를 단정하지 않습니다.</span>
+        <span class="page__pg"></span>
+      </div>
+    </div>`;
+  return {
+    page,
+    body: page.querySelector('.page__body'),
+    sec: page.querySelector('.page__sec'),
+    pg: page.querySelector('.page__pg'),
+  };
+}
+function blockH(el){
+  const mb = parseFloat(getComputedStyle(el).marginBottom) || 0;
+  return el.offsetHeight + mb;
+}
+function measureContentH(){
+  const sh = pageShell('body', '');
+  stage.appendChild(sh.page);
+  const h = sh.body.clientHeight;
+  sh.page.remove();
+  return h;
+}
+function newPage(label){
+  const sh = pageShell('body', label || ('宮合 · ' + currentSection));
+  stage.appendChild(sh.page);
+  current = sh;
+  bodyPages.push(sh);
+  used = 0;
+}
+
+/* 한 블록을 현재 페이지에 놓는다. 안 들어가면 새 페이지로 넘긴다. */
+function placeBlock(el, opt){
+  opt = opt || {};
+  current.body.appendChild(el);
+  let h = blockH(el);
+  const room = contentH - used;
+  const need = opt.keepWith || 0;               /* 제목 뒤에 최소 이만큼은 같이 */
+  if(h + need > room && used > 0){
+    current.body.removeChild(el);
+    newPage(opt.section);
+    current.body.appendChild(el);
+    h = blockH(el);
+  }
+  used += h;
+}
+
+/* 표 — 한 페이지보다 길면 행 단위로 나눈다 */
+function placeTable(wrap){
+  const table = wrap.querySelector('table');
+  const head = table.tHead ? table.tHead.innerHTML : '';
+  const rows = Array.from(table.tBodies[0].rows).map(r => r.outerHTML);
+  let rest = rows.slice();
+  let guard = 0;
+  while(rest.length && guard++ < 200){
+    const box = document.createElement('div');
+    box.className = 'tblwrap';
+    box.innerHTML = `<table class="tbl">${head ? `<thead>${head}</thead>` : ''}<tbody></tbody></table>`;
+    const tb = box.querySelector('tbody');
+    current.body.appendChild(box);
+    let fit = 0;
+    for(const r of rest){
+      tb.insertAdjacentHTML('beforeend', r);
+      if(blockH(box) + used > contentH && tb.rows.length > 1){
+        tb.deleteRow(-1);
+        break;
+      }
+      fit++;
+    }
+    if(fit === 0){
+      if(used > 0){ current.body.removeChild(box); newPage(); continue; }
+      tb.insertAdjacentHTML('beforeend', rest[0]); fit = 1;   /* 빈 페이지에서도 한 줄은 놓는다 */
+    }
+    used += blockH(box);
+    rest = rest.slice(fit);
+    if(rest.length) newPage();
+  }
+}
+
+/* 목록 — 한 페이지보다 길면 항목 단위로 나눈다 */
+function placeList(el){
+  current.body.appendChild(el);
+  const h = blockH(el);
+  if(h + used <= contentH){ used += h; return; }
+  if(h <= contentH){
+    current.body.removeChild(el);
+    if(used > 0) newPage();
+    current.body.appendChild(el);
+    used = blockH(el);
+    return;
+  }
+  /* 페이지보다 긴 목록: 항목을 나눠 담는다 */
+  if(used > 0) newPage();
+  const cls = el.className, tag = el.tagName.toLowerCase();
+  const items = Array.from(el.children).map(li => li.outerHTML);
+  el.parentNode.removeChild(el);
+  let rest = items.slice();
+  let guard = 0;
+  while(rest.length && guard++ < 200){
+    const list = document.createElement(tag); list.className = cls;
+    current.body.appendChild(list);
+    let fit = 0;
+    for(const it of rest){
+      list.insertAdjacentHTML('beforeend', it);
+      if(blockH(list) + used > contentH && list.children.length > 1){ list.lastElementChild.remove(); break; }
+      fit++;
+    }
+    if(fit === 0){                               /* 빈 페이지에서도 한 항목은 놓는다 */
+      list.insertAdjacentHTML('beforeend', rest[0]); fit = 1;
+    }
+    used += blockH(list);
+    rest = rest.slice(fit);
+    if(rest.length) newPage();
+  }
+}
+
+/* 문단 — 페이지보다 길면 문장 단위로 나눈다 */
+function placeParagraph(el){
+  current.body.appendChild(el);
+  const h = blockH(el);
+  if(h + used <= contentH){ used += h; return; }
+  if(h <= contentH){
+    current.body.removeChild(el);
+    if(used > 0) newPage();
+    current.body.appendChild(el);
+    used = blockH(el);
+    return;
+  }
+  /* 한 페이지보다 긴 문단은 문장 경계에서 자른다 */
+  const parts = el.textContent.match(/[^.!?。！？\n]+[.!?。！？]?/g) || [el.textContent];
+  current.body.removeChild(el);
+  const put = txt => {
+    if(!txt.trim()) return;
+    const p = document.createElement('p'); p.className = 'p'; p.innerHTML = inline(txt.trim());
+    current.body.appendChild(p);
+    let bh = blockH(p);
+    if(used + bh > contentH && used > 0){
+      current.body.removeChild(p);
+      newPage();
+      current.body.appendChild(p);
+      bh = blockH(p);
+    }
+    used += bh;
+  };
+  const fitsInPage = txt => {
+    const probe = document.createElement('p'); probe.className = 'p'; probe.style.visibility = 'hidden';
+    probe.innerHTML = inline(txt);
+    current.body.appendChild(probe);
+    const ok = blockH(probe) <= contentH - 4;
+    current.body.removeChild(probe);
+    return ok;
+  };
+  let chunk = '';
+  parts.forEach(part => {
+    if(chunk && !fitsInPage(chunk + part)){ put(chunk); chunk = part; }
+    else chunk += part;
+  });
+  put(chunk);
+}
+
+/* ============================================================
+   5. 표지 · 목차
+   ============================================================ */
+function buildCover(meta){
+  const sh = pageShell('cover');
+  const cover = sh.page.querySelector('.cover');
+  const p1 = meta.p1, p2 = meta.p2;
+  cover.innerHTML = `
+    <div class="cover__top"><span>Jeopwoldang</span><i></i><span>궁합 분석지</span></div>
+    <div class="cover__mid">
+      <div class="cover__hanja">宮合</div>
+      <h1 class="cover__title">궁합운</h1>
+      <p class="cover__sub">두 사람의 사주로 읽는 인연의 결</p>
+      <div class="cover__rule"><i></i><b></b><i></i></div>
+      <div class="cover__pair">
+        <div class="cperson">
+          <span class="cperson__role">본인</span>
+          <b class="cperson__name">${esc(p1.name || '이름')}</b>
+          <span class="cperson__meta">${esc([p1.gender, p1.birth].filter(Boolean).join(' · ') || '생년월일시')}</span>
+        </div>
+        <div class="cover__join"><i></i><b>合</b><i></i></div>
+        <div class="cperson">
+          <span class="cperson__role">상대방</span>
+          <b class="cperson__name">${esc(p2.name || '이름')}</b>
+          <span class="cperson__meta">${esc([p2.gender, p2.birth].filter(Boolean).join(' · ') || '생년월일시')}</span>
+        </div>
+      </div>
+      ${meta.rel ? `<p class="cover__rel">현재 관계 · ${esc(meta.rel)}</p>` : ''}
+    </div>
+    <div class="cover__foot">
+      <span class="cover__date">${esc(meta.date || '')}</span>
+      <span class="cover__seal">蝶月<br>堂</span>
+      <span class="cover__by">접월당 蝶月堂</span>
+    </div>`;
+  return sh.page;
+}
+function buildTocPage(sections){
+  const sh = pageShell('body', '목차 目次');
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `
+    <div class="toc__title"><span>목차</span><i></i></div>
+    <div id="tocRows"></div>
+    <div class="toc__note"><b>읽는 법</b> — 두 사람의 명식을 나란히 놓고, 성격과 감정의 결이 어디서 맞고 어디서 어긋나는지 순서대로 짚었습니다. 급한 마음에 결론부터 보고 싶다면 <b>6장 갈등 포인트와 화해법</b>과 <b>8장 결혼과 장기 인연</b>을 먼저 펴 보셔도 좋습니다.</div>`;
+  sh.body.appendChild(wrap);
+  const rows = wrap.querySelector('#tocRows');
+  sections.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'toc__row';
+    row.innerHTML = `<span class="toc__no">${String(i + 1).padStart(2, '0')}</span>
+      <span class="toc__nm">${inline(s.title)}</span>
+      <span class="toc__dots"></span>
+      <span class="toc__pg" data-toc="${i}">—</span>`;
+    rows.appendChild(row);
+  });
+  return { page: sh.page, rows, sh };
+}
+
+/* ============================================================
+   6. 전체 렌더
+   ============================================================ */
+function readMeta(){
+  return {
+    p1: { name:$('#n1').value.trim(), gender:$('#g1').value, birth:$('#b1').value.trim() },
+    p2: { name:$('#n2').value.trim(), gender:$('#g2').value, birth:$('#b2').value.trim() },
+    rel: $('#rel').value.trim(),
+    date: $('#date').value.trim(),
+  };
+}
+function render(){
+  stage.innerHTML = '';
+  preview.innerHTML = '';
+  secNo = 0;
+  bodyPages = [];
+  placements = [];
+  current = null;
+  used = 0;
+  contentH = measureContentH();
+  currentSection = '궁합운 宮合';
+
+  const src = $('#src').value;
+  const blocks = parseMarkdown(src);
+  const meta = readMeta();
+  const sections = blocks.filter(b => b.kind === 'h2').map(b => ({ title:b.text }));
+  const hasBody = blocks.some(b => b.kind !== 'h1');
+
+  /* 표지 */
+  const cover = buildCover(meta);
+  stage.appendChild(cover);
+
+  if(!hasBody){                                   /* 글이 비면 표지 미리보기만 */
+    preview.innerHTML = '';
+    preview.appendChild(cover);
+    $('#pageStat').textContent = '표지 미리보기';
+    fitPreview();
+    return;
+  }
+
+  /* 목차 */
+  let toc = null;
+  base = sections.length ? 2 : 1;
+  if(sections.length){
+    toc = buildTocPage(sections);
+    stage.appendChild(toc.page);
+  }
+
+  /* 본문 */
+  newPage();
+  blocks.forEach(b => {
+    if(b.kind === 'h1') return;
+    const el = blockEl(b);
+    if(!el) return;
+    if(b.kind === 'h2'){
+      const room = contentH - used;
+      const h = (() => { current.body.appendChild(el); const x = blockH(el); current.body.removeChild(el); return x; })();
+      if(room < h + contentH * 0.18 && used > 0) newPage(b.text);
+      currentSection = b.text;
+      if(current.sec) current.sec.textContent = '宮合 · ' + b.text;
+      current.body.appendChild(el);
+      used += blockH(el);
+      placements.push({ title:b.text, no: base + bodyPages.length });
+      return;
+    }
+    if(b.kind === 'table'){ placeTable(el); return; }
+    if(b.kind === 'ul' || b.kind === 'ol'){ placeList(el); return; }
+    if(b.kind === 'p'){ placeParagraph(el); return; }
+    placeBlock(el, { keepWith: b.kind === 'h3' ? contentH * 0.08 : 0, section:'宮合 · ' + (placements[placements.length - 1] ? placements[placements.length - 1].title : '') });
+  });
+
+  /* 페이지 번호 · 목차 채우기 */
+  const total = (toc ? 1 : 0) + bodyPages.length + 1;
+  if(toc){
+    toc.sh.pg.textContent = `2 / ${total}`;
+    placements.forEach((p, i) => {
+      const cell = toc.rows.querySelector(`[data-toc="${i}"]`);
+      if(cell) cell.textContent = String(p.no);
+    });
+  }
+  bodyPages.forEach((sh, i) => {
+    sh.pg.textContent = `${base + i + 1} / ${total}`;
+  });
+
+  /* 미리보기로 옮기기 */
+  preview.innerHTML = '';
+  Array.from(stage.children).forEach(ch => preview.appendChild(ch));
+  $('#pageStat').textContent = hasBody
+    ? `${total}쪽 · ${$('#src').value.length.toLocaleString('ko-KR')}자`
+    : '—';
+  fitPreview();
+}
+
+/* 화면 폭에 맞춰 미리보기 축소 */
+function fitPreview(){
+  const avail = preview.clientWidth;
+  const pageW = preview.querySelector('.page') ? preview.querySelector('.page').offsetWidth : 794;
+  if(!avail || !pageW) return;
+  const z = Math.min(1, Math.max(0.45, (avail - 4) / pageW));
+  const now = parseFloat(preview.style.getPropertyValue('--fit')) || 0;
+  if(Math.abs(now - z) > 0.008) preview.style.setProperty('--fit', z.toFixed(3));
+}
+
+/* ============================================================
+   7. 입력 · 샘플 · 인쇄
+   ============================================================ */
+const SAMPLE = `## 1. 두 사람의 명식 — 한눈에
+
+두 분은 태어난 계절이 서로 반대편에 있습니다. 한 사람은 겨울의 끝에서, 다른 한 사람은 초겨울에서 태어났습니다. 그래서 같은 말을 해도 온도가 다르고, 같은 일을 겪어도 오래 남는 자리가 다릅니다.
+
+| 구분 | 본인 | 상대방 |
+| --- | --- | --- |
+| 타고난 기질 | 밝고 빠른 불의 결 | 깊고 느린 물의 결 |
+| 말의 속도 | 생각보다 말이 먼저 | 말보다 생각이 먼저 |
+| 애정 표현 | 자주, 크게, 눈에 보이게 | 가끔, 조용히, 생활로 |
+| 상처받는 지점 | 무관심해 보일 때 | 재촉당할 때 |
+
+### 한 줄 요약
+
+> 두 사람은 서로를 닮아서 끌린 사이가 아니라, 서로에게 없는 것을 가진 사이입니다. 그래서 끌림도 크고, 부딪힘도 큽니다.
+
+## 2. 성격과 기질 — 어디서 닮고 어디서 다른가
+
+본인은 감정이 먼저 움직이고 머리가 뒤따르는 사람입니다. 좋으면 바로 표현하고, 싫으면 표정에 다 드러납니다. 그래서 곁에 있는 사람은 본인이 지금 어떤 상태인지 금방 알 수 있지만, 본인 스스로는 그 감정을 정리할 시간을 자주 놓칩니다.
+
+상대방은 반대입니다. 속으로 오래 삭이고, 확신이 설 때까지 말을 아낍니다. 그래서 겉보기에는 무던해 보이지만, 안에서는 이미 여러 번 결론을 내려 둔 경우가 많습니다.
+
+- 본인은 **지금**의 기분으로 관계를 확인하려 하고, 상대방은 **지난 시간**의 일관성으로 관계를 확인합니다.
+- 본인은 말로 사랑을 확인받고 싶어 하고, 상대방은 행동으로 확인해 주는 쪽입니다.
+- 이 차이는 다툼의 원인이 아니라, 두 사람이 서로를 오해하는 방식의 차이입니다.
+
+## 3. 감정과 연애 스타일 — 좋아할 때, 지칠 때
+
+본인은 좋아하는 마음이 생기면 온도가 빠르게 올라갑니다. 연락이 잦아지고, 함께할 계획을 먼저 만들고, 상대의 하루를 궁금해합니다. 반대로 지칠 때는 그 온도가 갑자기 꺼지듯 내려가서, 상대방은 그 낙차를 배신으로 느끼기 쉽습니다.
+
+상대방은 천천히 데워집니다. 대신 한 번 자리를 잡으면 좀처럼 흔들리지 않습니다. 문제는 그 속도가 본인에게는 '관심 없음'으로 읽힌다는 점입니다.
+
+> 본인이 원하는 것은 확인이고, 상대방이 주는 것은 신뢰입니다. 확인은 즉시 오지만 신뢰는 시간이 걸립니다. 이 시간차를 견디는 것이 두 사람 관계의 첫 번째 과제입니다.
+
+## 4. 합과 충 — 두 명식이 만나는 지점
+
+두 사람의 명식에는 서로를 밀어 주는 합이 있고, 동시에 부딪히는 충이 있습니다. 합은 처음 만났을 때의 강한 끌림으로 나타나고, 충은 가까워질수록 드러나는 생활의 마찰로 나타납니다.
+
+- **합이 되는 지점** — 대화의 리듬, 웃음의 코드, 여행이나 음식 같은 감각적인 취향
+- **충이 되는 지점** — 결정의 속도, 돈을 쓰는 기준, 갈등이 생겼을 때 침묵하느냐 마느냐
+- **겹치는 지점** — 두 사람 모두 '책임'이라는 말에 약합니다. 이 말이 나오면 쉽게 물러서지 않습니다.
+
+## 5. 용신과 보완 — 서로에게 채워 주는 기운
+
+한 사람에게 부족한 기운을 다른 사람이 타고난 경우입니다. 그래서 두 사람이 함께 있을 때, 각자 혼자일 때보다 판단이 안정되고 운의 흐름이 덜 흔들립니다. 다만 보완은 공짜가 아닙니다. 채워 주는 쪽이 오래 지치면 관계가 기울기 때문에, 받는 쪽도 자기 몫을 채워야 합니다.
+
+### 서로에게 좋은 방식
+
+- 본인은 상대방의 **침묵을 서운함으로 번역하지 않기**
+- 상대방은 본인의 **빠른 감정을 가벼움으로 단정하지 않기**
+- 결정이 급할 때는 본인이, 감정이 급할 때는 상대방이 한 발 물러서기
+
+## 6. 갈등 포인트와 화해법
+
+두 사람의 다툼은 대개 같은 지점에서 시작됩니다. 한 사람이 확인을 요구하고, 다른 사람이 그 요구를 압박으로 느끼는 순간입니다. 이때 본인은 더 물어보고, 상대방은 더 닫습니다. 그러면 본인은 '답을 안 준다'고 느끼고, 상대방은 '자꾸 몰아간다'고 느낍니다.
+
+- **멈추는 신호를 정해 두세요.** "지금은 정리하고 내일 얘기하자" 한 문장이면 충분합니다.
+- **화해는 말이 아니라 순서입니다.** 상대방은 시간이 필요하고, 본인은 말이 필요합니다. 말을 먼저 끝내려 하지 말고, 시간을 먼저 주세요.
+- **같은 실수를 반복하는 지점을 적어 두세요.** 두 사람의 갈등은 새로운 사건보다 익숙한 패턴에서 옵니다.
+
+> 싸우지 않는 관계가 좋은 관계가 아닙니다. 싸운 뒤에 원래 자리로 돌아오는 방법을 아는 관계가 오래 갑니다.
+
+## 7. 올해·내년 관계 흐름 — 2026 병오년, 2027 정미년
+
+2026년은 두 사람 모두에게 **속도를 요구하는 해**입니다. 관계를 정리하든, 다음 단계로 넘어가든, 미루던 이야기를 꺼내게 되는 흐름이 들어옵니다. 특히 가을에서 겨울로 넘어가는 구간에 중요한 대화가 생깁니다.
+
+2027년은 반대로 **자리를 굳히는 해**입니다. 함께 산다든지, 양가에 인사를 한다든지, 돈과 생활의 기준을 맞춘다든지 — 눈에 보이는 형태로 관계가 정리됩니다. 이 해에 결정을 미루면 다음 흐름까지 기다려야 하니, 올해 안에 방향은 정해 두는 편이 좋습니다.
+
+| 시기 | 흐름 | 조언 |
+| --- | --- | --- |
+| 2026년 12월 | 대화의 문이 열리는 달 | 미뤄 둔 이야기를 꺼내기 좋습니다 |
+| 2027년 상반기 | 생활의 기준을 맞추는 때 | 돈·집·가족 이야기를 구체적으로 |
+| 2027년 하반기 | 관계의 형태가 정해지는 때 | 결정을 미루지 마세요 |
+
+## 8. 결혼과 장기 인연 — 이어 갈 수 있는 사이인가
+
+두 사람의 명식은 **오래 가는 쪽에 무게가 실려 있습니다.** 짧게 타오르고 빨리 식는 구조가 아니라, 한 번 자리를 잡으면 좀처럼 흔들리지 않는 구조입니다. 다만 그 '오래'는 저절로 오지 않습니다. 두 사람이 서로의 속도를 존중한다는 조건이 붙습니다.
+
+결혼을 생각한다면, 시기보다 **준비의 순서**가 중요합니다. 두 사람은 감정이 먼저 앞서는 쪽이라, 생활의 조건을 나중에 맞추려다 부딪히기 쉽습니다. 돈을 어떻게 쓸지, 가족과 얼마나 가까이 지낼지, 각자의 일을 어디까지 양보할지를 먼저 정해 두면 훨씬 편안해집니다.
+
+- 두 사람 모두 **책임을 회피하지 않는 사람**입니다. 이 점이 이 관계의 가장 큰 자산입니다.
+- 갈등이 생겼을 때 **먼저 손을 내미는 쪽**이 늘 같아서는 안 됩니다.
+- 장기 인연으로 가려면 **각자의 자리를 인정하는 대화**가 한 번은 꼭 필요합니다.
+
+## 9. 마지막에 — 접월당의 조언
+
+궁합은 두 사람이 맞는지 틀린지를 알려 주는 표가 아닙니다. 어디서 부딪히고, 어디서 채워 주고, 어디서 기다려야 하는지를 미리 알아 두는 지도에 가깝습니다.
+
+두 분은 서로에게 없는 것을 가진 사이입니다. 그 차이가 지금은 끌림이고, 앞으로는 숙제가 될 것입니다. 숙제를 피하지 않는 두 사람이니, 방향만 정하면 오래 갈 수 있습니다.`;
+
+function loadSample(){
+  const today = new Date();
+  const ymd = `${today.getFullYear()}. ${String(today.getMonth() + 1).padStart(2, '0')}. ${String(today.getDate()).padStart(2, '0')}.`;
+  $('#n1').value = '김하늘';
+  $('#g1').value = '여성';
+  $('#b1').value = '1990.02.04 · 오전 9시 30분';
+  $('#n2').value = '이도현';
+  $('#g2').value = '남성';
+  $('#b2').value = '1988.11.21 · 오후 3시';
+  $('#rel').value = '연인 · 3년째';
+  $('#date').value = ymd;
+  $('#src').value = SAMPLE;
+  $('#samplebar').classList.add('is-on');
+  render();
+  saveDraft();
+}
+
+function saveDraft(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      n1:$('#n1').value, g1:$('#g1').value, b1:$('#b1').value,
+      n2:$('#n2').value, g2:$('#g2').value, b2:$('#b2').value,
+      rel:$('#rel').value, date:$('#date').value, src:$('#src').value,
+      sample:$('#samplebar').classList.contains('is-on'),
+    }));
+  }catch(e){}
+}
+function loadDraft(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); }catch(e){}
+  if(!d || (!d.src && !d.n1)) return false;
+  $('#n1').value = d.n1 || ''; $('#g1').value = d.g1 || '여성'; $('#b1').value = d.b1 || '';
+  $('#n2').value = d.n2 || ''; $('#g2').value = d.g2 || '남성'; $('#b2').value = d.b2 || '';
+  $('#rel').value = d.rel || ''; $('#date').value = d.date || '';
+  $('#src').value = d.src || '';
+  $('#samplebar').classList.toggle('is-on', !!d.sample);
+  return true;
+}
+
+let timer = null;
+function scheduleRender(){
+  clearTimeout(timer);
+  timer = setTimeout(() => { render(); saveDraft(); }, 220);
+}
+
+['n1','g1','b1','n2','g2','b2','rel','date','src'].forEach(id => {
+  $('#' + id).addEventListener('input', () => {
+    if(id === 'src') $('#samplebar').classList.remove('is-on');
+    scheduleRender();
+  });
+  $('#' + id).addEventListener('change', scheduleRender);
+});
+$('#btnSample').addEventListener('click', () => {
+  if($('#src').value.trim() && !$('#samplebar').classList.contains('is-on')){
+    if(!confirm('지금 입력한 내용을 샘플로 바꿀까요? (작성 중인 글이 사라집니다)')) return;
+  }
+  loadSample();
+});
+$('#btnClear').addEventListener('click', () => {
+  if($('#src').value.trim() && !confirm('입력한 내용을 모두 지울까요?')) return;
+  ['n1','b1','n2','b2','rel'].forEach(id => $('#' + id).value = '');
+  $('#g1').value = '여성'; $('#g2').value = '남성';
+  $('#src').value = '';
+  $('#samplebar').classList.remove('is-on');
+  $('#date').value = todayText();
+  render(); saveDraft();
+});
+$('#btnPrint').addEventListener('click', () => {
+  render();
+  setTimeout(() => window.print(), 60);
+});
+
+function todayText(){
+  const d = new Date();
+  return `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, '0')}. ${String(d.getDate()).padStart(2, '0')}.`;
+}
+
+/* 시작 */
+window.addEventListener('resize', () => { fitPreview(); });
+if('ResizeObserver' in window){ new ResizeObserver(fitPreview).observe(preview); }
+
+const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+ready.then(() => {
+  if(!loadDraft()){
+    $('#date').value = todayText();
+    loadSample();
+  }else{
+    render();
+  }
+  if(document.fonts && document.fonts.addEventListener){
+    document.fonts.addEventListener('loadingdone', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+  }
+});
+</script>
+</body>
+</html>

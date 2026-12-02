@@ -680,7 +680,7 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
   .ncard .fcard__lines{min-height:0}
 }
 
-/* ---------- 사주 분석지 (가격 낮은 순 3카드 · 연애운 → 종합사주 → 재회운) ---------- */
+/* ---------- 사주 분석지 (가격 낮은 순 4카드 · 연애운 → 종합사주 → 재회운 · 궁합운) ---------- */
 #sajucat{background:radial-gradient(820px 360px at 50% 0%, rgba(214,132,164,.10), transparent 72%)}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:0 auto}
 .sgrid .ncard{grid-column:auto}
@@ -3200,6 +3200,59 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               }
             ]
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jeopwoldang.com/store/#gunghap",
+            "name": "궁합운 · 2인 사주 궁합 분석지",
+            "description": "두 사람의 명식을 각각 세워 성격·기질의 차이, 감정·연애 스타일, 합·충과 용신 보완, 갈등 포인트와 화해법, 올해·내년 관계 흐름과 결혼·장기 인연까지 짚는 2인 사주 궁합 분석지 PDF. 본인과 상대방 두 사람의 명식을 11년 경력 사주명리 상담가가 직접 해석·검수하며, 수령일부터 10일간 두 사람 관계 질문에 1:1로 답합니다.",
+            "image": "https://jeopwoldang.com/store/assets/card_gunghap.jpg",
+            "category": "사주 궁합 분석",
+            "brand": {
+              "@type": "Brand",
+              "name": "접월당"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 50000,
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "url": "https://jeopwoldang.com/store/",
+              "seller": {
+                "@id": "https://jeopwoldang.com/#business"
+              }
+            },
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "제공 형식",
+                "value": "2인 궁합 정밀 PDF 이메일 발송"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "분량",
+                "value": "약 40페이지 내외 PDF"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "납기",
+                "value": "평균 6시간 · 최대 12시간 내 이메일"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "추가 질문",
+                "value": "수령일부터 10일 · 카카오채널 1:1 (두 사람 관계 질문 포함)"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "기준",
+                "value": "본인·상대방 2인 사주 기준 (정가 판매 · 할인 없음)"
+              }
+            ]
+          }
         }
       ]
     },
@@ -3244,7 +3297,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           "name": "1인 상품으로 궁합을 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "종합 사주분석지·자미두수 분석지의 1인 상품은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 받지 않습니다. 두 사람의 궁합·관계·동업을 보시려면 2인 상품을 선택해 주세요. 2인 상품은 두 분의 명식(명반)을 각각 풀고 궁합·관계 질문까지 함께 받습니다."
+            "text": "종합 사주분석지·자미두수 분석지의 1인 상품은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 받지 않습니다. 두 사람의 궁합·관계·동업을 보시려면 2인 상품을 선택해 주세요. 연애·결혼을 전제로 두 사람만 집중해 보시려면 궁합운 · 2인 사주 궁합 분석지(50,000원)를, 결혼·동업·동거까지 폭넓게 보시려면 종합 사주분석지 2인(70,000원)·자미두수 2인(90,000원)을 선택하시면 됩니다. 2인 상품은 두 분의 명식(명반)을 각각 풀고 궁합·관계 질문까지 함께 받습니다."
           }
         },
         {
@@ -3316,7 +3369,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           "name": "연애운·재회운·궁합도 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 연애운과 재회운은 연애 전용 정밀 분석지로 따로 있습니다. 연애운 전용 사주분석지(30,000원)는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을 담고, 재회운 전용 사주분석지(50,000원)는 본인 사주 원국·대운·세운으로 이별 원인, 재회 가능성, 연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 본인 1인 기준이며 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받고(실시간 상담이 아니므로 질문은 한 번에 모아서 정리해 남겨 주세요), 결혼운·궁합·관계·동업은 2인 상품(종합 사주분석지 2인 70,000원 · 자미두수 2인 90,000원)으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다."
+            "text": "네. 연애운과 재회운은 연애 전용 정밀 분석지로 따로 있습니다. 연애운 전용 사주분석지(30,000원)는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을 담고, 재회운 전용 사주분석지(50,000원)는 본인 사주 원국·대운·세운으로 이별 원인, 재회 가능성, 연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 본인 1인 기준이며 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받고(실시간 상담이 아니므로 질문은 한 번에 모아서 정리해 남겨 주세요), 결혼운·궁합·관계·동업은 2인 상품으로 봅니다 — 두 사람만 집중한 궁합운 · 2인 사주 궁합 분석지(50,000원), 결혼·동업·동거까지 폭넓게 보는 종합 사주분석지 2인(70,000원)·자미두수 2인(90,000원) 가운데 고르시면 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다."
           }
         },
         {
@@ -3412,7 +3465,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <a href="#products" data-mnav data-mnav-cat="all">전체 상품</a>
           <a href="#notice" data-mnav data-mnav-cat="notice">공지</a>
           <a href="#products" data-mnav data-mnav-cat="newyear">신년운세</a>
-          <a href="#products" data-mnav data-mnav-cat="saju">사주 <span class="mnav__note">연애운 · 종합사주 · 재회운</span></a>
+          <a href="#products" data-mnav data-mnav-cat="saju">사주 <span class="mnav__note">연애운 · 종합사주 · 재회운 · 궁합운</span></a>
           <a href="#ziwei" data-mnav data-mnav-cat="ziwei">자미두수</a>
           <a href="#digital" data-mnav data-mnav-cat="digital">디지털 굿즈</a>
           <a href="#diary" class="mnav__sub" data-mnav data-mnav-cat="digital" data-mnav-dig="diary">굿노트 다이어리</a>
@@ -3526,9 +3579,9 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
     <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
-  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>연애운·종합사주·재회운</b> 분석지가 있습니다.</p>
+  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>연애운·종합사주·재회운·궁합운</b> 분석지가 있습니다.</p>
 
-<!-- ===== 사주 분석지 3종 (가격 낮은 순: 연애운 30,000 → 종합 사주 39,800 → 재회운 50,000) ===== -->
+<!-- ===== 사주 분석지 4종 (가격 낮은 순: 연애운 30,000 → 종합 사주 39,800 → 재회운 50,000 · 궁합운 50,000) ===== -->
 <section class="sec catsec" id="sajucat" data-catsec="saju" style="padding-top:0">
   <div class="wrap">
     <div class="shead" data-rev>
@@ -3608,6 +3661,27 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <div class="ncard__cta">
             <div class="ratewrap" hidden><span class="ratechip" data-rate-for="love2" hidden></span></div>
             <button class="btn btn--gold" data-open="love2">자세히 보기 · 구매하기 <span class="ar">›</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ncard">
+        <button class="ncard__media" data-open="gunghap" aria-label="궁합운 2인 사주 궁합 분석지 상세 보기">
+          <img src="/store/assets/card_gunghap.jpg" alt="달빛 아래 마주 보는 두 나비와 목련 — 궁합운 2인 사주 궁합 분석지 표지" width="1000" height="1000" loading="lazy">
+          <span class="fbadge">NEW</span>
+        </button>
+        <div class="ncard__body">
+          <span class="fcard__cat">Gunghap Saju · 2인</span>
+          <h3 class="fcard__name" data-open="gunghap">궁합운 · 2인 궁합 분석지</h3>
+          <p class="fcard__lines">두 사람의 명식을 겹쳐<br>어디서 끌리고 어디서 부딪히는지,<br>결혼까지 갈 수 있는지 짚는 리포트</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · <b>10일 추가 질문 포함</b></p>
+          <div class="fcard__foot">
+            <div class="fcard__price fcard__price--row"><b>50,000원</b></div>
+            <button class="addbtn" data-add="gunghap">담기</button>
+          </div>
+          <div class="ncard__cta">
+            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="gunghap" hidden></span></div>
+            <button class="btn btn--gold" data-open="gunghap">자세히 보기 · 구매하기 <span class="ar">›</span></button>
           </div>
         </div>
       </article>
@@ -3994,7 +4068,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </details>
       <details>
         <summary>1인 상품으로 궁합을 볼 수 있나요?</summary>
-        <p>종합 사주분석지·자미두수 분석지의 <b>1인 상품은 본인 개인 질문만 가능</b>하며, 타인 사주·궁합 질문은 받지 않습니다. 두 사람의 궁합·관계·동업을 보시려면 <b>2인 상품</b>을 선택해 주세요. 2인 상품은 두 분의 명식(명반)을 각각 풀고 궁합·관계 질문까지 함께 받습니다.</p>
+        <p>종합 사주분석지·자미두수 분석지의 <b>1인 상품은 본인 개인 질문만 가능</b>하며, 타인 사주·궁합 질문은 받지 않습니다. 두 사람의 궁합·관계·동업을 보시려면 <b>2인 상품</b>을 선택해 주세요. 연애·결혼을 전제로 두 사람만 집중해 보시려면 <b>궁합운 · 2인 사주 궁합 분석지(50,000원)</b>를, 결혼·동업·동거까지 폭넓게 보시려면 <b>종합 사주분석지 2인(70,000원)·자미두수 2인(90,000원)</b>을 선택하시면 됩니다. 2인 상품은 두 분의 명식(명반)을 각각 풀고 궁합·관계 질문까지 함께 받습니다.</p>
       </details>
       <details>
         <summary>태어난 시간을 정확히 모르면 신청할 수 없나요?</summary>
@@ -4034,7 +4108,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </details>
       <details>
         <summary>연애운·재회운·궁합도 볼 수 있나요?</summary>
-        <p>네. 연애운과 재회운은 <b>연애 전용 정밀 분석지</b>로 따로 있습니다. <b>연애운 전용 사주분석지(30,000원)</b>는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을, <b>재회운 전용 사주분석지(50,000원)</b>는 본인 사주 원국·대운·세운으로 이별 원인·재회 가능성·연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 <b>본인 1인 기준</b>이고 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받으며(실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 정리해 남겨 주세요), 두 사람의 <b>궁합·관계·동업</b>은 2인 상품(종합 사주분석지 2인 70,000원 · 자미두수 2인 90,000원)으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다.</p>
+        <p>네. 연애운과 재회운은 <b>연애 전용 정밀 분석지</b>로 따로 있습니다. <b>연애운 전용 사주분석지(30,000원)</b>는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을, <b>재회운 전용 사주분석지(50,000원)</b>는 본인 사주 원국·대운·세운으로 이별 원인·재회 가능성·연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 <b>본인 1인 기준</b>이고 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받으며(실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 정리해 남겨 주세요), 두 사람의 <b>궁합</b>은 <b>궁합운 · 2인 사주 궁합 분석지(50,000원)</b>로 두 분의 명식을 겹쳐 성격·감정·합충·결혼 흐름까지 집중해 짚어 드리고, 결혼·동업·동거까지 폭넓게 보시려면 <b>종합 사주분석지 2인(70,000원)·자미두수 2인(90,000원)</b>으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다.</p>
       </details>
       <details id="refund">
         <summary>환불이 가능한가요?</summary>
@@ -4491,6 +4565,30 @@ PRODUCTS.push({
   meta:[['기준','본인 사주 원국·대운·세운 기준'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 · 카카오채널 1:1 (헤어진 기간·헤어진 분 생년월일을 함께)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서']],
   notice:'※ 본인 사주 1인 기준 상품입니다. 분석지를 받으신 뒤 10일간 카카오채널로 추가 질문이 가능하며, 질문하실 때 헤어진 기간과 헤어진 분의 생년월일(아시는 만큼만)을 함께 적어 주시면 더 정확하게 짚어 드립니다. 추가 질문은 실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 남겨 주세요.',
   birthHint:'재회운은 본인 사주 원국과 대운·세운으로 풉니다. 이름·성별·생년월일시를 적어 주세요.',
+});
+
+/* ---------- 궁합운 · 2인 사주 궁합 분석지 (2026-12-02) ----------
+   여러 상품과 달리 인원 선택 없이 2인 고정(50,000원·정가 판매)이다. 주문서에서는
+   두 분의 출생 정보를 각각 받고, 두 사람의 현재 관계와 궁금한 점은 orderExtra로
+   한 번만 받아 둘째(상대방) 정보 줄에 함께 저장한다. */
+PRODUCTS.push({
+  id:'gunghap', cat:'saju', catTitle:'궁합운', type:'saju', persons:2, timeRequired:false, kindLabel:'궁합운 전용',
+  name:'궁합운 · 2인 사주 궁합 분석지', price:50000, badge:'NEW',
+  photo:'/store/assets/card_gunghap.jpg', square:true,
+  cover:{hanja:'宮合', en:'GUNGHAP READING', top:'GUNGHAP · 2 PERSONS', sub:'2인 사주 궁합 분석'},
+  short:'두 사람의 명식을 겹쳐, 어디서 끌리고 어디서 부딪히는지 — 결혼까지 갈 수 있는 사이인지 짚는 2인 궁합 리포트',
+  desc:'연애 감정만 보는 궁합이 아니라, 두 사람이 같이 살아도 되고 오래 갈 수 있는 사이인지까지 봅니다. 두 분의 명식을 각각 세워 성격과 기질이 어디서 닮고 어디서 어긋나는지, 감정과 연애를 표현하는 방식이 어떻게 다른지, 서로에게 부족한 기운을 채워 주는지, 갈등이 터지는 지점과 화해하는 법을 정리합니다. 11년 경력 사주명리사가 두 명식을 <b>직접 해석하고 검수</b>해 약 40페이지 PDF로, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
+  bullets:['두 사람의 성격·기질 — 어디서 닮고 어디서 부딪히는지','감정·연애 스타일 — 좋아할 때와 지칠 때의 표현 방식','합·충과 용신 보완 — 서로에게 채워 주는 기운, 비어 있는 기운','갈등 포인트와 화해법 — 싸움이 커지는 지점과 멈추는 법','올해·내년 관계 흐름, 결혼·장기 인연으로 이어질 조건','받은 날부터 10일간 두 사람 관계 질문까지 1:1 답변 — 실시간이 아니니 한 번에 모아서','약 40페이지 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
+  meta:[['기준','두 사람 사주 2인 기준'],['분량','약 40페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 · 카카오채널 1:1 (두 사람 관계 질문 포함)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서']],
+  notice:'※ 본인과 상대방 두 분의 이름·성별·양/음력 생년월일·태어난 시간을 모두 적어 주세요. 받으신 뒤 10일간 카카오채널로 두 사람 관계·궁합 질문까지 1:1 추가 답변을 받습니다. 추가 질문은 실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 남겨 주세요.',
+  birthHint:'두 분의 명식을 각각 세워 궁합을 봅니다. 본인과 상대방의 이름·성별·생년월일시를 모두 적어 주세요.',
+  orderExtra:[
+    { k:'relation', label:'현재 관계', type:'select', req:true,
+      opts:['썸·소개팅 중','연인','오래된 연인','부부','이별·재회 고민','짝사랑','친구·동료','동업·사업 파트너','가족'] },
+    { k:'question', label:'궁금한 점', type:'area',
+      ph:'두 사람 사이에서 가장 궁금한 점을 적어 주세요. 예) 결혼까지 갈 수 있을까요? / 지금 이별을 고민하고 있어요.',
+      hint:'한 번에 모아 적어 주시면 분석지에 반영합니다. 비워 두셔도 됩니다.' },
+  ],
 });
 
 /* ---------- 2027 사주 개운 굿노트 다이어리 (PDF) ----------
@@ -5694,6 +5792,7 @@ const REL_PREF = {
   'ziwei2': ['ziwei1', 'saju2', 'new2027', 'diary-basic'],
   'love1': ['love2', 'saju1', 'new2027', 'ziwei1'],
   'love2': ['love1', 'saju2', 'ziwei2', 'new2027'],
+  'gunghap': ['saju2', 'love1', 'love2', 'ziwei2'],
   'name-read': ['name-adult', 'name-baby', 'date-pick', 'saju1'],
   'name-adult': ['name-baby', 'name-read', 'name-shop', 'saju1'],
   'name-baby': ['name-adult', 'name-read', 'date-pick', 'saju1'],
@@ -6135,6 +6234,35 @@ function extraFields(p, key){
   };
   return `<div class="extras">${p.extra.map(one).join('')}</div>`;
 }
+/* 상품 단위 추가 입력 — 인원별 블록과 달리 한 상품에 한 번만 그린다.
+   지금은 궁합운(두 사람의 현재 관계·궁금한 점)만 쓴다. */
+function orderExtraBlock(p){
+  if(!p || !p.orderExtra || !p.orderExtra.length) return '';
+  const one = el => {
+    const req = el.req ? ' <span class="req">*</span>' : '';
+    const reqAttr = el.req ? ' data-req="1"' : '';
+    const lbl = String(el.label).replace(/"/g, '&quot;');
+    const hint = el.hint ? `<span class="hint">${el.hint}</span>` : '';
+    const err = el.req ? '<span class="errtxt">필수 항목입니다. 골라 주세요.</span>' : '';
+    if(el.type === 'select'){
+      return `<div class="field"><label>${el.label}${req}</label>
+        <select data-x="${el.k}" data-label="${lbl}"${reqAttr}>
+          <option value="">선택해 주세요</option>${el.opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+        </select>${hint}${err}</div>`;
+    }
+    if(el.type === 'area'){
+      return `<div class="field"><label>${el.label}${req}</label>
+        <textarea rows="3" data-x="${el.k}" data-label="${lbl}" placeholder="${el.ph || ''}"${reqAttr}></textarea>${hint}${err}</div>`;
+    }
+    return `<div class="field"><label>${el.label}${req}</label>
+      <input type="text" data-x="${el.k}" data-label="${lbl}" placeholder="${el.ph || ''}"${reqAttr}>${hint}${err}</div>`;
+  };
+  return `<div class="fgroup" data-oe="${p.id}">
+      <div class="fgroup__title"><i></i>${p.name} · 두 사람의 관계</div>
+      <p class="fgroup__hint">지금 어떤 사이인지 알려 주시면 그 관계에 맞춰 두 분의 궁합을 풀어 드립니다.</p>
+      ${p.orderExtra.map(one).join('')}
+    </div>`;
+}
 function birthBlock(p, n){
   const persons = p.persons || 1;
   const who = persons === 2 ? (n === 1 ? '나의 정보' : '상대방 정보') : '나의 정보';
@@ -6354,6 +6482,7 @@ function renderOrderForm(){
     const p = byId(l.id);
     if(!needsBirth(p)) return;
     for(let n = 1; n <= (p.persons || 1); n++) blocks.push(birthBlock(p, n));
+    blocks.push(orderExtraBlock(p));                    /* 상품 단위 입력(궁합운의 관계·궁금한 점) */
   });
   $('#birthArea').innerHTML = blocks.length ? `
     <div class="fgroup" style="background:transparent;border:0;padding:0 2px">
@@ -6430,6 +6559,11 @@ function validateOrder(){
       ok = fieldErr(el, !String(el.value || '').trim()) && ok;
     });
   });
+  $$('#birthArea [data-oe]').forEach(fg => {
+    fg.querySelectorAll('[data-x][data-req="1"]').forEach(el => {
+      ok = fieldErr(el, !String(el.value || '').trim()) && ok;
+    });
+  });
 
   const agree = $('#agreePrivacy').checked && $('#agreeRefund').checked && $('#agreeAge').checked;
   $('#agreeErr').style.display = agree ? 'none' : 'block';
@@ -6481,6 +6615,23 @@ function collectOrder(){
       추가정보: ex,                                      // 작명·택일 추가 입력(한자·업종·택일 목적 등)
     });
   });
+  /* 상품 단위 입력(궁합운의 현재 관계·궁금한 점)을 그 상품의 둘째(상대방) 정보 줄에 붙인다 */
+  $$('#birthArea [data-oe]').forEach(fg => {
+    const pid = fg.dataset.oe;
+    const ex = [];
+    let q = '';
+    fg.querySelectorAll('[data-x]').forEach(el => {
+      const v = String(el.value || '').trim();
+      if(!v) return;
+      if(el.dataset.x === 'question') q = v;
+      else ex.push({ label: el.dataset.label || el.dataset.x, value: v });
+    });
+    const mine = births.filter(b => b.상품ID === pid);
+    if(!mine.length) return;
+    const target = mine[mine.length - 1];
+    if(ex.length) target.추가정보 = (target.추가정보 || []).concat(ex);
+    if(q) target.추가질문 = q;
+  });
   return {
     items, births,
     buyer: $('#buyerName').value.trim(),
@@ -6519,6 +6670,7 @@ function buildMessage(o, no){
     o.births.forEach(b => {
       lines.push(`- [${b.종류}] ${b.이름} / ${b.성별} / ${b.생년월일}(${b.달력}) / ${b.태어난시간} — ${b.상품}`);
       (b.추가정보 || []).forEach(x => lines.push(`   · ${x.label}: ${x.value}`));
+      if(b.추가질문) lines.push(`   · 궁금한 점: ${b.추가질문}`);
     });
   }
   lines.push('');
@@ -7141,7 +7293,7 @@ const REVIEW_SRC = { verified:'실구매자', experience:'체험단', kakao:'카
 const REVIEW_FAMILY = {
   saju1:'f-saju', saju2:'f-saju',
   'ziwei1':'f-ziwei', ziwei2:'f-ziwei',
-  love1:'f-love', love2:'f-reunion',
+  love1:'f-love', love2:'f-reunion', gunghap:'f-gunghap',
   'diary-basic':'f-diary', 'diary-saju':'f-diary', 'diary-premium':'f-diary',
 };
 const REVIEW = { rows:null, loading:null, showAll:false, rating:5 };

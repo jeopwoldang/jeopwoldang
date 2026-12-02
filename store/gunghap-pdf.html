@@ -953,8 +953,7 @@ function msCell(p, kind, isMe, dayHan){
 function myeongsikHTML(d, meta){
   const M = cfg();
   const role = String(d.role || '').replace(/\s/g, '');
-  const isOther = /상대|파트너|상대방/.test(role);
-  let name = d.name || (isOther ? (meta && meta.p2.name) : (meta && meta.p1.name)) || '';
+  const name = msPersonName(d, meta);
   const keys = ['시주','일주','월주','년주'].filter(k => d.pillars[k]);
   const day = d.pillars['일주'];
   const dayHan = day && day.stem ? day.stem.han : '';
@@ -1140,7 +1139,8 @@ function ensurePage(){
 function msPersonName(d, meta){
   const role = String(d.role || '').replace(/\s/g, '');
   const other = /상대|파트너/.test(role);
-  return d.name || (other ? (meta && meta.p2.name) : (meta && meta.p1.name)) || '';
+  const form = other ? (meta && meta.p2.name) : (meta && meta.p1.name);
+  return (form || d.name || '').trim();
 }
 function placeMyeongsikPage(d, meta){
   const M = cfg();

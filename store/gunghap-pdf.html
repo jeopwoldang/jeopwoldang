@@ -970,8 +970,9 @@ function render(){
       /* 파트는 페이지 위쪽에서 시작하는 게 가장 깔끔하다. 다만 바너만 남거나 빈 페이지가 생기지 않도록,
          바너 + 아래 첫 장 머리가 같이 들어갈 자리가 있을 때만 새 페이지로 넘긴다. */
       if(used > 0 && used + h + contentH * 0.2 > contentH) newPage();
+      const atTop = used === 0;                    /* 페이지 맨 위에서 시작하는 파트만 머리글에 적는다 */
       currentSection = 'PART ' + b.num + ' · ' + b.text;
-      if(current.sec) current.sec.textContent = 'PART ' + b.num + ' · ' + b.text;
+      if(atTop && current.sec) current.sec.textContent = 'PART ' + b.num + ' · ' + b.text;
       current.body.appendChild(el);
       used += blockH(el);
       return;

@@ -379,6 +379,11 @@ table.tbl tbody tr:nth-child(even) td:first-child{background:#F8EFDC}
 .ms__c.is-me.e-to{background:#FFFDF9}
 .ms__c.is-me.e-geum{background:#FFFDF9}
 .ms__c.is-me.e-su{background:#FFFDF9}
+.ms__c.is-me.is-me-b.e-mok{background:#DEE9F0}
+.ms__c.is-me.is-me-b.e-hwa{background:#F4E1DC}
+.ms__c.is-me.is-me-b.e-to{background:#F3E7C6}
+.ms__c.is-me.is-me-b.e-geum{background:#F1EFEA}
+.ms__c.is-me.is-me-b.e-su{background:#E8E8E4}
 .ms__row--sub .ms__lab{border-bottom:1px solid #E3D9C6}
 .ms__row--sub .ms__c{height:8.4mm;border:0;border-bottom:1px solid #E3D9C6;background:transparent;font-family:var(--serif);font-size:10.2pt;color:#2B2822;letter-spacing:.12em}
 .ms__row--sub .ms__c.hid{font-size:9.6pt;letter-spacing:.1em;color:#3C382F}
@@ -941,7 +946,7 @@ function msCell(p, kind, isMe, dayHan){
   const el = c.el || HAN_EL[c.han] || '';
   const info = EL_INFO[el];
   const tg = (isMe && kind === 'stem') ? '나' : (c.tg || tenGod(dayHan, c.han));
-  return `<div class="ms__cell"><div class="ms__c ${info ? 'e-' + info.cls : ''}${isMe ? ' is-me' : ''}">` +
+  return `<div class="ms__cell"><div class="ms__c ${info ? 'e-' + info.cls : ''}${isMe ? ' is-me' : ''}${isMe && kind === 'branch' ? ' is-me-b' : ''}">` +
     `<span class="hz">${esc(c.han)}</span><span class="hun">${esc(c.ko)}</span>` +
     `<span class="el">${info ? info.ko : ''}</span><span class="tg">${esc(tg)}</span></div></div>`;
 }

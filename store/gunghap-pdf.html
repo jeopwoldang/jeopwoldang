@@ -128,23 +128,26 @@ textarea#src:focus{outline:2px solid rgba(184,150,90,.35);border-color:var(--gol
   position:relative;width:210mm;height:297mm;background:var(--paper);overflow:hidden;
   box-shadow:0 22px 50px -30px rgba(30,36,51,.55),0 2px 6px -2px rgba(30,36,51,.12);
 }
-.page__frame{position:absolute;inset:9mm;border:1px solid rgba(184,150,90,.30);pointer-events:none}
-.page__frame::after{content:"";position:absolute;inset:1.6mm;border:1px solid rgba(184,150,90,.14)}
-.page__inner{position:absolute;inset:0;padding:16mm 18mm 12mm;display:flex;flex-direction:column}
+.page__frame{position:absolute;inset:15mm;border:1px solid rgba(184,150,90,.40);pointer-events:none}
+.page__frame::after{content:none}
+.page__inner{position:absolute;inset:0;padding:7mm 17mm 7mm;display:flex;flex-direction:column}
 .page__head{
   flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;
-  font-family:var(--disp);font-size:8.4pt;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;
-  padding-bottom:2.4mm;border-bottom:1px solid rgba(184,150,90,.22);margin-bottom:5mm;
+  font-family:var(--serif);font-size:7.8pt;letter-spacing:.14em;color:#9C8F7B;text-transform:none;
+  padding:0;border-bottom:0;margin:0 0 0;
 }
-.page__head .page__sec{font-family:var(--serif);font-size:8.2pt;letter-spacing:.12em;color:var(--mut);
-  max-width:120mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page__body{flex:1 1 auto;overflow:hidden;min-height:0}
+.page__head .page__sec{font-family:var(--serif);font-size:7.8pt;letter-spacing:.14em;color:#9C8F7B;
+  max-width:118mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page__head .page__who{font-family:var(--serif);font-size:7.8pt;letter-spacing:.12em;color:#9C8F7B;flex:0 0 auto}
+.page__body{flex:1 1 auto;overflow:hidden;min-height:0;padding:12mm 7mm 4mm}
 .page__foot{
-  flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;
-  padding-top:2.6mm;border-top:1px solid rgba(184,150,90,.22);margin-top:4mm;
-  font-size:7pt;line-height:1.5;color:#A2988A;letter-spacing:.01em;
+  position:relative;flex:0 0 auto;display:block;
+  padding:0;border-top:0;margin:0;
+  font-size:6.4pt;line-height:1.4;color:#B3A794;letter-spacing:.01em;
 }
-.page__pg{font-family:var(--disp);font-size:9pt;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+.page__foot > span:first-child{display:block;color:#B3A794}
+.page__pg{position:absolute;left:0;right:0;top:0;text-align:center;font-family:var(--disp);font-size:9pt;
+  letter-spacing:.14em;color:var(--gold);white-space:nowrap}
 
 /* ---------- 표지 ---------- */
 .cover{position:absolute;inset:0;padding:22mm 20mm 18mm;display:flex;flex-direction:column;justify-content:space-between;
@@ -250,31 +253,39 @@ h1.cover__title{
 /* ---------- 본문 블록 ---------- */
 .page__body > *{margin:0}
 .sec{
-  display:flex;align-items:baseline;gap:4mm;padding:1mm 0 3mm;margin-bottom:4.2mm !important;
-  border-bottom:1px solid rgba(184,150,90,.38);
+  display:flex;align-items:baseline;gap:4mm;padding:1mm 0 3.4mm;margin-bottom:5.6mm !important;
+  border-bottom:1px solid rgba(184,150,90,.34);
 }
 .sec:first-child{padding-top:0}
 .sec__no{font-family:var(--disp);font-size:10.5pt;letter-spacing:.1em;color:var(--gold);flex:0 0 auto;min-width:12mm}
-/* 파트 구분 머리 — PART 1 / 파트 제목 */
-.parthead{display:flex;flex-direction:column;align-items:center;text-align:center;
-  margin:0 0 7.5mm !important;padding:6.4mm 5mm 7mm;
-  background:#FBF6EA;border-top:1px solid rgba(184,150,90,.55);border-bottom:1px solid rgba(184,150,90,.28)}
-.parthead__no{font-family:var(--disp);font-size:8.2pt;letter-spacing:.44em;color:var(--gold);text-transform:uppercase;padding-left:.44em}
-.parthead__t{font-family:var(--serif);font-size:18.5pt;font-weight:700;color:var(--navy);letter-spacing:.01em;line-height:1.4;margin-top:3.2mm}
-.sec__t{font-family:var(--serif);font-size:18pt;font-weight:700;letter-spacing:-.005em;color:var(--navy);line-height:1.32}
+/* ---------- 파트 간지 (독립 A4 한 장 · 타이포그래피만) ---------- */
+.page--part{background:#FBF7EF}
+.partpage{position:absolute;inset:0}
+.partpage__mid{position:absolute;left:0;right:0;top:94mm;padding:0 26mm;
+  display:flex;flex-direction:column;align-items:center;text-align:center}
+.partpage__no{display:inline-flex;align-items:baseline;gap:4.5mm;color:var(--gold);padding-left:.46em}
+.partpage__no i{font-family:var(--serif);font-style:normal;font-size:8.6pt;font-weight:500;letter-spacing:.46em;text-transform:uppercase}
+.partpage__no b{font-family:var(--serif);font-size:14pt;font-weight:600;letter-spacing:.04em;line-height:1}
+.partpage__t{font-family:var(--serif);font-size:31pt;font-weight:700;color:var(--navy);letter-spacing:.035em;
+  line-height:1.46;margin:8mm 0 0;max-width:152mm;word-break:keep-all}
+.partpage__rule{position:relative;width:24mm;height:1px;background:rgba(184,150,90,.7);margin:9mm 0 9.5mm}
+.partpage__rule::after{content:"";position:absolute;left:50%;top:-2.2px;width:5px;height:5px;margin-left:-2.5px;
+  border:1px solid var(--gold);background:#FBF7EF;transform:rotate(45deg)}
+.partpage__sub{font-family:var(--serif);font-size:10.6pt;line-height:2.15;letter-spacing:.18em;color:#6B6357;margin:0}
+.sec__t{font-family:var(--serif);font-size:19pt;font-weight:700;letter-spacing:-.005em;color:var(--navy);line-height:1.34}
 .h3{
   font-family:var(--serif);font-size:12pt;font-weight:700;color:var(--navy-2);letter-spacing:.01em;
   margin:0 0 2.6mm !important;padding:3.4mm 0 0 4.2mm;position:relative;line-height:1.5;
 }
 .h3::before{content:"";position:absolute;left:0;top:4.1mm;width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
 .h4{font-family:var(--sans);font-size:10.4pt;font-weight:700;color:var(--navy-2);margin:0 0 2mm !important;padding-top:2.6mm}
-.p{font-size:10.5pt;line-height:1.92;color:var(--ink);text-align:justify;word-break:keep-all;
-  margin:0 0 3.4mm !important}
+.p{font-size:10.5pt;line-height:2.0;color:var(--ink);text-align:justify;word-break:keep-all;
+  margin:0 0 4mm !important}
 .p b,.li b,.quote b,.td b,.th b{font-weight:700;color:var(--navy)}
 .p em,.li em{font-style:normal;color:#8A6A2F;font-weight:600}
 .ul,.ol{margin:0 0 3.6mm !important;padding:0 0 .8mm;list-style:none}
-.li{position:relative;padding-left:4.8mm;font-size:10.4pt;line-height:1.85;color:var(--ink);
-  margin:0 0 1.6mm !important;word-break:keep-all}
+.li{position:relative;padding-left:4.8mm;font-size:10.4pt;line-height:1.9;color:var(--ink);
+  margin:0 0 1.9mm !important;word-break:keep-all}
 .ul .li::before{content:"";position:absolute;left:.6mm;top:.92em;width:1.5mm;height:1.5mm;border-radius:50%;
   background:var(--gold);opacity:.85}
 .ol{counter-reset:oli}
@@ -401,6 +412,12 @@ const MODES = {
     art:'assets/cover_magnolia', artAlt:'금빛 선으로 그린 백목련과 나비 — 연애운 표지',
     desc:'본인 한 분의 사주로 보는 솔로 연애운 분석지',
     tocNote:'<b>읽는 법</b> — 내 명식에서 연애와 인연에 해당하는 자리만 골라 순서대로 짚었습니다. 급한 마음에 결론부터 보고 싶다면 <b>3-1 올해·내년, 만남과 고백의 시기</b>와 <b>4-1 연애 개운법</b>을 먼저 펴 보셔도 좋습니다.',
+    subs:{
+      1:['타고난 사랑의 결','내 명식으로 읽는 연애의 본질'],
+      2:['인연이 오는 자리','어떤 사람이, 어디서 오는가'],
+      3:['만남과 고백의 시기','2026 병오년 · 2027 정미년'],
+      4:['매력을 키우는 생활','개운법과 접월당의 조언'],
+    },
   },
   gunghap:{
     key:'gunghap', label:'궁합운 (커플)',
@@ -410,6 +427,12 @@ const MODES = {
     art:'assets/cover_moonlight', artAlt:'수채 월광 아래 마주 보는 두 나비 — 궁합운 표지',
     desc:'두 사람의 명식으로 보는 2인 궁합 분석지',
     tocNote:'<b>읽는 법</b> — 두 사람의 명식을 나란히 놓고, 성격과 감정의 결이 어디서 맞고 어디서 어긋나는지 순서대로 짚었습니다. 급한 마음에 결론부터 보고 싶다면 <b>3-1 갈등 포인트와 화해법</b>과 <b>4-1 결혼과 장기 인연</b>을 먼저 펴 보셔도 좋습니다.',
+    subs:{
+      1:['두 사람의 명식','기질과 감정이 만나는 지점'],
+      2:['합과 충','두 사람 사이의 기운 읽기'],
+      3:['갈등과 흐름','부딪히는 지점을 푸는 법'],
+      4:['오래 가는 인연','결혼과 장기 관계의 조건'],
+    },
   },
   reunion:{
     key:'reunion', label:'재회운',
@@ -419,6 +442,12 @@ const MODES = {
     art:'assets/cover_moon_butterflies', artAlt:'수목 보름달과 마주 보는 두 나비 — 재회운 표지',
     desc:'헤어진 두 사람의 명식으로 보는 재회 분석지',
     tocNote:'<b>읽는 법</b> — 이별이 온 이유와 상대방의 지금 마음, 다시 이어질 수 있는지와 그 시기를 순서대로 짚었습니다. 결론부터 보려면 <b>2-2 재회 가능성</b>과 <b>3-1 연락과 재회의 골든 타이밍</b>을 먼저 펴 보셔도 좋습니다.',
+    subs:{
+      1:['이별의 자리','명식으로 읽는 헤어짐의 이유'],
+      2:['상대의 지금','다시 이어질 수 있는가'],
+      3:['연락의 시기','골든 타이밍과 관계 재정비'],
+      4:['다시 잇는 법','개운법과 접월당의 조언'],
+    },
   },
 };
 let MODE = 'gunghap';
@@ -563,14 +592,7 @@ function normalizeChapters(blocks){
 let secNo = 0;
 function blockEl(b){
   if(b.kind === 'h1') return null;           /* 표지 제목으로만 쓴다 */
-  if(b.kind === 'part'){
-    const el = document.createElement('div');
-    el.className = 'parthead';
-    el.innerHTML = `<span class="parthead__no">PART ${esc(b.num)}</span><span class="parthead__t">${inline(b.text)}</span>`;
-    el.dataset.part = b.num;
-    el.dataset.title = b.text;
-    return el;
-  }
+  if(b.kind === 'part') return null;          /* 파트는 간지 페이지로 따로 그린다 */
   if(b.kind === 'h2'){
     secNo += 1;
     const no = b.num || String(secNo).padStart(2, '0');
@@ -632,19 +654,25 @@ let used = 0;
 let bodyPages = [];
 let placements = [];
 let currentSection = '궁합운 宮合';             /* render()에서 모드에 맞게 다시 잡는다 */
+let runningLabel = '';          /* 머리글 왼쪽에 두는 파트 라벨 — 'PART 1 · 두 사람의 명식과 기질' */
+let whoText = '';               /* 머리글 오른쪽에 두는 이름 */
 let base = 1;                   /* 표지=1, 목차가 있으면 2, 본문 시작 번호 = base+1 */
 
 function pageShell(kind, label){
   const page = document.createElement('div');
-  page.className = 'page' + (kind === 'cover' ? ' page--cover' : '');
+  page.className = 'page' + (kind === 'cover' ? ' page--cover' : '') + (kind === 'part' ? ' page--part' : '');
   const frame = '<div class="page__frame"></div>';
   if(kind === 'cover'){
     page.innerHTML = frame + '<div class="cover"></div>';
     return { page, body:null };
   }
+  if(kind === 'part'){
+    page.innerHTML = '<div class="partpage"></div>';
+    return { page, body:null, sec:null, pg:null, part:page.querySelector('.partpage') };
+  }
   page.innerHTML = frame + `
     <div class="page__inner">
-      <div class="page__head"><span>Jeopwoldang · 蝶月堂</span><span class="page__sec">${esc(label || (cfg().title + ' ' + cfg().hanja))}</span></div>
+      <div class="page__head"><span class="page__sec">${esc(label || (cfg().title + ' ' + cfg().hanja))}</span><span class="page__who">${esc(whoText)}</span></div>
       <div class="page__body"></div>
       <div class="page__foot">
         <span>※ 본 분석지는 사주명리 해석에 기반한 참고 자료이며, 미래를 단정하지 않습니다.</span>
@@ -670,10 +698,38 @@ function measureContentH(){
   return h;
 }
 function newPage(label){
-  const sh = pageShell('body', label || (cfg().headMark + ' · ' + currentSection));
+  const sh = pageShell('body', label || runningLabel || (cfg().headMark + ' · ' + currentSection));
   stage.appendChild(sh.page);
   current = sh;
   bodyPages.push(sh);
+  used = 0;
+}
+function ensurePage(){
+  if(!current || !current.body) newPage();
+}
+/* 파트 간지 — 독립된 A4 한 페이지 (타이포그래피만) */
+function addPartPage(b){
+  /* 앞 페이지가 비어 있으면(파트가 본문 첫 블록일 때) 지운다 */
+  if(current && current.body && !current.body.children.length &&
+     bodyPages.length && bodyPages[bodyPages.length - 1].page === current.page){
+    bodyPages.pop();
+    current.page.remove();
+    current = null;
+    used = 0;
+  }
+  const sh = pageShell('part');
+  const n = parseInt(b.num, 10) || 1;
+  const subs = (cfg().subs && cfg().subs[n]) || [];
+  sh.part.innerHTML = `
+    <div class="partpage__mid">
+      <span class="partpage__no"><i>PART</i><b>${esc(b.num)}</b></span>
+      <h2 class="partpage__t">${inline(b.text)}</h2>
+      <div class="partpage__rule"></div>
+      <p class="partpage__sub">${subs.map(s => inline(s)).join('<br>')}</p>
+    </div>`;
+  stage.appendChild(sh.page);
+  bodyPages.push({ page:sh.page, body:null, sec:null, pg:null });
+  current = null;
   used = 0;
 }
 
@@ -707,8 +763,20 @@ function placeBlock(el, opt){
   used += h;
 }
 
-/* 표 — 한 페이지보다 길면 행 단위로 나눈다 */
+/* 표 — 통째로 들어갈 자리가 없으면 표 전체를 다음 페이지로 넘긴다.
+   표 자체가 한 페이지보다 큰 예외적인 경우에만 행 단위로 나눈다. */
 function placeTable(wrap){
+  const measure = () => { current.body.appendChild(wrap); const x = blockH(wrap); current.body.removeChild(wrap); return x; };
+  const h = measure();
+  if(h <= contentH){
+    if(used + h > contentH && used > 0){
+      if(!carryHeading(h)) newPage();
+    }
+    current.body.appendChild(wrap);
+    used += blockH(wrap);
+    return;
+  }
+  /* 페이지보다 긴 표만 행 단위로 나눈다 */
   const table = wrap.querySelector('table');
   const head = table.tHead ? table.tHead.innerHTML : '';
   const rows = Array.from(table.tBodies[0].rows).map(r => r.outerHTML);
@@ -930,6 +998,11 @@ function render(){
   const src = $('#src').value;
   const blocks = normalizeChapters(parseMarkdown(src));
   const meta = readMeta();
+  const M = cfg();
+  whoText = M.solo
+    ? (meta.p1.name ? meta.p1.name + ' 님' : '')
+    : [meta.p1.name, meta.p2.name].filter(Boolean).join(' · ');
+  runningLabel = '';
   const tocItems = [];
   blocks.forEach(b => {
     if(b.kind === 'part') tocItems.push({ type:'part', num:b.num, title:b.text });
@@ -959,38 +1032,27 @@ function render(){
 
   /* 본문 */
   newPage();
-  const topBand = contentH * 0.22;             /* 이 높이 안에서 시작한 장은 머리글도 그 장으로 */
   blocks.forEach(b => {
     if(b.kind === 'h1') return;
     if(b.kind === 'part'){
-      const el = blockEl(b);
-      current.body.appendChild(el);
-      const h = blockH(el);
-      current.body.removeChild(el);
-      /* 파트는 페이지 위쪽에서 시작하는 게 가장 깔끔하다. 다만 바너만 남거나 빈 페이지가 생기지 않도록,
-         바너 + 아래 첫 장 머리가 같이 들어갈 자리가 있을 때만 새 페이지로 넘긴다. */
-      if(used > 0 && used + h + contentH * 0.2 > contentH) newPage();
-      const atTop = used === 0;                    /* 페이지 맨 위에서 시작하는 파트만 머리글에 적는다 */
-      currentSection = 'PART ' + b.num + ' · ' + b.text;
-      if(atTop && current.sec) current.sec.textContent = 'PART ' + b.num + ' · ' + b.text;
-      current.body.appendChild(el);
-      used += blockH(el);
+      runningLabel = 'PART ' + b.num + ' · ' + b.text;
+      currentSection = runningLabel;
+      addPartPage(b);
       return;
     }
     const el = blockEl(b);
     if(!el) return;
     if(b.kind === 'h2'){
-      const room = contentH - used;
-      const h = (() => { current.body.appendChild(el); const x = blockH(el); current.body.removeChild(el); return x; })();
-      if(room < h + contentH * 0.12 && used > 0) newPage(b.num + ' ' + b.text);
-      const atTop = used <= topBand;                /* 페이지 위쪽에서 시작하는 장만 머리글에 적는다 */
+      /* 챕터는 언제나 새 페이지에서 시작한다 */
+      if(used > 0 || !current || !current.body) newPage(b.num + ' ' + b.text);
       currentSection = b.num + ' ' + b.text;
-      if(atTop && current.sec) current.sec.textContent = cfg().headMark + ' · ' + b.num + ' ' + b.text;
+      if(current.sec) current.sec.textContent = runningLabel || (cfg().headMark + ' · ' + b.num + ' ' + b.text);
       current.body.appendChild(el);
       used += blockH(el);
       placements.push({ title:b.text, num:b.num, no: base + bodyPages.length });
       return;
     }
+    ensurePage();
     if(b.kind === 'table'){ placeTable(el); return; }
     if(b.kind === 'ul' || b.kind === 'ol'){ placeList(el); return; }
     if(b.kind === 'p'){ placeParagraph(el); return; }
@@ -1007,7 +1069,7 @@ function render(){
     });
   }
   bodyPages.forEach((sh, i) => {
-    sh.pg.textContent = `${base + i + 1} / ${total}`;
+    if(sh.pg) sh.pg.textContent = `${base + i + 1} / ${total}`;
   });
 
   /* 미리보기로 옮기기 */

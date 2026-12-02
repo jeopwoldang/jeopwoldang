@@ -678,12 +678,16 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
   .ncard .fcard__lines{min-height:0}
 }
 
-/* ---------- 연애운 · 재회운 (2카드) ---------- */
-#love{background:radial-gradient(820px 360px at 50% 0%, rgba(214,132,164,.12), transparent 72%)}
-.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:880px;margin:0 auto}
-.lgrid .ncard{grid-column:auto}
-@media (max-width:760px){
-  .lgrid{grid-template-columns:1fr;gap:14px}
+/* ---------- 사주 분석지 (가격 낮은 순 3카드 · 연애운 → 종합사주 → 재회운) ---------- */
+#sajucat{background:radial-gradient(820px 360px at 50% 0%, rgba(214,132,164,.10), transparent 72%)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:0 auto}
+.sgrid .ncard{grid-column:auto}
+.sgrid .fcard__gift{font-size:10.5px;padding:3px 9px}
+@media (max-width:980px){
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .sgrid{grid-template-columns:1fr;gap:14px}
 }
 
 .h2__emo{display:inline-block;margin-right:9px;font-size:.84em;vertical-align:.04em;line-height:1}
@@ -3137,7 +3141,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             "@type": "Product",
             "@id": "https://jeopwoldang.com/store/#love2",
             "name": "재회운 전용 사주분석지",
-            "description": "상대방 생년월일시 없이 본인 사주 원국·대운·세운 기준으로 이별 원인, 재회 가능성, 연락·재회 골든 타이밍과 관계 재정비 전략을 짚는 재회 전용 정밀 사주 분석지 PDF. 본인 1인 기준, 11년 경력 사주명리 상담가가 직접 해석·검수하며 수령일부터 10일간 카카오채널로 1:1 추가 질문을 받습니다.",
+            "description": "본인 사주 원국·대운·세운의 흐름으로 이별 원인, 재회 가능성, 연락·재회 골든 타이밍과 관계 재정비 전략을 짚는 재회 전용 정밀 사주 분석지 PDF. 본인 1인 기준, 11년 경력 사주명리 상담가가 직접 해석·검수하며 수령일부터 10일간 카카오채널로 1:1 추가 질문을 받습니다.",
             "image": "https://jeopwoldang.com/store/assets/card_reunion.jpg",
             "category": "재회운 분석",
             "brand": {
@@ -3173,7 +3177,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               {
                 "@type": "PropertyValue",
                 "name": "기준",
-                "value": "상대방 생년월일시 없이 본인 사주 기준"
+                "value": "본인 사주 원국·대운·세운 기준"
               }
             ]
           }
@@ -3293,7 +3297,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           "name": "연애운·재회운·궁합도 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 연애운과 재회운은 연애 전용 정밀 분석지로 따로 있습니다. 연애운 전용 사주분석지(30,000원)는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을 담고, 재회운 전용 사주분석지(50,000원)는 상대방 생년월일시 없이 본인 사주 원국·대운·세운 기준으로 이별 원인, 재회 가능성, 연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 본인 1인 기준이며 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받고(실시간 상담이 아니므로 질문은 한 번에 모아서 정리해 남겨 주세요), 결혼운·궁합·관계·동업은 2인 상품(종합 사주분석지 2인 70,000원 · 자미두수 2인 90,000원)으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다."
+            "text": "네. 연애운과 재회운은 연애 전용 정밀 분석지로 따로 있습니다. 연애운 전용 사주분석지(30,000원)는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을 담고, 재회운 전용 사주분석지(50,000원)는 본인 사주 원국·대운·세운으로 이별 원인, 재회 가능성, 연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 본인 1인 기준이며 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받고(실시간 상담이 아니므로 질문은 한 번에 모아서 정리해 남겨 주세요), 결혼운·궁합·관계·동업은 2인 상품(종합 사주분석지 2인 70,000원 · 자미두수 2인 90,000원)으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다."
           }
         },
         {
@@ -3389,7 +3393,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <a href="#products" data-mnav data-mnav-cat="all">전체 상품</a>
           <a href="#notice" data-mnav data-mnav-cat="notice">공지</a>
           <a href="#products" data-mnav data-mnav-cat="newyear">신년운세</a>
-          <a href="#products" data-mnav data-mnav-cat="saju">사주 <span class="mnav__note">종합사주 · 연애운 · 재회운</span></a>
+          <a href="#products" data-mnav data-mnav-cat="saju">사주 <span class="mnav__note">연애운 · 종합사주 · 재회운</span></a>
           <a href="#ziwei" data-mnav data-mnav-cat="ziwei">자미두수</a>
           <a href="#digital" data-mnav data-mnav-cat="digital">디지털 굿즈</a>
           <a href="#diary" class="mnav__sub" data-mnav data-mnav-cat="digital" data-mnav-dig="diary">굿노트 다이어리</a>
@@ -3464,10 +3468,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <div class="noscript-products">
         <p>사주·자미두수·신년운세 분석지는 11년 경력 사주명리사가 생년월일시로 명식을 세워 직접 해석·검수한 1:1 맞춤 PDF이며, 주문 후 이메일로 보내드립니다. 결제는 무통장 입금 또는 신용카드·네이버페이·토스페이로 할 수 있습니다.</p>
         <ul>
-          <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원 (정가 44,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
-          <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원 (정가 78,000원). 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
           <li>연애운 전용 사주분석지 — 30,000원. 본인 1인 기준, 타고난 연애 기질·매력 포인트·사주가 부르는 인연의 특징과 직업군·향후 1년 만남과 고백 타이밍·연애 개운법을 담은 연애 전용 정밀 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문.</li>
-          <li>재회운 전용 사주분석지 — 50,000원. 상대방 생년월일시 없이 본인 사주 원국·대운·세운 기준으로 이별 원인·재회 가능성·연락·재회 골든 타이밍·관계 재정비 전략을 담은 재회 전용 정밀 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문.</li>
+          <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원 (정가 44,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
+          <li>재회운 전용 사주분석지 — 50,000원. 본인 사주 원국·대운·세운으로 이별 원인·재회 가능성·연락·재회 골든 타이밍·관계 재정비 전략을 담은 재회 전용 정밀 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문.</li>
+          <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원 (정가 78,000원). 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
           <li><a href="/2027/">2027 정미년 신년운세</a> — 28,900원 (정가 34,900원 · 12월 한 달 진짜 마지막 할인, 2027년 1월 1일부터 정가). 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원 (정가 55,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 90,000원 (정가 100,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
@@ -3503,30 +3507,29 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
     <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
-  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>종합사주·연애운·재회운</b>이 함께 들어 있습니다.</p>
+  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>연애운·종합사주·재회운</b> 분석지가 있습니다.</p>
 
-<!-- ===== 연애운 · 재회운 (본인 1인 기준 전용 분석지) ===== -->
-<section class="sec catsec" id="love" data-catsec="saju" style="padding-top:0">
+<!-- ===== 사주 분석지 3종 (가격 낮은 순: 연애운 30,000 → 종합 사주 39,800 → 재회운 50,000) ===== -->
+<section class="sec catsec" id="sajucat" data-catsec="saju" style="padding-top:0">
   <div class="wrap">
     <div class="shead" data-rev>
       <div>
-        <span class="kicker">Saju · Love &amp; Reunion</span>
-        <h2 class="h2">연애운 · <em>재회운</em></h2>
+        <span class="kicker">Saju Reading</span>
+        <h2 class="h2">사주 <em>분석지</em></h2>
       </div>
-      <p class="lead">연애와 재회는 인생 전체를 보는 종합 사주와 결이 다릅니다. <b>연애운 전용</b>은 타고난 연애 기질과 매력 포인트, 내 사주가 부르는 인연의 특징과 직업군, 앞으로 1년의 만남·고백 타이밍을 짚고, <b>재회운 전용</b>은 상대방 생년월일시 없이 내 원국과 대운·세운만으로 이별의 원인과 재회 가능성, 연락·재회 골든 타이밍을 짚습니다. 두 상품 모두 <b>본인 1인 기준</b>이고, 받으신 뒤 10일간 카카오채널로 1:1 추가 질문을 받습니다.</p>
     </div>
 
-    <div class="lgrid" data-rev>
-      <article class="ncard" data-card="love">
+    <div class="sgrid" data-rev>
+      <article class="ncard">
         <button class="ncard__media" data-open="love1" aria-label="연애운 전용 사주분석지 상세 보기">
           <img src="assets/card_love.jpg" alt="달빛 아래 목련과 나비 — 연애운 전용 사주분석지 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">NEW</span>
         </button>
         <div class="ncard__body">
-          <span class="fcard__cat">Love Saju · 연애 전용 · 1인</span>
+          <span class="fcard__cat">Love Saju · 1인</span>
           <h3 class="fcard__name" data-open="love1">연애운 전용 사주분석지</h3>
-          <p class="fcard__lines">내가 왜 같은 사람에게 끌리는지,<br>인연은 어디서 어떻게 올지 —<br>연애만 파고든 정밀 분석</p>
-          <p class="fcard__spec">연애 전용 정밀 PDF · 평균 6시간(최대 12시간) 내 발송 · <b>발송 후 10일 추가 질문</b></p>
+          <p class="fcard__lines">타고난 연애 기질과 매력 포인트,<br>내 사주가 부르는 인연의 특징,<br>1년 만남·고백 타이밍을 짚는 리포트</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · <b>10일 추가 질문 포함</b></p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>30,000원</b></div>
             <button class="addbtn" data-add="love1">담기</button>
@@ -3538,16 +3541,47 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         </div>
       </article>
 
-      <article class="ncard" data-card="love">
+      <article class="ncard" data-card="saju">
+        <button class="ncard__media" data-open="saju1" data-open-saju aria-label="종합 사주 분석지 상세 보기">
+          <img src="assets/card_saju.jpg" alt="달빛 아래 놓인 사주명리 양장본 — 종합 사주 분석지 표지" width="1448" height="1086" loading="lazy">
+          <span class="fbadge">인기 상품</span>
+        </button>
+        <div class="ncard__body">
+          <span class="fcard__cat">Saju Reading · 1인 · 2인</span>
+          <h3 class="fcard__name" data-open="saju1" data-open-saju>종합 사주 분석지</h3>
+          <p class="fcard__lines">내 사주가 어디서 새는지<br>재물·직업·관계·시기까지<br>한 번에 짚는 종합 리포트</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · <b>10일 추가 질문 포함</b></p>
+          <p class="fcard__gift">🎁 구매 사은품: 개운 배경화면 1인 1종 · 2인 2종 무료 증정</p>
+          <div class="fcard__foot">
+            <div class="fcard__price">
+              <div class="opt" role="group" aria-label="옵션 선택">
+                <button class="optb" data-persons="1" aria-pressed="true">1인</button>
+                <button class="optb" data-persons="2" aria-pressed="false">2인</button>
+              </div>
+              <div class="prices">
+                <span class="prow is-on" data-persons="1"><span class="prow__top">1인 <s>44,000원</s></span><span class="prow__deal"><b>39,800원</b><em class="pcut">10%</em></span></span>
+                <span class="prow" data-persons="2"><span class="prow__top">2인 <s>78,000원</s></span><span class="prow__deal"><b>70,000원</b><em class="pcut">10%</em></span></span>
+              </div>
+            </div>
+            <button class="addbtn" data-add-saju>담기</button>
+          </div>
+          <div class="ncard__cta">
+            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="saju1,saju2" hidden></span></div>
+            <button class="btn btn--gold" data-open="saju1" data-open-saju>자세히 보기 · 구매하기 <span class="ar">›</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ncard">
         <button class="ncard__media" data-open="love2" aria-label="재회운 전용 사주분석지 상세 보기">
           <img src="assets/card_reunion.jpg" alt="달빛과 산수, 붉은 인연의 실 — 재회운 전용 사주분석지 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">심화 분석</span>
         </button>
         <div class="ncard__body">
-          <span class="fcard__cat">Reunion Saju · 재회 전용 · 1인</span>
+          <span class="fcard__cat">Reunion Saju · 1인</span>
           <h3 class="fcard__name" data-open="love2">재회운 전용 사주분석지</h3>
-          <p class="fcard__lines">상대 생년월일 없이,<br>내 원국과 대운·세운으로<br>이별의 이유와 다시 이어질 시기를</p>
-          <p class="fcard__spec">재회 전용 정밀 PDF · 평균 6시간(최대 12시간) 내 발송 · <b>발송 후 10일 추가 질문</b></p>
+          <p class="fcard__lines">내 원국과 대운·세운으로<br>이별의 원인과 재회 가능성,<br>연락·재회 타이밍을 짚는 리포트</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · <b>10일 추가 질문 포함</b></p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>50,000원</b></div>
             <button class="addbtn" data-add="love2">담기</button>
@@ -3559,10 +3593,6 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         </div>
       </article>
     </div>
-
-    <p class="pnote" style="margin-top:16px">
-      <span>연애운·재회운은 본인 사주 1인 기준 상품입니다 · 두 사람의 궁합·관계는 <a href="#products" data-cat="saju" style="color:#F2D89B">종합 사주분석지 2인</a>·<a href="#ziwei" data-cat="ziwei" style="color:#F2D89B">자미두수 2인</a>으로 진행합니다.</span>
-    </p>
   </div>
 </section>
 
@@ -3985,7 +4015,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </details>
       <details>
         <summary>연애운·재회운·궁합도 볼 수 있나요?</summary>
-        <p>네. 연애운과 재회운은 <b>연애 전용 정밀 분석지</b>로 따로 있습니다. <b>연애운 전용 사주분석지(30,000원)</b>는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을, <b>재회운 전용 사주분석지(50,000원)</b>는 상대방 생년월일시 없이 본인 사주 원국·대운·세운 기준으로 이별 원인·재회 가능성·연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 <b>본인 1인 기준</b>이고 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받으며(실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 정리해 남겨 주세요), 두 사람의 <b>궁합·관계·동업</b>은 2인 상품(종합 사주분석지 2인 70,000원 · 자미두수 2인 90,000원)으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다.</p>
+        <p>네. 연애운과 재회운은 <b>연애 전용 정밀 분석지</b>로 따로 있습니다. <b>연애운 전용 사주분석지(30,000원)</b>는 타고난 연애 기질과 매력 포인트, 사주가 부르는 인연의 특징과 직업군, 향후 1년간 만남·고백 타이밍과 개운법을, <b>재회운 전용 사주분석지(50,000원)</b>는 본인 사주 원국·대운·세운으로 이별 원인·재회 가능성·연락·재회 골든 타이밍과 관계 재정비 전략을 짚습니다. 두 상품 모두 <b>본인 1인 기준</b>이고 받으신 날부터 10일간 카카오채널 ‘접월당’으로 1:1 추가 질문을 받으며(실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 정리해 남겨 주세요), 두 사람의 <b>궁합·관계·동업</b>은 2인 상품(종합 사주분석지 2인 70,000원 · 자미두수 2인 90,000원)으로 두 분의 명식(명반)을 각각 풀어 함께 짚어 드립니다.</p>
       </details>
       <details id="refund">
         <summary>환불이 가능한가요?</summary>
@@ -4403,26 +4433,26 @@ const PRODUCTS = [
    주문서에는 별도 질문란을 두지 않고(기본 1인 정보만 입력), 상대 정보·이별 정보는
    분석지 수령 후 10일간 카카오채널 추가 질문 때 함께 적도록 상세 모달 안내(meta·notice)로만 안내한다. */
 PRODUCTS.push({
-  id:'love1', cat:'love', type:'saju', persons:1, timeRequired:false, kindLabel:'연애운 전용',
+  id:'love1', cat:'love', catTitle:'연애운', type:'saju', persons:1, timeRequired:false, kindLabel:'연애운 전용',
   name:'연애운 전용 사주분석지', price:30000, badge:'NEW',
   photo:'assets/card_love.jpg', square:true,
-  short:'내가 왜 같은 사람에게 끌리는지, 인연은 어디서 어떻게 올지 — 연애만 파고든 정밀 분석',
-  desc:'연애만 보는 데는 이유가 있습니다. 종합 사주가 인생 전체를 훑는다면, 이 분석지는 내 명식에서 연애와 인연에 해당하는 부분만 깊게 파고들어 타고난 연애 기질과 사람을 끄는 매력 포인트, 내 사주가 부르는 인연의 특징과 직업군, 앞으로 1년 안에 만남이 열리고 고백이 통하는 시기와 개운법까지 한 장에 정리합니다. 11년 경력 사주명리사가 내 명식을 <b>직접 해석하고 검수</b>해 만들며, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 받으신 뒤 10일 동안은 카카오채널로 1:1 추가 질문을 받습니다. 실시간 상담이 아니므로, 분석지를 읽고 남은 궁금증은 한 번에 모아서 정리해 남겨 주세요.',
+  short:'타고난 연애 기질과 매력 포인트, 내 사주가 부르는 인연의 특징, 1년 만남·고백 타이밍을 짚는 리포트',
+  desc:'종합 사주가 인생 전체를 훑는다면, 이 분석지는 내 명식에서 연애와 인연에 해당하는 부분만 깊게 파고듭니다 — 타고난 연애 기질과 사람을 끄는 매력 포인트, 내 사주가 부르는 인연의 특징과 직업군, 앞으로 1년 안에 만남이 열리고 고백이 통하는 시기와 개운법까지. 11년 경력 사주명리사가 내 명식을 <b>직접 해석하고 검수</b>해, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 받으신 뒤 10일 동안은 카카오채널로 1:1 추가 질문을 받습니다.',
   bullets:['타고난 연애 기질 — 나는 어떤 방식으로 사람을 좋아하고 사랑하는지','매력 포인트와, 사람이 붙는 자리·말투·분위기','내 사주가 부르는 인연의 특징과 직업군 — 어디서 어떻게 만나는지','향후 1년 만남·고백 타이밍과 연애 개운법','연애 전용 정밀 PDF · 평균 6시간(최대 12시간) 내 메일 발송','받으신 뒤 10일간 카카오채널 1:1 추가 질문 — 실시간이 아니니 한 번에 모아서, 상대(썸·연인)가 있으면 상대방 생년월일·상황도 함께'],
   meta:[['기준','본인 사주 1인 기준'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 · 카카오채널 1:1 (상대가 있으면 상대방 생년월일·상황을 함께)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서']],
-  notice:'※ 본인 사주 1인 기준 상품입니다. 분석지를 받으신 뒤 10일간 카카오채널로 추가 질문이 가능하며, 현재 만나는 상대(썸·연인)가 있다면 질문하실 때 상대방 생년월일이나 상황을 따로 적어 주세요. 추가 질문은 실시간 상담이 아니므로, 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아서 남겨 주세요. 상대 정보를 몰라도 내 사주만으로 연애운을 풉니다. 두 사람의 궁합·관계를 보시려면 종합 사주분석지 2인·자미두수 2인을 선택해 주세요.',
+  notice:'※ 본인 사주 1인 기준 상품입니다. 분석지를 받으신 뒤 10일간 카카오채널로 추가 질문이 가능하며, 지금 만나는 상대(썸·연인)가 있다면 질문하실 때 상대방 생년월일이나 상황을 함께 적어 주세요. 추가 질문은 실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 남겨 주세요. 두 사람의 궁합·관계를 보시려면 종합 사주분석지 2인·자미두수 2인을 선택해 주세요.',
   birthHint:'연애운은 본인 사주 원국으로 풉니다. 이름·성별·생년월일시를 적어 주세요.',
 });
 
 PRODUCTS.push({
-  id:'love2', cat:'love', type:'saju', persons:1, timeRequired:false, kindLabel:'재회운 전용',
+  id:'love2', cat:'love', catTitle:'재회운', type:'saju', persons:1, timeRequired:false, kindLabel:'재회운 전용',
   name:'재회운 전용 사주분석지', price:50000, badge:'심화 분석',
   photo:'assets/card_reunion.jpg', square:true,
-  short:'상대 생년월일 없이도, 내 원국과 대운·세운으로 이별의 이유와 다시 이어질 시기를',
-  desc:'헤어진 이유가 성격 차이만은 아닐 수 있습니다. 이 분석지는 상대방 생년월일시 없이, 내 사주 원국과 대운·세운의 흐름만으로 이별이 왜 그 시점에 왔는지, 재회 가능성은 어느 정도인지, 연락과 재회가 열리는 골든 타이밍이 언제인지 짚습니다. 지금 다시 잡아야 할지, 관계를 어떻게 재정비해야 할지까지 11년 경력 사주명리사가 내 명식을 <b>직접 해석하고 검수</b>해 정리하고, 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 받으신 뒤 10일 동안은 카카오채널로 1:1 추가 질문을 받습니다. 실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 남겨 주세요. 언제 어떻게 연락할지까지 함께 짚어 드립니다.',
+  short:'내 원국과 대운·세운으로 이별의 원인과 재회 가능성, 연락·재회 타이밍을 짚는 리포트',
+  desc:'이별이 왜 그 시점에 왔는지, 재회 가능성은 어느 정도인지, 연락과 재회가 열리는 골든 타이밍이 언제인지 — 내 사주 원국과 대운·세운의 흐름으로 짚습니다. 지금 다시 잡아야 할지, 관계를 어떻게 재정비해야 할지까지 11년 경력 사주명리사가 내 명식을 <b>직접 해석하고 검수</b>해 정리하고, 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 받으신 뒤 10일 동안은 카카오채널로 1:1 추가 질문을 받습니다.',
   bullets:['이별이 그 시점에 온 이유 — 내 대운·세운의 흐름으로','재회 가능성과, 다시 이어질 때 필요한 조건','연락·재회 골든 타이밍 — 언제 움직여야 하는지','관계 재정비 전략과 재회 개운법','재회 전용 정밀 PDF · 평균 6시간(최대 12시간) 내 메일 발송','받으신 뒤 10일간 카카오채널 1:1 추가 질문 — 실시간이 아니니 한 번에 모아서, 헤어진 기간·헤어진 분 생년월일(아시는 만큼만)도 함께'],
-  meta:[['기준','상대방 생년월일시 없이 본인 사주 기준'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 · 카카오채널 1:1 (헤어진 기간·헤어진 분 생년월일을 함께)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서']],
-  notice:'※ 상대방 생년월일시 없이 본인 사주 원국·대운·세운만으로 분석하는 1인 상품입니다. 분석지를 받으신 뒤 10일간 카카오채널로 추가 질문이 가능하며, 질문하실 때 헤어진 기간과 헤어진 분의 생년월일(아시는 만큼만)을 함께 적어 주세요. 추가 질문은 실시간 상담이 아니므로, 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아서 남겨 주세요. 연애는 지금·다가올 인연을 보는 상품이므로, 이별과 재회가 고민이시면 이 상품을 선택해 주세요.',
+  meta:[['기준','본인 사주 원국·대운·세운 기준'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 · 카카오채널 1:1 (헤어진 기간·헤어진 분 생년월일을 함께)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서']],
+  notice:'※ 본인 사주 1인 기준 상품입니다. 분석지를 받으신 뒤 10일간 카카오채널로 추가 질문이 가능하며, 질문하실 때 헤어진 기간과 헤어진 분의 생년월일(아시는 만큼만)을 함께 적어 주시면 더 정확하게 짚어 드립니다. 추가 질문은 실시간 상담이 아니므로 궁금한 점은 한 번에 모아서 남겨 주세요.',
   birthHint:'재회운은 본인 사주 원국과 대운·세운으로 풉니다. 이름·성별·생년월일시를 적어 주세요.',
 });
 
@@ -4999,7 +5029,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const byId = id => PRODUCTS.find(p => p.id === id);
 const dispName = p => (p ? p.name : '');
-const catLabel = c => c === 'saju' ? '종합사주' : c === 'love' ? '연애·재회' : c === 'ziwei' ? '자미두수' : c === 'diary' ? '2027 다이어리' : c === 'digital' ? '디지털 굿즈' : c === 'naming' ? '작명·택일' : '상품';
+const catLabel = c => c === 'saju' ? '종합사주' : c === 'love' ? '사주 분석지' : c === 'ziwei' ? '자미두수' : c === 'diary' ? '2027 다이어리' : c === 'digital' ? '디지털 굿즈' : c === 'naming' ? '작명·택일' : '상품';
 
 /* ---------- 다이어리 표지 선택 (3종 중 택 1) ----------
    속지 바탕은 필기용 그대로 두고 테두리·장식 포인트만 표지 색에 맞추므로, 장바구니 줄마다 표지를 함께 보관한다. */
@@ -5264,10 +5294,10 @@ function initCarousel(){
 /* ---------- 카테고리 전환: 인기 상품 밖 카테고리는 고를 때만 펼친다 ----------
    기본 홈 = 인기 상품(신년운세·종합사주)만. 카테고리를 고르면 그 섹션만 열리고,
    '전체보기'를 고르면 자미두수·디지털 굿즈·작명·택일이 모두 펼쳐진다. */
-const CAT_SECTION = { saju:'#love', love:'#love', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
+const CAT_SECTION = { saju:'#sajucat', love:'#sajucat', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
 /* 카테고리별로 펼칠 섹션 — 사주는 인기 상품(종합사주) + 연애운·재회운을 함께 연다 */
 const CAT_OPEN = { saju:['saju'], love:['saju'], ziwei:['ziwei'], digital:['digital'], naming:['naming'], notice:['notice'] };
-const CAT_SLIDE = { newyear:0, saju:1 };        /* 인기 상품 슬라이드 순서 */
+const CAT_SLIDE = { newyear:0 };               /* 인기 상품 슬라이드 순서 (사주는 3종 카드 목록으로 이동) */
 let catNow = 'home';
 let catLock = false;                            /* 카테고리를 고른 뒤에는 자동 회전을 멈춘다 */
 function scrollToNode(el, smooth){
@@ -5349,16 +5379,19 @@ function setPersons(kind, n){
   if(kind === 'ziwei') ziweiPersons = v;
   else if(kind === 'diary') diaryPersons = v;
   else sajuPersons = v;
-  const root = document.querySelector(`[data-card="${kind}"]`);
-  if(!root) return;
-  root.querySelectorAll('.optb').forEach(b => {
-    if(b.dataset.persons === undefined) return;                 /* 표지 버튼(data-cover)은 건드리지 않는다 */
-    b.setAttribute('aria-pressed', String(Number(b.dataset.persons) === v));
+  /* 같은 옵션 카드(인기 상품 슬라이드 + 사주 카테고리 카드)가 여러 장일 수 있어 모두 맞춘다 */
+  const roots = document.querySelectorAll(`[data-card="${kind}"]`);
+  if(!roots.length) return;
+  roots.forEach(root => {
+    root.querySelectorAll('.optb').forEach(b => {
+      if(b.dataset.persons === undefined) return;                 /* 표지 버튼(data-cover)은 건드리지 않는다 */
+      b.setAttribute('aria-pressed', String(Number(b.dataset.persons) === v));
+    });
+    root.querySelectorAll('[data-cover]').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.cover === diaryCover)));
+    root.querySelectorAll('.prow').forEach(r => r.classList.toggle('is-on', Number(r.dataset.persons) === v));
+    root.querySelectorAll(`[data-open-${kind}]`).forEach(el => el.dataset.open = TIER_IDS[kind][v]);
   });
-  root.querySelectorAll('[data-cover]').forEach(b =>
-    b.setAttribute('aria-pressed', String(b.dataset.cover === diaryCover)));
-  root.querySelectorAll('.prow').forEach(r => r.classList.toggle('is-on', Number(r.dataset.persons) === v));
-  root.querySelectorAll(`[data-open-${kind}]`).forEach(el => el.dataset.open = TIER_IDS[kind][v]);
 }
 function setSajuPersons(n){ setPersons('saju', n); }
 function setZiweiPersons(n){ setPersons('ziwei', n); }
@@ -5679,7 +5712,7 @@ function paintProduct(){
   const p = byId(pdId); if(!p) return;
   const tk = tierKind(pdId);
   const tierName = TIER_NAME[tk] || '';
-  const catName = p.id === 'new2027' ? '신년운세' : catLabel(p.cat);   /* 상단 메뉴와 같은 이름으로 표기 */
+  const catName = p.id === 'new2027' ? '신년운세' : (p.catTitle || catLabel(p.cat));   /* 상단 메뉴와 같은 이름으로 표기 */
   const cat = catName + (p.no ? ` · NO. ${p.no}` : '');
   $('#pdTitle').textContent = cat;
   const mediaClass = p.photo ? (' pd__media--photo' + (p.square ? ' pd__media--square' : '')) : '';

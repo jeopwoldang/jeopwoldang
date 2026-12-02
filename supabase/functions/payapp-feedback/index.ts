@@ -134,9 +134,8 @@ async function sendAligo(receiver: string): Promise<AligoResult> {
 }
 
 /* 결제완료 안내 문자 — 실패해도 결제·응답에는 영향 없음.
-   같은 주문에 여러 번 통보가 와도 paid_at 을 처음 여는 호출 한 번만 문자를 보냅니다. */
+   발송 자격(같은 주문에 여러 번 통보가 와도 한 번)은 부르는 쪽에서 paid_at 으로 먼저 잡습니다. */
 async function notifyPaidSms(order: Record<string, unknown>, orderId: string, recvphone: string, mulNo: string) {
-  if (!smsReady) return;                       // 알리고 설정 전: 조용히 건너뜀
   const base = { order_id: orderId, pay_state: 4, mul_no: mulNo || null };
 
   if (eucKrBytes(SMS_TEXT) > SMS_MAX_BYTES || [...SMS_TEXT].length > SMS_MAX_CHARS) {
@@ -148,18 +147,6 @@ async function notifyPaidSms(order: Record<string, unknown>, orderId: string, re
   const to = normalizePhone(recvphone) || normalizePhone(customer.phone);
   if (!to) {
     await log({ ...base, result: "sms_skip_no_phone", raw: { had_recvphone: !!recvphone, had_customer_phone: !!customer.phone } });
-    return;
-  }
-
-  /* paid_at 이 비어 있는 첫 호출만 문자 발송 자격을 얻습니다(중복 통보·동시 호출 안전). */
-  const claim = await sb(`orders?id=eq.${encodeURIComponent(orderId)}&paid_at=is.null&select=id`, {
-    method: "PATCH",
-    headers: { Prefer: "return=representation" },
-    body: JSON.stringify({ paid_at: new Date().toISOString() }),
-  });
-  const claimed = claim.ok && Array.isArray(claim.data) && claim.data.length === 1;
-  if (!claimed) {
-    await log({ ...base, result: "sms_skip_dup", raw: { status: claim.status } });
     return;
   }
 
@@ -238,6 +225,20 @@ Deno.serve(async (req) => {
   if (payState === 4) {
     // 결제완료 — 이미 열려 있으면 그대로 두고 중복 호출에 안전하게 처리
     const wasPaid = Number(order.pay_state) === 4 || order.status === "결제완료" || !!order.paid_at;
+
+    /* 안내 문자 발송 자격 — paid_at 이 비어 있는 첫 호출만 얻습니다(중복·동시 통보 안전).
+       본 patch 가 paid_at 을 채우기 전에 먼저 잡아야 하므로 아래 patch 보다 앞에 둡니다. */
+    let smsClaim = false;
+    if (!wasPaid && smsReady) {
+      const claim = await sb(`orders?id=eq.${encodeURIComponent(orderId)}&paid_at=is.null&select=id`, {
+        method: "PATCH",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ paid_at: now.toISOString() }),
+      });
+      smsClaim = claim.ok && Array.isArray(claim.data) && claim.data.length === 1;
+      if (!smsClaim) await log({ ...base, result: "sms_skip_dup", raw: { status: claim.status } });
+    }
+
     const patch: Record<string, unknown> = {
       status: "결제완료",
       pay_state: 4,
@@ -256,7 +257,7 @@ Deno.serve(async (req) => {
     await log({ ...base, result: r.ok ? "paid" : "patch_fail" });
 
     /* 결제완료가 처음 확정된 호출에만 안내 문자 — 응답을 붙잡지 않도록 백그라운드로 넘깁니다. */
-    if (r.ok && !wasPaid && smsReady) {
+    if (r.ok && smsClaim) {
       const job = notifyPaidSms(order, orderId, get("recvphone"), mulNo);
       const er = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
       if (er && typeof er.waitUntil === "function") er.waitUntil(job);

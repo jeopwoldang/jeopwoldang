@@ -1087,6 +1087,16 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .pd__list{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
 .pd__list li{position:relative;padding-left:16px;font-size:13px;line-height:1.75;color:#C4B6E2}
 .pd__list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:rgba(242,216,155,.85)}
+/* 상품 상세 목차 — PDF 본문 장 구성을 그대로 보여 준다(반려동물 사주분석지 등) */
+.pd__toc{margin:0 0 18px;padding:13px 14px;border-radius:11px;background:rgba(216,192,255,.055);border:1px solid rgba(216,192,255,.16)}
+.pd__toc>b{display:block;font-family:var(--serif);font-weight:600;font-size:12.8px;color:#F6E7C2;letter-spacing:.01em;margin-bottom:9px}
+.pd__toc ol{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none;counter-reset:pdtoc}
+.pd__toc li{position:relative;padding-left:20px;font-size:12.3px;line-height:1.68;color:#C4B6E2;word-break:keep-all}
+.pd__toc li::before{counter-increment:pdtoc;content:counter(pdtoc)".";position:absolute;left:0;top:0;font-size:11.5px;font-weight:700;color:rgba(242,216,155,.9)}
+.pd__toc li b{color:#F6E7C2;font-weight:600}
+.pd__toc li em{font-style:normal;color:var(--mut);font-size:11.3px}
+.pd__toc li.is-key{padding:7px 9px 7px 27px;border-radius:8px;background:rgba(242,216,155,.08);border:1px solid rgba(242,216,155,.2)}
+.pd__toc li.is-key::before{left:9px;top:7px;color:#F6E7C2}
 .pd__meta{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(216,192,255,.16);margin-bottom:16px}
 .pd__meta > div{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(216,192,255,.12);font-size:12.5px}
 .pd__meta b{flex:0 0 74px;font-weight:400;color:var(--mut)}
@@ -3093,7 +3103,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             "@type": "Product",
             "@id": "https://jeopwoldang.com/store/#pet1",
             "name": "반려동물 사주분석지",
-            "description": "반려견·반려묘의 태어난 날로 사주를 세워 타고난 기질과 오행 밸런스, 스트레스·예민 포인트, 계절별 조심할 시기, 개운 조언, 12개월 흐름을 약 18~20쪽 PDF로 정리한 반려동물 사주분석지. 보내 주신 우리 아이 사진 1장을 한지 수묵담채풍 일러스트 표지로 만들어 드리고, 보호자 사주와의 궁합·소통법까지 추가금 없이 포함됩니다. 11년 경력 사주명리 상담가가 직접 해석·검수합니다.",
+            "description": "반려견·반려묘의 태어난 날로 사주를 세워 타고난 기질과 오행 밸런스, 체질·건강 컨디션 흐름, 주의할 점과 2027년 조심할 시기, 개운 조언, 12개월 흐름을 약 18~20쪽 PDF로 정리한 반려동물 사주분석지. 보내 주신 우리 아이 사진 1장을 한지 수묵담채풍 일러스트 표지로 만들어 드리고, 보호자 사주와의 궁합·소통법까지 추가금 없이 포함됩니다. 11년 경력 사주명리 상담가가 직접 해석·검수하며, 건강 안내는 사주 오행 기반 생활 케어로 의학적 진단·치료를 대신하지 않습니다.",
             "image": "https://jeopwoldang.com/store/assets/card_pet.jpg",
             "category": "반려동물 사주 분석",
             "brand": {
@@ -3588,7 +3598,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <div class="ncard__body">
           <span class="fcard__cat">Pet Saju · 반려동물</span>
           <h3 class="fcard__name" data-open="pet1">반려동물 사주분석지</h3>
-          <p class="fcard__lines">밤마다 우는 이유, 유독 피하는 사람,<br>타고난 기질부터 보호자 궁합까지,<br>조심할 시기까지 한 권에</p>
+          <p class="fcard__lines">밤마다 우는 이유, 유독 피하는 사람,<br>타고난 기질·체질부터 보호자 궁합,<br>2027년 조심할 시기까지 한 권에</p>
           <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
           <p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함</p>
           <div class="fcard__foot">
@@ -3979,6 +3989,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <details>
         <summary>태어난 시간을 정확히 모르면 신청할 수 없나요?</summary>
         <p>사주분석지는 일주 중심으로 해석하므로 시간을 몰라도 신청하실 수 있습니다. 자미두수는 분 단위까지 정확하지 않아도 되고, <b>대략적인 태어난 시간(시진·시간대)은 알고 계셔야 합니다.</b> 시간을 전혀 모르면 명궁이 정해지지 않아 명반이 그려지지 않습니다. 출생신고서·가족의 기억·산모수첩 등으로 먼저 확인해 보시고, 그래도 모르시면 카카오채널 ‘접월당’으로 문의해 주세요.</p>
+      </details>
+      <details>
+        <summary>반려동물 사주분석지에서 건강·질병도 알 수 있나요?</summary>
+        <p>분석지에는 아이의 일간·오행으로 보는 <b>타고난 체질(한열·조습)과 건강 컨디션 흐름</b>, 환절기·계절별로 신경 써 줄 부위와 체력 관리, 산책·외출·이사처럼 예민해지거나 다치기 쉬운 상황, <b>2027년 중 특히 살펴야 할 시기</b>를 담습니다. 다만 이는 <b>사주 오행을 바탕으로 한 생활 케어 안내</b>이며, <b>병명을 진단하거나 치료를 대신하지 않습니다.</b> 아이가 아프거나 평소와 다른 기운이 보이면 동물병원 진료를 먼저 받아 주세요.</p>
       </details>
       <details>
         <summary>2027 사주 개운 다이어리는 어떻게 쓰나요?</summary>
@@ -4521,10 +4535,19 @@ PRODUCTS.push({
   optLabel:'맞춤 표지 · 보호자 궁합 포함',
   name:'반려동물 사주분석지', price:14900, badge:'NEW', photo:'assets/card_pet.jpg', square:true,
   cover:{hanja:'寵物', en:'PET SAJU READING', top:'PET · SAJU', sub:'반려동물 사주 · 보호자 궁합'},
-  short:'말 못 하는 우리 아이가 왜 그러는지 — 우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾼 세상에 하나뿐인 표지에, 타고난 기질·보호자 궁합·조심할 시기까지 약 18~20쪽',
-  desc:'밤마다 우는 이유, 손만 대면 화내는 이유, 유독 한 사람만 피하는 이유 — 아이는 말로 못 하니까, 태어난 날로 사주를 세워 봅니다. 연·월·일 세 기둥으로 타고난 기질과 예민한 지점을 읽고, 보호자님 사주까지 겹쳐 어디서 통하고 어디서 부딪히는지, 혼내는 법·안는 법·말 거는 타이밍을 정리합니다. 표지는 보내 주신 <b>우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾸어</b> 세상에 하나뿐인 한 장으로 만들어 드립니다. <b>보호자 궁합까지 추가금 없이 14,900원 한 가격</b>에 들어가고, 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해 약 18~20쪽 PDF로 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 보호자님 생년월일시를 비워 두시면 아이 단독 분석으로 보내 드립니다.',
-  bullets:['우리 아이 사진 1장을 한지 수묵담채풍 일러스트로 — 세상에 하나뿐인 맞춤 표지','타고난 일주로 보는 우리 아이 기질 — 왜 그런 행동을 하는지','오행 밸런스로 보는 성격과 예민한 지점, 달래는 법','보호자님 사주와의 궁합 — 어디서 통하고 어디서 부딪히는지','보호자님께 맞춘 소통법 — 혼내는 법·안는 법·말 거는 타이밍','스트레스·불안 포인트와 집 안 환경 조정 팁','계절·월별로 조심할 시기 (건강은 참고용 — 진료는 동물병원에서)','개운 컬러·산책·잠자리 자리 조언 + 12개월 요약 카드','약 18~20쪽 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
-  meta:[['분량','약 18~20쪽 내외 PDF'], ...PET_META_BASE, ['기준','연·월·일 3주 중심 — 태어난 시를 모르면 일주로'], ['포함','한지 수묵담채풍 맞춤 표지 + 보호자 궁합 — 추가금 없음']],
+  short:'말 못 하는 우리 아이가 왜 그러는지 — 우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾼 세상에 하나뿐인 표지에, 타고난 기질·체질과 건강 컨디션 흐름, 보호자 궁합, 2027년 조심할 시기까지 약 18~20쪽',
+  desc:'밤마다 우는 이유, 손만 대면 화내는 이유, 유독 한 사람만 피하는 이유 — 아이는 말로 못 하니까, 태어난 날로 사주를 세워 봅니다. 연·월·일 세 기둥으로 타고난 기질과 예민한 지점을 읽고, 보호자님 사주까지 겹쳐 어디서 통하고 어디서 부딪히는지, 혼내는 법·안는 법·말 거는 타이밍을 정리합니다. 여기에 오행의 한열·조습으로 보는 <b>타고난 체질과 건강 컨디션 흐름</b>, 산책·외출·이사처럼 예민해지거나 다치기 쉬운 상황과 <b>2027년 조심할 시기</b>까지 함께 짚습니다(병명을 진단하는 문서가 아니라 사주 오행 기반 생활 케어 안내입니다). 표지는 보내 주신 <b>우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾸어</b> 세상에 하나뿐인 한 장으로 만들어 드립니다. <b>보호자 궁합까지 추가금 없이 14,900원 한 가격</b>에 들어가고, 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해 약 18~20쪽 PDF로 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 보호자님 생년월일시를 비워 두시면 아이 단독 분석으로 보내 드립니다.',
+  bullets:['우리 아이 사진 1장을 한지 수묵담채풍 일러스트로 — 세상에 하나뿐인 맞춤 표지','타고난 일주로 보는 우리 아이 기질 — 왜 그런 행동을 하는지','오행 밸런스로 보는 성격과 예민한 지점, 달래는 법','보호자님 사주와의 궁합 — 어디서 통하고 어디서 부딪히는지','보호자님께 맞춘 소통법 — 혼내는 법·안는 법·말 거는 타이밍','<b>타고난 체질·건강 컨디션 흐름</b> — 오행의 한열·조습으로 보는 체질, 환절기·계절별 컨디션 케어, 예민 포인트와 집 안 환경 조정','<b>주의할 점 · 2027년 조심할 시기</b> — 산책·외출·이사·병원처럼 자극이 몰리는 상황과 유독 살펴야 할 달 (건강은 참고용 — 진료는 동물병원에서)','개운 컬러·산책·잠자리 자리 조언 + 12개월 요약 카드','약 18~20쪽 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
+  tocTitle:'목차 · 약 18~20쪽 6장',
+  toc:[
+    { t:'한눈에 보는 우리 아이 요약 — 일주 키워드와 핵심 기질' },
+    { t:'타고난 성격과 오행 밸런스 — 품종 기질, 강한 기운과 모자란 기운' },
+    { t:'보호자님과의 궁합 & 잘 통하는 소통법 — 혼내는 법·안는 법·말 거는 타이밍' },
+    { t:'<b>타고난 체질·건강 컨디션 & 주의할 점</b> — 오행의 한열·조습으로 보는 체질, 환절기·계절별 컨디션 케어, 산책·외출·환경 변화 시 조심할 점 <em>(※ 의학적 진단이 아닌 사주 오행 기반 생활 케어 안내)</em>', key:true },
+    { t:'<b>2027 정미년 우리 아이 흐름 & 조심할 시기</b> — 계절별 컨디션과 특히 주의해서 살필 달·상황', key:true },
+    { t:'개운 컬러·추천 애착 소품·접월당의 한 마디' },
+  ],
+  meta:[['분량','약 18~20쪽 내외 PDF'], ...PET_META_BASE, ['수록','6장 목차 — 성격·오행 / 보호자 궁합 / 체질·건강 컨디션 & 주의할 점 / 2027 조심할 시기 / 개운 조언'], ['기준','연·월·일 3주 중심 — 태어난 시를 모르면 일주로'], ['포함','한지 수묵담채풍 맞춤 표지 + 보호자 궁합 — 추가금 없음']],
   notice:'※ 표지에 넣을 우리 아이 사진 1장을 보내 주세요. 사진은 한지 수묵담채풍 표지 일러스트 제작에만 쓰고, 분석지 발송 후 1개월 이내에 파기합니다. 생일을 정확히 모르시면 가족이 된 날(입양일)로 적고 ‘생일을 모름’을 체크해 주세요. 이 분석지는 사주명리 해석으로, 수의학적 진단·치료를 대신하지 않습니다. 아이가 아프면 동물병원 진료를 먼저 받아 주세요.',
   birthHint:'반려동물의 이름·종류와 태어난 날을 적어 주세요.',
   orderExtraTitle:'표지 사진 · 보호자님 정보',
@@ -5829,6 +5852,7 @@ function paintProduct(){
         ${isSajuP(p) ? giftPicker(p) : ''}
 
         <ul class="pd__list">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        ${p.toc ? `<div class="pd__toc"><b>${p.tocTitle || '목차'}</b><ol>${p.toc.map(t => `<li${t.key ? ' class="is-key"' : ''}>${t.t}</li>`).join('')}</ol></div>` : ''}
         <div class="pd__meta">${p.meta.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
         <p class="pd__desc">${p.desc}</p>
         ${p.notice ? `<p class="pd__notice">${p.notice}</p>` : ''}

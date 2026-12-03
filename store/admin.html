@@ -632,7 +632,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .stbl td.num.zero{font-weight:500;color:var(--mut)}
 .stbl td.today{color:var(--acc)}
 .stbl .nm{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
-.stbl .idc{font-size:10.5px;color:var(--mut);margin-left:6px;font-weight:500}
+.stbl .idc{display:inline-block;margin-left:7px;font-size:10px;line-height:1.5;color:var(--mut);font-weight:500;padding:0 5px;border:1px solid var(--line);border-radius:5px;vertical-align:1px;letter-spacing:0}
+.stbl .idc--unk{color:#9A6A16;border-color:#E8D9AE;background:#FEFAF0}
 .stempty{padding:24px 18px;text-align:center;font-size:12.5px;line-height:1.8;color:var(--mut)}
 .stkpi--hint{font-size:11.5px;color:var(--mut);line-height:1.7;margin:-6px 0 16px}
 .stbl .utmdirect{display:inline-block;font-size:11px;font-weight:600;color:var(--mut);background:#F5F5F7;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
@@ -1440,7 +1441,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const c = o.customer || {};
       const hay = [
         o.id, c.name, c.email, c.phone, c.payer, o.memo,
-        ...(o.items || []).map(i => `${i.name} ${i.option || ''}`),
+        ...(o.items || []).map(i => `${i.name || prodKo(i.id)} ${i.option || ''}`),
         ...(o.births || []).map(b => `${b.name} ${b.productName || ''}`),
       ].join(' ').toLowerCase();
       if (hay.includes(q)) return true;
@@ -1449,8 +1450,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     });
   }
 
+  /* 상품 코드 → 한글명 — 주문 데이터에 상품명이 비어 있는 옛 주문을 위한 보조
+     (기준표는 아래 RV_PRODUCTS 하나뿐이다) */
+  function prodKo(id) {
+    const hit = RV_PRODUCTS.find(p => p[0] === String(id || ''));
+    return hit ? hit[1] : '';
+  }
+
   function itemLabel(i) {
-    const nm = i.name || '';
+    const nm = i.name || prodKo(i.id) || i.id || '';
     const op = i.option || '';
     const tn = i.tablet === 'galaxy' ? '갤럭시탭' : '아이패드';
     const dv = i.device === 'tablet' ? ` · 태블릿용(${tn})`
@@ -1668,7 +1676,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       <thead><tr><th>상품</th><th>수량</th><th>금액</th></tr></thead>
       <tbody>${items.map(i => `
         <tr>
-          <td class="nm">${esc(i.name)}${i.option ? `<em>${esc(i.option)}</em>` : ''}${giftsOf(i).map((g, k, arr) => `<em class="gifttd">🎁 사은품${arr.length > 1 ? ` ${k + 1}` : ''} · ${esc(giftOneText(g))} · 0원</em>`).join('')}</td>
+          <td class="nm">${esc(i.name || prodKo(i.id) || i.id || '—')}${i.option ? `<em>${esc(i.option)}</em>` : ''}${giftsOf(i).map((g, k, arr) => `<em class="gifttd">🎁 사은품${arr.length > 1 ? ` ${k + 1}` : ''} · ${esc(giftOneText(g))} · 0원</em>`).join('')}</td>
           <td>${i.qty}</td>
           <td class="pr">${won(i.amount != null ? i.amount : i.price * i.qty)}</td>
         </tr>`).join('')}</tbody>`;
@@ -1948,6 +1956,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     ['name-baby', '사주 용신 맞춤 신생아 작명'],
     ['name-shop', '대표자 사주·업종 맞춤 사업 상호 작명'],
     ['date-pick', '개업·이사·결혼·계약 정통 길일 택일'],
+    ['tal-wish', '기원부적 (인쇄용 PDF)'],
+    ['tal-custom', '나만의 부적 (사주 맞춤)'],
     ['wall-ohaeng', '2027 오행 개운 스마트폰 배경화면'],
     ['wall-zodiac-minhwa', '2027 나비 쫓는 12지신 민화 스마트폰 배경화면'],
     ['wall-zodiac-night', '2027 달빛 아래 나비 12지신 스마트폰 배경화면'],
@@ -2173,28 +2183,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
      - site_stats_daily / site_stats_monthly / site_stats_products / site_stats_utm
      - anon 은 INSERT 만, 로그인한 관리자(authenticated)만 SELECT
      ============================================================ */
-  const ST_NAMES = {
-    'saju1': '종합 사주분석지 · 1인',
-    'saju2': '종합 사주분석지 · 2인',
-    'new2027': '2027 정미년 신년운세',
-    'ziwei1': '자미두수 명반 정밀 분석지 · 1인',
-    'ziwei2': '자미두수 명반 정밀 분석지 · 2인',
-    'pet1': '반려동물 사주분석지',
-    'diary-basic': '2027 사주 개운 굿노트 다이어리 · 기본형',
-    'diary-saju': '2027 사주 개운 굿노트 다이어리 · 원국 기입형',
-    'diary-premium': '2027 사주 굿노트 다이어리 · 프리미엄 맞춤 일진형',
-    'name-read': '정통 사주 기반 이름 감명',
-    'name-adult': '사주 맞춤 성인 개명 작명',
-    'name-baby': '사주 용신 맞춤 신생아 작명',
-    'name-shop': '대표자 사주·업종 맞춤 사업 상호 작명',
-    'date-pick': '개업·이사·결혼·계약 정통 길일 택일',
-    'tal-wish': '기원부적 (인쇄용 PDF)',
-    'tal-custom': '나만의 부적 (사주 맞춤)',
-    'wall-ohaeng': '2027 오행 개운 스마트폰 배경화면',
-    'wall-zodiac-minhwa': '2027 나비 쫓는 12지신 민화 스마트폰 배경화면',
-    'wall-zodiac-night': '2027 달빛 아래 나비 12지신 스마트폰 배경화면',
-    'wall-zodiac-watercolor': '2027 수채화 밤·달빛 12지신 스마트폰 배경화면',
-  };
+  /* 상품 코드 → 한글명 표는 RV_PRODUCTS 하나만 고친다(후기 관리·통계 공용).
+     예전에는 여기에 따로 적어 두어 love1·love2·gunghap 이 빠지면 통계에 영문 코드가 그대로 떴다. */
+  const ST_NAMES = Object.fromEntries(RV_PRODUCTS);
   const ST_NOTRACK = 'jwd_notrack';        // '1' = 이 기기는 집계 제외
   const ST_SEED = 'jwd_notrack_seeded';    // 관리자 페이지 첫 방문에서 한 번만 자동 설정
 
@@ -2234,9 +2225,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     return `<tr><td colspan="${cols}" class="stempty">${msg}</td></tr>`;
   }
 
-  function stProductName(r) {
-    if (ST_NAMES[r.product_id]) return ST_NAMES[r.product_id];
-    return r.product_name || r.product_id || '(상품 미지정)';
+  /* 상품 칸 — 한글명이 메인, 영문 코드는 옆에 작게.
+     표에 없는 코드만 코드를 앞세우고 '이름 미등록' 꼬리표를 붙여 알아보게 한다. */
+  function stNameCell(r) {
+    const id = String(r.product_id || '');
+    const ko = ST_NAMES[id];
+    const pn = String(r.product_name || '');
+    const main = ko || (pn && pn !== id ? pn : '');
+    if (main) return `<div class="nm">${esc(main)}<span class="idc" title="상품 코드">${esc(id)}</span></div>`;
+    if (!id) return '<div class="nm">(상품 미지정)</div>';
+    return `<div class="nm">${esc(id)}<span class="idc idc--unk" title="ST_NAMES/RV_PRODUCTS 에 없는 상품 코드">이름 미등록</span></div>`;
   }
 
   function renderStats() {
@@ -2286,7 +2284,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       (Number(b.cart_adds) || 0) - (Number(a.cart_adds) || 0) ||
       (Number(b.checkouts) || 0) - (Number(a.checkouts) || 0));
     $('#stProducts tbody').innerHTML = plist.length
-      ? plist.map(r => `<tr><td><div class="nm">${esc(stProductName(r))}</div><div class="idc">${esc(r.product_id || '')}</div></td>` +
+      ? plist.map(r => `<tr><td>${stNameCell(r)}</td>` +
           stNum(r.views) + stNum(r.cart_adds) + stNum(r.checkouts) + '</tr>').join('')
       : stEmptyRows(4, '아직 상품 클릭이 없습니다.<br>상품 상세를 열거나 담으면 여기에 쌓입니다.');
 

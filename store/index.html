@@ -1074,6 +1074,11 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .cover--mini .cover__hanja{font-size:26px}
 .cover--mini .cover__top,.cover--mini .cover__en,.cover--mini .cover__seal{display:none}
 .cover--mini .cover__sub{font-size:9px}
+/* 반려동물 사주분석지 카드 — 표지 사진·일러스트가 없을 때 쓰는 카드용 표지(정사각 칸을 꽉 채운다) */
+.ncard__media .cover--card{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0;padding:18px;gap:6px}
+.ncard__media .cover--card .cover__hanja{font-size:46px}
+.ncard__media .cover--card .cover__sub{font-size:11.5px}
+.ncard__media .cover--card .cover__top{top:14px}
 .pd__cat{font-family:var(--disp);font-size:10.5px;letter-spacing:.24em;color:var(--gold-d);text-transform:uppercase}
 .pd__name{font-family:var(--serif);font-weight:600;font-size:26px;color:#FBF7FF;margin:8px 0 8px;letter-spacing:-.01em}
 .pd__short{font-size:13.5px;color:#C4B6E2;line-height:1.8}
@@ -2317,7 +2322,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       "@type": "ItemList",
       "@id": "https://jeopwoldang.com/store/#products",
       "name": "접월당 판매 상품",
-      "numberOfItems": 16,
+      "numberOfItems": 17,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
@@ -3083,6 +3088,59 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               }
             ]
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jeopwoldang.com/store/#pet1",
+            "name": "반려동물 사주분석지",
+            "description": "반려견·반려묘의 태어난 날로 사주를 세워 타고난 기질과 오행 밸런스, 스트레스·예민 포인트, 계절별 조심할 시기, 개운 조언, 12개월 흐름을 약 18~20쪽 PDF로 정리한 반려동물 사주분석지. 보내 주신 우리 아이 사진 1장을 한지 수묵담채풍 일러스트 표지로 만들어 드리고, 집사(보호자) 사주와의 궁합·소통법까지 추가금 없이 포함됩니다. 11년 경력 사주명리 상담가가 직접 해석·검수합니다.",
+            "image": "https://jeopwoldang.com/store/assets/card_pet.jpg",
+            "category": "반려동물 사주 분석",
+            "brand": {
+              "@type": "Brand",
+              "name": "접월당"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 14900,
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "url": "https://jeopwoldang.com/store/",
+              "seller": {
+                "@id": "https://jeopwoldang.com/#business"
+              }
+            },
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "제공 형식",
+                "value": "PDF 이메일 발송 (한지 수묵담채풍 맞춤 표지 포함)"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "분량",
+                "value": "약 18~20쪽 PDF"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "납기",
+                "value": "평균 6시간 · 최대 12시간 내 이메일"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "포함",
+                "value": "한지 수묵담채풍 맞춤 표지 + 반려동물 사주 + 집사(보호자) 궁합 — 추가금 없이 14,900원 단일가"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "기준",
+                "value": "연·월·일 3주 중심, 태어난 시를 모르면 일주로 (생일을 모르면 가족이 된 날·입양일 기준)"
+              }
+            ]
+          }
         }
       ]
     },
@@ -3418,9 +3476,9 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
     <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
-  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>연애운(솔로)·종합사주·재회운·궁합운(커플)</b> 분석지가 있습니다.</p>
+  <p class="catbar__hint" id="catbarHint">보고 싶은 카테고리를 고르면 그 상품만 펼쳐집니다. 다 보려면 <b>전체보기</b>, 공지사항은 <b>공지</b>를 눌러 주세요. 사주에는 <b>연애운(솔로)·종합사주·재회운·궁합운(커플)·반려동물</b> 분석지가 있습니다.</p>
 
-<!-- ===== 사주 분석지 4종 (가격 낮은 순: 연애운 30,000 → 종합 사주 39,800 → 재회운 50,000 · 궁합운 50,000) ===== -->
+<!-- ===== 사주 분석지 5종 (가격 낮은 순: 반려동물 14,900 → 연애운 30,000 → 종합 사주 39,800 → 재회운 50,000 · 궁합운 50,000) ===== -->
 <section class="sec catsec" id="sajucat" data-catsec="saju" style="padding-top:0">
   <div class="wrap">
     <div class="shead" data-rev>
@@ -3521,6 +3579,28 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <div class="ncard__cta">
             <div class="ratewrap" hidden><span class="ratechip" data-rate-for="gunghap" hidden></span></div>
             <button class="btn btn--gold" data-open="gunghap">자세히 보기 · 구매하기 <span class="ar">›</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ncard" data-card="pet">
+        <button class="ncard__media" data-open="pet1" aria-label="반려동물 사주분석지 상세 보기">
+          <img src="assets/card_pet.jpg" alt="한지 수묵담채풍으로 그린 고양이와 설꽃 — 반려동물 사주분석지 예시 표지" width="1000" height="1000" loading="lazy">
+          <span class="fbadge">NEW</span>
+        </button>
+        <div class="ncard__body">
+          <span class="fcard__cat">Pet Saju · 반려동물</span>
+          <h3 class="fcard__name" data-open="pet1">반려동물 사주분석지</h3>
+          <p class="fcard__lines">밤마다 우는 이유, 유독 피하는 사람,<br>타고난 기질부터 집사 궁합까지,<br>조심할 시기까지 한 권에</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
+          <p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 집사 궁합 포함</p>
+          <div class="fcard__foot">
+            <div class="fcard__price fcard__price--row"><b>14,900원</b></div>
+            <button class="addbtn" data-add="pet1">담기</button>
+          </div>
+          <div class="ncard__cta">
+            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="pet1" hidden></span></div>
+            <button class="btn btn--gold" data-open="pet1">자세히 보기 · 구매하기 <span class="ar">›</span></button>
           </div>
         </div>
       </article>
@@ -4436,6 +4516,38 @@ PRODUCTS.push({
       opts:['썸·소개팅 중','연인','오래된 연인','부부','이별·재회 고민','짝사랑','친구·동료','동업·사업 파트너','가족'] },
     { k:'question', label:'궁금한 점', type:'area',
       ph:'두 사람 사이에서 가장 궁금한 점을 적어 주세요. 예) 결혼까지 갈 수 있을까요? / 지금 이별을 고민하고 있어요.',
+      hint:'한 번에 모아 적어 주시면 분석지에 반영합니다. 비워 두셔도 됩니다.' },
+  ],
+});
+
+/* ---------- 반려동물 사주분석지 (2026-12-03 · 14,900원 단일가 라이브) ----------
+   쥔님 최종 확정: 14,900원 단일가에 한지 수묵담채풍 맞춤 표지 + 반려동물 사주 + 집사(보호자) 궁합까지
+   추가금 없이 모두 포함한다. 정가 취소선·할인율 배지는 쓰지 않고 14,900원 한 금액만 보이게 한다.
+   반려동물은 태어난 시를 모르는 경우가 대부분이라 연·월·일 3주를 기본으로 보고,
+   집사 사주는 주문서의 '집사님 생년월일시(선택)'을 적어 주신 분은 궁합에 깊이 넣고,
+   비워 두신 분은 '사람·가족과 어울리는 성향' 중심으로 보낸다(비워도 주문 가능).
+   type:'pet'은 종류(강아지/고양이/기타)와 추정 생일을 받는 전용 출생 정보 블록을 쓰고,
+   종합사주 사은품(배경화면)은 붙지 않는다. */
+const PET_META_BASE = [['표지','한지 수묵담채풍 맞춤 일러스트 (사진 1장)'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['필요 정보','반려동물 이름·종류·생년월일 + 집사님 생년월일시(선택)']];
+PRODUCTS.push({
+  id:'pet1', cat:'saju', catTitle:'반려동물', type:'pet', persons:1, timeRequired:false, kindLabel:'반려동물',
+  optLabel:'맞춤 표지 · 집사 궁합 포함',
+  name:'반려동물 사주분석지', price:14900, badge:'NEW', photo:'assets/card_pet.jpg', square:true,
+  cover:{hanja:'寵物', en:'PET SAJU READING', top:'PET · SAJU', sub:'반려동물 사주 · 집사 궁합'},
+  short:'말 못 하는 우리 아이가 왜 그러는지 — 우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾼 세상에 하나뿐인 표지에, 타고난 기질·집사 궁합·조심할 시기까지 약 18~20쪽',
+  desc:'밤마다 우는 이유, 손만 대면 화내는 이유, 유독 한 사람만 피하는 이유 — 아이는 말로 못 하니까, 태어난 날로 사주를 세워 봅니다. 연·월·일 세 기둥으로 타고난 기질과 예민한 지점을 읽고, 집사님 사주까지 겹쳐 어디서 통하고 어디서 부딪히는지, 혼내는 법·안는 법·말 거는 타이밍을 정리합니다. 표지는 보내 주신 <b>우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾸어</b> 세상에 하나뿐인 한 장으로 만들어 드립니다. <b>집사 궁합까지 추가금 없이 14,900원 한 가격</b>에 들어가고, 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해 약 18~20쪽 PDF로 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 집사님 생년월일시를 비워 두시면 아이 단독 분석으로 보내 드립니다.',
+  bullets:['우리 아이 사진 1장을 한지 수묵담채풍 일러스트로 — 세상에 하나뿐인 맞춤 표지','타고난 일주로 보는 우리 아이 기질 — 왜 그런 행동을 하는지','오행 밸런스로 보는 성격과 예민한 지점, 달래는 법','집사님 사주와의 궁합 — 어디서 통하고 어디서 부딪히는지','집사님께 맞춘 소통법 — 혼내는 법·안는 법·말 거는 타이밍','스트레스·불안 포인트와 집 안 환경 조정 팁','계절·월별로 조심할 시기 (건강은 참고용 — 진료는 동물병원에서)','개운 컬러·산책·잠자리 자리 조언 + 12개월 요약 카드','약 18~20쪽 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
+  meta:[['분량','약 18~20쪽 내외 PDF'], ...PET_META_BASE, ['기준','연·월·일 3주 중심 — 태어난 시를 모르면 일주로'], ['포함','한지 수묵담채풍 맞춤 표지 + 집사 궁합 — 추가금 없음']],
+  notice:'※ 표지에 넣을 우리 아이 사진 1장을 보내 주세요. 사진은 한지 수묵담채풍 표지 일러스트 제작에만 쓰고, 분석지 발송 후 1개월 이내에 파기합니다. 생일을 정확히 모르시면 가족이 된 날(입양일)로 적고 ‘생일을 모름’을 체크해 주세요. 이 분석지는 사주명리 해석으로, 수의학적 진단·치료를 대신하지 않습니다. 아이가 아프면 동물병원 진료를 먼저 받아 주세요.',
+  birthHint:'반려동물의 이름·종류와 태어난 날을 적어 주세요.',
+  orderExtraTitle:'표지 사진 · 집사님 정보',
+  orderExtraHint:'우리 아이 사진 1장은 결제 후 카카오채널 ‘접월당’이나 jeopwoldang@naver.com으로 보내 주세요. 집사님 생년월일시는 선택 입력이며, 적어 주시면 아이와의 궁합·소통법까지 분석지에 넣어 드립니다.',
+  orderExtra:[
+    { k:'ownerBirth', label:'집사님 생년월일시 (선택 · 입력 시 집사 궁합 포함)', type:'text',
+      ph:'예) 19900204 / 오후 3시 20분',
+      hint:'비워 두셔도 주문됩니다. 양력·음력, 태어난 시간을 모르면 아는 만큼만 적어 주세요.' },
+    { k:'question', label:'특별히 궁금한 점', type:'area',
+      ph:'예) 밤마다 우는 이유 / 둘째 고양이와 사이 / 요즘 밥을 잘 안 먹어요',
       hint:'한 번에 모아 적어 주시면 분석지에 반영합니다. 비워 두셔도 됩니다.' },
   ],
 });
@@ -5642,6 +5754,7 @@ const REL_PREF = {
   'love1': ['love2', 'saju1', 'new2027', 'ziwei1'],
   'love2': ['love1', 'saju2', 'ziwei2', 'new2027'],
   'gunghap': ['saju2', 'love1', 'love2', 'ziwei2'],
+  'pet1': ['saju1', 'love1', 'new2027', 'diary-basic'],
   'name-read': ['name-adult', 'name-baby', 'date-pick', 'saju1'],
   'name-adult': ['name-baby', 'name-read', 'name-shop', 'saju1'],
   'name-baby': ['name-adult', 'name-read', 'date-pick', 'saju1'],
@@ -6040,7 +6153,7 @@ $('#copyAccount').addEventListener('click', async () => {
 });
 
 function needsBirth(p){
-  return ['saju', 'ziwei', 'custom'].includes(p.type) || p.birth === true;
+  return ['saju', 'ziwei', 'custom', 'pet'].includes(p.type) || p.birth === true;
 }
 /* 태어난 시간 표기 — 대략(시진)만 골랐고 분을 비워 두면 '무렵'으로 남긴다 */
 function birthTimeText(fg){
@@ -6118,32 +6231,43 @@ function birthBlock(p, n){
   const persons = p.persons || 1;
   /* secondOptional: 둘째(상대방) 정보를 모를 수 있는 상품(재회운)은 그 블록을 선택으로 둔다 */
   const optional = !!(p.secondOptional && persons > 1 && n === persons);
-  const who = persons === 2 ? (n === 1 ? '나의 정보' : (optional ? '상대방 정보 (선택)' : '상대방 정보')) : '나의 정보';
+  const isPet = p.type === 'pet';
+  const who = isPet ? '우리 아이 정보' : (persons === 2 ? (n === 1 ? '나의 정보' : (optional ? '상대방 정보 (선택)' : '상대방 정보')) : '나의 정보');
   const titleName = p.blockName || (persons === 2 ? p.name.replace(/\s*·\s*2인$/, '') : p.name);
   const key = `${p.id}-${n}`;
   const timeRequired = p.type === 'ziwei';
   const oneHint = ['saju1','ziwei1'].includes(p.id)
     ? ' 1인 상품은 본인 정보만 입력하며, 질문도 본인 개인 질문만 가능합니다.' : '';
   return `
-    <div class="fgroup" data-birth="${key}" data-type="${p.type}" data-time-required="${timeRequired ? '1' : '0'}"${optional ? ' data-optional="1"' : ''}>
+    <div class="fgroup" data-birth="${key}" data-type="${p.type}" data-time-required="${timeRequired ? '1' : '0'}"${optional ? ' data-optional="1"' : ''}${isPet ? ' data-pet="1" data-gender-req="0"' : ''}>
       <div class="fgroup__title"><i></i>${titleName} · ${who}</div>
       <p class="fgroup__hint">${birthHint(p)}${oneHint}</p>
       <div class="row2">
-        <div class="field"><label>이름 ${optional ? '' : '<span class="req">*</span>'}</label>
-          <input type="text" data-f="name" placeholder="이름">
-          <span class="errtxt">${optional ? '상대방 정보를 적으실 때는 이름도 함께 적어 주세요.' : '이름을 입력해 주세요.'}</span></div>
-        <div class="field"><label>성별 ${optional ? '' : '<span class="req">*</span>'}</label>
+        <div class="field"><label>${isPet ? '반려동물 이름' : '이름'} ${optional ? '' : '<span class="req">*</span>'}</label>
+          <input type="text" data-f="name" placeholder="${isPet ? '예) 몽글' : '이름'}">
+          <span class="errtxt">${optional ? '상대방 정보를 적으실 때는 이름도 함께 적어 주세요.' : (isPet ? '반려동물 이름을 입력해 주세요.' : '이름을 입력해 주세요.')}</span></div>
+        <div class="field"><label>성별 ${isPet ? '(선택)' : (optional ? '' : '<span class="req">*</span>')}</label>
           <div class="seg">
-            <label><input type="radio" name="gender-${key}" value="여성" data-f="gender">여성</label>
-            <label><input type="radio" name="gender-${key}" value="남성" data-f="gender">남성</label>
+            <label><input type="radio" name="gender-${key}" value="${isPet ? '남아' : '여성'}" data-f="gender">${isPet ? '남아' : '여성'}</label>
+            <label><input type="radio" name="gender-${key}" value="${isPet ? '여아' : '남성'}" data-f="gender">${isPet ? '여아' : '남성'}</label>
           </div>
           <span class="errtxt">성별을 선택해 주세요.</span></div>
       </div>
+      ${isPet ? `<div class="row2">
+        <div class="field"><label>반려동물 종류 <span class="req">*</span></label>
+          <select data-f="species"><option value="">선택해 주세요</option><option>강아지</option><option>고양이</option><option>기타(소동물·조류 등)</option></select>
+          <span class="errtxt">강아지·고양이·기타 중에서 골라 주세요.</span></div>
+        <div class="field"><label>품종 (선택)</label>
+          <input type="text" data-f="breed" placeholder="예) 코리안 숏헤어 · 포메라니안">
+          <span class="hint">모르셔도 됩니다. 기질 해석에 참고합니다.</span></div>
+      </div>` : ''}
       <div class="field">
-        <label>생년월일 ${optional ? '' : '<span class="req">*</span>'}</label>
-        <input type="text" data-f="birth" inputmode="numeric" placeholder="예) 19900204" maxlength="10">
+        <label>${isPet ? '태어난 날' : '생년월일'} ${optional ? '' : '<span class="req">*</span>'}</label>
+        <input type="text" data-f="birth" inputmode="numeric" placeholder="${isPet ? '예) 20230315' : '예) 19900204'}" maxlength="10">
         <span class="hint">숫자 8자리로 입력하면 자동으로 정리됩니다.</span>
+        ${isPet ? '<span class="hint">정확한 생일을 전혀 모르면 \'가족이 된 날(입양일)\'을 적고 아래 \'생일을 모름\'을 체크해 주세요 — 입양일 인연 기운 기준으로 봐 드립니다.</span>' : ''}
         <span class="errtxt">생년월일 8자리를 확인해 주세요.</span>
+        ${isPet ? '<label class="check"><input type="checkbox" data-f="birthGuess"> 생일을 모름 (입양일·추정 생일 기준으로 보고, 분석지에 추정으로 표기)</label>' : ''}
       </div>
       <div class="field">
         <label>달력 기준 ${optional ? '' : '<span class="req">*</span>'}</label>
@@ -6154,15 +6278,21 @@ function birthBlock(p, n){
         </div>
       </div>
       <div class="field">
-        <label>태어난 시간${timeRequired ? '(대략 가능)' : ''} ${timeRequired ? '<span class="req">*</span>' : ''}</label>
+        <label>태어난 시간${isPet ? '(선택 · 모르면 그대로 두세요)' : timeRequired ? '(대략 가능)' : ''} ${timeRequired ? '<span class="req">*</span>' : ''}</label>
         <div class="row3">
           <select data-f="ampm"><option value="오전">오전</option><option value="오후">오후</option></select>
-          <select data-f="hour">${(timeRequired || optional) ? '<option value="">시</option>' : ''}${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
-          <select data-f="minute">${(timeRequired || optional) ? '<option value="">분 모름</option>' : ''}${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
+          <select data-f="hour">${(timeRequired || optional || isPet) ? '<option value="">시</option>' : ''}${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
+          <select data-f="minute">${(timeRequired || optional || isPet) ? '<option value="">분 모름</option>' : ''}${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
         </div>
-        ${timeRequired ? '' : '<label class="check"><input type="checkbox" data-f="noTime"> 태어난 시간을 모릅니다 (일주 중심으로 해석)</label>'}
+        ${(timeRequired || isPet) ? '' : '<label class="check"><input type="checkbox" data-f="noTime"> 태어난 시간을 모릅니다 (일주 중심으로 해석)</label>'}
         <span class="errtxt">${timeRequired ? '태어난 시간대(시)를 골라 주세요. 분은 몰라도 됩니다.' : '태어난 시간을 골라 주세요.'}</span>
       </div>
+      ${isPet ? `<div class="field">
+        <label>가족이 된 날 <span style="font-size:11px;color:var(--mut);font-weight:400">(선택 · 입양일·처음 만난 날)</span></label>
+        <input type="text" data-f="familyDay" inputmode="numeric" placeholder="예) 20230520" maxlength="10">
+        <span class="hint">모르시면 비워 두세요. 처음 가족이 된 날의 흐름도 함께 봅니다.</span>
+      </div>
+      ` : ''}
       ${extraFields(p, key)}
     </div>`;
 }
@@ -6187,6 +6317,10 @@ function readBirthState(){
       hour: fg.querySelector('[data-f="hour"]')?.value || '',
       minute: fg.querySelector('[data-f="minute"]')?.value || '',
       noTime: !!fg.querySelector('[data-f="noTime"]')?.checked,
+      species: fg.querySelector('[data-f="species"]')?.value || '',
+      breed: fg.querySelector('[data-f="breed"]')?.value || '',
+      birthGuess: !!fg.querySelector('[data-f="birthGuess"]')?.checked,
+      familyDay: fg.querySelector('[data-f="familyDay"]')?.value || '',
     };
   });
 }
@@ -6200,6 +6334,11 @@ function writeBirthState(){
     setVal('[data-f="ampm"]', v.ampm);
     setVal('[data-f="hour"]', v.hour);
     setVal('[data-f="minute"]', v.minute);
+    if(v.species) setVal('[data-f="species"]', v.species);
+    if(v.breed !== undefined) setVal('[data-f="breed"]', v.breed);
+    if(v.familyDay !== undefined) setVal('[data-f="familyDay"]', v.familyDay);
+    const bg = fg.querySelector('[data-f="birthGuess"]');
+    if(bg && v.birthGuess) bg.checked = true;
     if(v.gender){ const r = fg.querySelector(`[data-f="gender"][value="${v.gender}"]`); if(r) r.checked = true; }
     if(v.cal){ const r = fg.querySelector(`[data-f="cal"][value="${v.cal}"]`); if(r) r.checked = true; }
     const nt = fg.querySelector('[data-f="noTime"]');
@@ -6360,7 +6499,7 @@ function renderOrderForm(){
   $('#buyerName').oninput = () => { if($('#samePayer').checked) $('#payerName').value = $('#buyerName').value; };
   if($('#samePayer').checked){ $('#payerName').readOnly = true; $('#payerName').value = $('#buyerName').value; }
 
-  $$('#birthArea input[data-f="birth"]').forEach(inp => {
+  $$('#birthArea input[data-f="birth"], #birthArea input[data-f="familyDay"]').forEach(inp => {
     inp.addEventListener('input', () => {
       const d = inp.value.replace(/\D/g,'').slice(0,8);
       inp.value = d.length === 8 ? `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}` : d;
@@ -6405,9 +6544,13 @@ function validateOrder(){
     const nm = fg.querySelector('[data-f="name"]');
     ok = fieldErr(nm, !nm.value.trim()) && ok;
     const gender = fg.querySelector('[data-f="gender"]:checked');
-    const gField = fg.querySelector('[data-f="gender"]').closest('.field');
-    gField.classList.toggle('has-err', !gender);
-    if(!gender) ok = false;
+    if(fg.dataset.genderReq !== '0'){
+      const gField = fg.querySelector('[data-f="gender"]').closest('.field');
+      gField.classList.toggle('has-err', !gender);
+      if(!gender) ok = false;
+    }
+    const species = fg.querySelector('[data-f="species"]');
+    if(species) ok = fieldErr(species, !species.value) && ok;
     const birth = fg.querySelector('[data-f="birth"]');
     ok = fieldErr(birth, birth.value.replace(/\D/g,'').length !== 8) && ok;
     if(fg.dataset.timeRequired === '1'){
@@ -6458,6 +6601,15 @@ function collectOrder(){
       const v = String(el.value || '').trim();
       if(v) ex.push({ label: el.dataset.label || el.dataset.x, value: v });
     });
+    /* 반려동물 사주분석지 — 종류·품종·추정 생일은 추가정보로 주문에 함께 남긴다 */
+    const petSpecies = fg.querySelector('[data-f="species"]');
+    if(petSpecies && petSpecies.value) ex.unshift({ label:'반려동물 종류', value: petSpecies.value });
+    const petBreed = fg.querySelector('[data-f="breed"]');
+    if(petBreed && petBreed.value.trim()) ex.push({ label:'품종', value: petBreed.value.trim() });
+    const petGuess = fg.querySelector('[data-f="birthGuess"]');
+    if(petGuess && petGuess.checked) ex.push({ label:'생일', value:'추정 생일·입양일로 표기' });
+    const familyDay = fg.querySelector('[data-f="familyDay"]');
+    if(familyDay && familyDay.value.trim()) ex.push({ label:'가족이 된 날', value: familyDay.value.trim() });
     births.push({
       상품: fg.querySelector('.fgroup__title').textContent.replace(/\s+/g,' ').trim(),
       이름: fg.querySelector('[data-f="name"]').value.trim(),
@@ -6465,7 +6617,7 @@ function collectOrder(){
       생년월일: fg.querySelector('[data-f="birth"]').value,
       달력: fg.querySelector('[data-f="cal"]:checked')?.value || '양력',
       태어난시간: birthTimeText(fg),
-      종류: type === 'ziwei' ? '자미두수' : type === 'diary' ? (p.birthKind || '다이어리 원국') : type === 'naming' ? (p.kindLabel || '작명·택일') : '사주',
+      종류: type === 'ziwei' ? '자미두수' : type === 'diary' ? (p.birthKind || '다이어리 원국') : type === 'naming' ? (p.kindLabel || '작명·택일') : type === 'pet' ? '반려동물' : '사주',
       상품ID: pId,
       상품명: p.name || '',
       인원: cut > 0 ? Number(key.slice(cut + 1)) || 1 : 1,
@@ -6548,6 +6700,7 @@ function buildMessage(o, no){
 function itemOption(p){
   if(!p) return '';
   if(p.type === 'saju' || p.type === 'ziwei') return `${p.persons || 1}인`;
+  if(p.type === 'pet') return '반려동물 사주분석지 · 맞춤 표지 + 집사 궁합 포함 (약 18~20쪽)';
   if(p.type === 'diary') return p.optLabel || (p.birth ? '원국 기입형 · 사주 1회 기입' : '기본형 · 16페이지 PDF');
   if(p.type === 'naming') return p.optLabel || '작명·택일 PDF';
   if(p.type === 'wall') return p.optLabel || '2027 오행 개운 배경화면 · 5종';
@@ -7157,7 +7310,7 @@ const REVIEW_SRC = { verified:'실구매자', experience:'체험단', kakao:'카
 const REVIEW_FAMILY = {
   saju1:'f-saju', saju2:'f-saju',
   'ziwei1':'f-ziwei', ziwei2:'f-ziwei',
-  love1:'f-love', love2:'f-reunion', gunghap:'f-gunghap',
+  love1:'f-love', love2:'f-reunion', gunghap:'f-gunghap', pet1:'f-pet',
   'diary-basic':'f-diary', 'diary-saju':'f-diary', 'diary-premium':'f-diary',
 };
 const REVIEW = { rows:null, loading:null, showAll:false, rating:5 };

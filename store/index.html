@@ -3535,7 +3535,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               </div>
               <div class="prices">
                 <span class="prow is-on" data-persons="1"><span class="prow__top">1인 <s>44,000원</s></span><span class="prow__deal"><b>39,800원</b><em class="pcut">10%</em></span></span>
-                <span class="prow" data-persons="2"><span class="prow__top">2인 <s>78,000원</s></span><span class="prow__deal"><b>70,000원</b><em class="pcut">10%</em></span></span>
+                <span class="prow" data-persons="2"><span class="prow__top">2인 <s>78,000원</s></span><span class="prow__deal"><b>70,000원</b><em class="pcut">추가할인</em></span></span>
               </div>
             </div>
             <button class="addbtn" data-add-saju>담기</button>
@@ -3643,7 +3643,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             </div>
             <div class="prices">
               <span class="prow is-on" data-persons="1"><span class="prow__top">1인 <s>55,000원</s></span><span class="prow__deal"><b>49,800원</b><em class="pcut">10%</em></span></span>
-              <span class="prow" data-persons="2"><span class="prow__top">2인 <s>100,000원</s></span><span class="prow__deal"><b>90,000원</b><em class="pcut">10%</em></span></span>
+              <span class="prow" data-persons="2"><span class="prow__top">2인 <s>100,000원</s></span><span class="prow__deal"><b>90,000원</b><em class="pcut">추가할인</em></span></span>
             </div>
           </div>
           <button class="addbtn" data-add-ziwei>담기</button>
@@ -5120,8 +5120,8 @@ PRODUCTS.push({
 const won = n => n.toLocaleString('ko-KR') + '원';
 /* 정가 대비 할인율(%) — 1원도 가격을 바꾸지 않고 표기만 계산한다 */
 const pct = p => (p && p.orig && p.orig > p.price) ? (p.off || Math.round((1 - p.price / p.orig) * 100)) : 0;
-/* 2027 신년운세는 할인율(%) 대신 '12월 한정'으로 표기 — 다른 상품의 10% 표기는 그대로 둔다 */
-const pctLabel = p => (p && p.id === 'new2027') ? '12월 한정' : `${pct(p)}%`;
+/* 2027 신년운세는 할인율(%) 대신 '12월 한정', 2인 상품(종합사주·자미두수)은 '추가할인'으로 표기 — 1인·다이어리·작명·택일의 10% 표기는 그대로 둔다 */
+const pctLabel = p => (p && p.id === 'new2027') ? '12월 한정' : (p && (p.id === 'saju2' || p.id === 'ziwei2')) ? '추가할인' : `${pct(p)}%`;
 /* 받침에 맞는 목적격 조사 */
 function eul(word){
   const ch = String(word).trim().slice(-1);

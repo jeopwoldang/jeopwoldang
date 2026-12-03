@@ -291,7 +291,7 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
   const items = mo.items.map((i) => i.label);
   const digital = mo.hasDigital;
 
-  const preview = "결제 확인이 정상적으로 완료되었습니다. 평균 6시간, 최대 12시간 안에 분석지를 보내드립니다.";
+  const preview = "결제 확인이 정상적으로 완료되었습니다. 평균 6시간, 최대 12시간(2인 분석은 평균 12시간, 최대 24시간) 안에 분석지를 보내드립니다.";
   const line = (k: string, v: string) =>
     `<tr><td style="padding:7px 0;color:#7a6f86;font-size:13px;white-space:nowrap;vertical-align:top;width:86px">${esc(k)}</td>` +
     `<td style="padding:7px 0;color:#2b2438;font-size:14px;line-height:1.55">${v}</td></tr>`;
@@ -345,7 +345,7 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
     <tr><td style="padding:22px 26px 0">
       <div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;font-weight:700;color:#8a7f96;letter-spacing:1px;margin-bottom:8px">발송 안내</div>
       <div style="font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;color:#3a3048;line-height:1.8">
-        분석지는 결제 후 <b>평균 6시간, 최대 12시간</b> 안에 작성해 <b>${esc(toAddr)}</b>으로 보내드립니다.<br>
+        분석지는 결제 후 <b>평균 6시간, 최대 12시간</b>(두 분 명식을 함께 보는 2인 분석은 <b>평균 12시간, 최대 24시간</b>) 안에 작성해 <b>${esc(toAddr)}</b>으로 보내드립니다.<br>
         주문번호를 잊으셨거나 받으신 파일의 재발송이 필요하시면 카카오채널 ‘접월당’으로 주문자 성함과 연락처를 함께 남겨 주세요.
       </div>${digitalHtml}
     </td></tr>
@@ -376,7 +376,7 @@ function buildMail(order: Record<string, unknown>, mo: MailOrder, toAddr: string
     `· ${mo.paidLabel}: ${kstStamp(mo.paidAt)}`,
     "",
     "[발송 안내]",
-    `분석지는 결제 후 평균 6시간, 최대 12시간 안에 작성해 ${toAddr} 으로 보내드립니다.`,
+    `분석지는 결제 후 평균 6시간, 최대 12시간(2인 분석은 평균 12시간, 최대 24시간) 안에 작성해 ${toAddr} 으로 보내드립니다.`,
     "주문번호를 잊으셨거나 받으신 파일의 재발송이 필요하시면 카카오채널 '접월당'으로 주문자 성함과 연락처를 함께 남겨 주세요.",
   ].join("\n") + (digital
     ? "\n\n[디지털 굿즈 다운로드]\n" +

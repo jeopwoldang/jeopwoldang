@@ -337,6 +337,38 @@ button.topbar__link{font:inherit;letter-spacing:inherit;background:none;border:0
   letter-spacing:.01em;text-shadow:0 2px 14px rgba(8,3,24,.9);
 }
 
+/* ---------- 히어로 CTA — 첫 화면에서 바로 상품·카톡 상담으로 ---------- */
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.hero__cta .btn{padding:16px 28px;font-size:15px}
+.hero__cta .btn--gold{box-shadow:0 20px 44px -20px rgba(224,178,100,.85), inset 0 1px 0 rgba(255,255,255,.65)}
+.hero__cta .btn--gold b{font-weight:800}
+.hero__cta-more{font-weight:600}
+.hero__cta .btn--ghost{background:rgba(20,13,42,.52);border-color:rgba(242,216,155,.44);color:#F6EAD2}
+.hero__cta .btn--ghost:hover{background:rgba(242,216,155,.16);color:#FBEFD0;border-color:rgba(242,216,155,.72)}
+.hero__cta .btn--ghost svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.hero__note{margin-top:13px;font-size:12.5px;line-height:1.6;color:#B4A5D4;letter-spacing:.01em;text-shadow:0 2px 12px rgba(8,3,24,.9)}
+.hero__note b{color:#EBD9AE;font-weight:600}
+
+/* ---------- 모바일 하단 빠른 주문·문의 바 ---------- */
+.qbar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:42;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(21,14,44,.88),rgba(13,8,28,.97));
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-top:1px solid rgba(242,216,155,.26);
+  box-shadow:0 -18px 40px -24px rgba(0,0,0,.9);
+}
+.qbar__in{display:grid;grid-template-columns:1.28fr 1fr;gap:9px;max-width:520px;margin:0 auto}
+.qbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:12px;
+  padding:0 6px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.qbar__buy{color:#2A1B44;background:linear-gradient(135deg,#FDF1D4 0%,#F2D89B 42%,#DDB36F 100%);
+  box-shadow:0 14px 26px -16px rgba(224,178,100,.95), inset 0 1px 0 rgba(255,255,255,.7)}
+.qbar__buy b{font-weight:800}
+.qbar__kakao{color:#F6EAD2;border:1px solid rgba(242,216,155,.44);background:rgba(242,216,155,.1)}
+.qbar__kakao svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.qbar{transition:transform .32s cubic-bezier(.22,.9,.28,1),opacity .32s,visibility .32s}
+.qbar.is-off{transform:translateY(115%);opacity:0;pointer-events:none;visibility:hidden}
+
 /* ---------- 자격 배지 ---------- */
 .credo{position:relative;z-index:6;margin-top:-72px}
 .credo__in{
@@ -1898,7 +1930,26 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .hero__pill .credo__ico{width:16px;height:16px}
   .hero__pill .credo__ico svg{width:15px;height:15px}
   .credo{display:none}
-  .hero__in{padding-top:330px;padding-bottom:44px}
+  .hero__in{padding-top:282px;padding-bottom:26px}
+  #products{padding-top:18px}
+  .hero__cta{display:grid;grid-template-columns:1.28fr 1fr;gap:9px;margin-top:22px}
+  .hero__cta .btn{width:100%;padding:14px 10px;font-size:13.5px;gap:6px;letter-spacing:-.01em}
+  .hero__cta .btn--ghost svg{width:16px;height:16px}
+  .hero__note{margin-top:10px;font-size:11.5px;line-height:1.5}
+  /* 카드 폭이 좌우로 좁은 모바일에서 강조 문구가 카드 밖으로 삐져나가지 않게 줄바꿈 허용 */
+  .fslide .fcard__spec b{white-space:normal}
+  /* 하단 빠른 주문·문의 바 — 본문이 가려지지 않게 아래 여백을 둔다 */
+  .qbar{display:block}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .hero__cta{grid-template-columns:1.34fr 1fr;gap:8px}
+  .hero__cta .btn{font-size:12.8px;padding:14px 6px;gap:4px}
+  .hero__cta-more{display:none}
+  .hero__cta .btn--ghost svg{width:15px;height:15px}
+  .qbar a{font-size:12.8px;gap:5px;height:46px;padding:0 4px}
+  .qbar__more{display:none}
+  .qbar__kakao svg{width:15px;height:15px}
 }
 /* 621~768px: 히어로 이미지가 430px 높이라 그 아래에서 카피가 시작하도록 */
 @media (min-width:621px) and (max-width:768px){
@@ -3485,6 +3536,14 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <h1 class="hero__title">접월당 <em>蝶月堂</em></h1>
       <p class="hero__lead">사주명리로 읽어내는<br>당신의 운과 선택의 흐름</p>
       <p class="hero__sub">연애·재회·궁합·직업·재물·진로까지<br>온라인사주·비대면 사주로 확인해보세요.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#products" data-open="new2027" aria-haspopup="dialog">신년운세 <b>28,900원</b> <span class="hero__cta-more">보기</span> <span class="ar" aria-hidden="true">›</span></a>
+        <a class="btn btn--ghost" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-4.3 0-7.8 2.7-7.8 6 0 2 1.2 3.7 3.1 4.9l-.8 2.7 3.1-1.7c.8.1 1.6.2 2.4.2 4.3 0 7.8-2.7 7.8-6.1S16.3 4.2 12 4.2Z"/></svg>
+          카톡 1:1 문의
+        </a>
+      </div>
+      <p class="hero__note">결제가 어렵거나 고민되면 <b>카톡으로 물어보세요</b></p>
     </div>
   </div>
 </section>
@@ -7835,6 +7894,28 @@ document.addEventListener('dragstart', e => {
     next.classList.add('is-on');
     setTimeout(function () { cur.classList.remove('is-out'); }, 700);
   }, calm ? 7000 : 3800);
+})();
+</script>
+
+<!-- ===== 모바일 하단 빠른 주문·문의 바 (≤768px) ===== -->
+<div class="qbar" id="qbar" role="region" aria-label="빠른 주문과 카카오채널 1:1 문의">
+  <div class="qbar__in">
+    <a class="qbar__buy" href="#products" data-open="new2027" aria-haspopup="dialog">신년운세 <b>28,900원</b><span class="qbar__more"> 보기</span></a>
+    <a class="qbar__kakao" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-4.3 0-7.8 2.7-7.8 6 0 2 1.2 3.7 3.1 4.9l-.8 2.7 3.1-1.7c.8.1 1.6.2 2.4.2 4.3 0 7.8-2.7 7.8-6.1S16.3 4.2 12 4.2Z"/></svg>
+      카톡 1:1 문의
+    </a>
+  </div>
+</div>
+<script>
+/* 히어로 CTA가 화면에 보이는 동안에는 하단 바를 숨겨 같은 버튼이 겹쳐 보이지 않게 한다 */
+(function () {
+  var bar = document.getElementById('qbar');
+  var cta = document.querySelector('.hero__cta');
+  if (!bar || !cta || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (en) { bar.classList.toggle('is-off', en.isIntersecting); });
+  }, { threshold: 0.15 }).observe(cta);
 })();
 </script>
 </body>

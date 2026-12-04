@@ -756,6 +756,13 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 @media (max-width:520px){.covgrid--zodiac{grid-template-columns:repeat(4,1fr)}.covbtn--zodiac .covbtn__nm{font-size:9.5px}}
 .pd__wall{margin:14px 0 2px;padding:14px;border-radius:12px;background:rgba(255,255,255,.022);border:1px solid rgba(242,216,155,.16)}
 .pd__wall > .pd__walllab{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold-d);margin-bottom:10px}
+/* 반려동물 사주 — 추가 보호자(1인당 3,000원) 선택칸 */
+.pd__guard{margin:14px 0 2px;padding:14px;border-radius:12px;background:rgba(242,216,155,.05);border:1px solid rgba(242,216,155,.2)}
+.pd__guard > .pd__walllab{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold-d);margin-bottom:10px}
+.guardrow{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.guardtxt{margin:0;display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px}
+.guardtxt b{font-size:15px;color:#F6E7C2}
+.guardtxt span{font-size:11.5px;line-height:1.6;color:var(--mut)}
 /* 종합사주 구매 사은품 — 개운 배경화면 1인 1종 · 2인 2종 무료(0원) 선택칸 */
 .fcard__gift{display:inline-flex;align-items:center;gap:5px;margin:9px 0 14px;text-wrap:balance;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;color:#F7DFAE;background:rgba(242,216,155,.1);border:1px solid rgba(242,216,155,.32)}
 /* 사은품 전용 배경화면 — 개별 구매 불가 표기 */
@@ -3104,7 +3111,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             "@type": "Product",
             "@id": "https://jeopwoldang.com/store/#pet1",
             "name": "반려동물 사주분석지",
-            "description": "반려견·반려묘의 태어난 날로 사주를 세워 타고난 기질과 오행 밸런스, 체질·건강 컨디션 흐름, 주의할 점과 2027년 조심할 시기, 개운 조언, 12개월 흐름을 약 18~20쪽 PDF로 정리한 반려동물 사주분석지. 보내 주신 우리 아이 사진 1장을 한지 수묵담채풍 일러스트 표지로 만들어 드리고, 보호자 사주와의 궁합·소통법까지 추가금 없이 포함됩니다. 11년 경력 사주명리 상담가가 직접 해석·검수하며, 건강 안내는 사주 오행 기반 생활 케어로 의학적 진단·치료를 대신하지 않습니다.",
+            "description": "반려견·반려묘의 태어난 날로 사주를 세워 타고난 기질과 오행 밸런스, 체질·건강 컨디션 흐름, 주의할 점과 2027년 조심할 시기, 개운 조언, 12개월 흐름을 약 18~20쪽 PDF로 정리한 반려동물 사주분석지. 보내 주신 우리 아이 사진 1장을 한지 수묵담채풍 일러스트 표지로 만들어 드리고, 기본 보호자(주문자) 사주와의 궁합·소통법이 14,900원에 포함됩니다. 가족·지인 보호자를 더 넣으시면 1인당 3,000원(최대 4인)으로 그분 몫의 궁합·소통법도 함께 담습니다. 11년 경력 사주명리 상담가가 직접 해석·검수하며, 건강 안내는 사주 오행 기반 생활 케어로 의학적 진단·치료를 대신하지 않습니다.",
             "image": "https://jeopwoldang.com/store/assets/card_pet.jpg",
             "category": "반려동물 사주 분석",
             "brand": {
@@ -3140,7 +3147,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               {
                 "@type": "PropertyValue",
                 "name": "포함",
-                "value": "한지 수묵담채풍 맞춤 표지 + 반려동물 사주 + 보호자 궁합 — 추가금 없이 14,900원 단일가"
+                "value": "한지 수묵담채풍 맞춤 표지 + 반려동물 사주 + 기본 보호자 1인 궁합 — 14,900원 (추가 보호자 1인당 3,000원)"
               },
               {
                 "@type": "PropertyValue",
@@ -3600,8 +3607,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <span class="fcard__cat">Pet Saju · 반려동물</span>
           <h3 class="fcard__name" data-open="pet1">반려동물 사주분석지</h3>
           <p class="fcard__lines">밤마다 우는 이유, 유독 피하는 사람,<br>타고난 기질·체질부터 보호자 궁합,<br>2027년 조심할 시기까지 한 권에</p>
-          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
-          <p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함</p>
+          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 보호자 1인당 3,000원</p>
+          <p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함 · 가족 보호자 추가 1인 3,000원</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>14,900원</b></div>
             <button class="addbtn" data-add="pet1">담기</button>
@@ -4533,12 +4540,15 @@ PRODUCTS.push({
 const PET_META_BASE = [['표지','한지 수묵담채풍 맞춤 일러스트 (사진 1장)'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['필요 정보','반려동물 이름·종류·생년월일 + 보호자님 생년월일시(선택)']];
 PRODUCTS.push({
   id:'pet1', cat:'saju', catTitle:'반려동물', type:'pet', persons:1, timeRequired:false, kindLabel:'반려동물',
-  optLabel:'맞춤 표지 · 보호자 궁합 포함',
+  optLabel:'맞춤 표지 · 보호자 1인 궁합 포함',
+  /* 추가 보호자 — 기본 포함된 보호자님(주문자) 외에 가족·지인을 더 넣으면 1인당 3,000원.
+     인원수만큼 금액이 가산되고, 주문서에서 그분들 이름·생년월일시를 따로 받는다. */
+  guardianAdd:{ price:3000, max:4 },
   name:'반려동물 사주분석지', price:14900, badge:'NEW', photo:'/store/assets/card_pet.jpg', square:true,
   cover:{hanja:'寵物', en:'PET SAJU READING', top:'PET · SAJU', sub:'반려동물 사주 · 보호자 궁합'},
   short:'말 못 하는 우리 아이가 왜 그러는지 — 우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾼 세상에 하나뿐인 표지에, 타고난 기질·체질과 건강 컨디션 흐름, 보호자 궁합, 2027년 조심할 시기까지 약 18~20쪽',
-  desc:'밤마다 우는 이유, 손만 대면 화내는 이유, 유독 한 사람만 피하는 이유 — 아이는 말로 못 하니까, 태어난 날로 사주를 세워 봅니다. 연·월·일 세 기둥으로 타고난 기질과 예민한 지점을 읽고, 보호자님 사주까지 겹쳐 어디서 통하고 어디서 부딪히는지, 혼내는 법·안는 법·말 거는 타이밍을 정리합니다. 여기에 오행의 한열·조습으로 보는 <b>타고난 체질과 건강 컨디션 흐름</b>, 산책·외출·이사처럼 예민해지거나 다치기 쉬운 상황과 <b>2027년 조심할 시기</b>까지 함께 짚습니다(병명을 진단하는 문서가 아니라 사주 오행 기반 생활 케어 안내입니다). 표지는 보내 주신 <b>우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾸어</b> 세상에 하나뿐인 한 장으로 만들어 드립니다. <b>보호자 궁합까지 추가금 없이 14,900원 한 가격</b>에 들어가고, 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해 약 18~20쪽 PDF로 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 보호자님 생년월일시를 비워 두시면 아이 단독 분석으로 보내 드립니다.',
-  bullets:['우리 아이 사진 1장을 한지 수묵담채풍 일러스트로 — 세상에 하나뿐인 맞춤 표지','타고난 일주로 보는 우리 아이 기질 — 왜 그런 행동을 하는지','오행 밸런스로 보는 성격과 예민한 지점, 달래는 법','보호자님 사주와의 궁합 — 어디서 통하고 어디서 부딪히는지','보호자님께 맞춘 소통법 — 혼내는 법·안는 법·말 거는 타이밍','<b>타고난 체질·건강 컨디션 흐름</b> — 오행의 한열·조습으로 보는 체질, 환절기·계절별 컨디션 케어, 예민 포인트와 집 안 환경 조정','<b>주의할 점 · 2027년 조심할 시기</b> — 산책·외출·이사·병원처럼 자극이 몰리는 상황과 유독 살펴야 할 달 (건강은 참고용 — 진료는 동물병원에서)','개운 컬러·산책·잠자리 자리 조언 + 12개월 요약 카드','약 18~20쪽 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
+  desc:'밤마다 우는 이유, 손만 대면 화내는 이유, 유독 한 사람만 피하는 이유 — 아이는 말로 못 하니까, 태어난 날로 사주를 세워 봅니다. 연·월·일 세 기둥으로 타고난 기질과 예민한 지점을 읽고, 보호자님 사주까지 겹쳐 어디서 통하고 어디서 부딪히는지, 혼내는 법·안는 법·말 거는 타이밍을 정리합니다. 여기에 오행의 한열·조습으로 보는 <b>타고난 체질과 건강 컨디션 흐름</b>, 산책·외출·이사처럼 예민해지거나 다치기 쉬운 상황과 <b>2027년 조심할 시기</b>까지 함께 짚습니다(병명을 진단하는 문서가 아니라 사주 오행 기반 생활 케어 안내입니다). 표지는 보내 주신 <b>우리 아이 사진을 한지 수묵담채풍 일러스트로 바꾸어</b> 세상에 하나뿐인 한 장으로 만들어 드립니다. <b>기본 보호자님(주문자) 궁합까지 추가금 없이 14,900원</b>이고, 가족·지인 보호자를 더 넣으시면 <b>1인당 3,000원</b>으로 그분 몫의 궁합·소통법도 함께 들어갑니다. 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해 약 18~20쪽 PDF로 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다. 보호자님 생년월일시를 비워 두시면 아이 단독 분석으로 보내 드립니다.',
+  bullets:['우리 아이 사진 1장을 한지 수묵담채풍 일러스트로 — 세상에 하나뿐인 맞춤 표지','타고난 일주로 보는 우리 아이 기질 — 왜 그런 행동을 하는지','오행 밸런스로 보는 성격과 예민한 지점, 달래는 법','보호자님 사주와의 궁합 — 어디서 통하고 어디서 부딪히는지','보호자님께 맞춘 소통법 — 혼내는 법·안는 법·말 거는 타이밍','<b>가족·지인 보호자 추가</b> — 1인당 3,000원, 추가하신 분마다 아이와의 궁합·소통법을 함께 정리','<b>타고난 체질·건강 컨디션 흐름</b> — 오행의 한열·조습으로 보는 체질, 환절기·계절별 컨디션 케어, 예민 포인트와 집 안 환경 조정','<b>주의할 점 · 2027년 조심할 시기</b> — 산책·외출·이사·병원처럼 자극이 몰리는 상황과 유독 살펴야 할 달 (건강은 참고용 — 진료는 동물병원에서)','개운 컬러·산책·잠자리 자리 조언 + 12개월 요약 카드','약 18~20쪽 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
   tocTitle:'목차 · 약 18~20쪽 6장',
   toc:[
     { t:'한눈에 보는 우리 아이 요약 — 일주 키워드와 핵심 기질' },
@@ -4548,13 +4558,13 @@ PRODUCTS.push({
     { t:'<b>2027 정미년 우리 아이 흐름 & 조심할 시기</b> — 계절별 컨디션과 특히 주의해서 살필 달·상황', key:true },
     { t:'개운 컬러·추천 애착 소품·접월당의 한 마디' },
   ],
-  meta:[['분량','약 18~20쪽 내외 PDF'], ...PET_META_BASE, ['수록','6장 목차 — 성격·오행 / 보호자 궁합 / 체질·건강 컨디션 & 주의할 점 / 2027 조심할 시기 / 개운 조언'], ['기준','연·월·일 3주 중심 — 태어난 시를 모르면 일주로'], ['포함','한지 수묵담채풍 맞춤 표지 + 보호자 궁합 — 추가금 없음']],
-  notice:'※ 표지에 넣을 우리 아이 사진 1장을 보내 주세요. 사진은 한지 수묵담채풍 표지 일러스트 제작에만 쓰고, 분석지 발송 후 1개월 이내에 파기합니다. 생일을 정확히 모르시면 가족이 된 날(입양일)로 적고 ‘생일을 모름’을 체크해 주세요. 이 분석지는 사주명리 해석으로, 수의학적 진단·치료를 대신하지 않습니다. 아이가 아프면 동물병원 진료를 먼저 받아 주세요.',
+  meta:[['분량','약 18~20쪽 내외 PDF'], ...PET_META_BASE, ['수록','6장 목차 — 성격·오행 / 보호자 궁합 / 체질·건강 컨디션 & 주의할 점 / 2027 조심할 시기 / 개운 조언'], ['기준','연·월·일 3주 중심 — 태어난 시를 모르면 일주로'], ['포함','한지 수묵담채풍 맞춤 표지 + 기본 보호자 궁합 — 추가금 없음'],['추가','보호자 추가 1인당 3,000원 (최대 4인)']],
+  notice:'※ 추가 보호자는 1인당 3,000원으로, 추가하신 인원만큼 그분과 아이의 궁합·소통법을 분석지에 함께 담습니다(기본 포함 1인 제외 · 최대 4인). 표지에 넣을 우리 아이 사진 1장을 보내 주세요. 사진은 한지 수묵담채풍 표지 일러스트 제작에만 쓰고, 분석지 발송 후 1개월 이내에 파기합니다. 생일을 정확히 모르시면 가족이 된 날(입양일)로 적고 ‘생일을 모름’을 체크해 주세요. 이 분석지는 사주명리 해석으로, 수의학적 진단·치료를 대신하지 않습니다. 아이가 아프면 동물병원 진료를 먼저 받아 주세요.',
   birthHint:'반려동물의 이름·종류와 태어난 날을 적어 주세요.',
   orderExtraTitle:'표지 사진 · 보호자님 정보',
-  orderExtraHint:'우리 아이 사진 1장은 결제 후 카카오채널 ‘접월당’이나 jeopwoldang@naver.com으로 보내 주세요. 보호자님 생년월일시는 선택 입력이며, 적어 주시면 아이와의 궁합·소통법까지 분석지에 넣어 드립니다.',
+  orderExtraHint:'우리 아이 사진 1장은 결제 후 카카오채널 ‘접월당’이나 jeopwoldang@naver.com으로 보내 주세요. 보호자님 생년월일시는 선택 입력이며, 적어 주시면 아이와의 궁합·소통법을 분석지에 넣어 드립니다. 가족·지인 보호자를 더 넣으시면 1인당 3,000원이 가산되고, 그분들의 이름·생년월일시 칸이 함께 열립니다.',
   orderExtra:[
-    { k:'ownerBirth', label:'보호자님 생년월일시 (선택 · 입력 시 보호자 궁합 포함)', type:'text',
+    { k:'ownerBirth', label:'보호자님(주문자) 생년월일시 (선택 · 입력 시 보호자 궁합 포함)', type:'text',
       ph:'예) 19900204 / 오후 3시 20분',
       hint:'비워 두셔도 주문됩니다. 양력·음력, 태어난 시간을 모르면 아는 만큼만 적어 주세요.' },
     { k:'question', label:'특별히 궁금한 점', type:'area',
@@ -4903,7 +4913,15 @@ const TAB_KEYS = ['ipad','galaxy'];
 const devOf = l => (l && DEV[l.dev]) ? l.dev : 'mobile';
 const tabOf = l => (l && l.tab === 'galaxy') ? 'galaxy' : 'ipad';
 const isWallP = p => !!p && p.type === 'wall';
-const priceOf = (p, l) => isWallP(p) ? DEV[devOf(l)].price : (p ? p.price : 0);
+/* 반려동물 사주의 '추가 보호자' — 장바구니 줄마다 인원수를 들고 다니며 1인당 3,000원을 더한다.
+   기본 포함된 보호자님(주문자) 1인은 상품 가격에 들어 있고, 더 넣은 인원만 과금한다. */
+const ownersOf = l => {
+  const p = l ? byId(l.id) : null, g = p && p.guardianAdd;
+  if(!g) return 0;
+  return Math.max(0, Math.min(g.max, Math.round(Number(l.owners) || 0)));
+};
+const ownerFeeOf = (p, l) => (p && p.guardianAdd ? ownersOf(l) * p.guardianAdd.price : 0);
+const priceOf = (p, l) => isWallP(p) ? DEV[devOf(l)].price : (p ? p.price + ownerFeeOf(p, l) : 0);
 const lineTotal = l => { const p = byId(l.id); return p ? priceOf(p, l) * l.qty : 0; };
 /* 주문서·장바구니에 보여 줄 기기 설명 한 줄 */
 function devTextOf(l){
@@ -5172,6 +5190,7 @@ function preloadCoverImg(){
 const lineKeyOf = l => { if(!l) return '';
   const gs = giftsOf(l);
   return ((l.elem ? `${l.id}|${l.elem}|${devOf(l)}|${tabOf(l)}` : l.cover ? `${l.id}|${l.cover}` : l.id)
+    + (ownersOf(l) ? `|owners:${ownersOf(l)}` : '')
     + (gs.length ? `|gifts:${gs.map(g => `${g.theme}:${g.item}:${g.device}`).join(',')}` : ''));
 };
 /* 줄의 기기·기종만 바꾼다(같은 줄이 있으면 수량을 합친다) */
@@ -5253,8 +5272,9 @@ function loadCart(){
       const tab = p.type === 'wall' && dev !== 'mobile' ? (TAB_KEYS.includes(l.tab) ? l.tab : 'ipad') : '';
       const rawG = Array.isArray(l.gifts) ? l.gifts : (l.gift ? [l.gift] : []);   /* 예전 단일 gift도 읽는다 */
       const gifts = isSajuP(p) && rawG.length ? normalizeGifts(rawG, giftCountOf(p)) : [];
+      const owners = p.guardianAdd ? Math.max(0, Math.min(p.guardianAdd.max, Math.round(Number(l.owners) || 0))) : 0;
       return Object.assign({id:l.id, qty}, cover ? {cover} : {},
-        elem ? {elem} : {}, dev ? {dev} : {}, tab ? {tab} : {}, gifts.length ? {gifts} : {});
+        elem ? {elem} : {}, dev ? {dev} : {}, tab ? {tab} : {}, owners ? {owners} : {}, gifts.length ? {gifts} : {});
     });
   }catch(e){ return [] }
 }
@@ -5504,7 +5524,7 @@ function setSajuPersons(n){ setPersons('saju', n); }
 function setZiweiPersons(n){ setPersons('ziwei', n); }
 
 /* ---------- 장바구니 ---------- */
-function addToCart(id, qty=1, cover, elem, dev, tab, gift){
+function addToCart(id, qty=1, cover, elem, dev, tab, gift, owners){
   const p = byId(id); if(!p) return;
   if(p.giftOnly){ toast('이 배경화면은 개별 구매가 불가한 사은품입니다 · 종합사주분석을 담으면 함께 담을 수 있어요'); return; }
   try{ JWDTRACK.add(id); }catch(e){}          /* 방문 통계: 장바구니 담기 */
@@ -5513,7 +5533,8 @@ function addToCart(id, qty=1, cover, elem, dev, tab, gift){
   const dv = p.type === 'wall' ? (DEV_KEYS.includes(dev) ? dev : 'mobile') : '';
   const tb = p.type === 'wall' && dv !== 'mobile' ? (TAB_KEYS.includes(tab) ? tab : 'ipad') : '';
   const gfs = isSajuP(p) && gift ? normalizeGifts(gift, giftCountOf(p)) : [];   /* 종합사주는 개운 배경화면이 사람 수만큼 0원으로 따라간다(1인 1종 · 2인 2종) */
-  const cand = Object.assign({id, qty}, cv ? {cover:cv} : {}, el ? {elem:el} : {}, dv ? {dev:dv} : {}, tb ? {tab:tb} : {}, gfs.length ? {gifts:gfs} : {});
+  const own = p.guardianAdd ? Math.max(0, Math.min(p.guardianAdd.max, Math.round(Number(owners) || 0))) : 0;
+  const cand = Object.assign({id, qty}, cv ? {cover:cv} : {}, el ? {elem:el} : {}, dv ? {dev:dv} : {}, tb ? {tab:tb} : {}, own ? {owners:own} : {}, gfs.length ? {gifts:gfs} : {});
   const line = cart.find(l => lineKeyOf(l) === lineKeyOf(cand));
   if(line) line.qty = Math.min(9, line.qty + qty);
   else {
@@ -5526,7 +5547,8 @@ function addToCart(id, qty=1, cover, elem, dev, tab, gift){
   const nm = dispName(p) + (cv ? ` · ${cv} 표지` : '') + (w ? ` · ${wallLabel(w.key)}` : '');
   const dvTxt = dv ? ` (${DEV[dv].short}${dv !== 'mobile' ? ' · ' + TABLET[tb].label : ''})` : '';
   const gfTxt = gfs.length ? ` · 🎁 ${gfs.map(giftLabel).join(' / ')}` : '';
-  toast(`${nm}${dvTxt}${gfTxt} 장바구니에 담았습니다${dv === 'mobile' ? ' · 장바구니에서 태블릿·세트로 바꿀 수 있어요' : ''}`);
+  const owTxt = own ? ` · 추가 보호자 ${own}인 (+${won(own * p.guardianAdd.price)})` : '';
+  toast(`${nm}${dvTxt}${gfTxt}${owTxt} 장바구니에 담았습니다${dv === 'mobile' ? ' · 장바구니에서 태블릿·세트로 바꿀 수 있어요' : ''}`);
 }
 function setQty(id, qty){
   const line = findLine(id);
@@ -5535,6 +5557,20 @@ function setQty(id, qty){
   if(line.qty === 0) cart = cart.filter(l => l !== line);
   saveCart(); renderCart(); updateCount();
   if($('#checkout').classList.contains('is-open')) renderOrderForm();
+}
+/* 장바구니 줄의 '추가 보호자' 인원 바꾸기 — 인원이 다르면 다른 줄로 담는다 */
+function setLineOwners(key, n){
+  const line = findLine(key); if(!line) return;
+  const p = byId(line.id), g = p && p.guardianAdd; if(!g) return;
+  const want = Math.max(0, Math.min(g.max, Math.round(Number(n)) || 0));
+  if(ownersOf(line) === want) return;
+  const next = Object.assign({}, line);
+  if(want) next.owners = want; else delete next.owners;
+  const dup = cart.find(l => l !== line && lineKeyOf(l) === lineKeyOf(next));
+  if(dup){ dup.qty = Math.min(9, dup.qty + line.qty); cart = cart.filter(l => l !== line); }
+  else cart[cart.indexOf(line)] = next;
+  saveCart(); renderCart(); updateCount(); renderOrderForm();
+  toast(want ? `추가 보호자를 ${want}인으로 바꿨습니다 · 1인당 ${won(g.price)}가 더해집니다` : '추가 보호자를 뺐습니다 · 기본 보호자 1인만 봅니다');
 }
 function updateCount(){
   const n = cartCount();
@@ -5565,6 +5601,7 @@ function renderCart(){
       : p.type === 'diary'
       ? `${l.cover || DIARY_COVERS[0]} 표지 · ` + (p.id === 'diary-premium' ? '프리미엄 맞춤 일진형 · 365일 맞춤 표기 후 평균 6시간(최대 12시간) 내 발송' : p.birth ? '원국 기입형 · 기입 후 평균 6시간(최대 12시간) 내 발송' : '기본형 · 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내)')
       : p.type === 'naming' ? `${p.optLabel} · 접수 확인 후 순차 발송`
+      : p.guardianAdd ? `A4 PDF · 평균 6시간 · 최대 12시간 내 발송 · ${ownersOf(l) ? `추가 보호자 ${ownersOf(l)}인 (+${won(ownersOf(l) * p.guardianAdd.price)})` : '기본 보호자 1인 포함'}`
       : (p.persons === 2 ? 'A4 PDF · 평균 12시간 · 최대 24시간 내 발송' : 'A4 PDF · 평균 6시간 · 최대 12시간 내 발송');
     return `<div class="citem">
       <div class="citem__thumb">${mediaHTML(l.cover ? Object.assign({}, p, {photo: coverCardImg(l.cover)}) : p, true)}</div>
@@ -5798,6 +5835,8 @@ function relatedHTML(id){
 
 /* ---------- 상품 상세 ---------- */
 let pdQty = 1, pdId = null;
+/* 반려동물 사주 — 상세 모달에서 고른 '추가 보호자' 인원 (0 = 기본 보호자 1인만) */
+let pdOwners = 0;
 /* 배경화면 기기 선택 상태 — 모바일 / 태블릿 / 세트, 태블릿 기종(아이패드·갤럭시탭) */
 let pdDev = 'mobile', pdTab = 'ipad';
 /* 배경화면 여러 장 담기 — 슬롯별 선택 그림(키)과 지금 고치는 슬롯 번호 */
@@ -5808,6 +5847,7 @@ function openProduct(id){
   const tk = tierKind(id);
   pdId = id;
   pdQty = tk ? Math.max(1, Object.values(TIER_IDS[tk]).indexOf(id) + 1) : 1;
+  pdOwners = 0;
   wallSlots = []; wallSlot = 0;
   pdDev = 'mobile'; pdTab = 'ipad';
   pdGifts = normalizeGifts(pdGifts, 2);   /* 사은품 선택은 상품을 오가도 유지(1인은 첫 칸만 쓴다) */
@@ -5816,6 +5856,41 @@ function openProduct(id){
   openOverlay('#pdOverlay');
   /* 다른 상품(다른 상품 둘러보기·카드)에서 넘어왔을 때도 새 상품 맨 위부터 보이게 */
   const pdScroll = $('#pdBody'); if(pdScroll) pdScroll.scrollTop = 0;
+}
+/* ---------- 반려동물 사주 '추가 보호자' 선택칸 ----------
+   기본 14,900원에 보호자님(주문자) 1인 궁합이 들어 있고, + 버튼으로 인원을 늘리면 1인당 3,000원이 붙는다.
+   늘린 인원만큼 주문서에 그분들 이름·생년월일시 칸이 함께 열린다. */
+function petGuardPicker(p){
+  const g = p && p.guardianAdd; if(!g) return '';
+  const n = Math.max(0, Math.min(g.max, pdOwners | 0));
+  const total = p.price + n * g.price;
+  return `<div class="pd__guard" id="pdGuard">
+          <span class="pd__walllab">추가 보호자 · 1인당 ${won(g.price)}</span>
+          <div class="guardrow">
+            <span class="qty mini-qty pd__step">
+              <button type="button" data-guard="-1" aria-label="추가 보호자 줄이기"${n <= 0 ? ' disabled' : ''}>−</button>
+              <span id="pdGuardNum">${n ? `추가 ${n}인` : '추가 없음'}</span>
+              <button type="button" data-guard="1" aria-label="추가 보호자 늘리기"${n >= g.max ? ' disabled' : ''}>+</button>
+            </span>
+            <p class="guardtxt"><b id="pdGuardTotal">${won(total)}</b>
+              <span id="pdGuardNote">기본 포함 보호자 1인(주문자) · 추가 1인마다 ${won(g.price)} · 최대 ${g.max}인 — 추가하신 분의 이름·생년월일시를 주문서에 적어 주시면 그분과 아이의 궁합·소통법을 함께 넣어 드립니다.</span></p>
+          </div>
+        </div>`;
+}
+/* 인원만 바꿔 다시 그린다(모달 스크롤·다른 선택 유지) */
+function paintGuard(){
+  const p = byId(pdId), g = p && p.guardianAdd; if(!g) return;
+  const n = Math.max(0, Math.min(g.max, pdOwners | 0));
+  const total = p.price + n * g.price;
+  const num = $('#pdGuardNum'); if(num) num.textContent = n ? `추가 ${n}인` : '추가 없음';
+  const tot = $('#pdGuardTotal'); if(tot) tot.textContent = won(total);
+  const pr = $('#pdPriceNow'); if(pr) pr.textContent = won(total);
+  $$('#pdGuard [data-guard]').forEach(b => {
+    const d = Number(b.dataset.guard);
+    b.disabled = d < 0 ? n <= 0 : n >= g.max;
+  });
+  const add = $('#pdAdd');
+  if(add && !tierKind(pdId)) add.textContent = `장바구니 담기 · ${won(total * pdQty)}`;
 }
 function paintProduct(){
   const p = byId(pdId); if(!p) return;
@@ -5837,7 +5912,7 @@ function paintProduct(){
           ${p.type === 'wall' ? `<span class="pd__tier">${DEV[pdDev].label} · 장당</span>` : ''}
           ${tk ? `<span class="pd__tier">${tierLabel(pdId, pdQty)}</span>` : ''}
           ${p.orig ? `<s>${won(p.orig)}</s>` : ''}
-          <b>${won(p.type === 'wall' ? DEV[pdDev].price : p.price)}</b>
+          <b id="pdPriceNow">${won(p.type === 'wall' ? DEV[pdDev].price : p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners}))}</b>
           ${p.orig ? `<em class="pcut">${pctLabel(p)}</em>` : ''}`}
         </div>
         ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}
@@ -5851,6 +5926,7 @@ function paintProduct(){
         </div>` : ''}
         ${p.type === 'wall' ? (p.giftOnly ? wallPicker(p) : devPicker() + wallPicker(p)) : ''}
         ${isSajuP(p) ? giftPicker(p) : ''}
+        ${petGuardPicker(p)}
 
         <ul class="pd__list">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
         ${p.toc ? `<div class="pd__toc"><b>${p.tocTitle || '목차'}</b><ol>${p.toc.map(t => `<li${t.key ? ' class="is-key"' : ''}>${t.t}</li>`).join('')}</ol></div>` : ''}
@@ -5874,7 +5950,7 @@ function paintProduct(){
         <span id="pdQty">${tierLabel(pdId, pdQty)}</span>
         <button data-pdq="1" aria-label="수량 늘리기"${pdQty >= (tierKind(pdId) ? (TIER_COUNT[tierKind(pdId)] || 2) : 9) ? ' disabled' : ''}>+</button>
       </span>
-      <button class="btn btn--gold pd__add" id="pdAdd">장바구니 담기 · ${won(p.type === 'wall' ? DEV[pdDev].price * pdQty : (tierKind(pdId) ? p.price : p.price * pdQty))}</button>
+      <button class="btn btn--gold pd__add" id="pdAdd">장바구니 담기 · ${won(p.type === 'wall' ? DEV[pdDev].price * pdQty : (tierKind(pdId) ? p.price : (p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners})) * pdQty))}</button>
     </div>`;
   if(p.type === 'diary') applyCoverImg();   /* 고른 표지를 모달 상단 이미지에 유지 */
 }
@@ -5986,7 +6062,7 @@ function openNotice(id){
 
 /* ---------- 클릭 위임 ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-notice],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift]');
+  const t = e.target.closest('[data-open],[data-notice],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
   if(!t) return;
 
   if(t.dataset.gifttheme){ setGiftTheme(Number(t.dataset.giftslot) || 0, t.dataset.gifttheme); return; }
@@ -5994,6 +6070,15 @@ document.addEventListener('click', e => {
   if(t.dataset.openSajuGift !== undefined){ openProduct(sajuPersons === 2 ? 'saju2' : 'saju1'); return; }
 
   if(t.dataset.person && t.dataset.line){ switchPersons(t.dataset.person, Number(t.dataset.n), t.dataset.line); return; }
+
+  /* 반려동물 사주 '추가 보호자' — 상세 모달(−/+)과 주문서(인원 버튼) */
+  if(t.dataset.guard !== undefined && !t.dataset.ownerLine){
+    const p = byId(pdId), g = p && p.guardianAdd; if(!g) return;
+    pdOwners = Math.max(0, Math.min(g.max, (pdOwners | 0) + Math.sign(Number(t.dataset.guard))));
+    paintGuard();
+    return;
+  }
+  if(t.dataset.ownerLine !== undefined){ setLineOwners(t.dataset.ownerLine, Number(t.dataset.owner)); return; }
 
   if(t.dataset.slide !== undefined){ goSlide(sIdx + Number(t.dataset.slide), true); return; }
   if(t.dataset.goto !== undefined){ goSlide(Number(t.dataset.goto), true); return; }
@@ -6094,6 +6179,7 @@ document.addEventListener('click', e => {
     const cur = byId(pdId);
     if(cur && cur.type === 'wall') addWallSelection(pdId);   // 장마다 고른 그림을 그대로 담는다
     else if(isSajuP(cur)) addToCart(pdId, 1, null, null, null, null, pdGifts.slice(0, giftCountOf(cur)));   // 종합사주는 고른 사은품을 0원으로 함께(1인 1종 · 2인 2종)
+    else if(cur && cur.guardianAdd) addToCart(pdId, pdQty, null, null, null, null, null, pdOwners);   // 반려동물 — 고른 추가 보호자 인원까지 함께
     else addToCart(pdId, tk ? 1 : pdQty);   // 1·2인은 각각 별도 상품(39,800/70,000)으로 담김
     closeAll(); openCart(); return;
   }
@@ -6309,6 +6395,48 @@ function birthBlock(p, n){
       ${extraFields(p, key)}
     </div>`;
 }
+/* 반려동물 사주 — 기본 포함된 보호자님(주문자) 외에 '추가 보호자'로 넣은 분의 정보.
+   추가한 인원만큼만 그리고, 1인당 3,000원이 이미 결제 금액에 들어 있다. */
+function guardianBlock(p, k, qty, owners){
+  const g = p.guardianAdd || { price:3000 };
+  const key = `${p.id}-own${owners || k}-${k}`;   /* 같은 상품 줄이 둘 이상이어도 칸이 겹치지 않게 */
+  const person = (p.persons || 1) + k;
+  return `
+    <div class="fgroup" data-birth="${key}" data-type="owner" data-pid="${p.id}" data-person="${person}" data-time-required="0" data-gender-req="0">
+      <div class="fgroup__title"><i></i>${p.name} · 추가 보호자 ${k}</div>
+      <p class="fgroup__hint">추가 보호자 1인당 ${won(g.price)}이 결제 금액에 포함되어 있습니다. 이분과 우리 아이의 궁합·소통법을 분석지에 함께 넣어 드립니다.${qty > 1 ? ' 여러 마리를 담으신 경우 이 보호자 정보로 각각 분석합니다.' : ''}</p>
+      <div class="row2">
+        <div class="field"><label>이름 <span class="req">*</span></label>
+          <input type="text" data-f="name" placeholder="예) 김하늘">
+          <span class="errtxt">보호자 이름을 입력해 주세요.</span></div>
+        <div class="field"><label>관계 <span style="font-size:11px;color:var(--mut);font-weight:400">(선택)</span></label>
+          <input type="text" data-x="relation" data-label="관계" placeholder="예) 엄마 · 언니 · 룸메이트">
+          <span class="hint">어떤 사이인지 적어 주시면 궁합 해석에 참고합니다.</span></div>
+      </div>
+      <div class="field">
+        <label>생년월일 <span class="req">*</span></label>
+        <input type="text" data-f="birth" inputmode="numeric" placeholder="예) 19900204" maxlength="10">
+        <span class="hint">숫자 8자리로 입력하면 자동으로 정리됩니다.</span>
+        <span class="errtxt">생년월일 8자리를 확인해 주세요.</span>
+      </div>
+      <div class="field">
+        <label>달력 기준 <span class="req">*</span></label>
+        <div class="seg">
+          <label><input type="radio" name="cal-${key}" value="양력" data-f="cal" checked>양력</label>
+          <label><input type="radio" name="cal-${key}" value="음력" data-f="cal">음력</label>
+          <label><input type="radio" name="cal-${key}" value="음력 윤달" data-f="cal">음력 윤달</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>태어난 시간 <span style="font-size:11px;color:var(--mut);font-weight:400">(선택 · 모르면 그대로 두세요)</span></label>
+        <div class="row3">
+          <select data-f="ampm"><option value="오전">오전</option><option value="오후">오후</option></select>
+          <select data-f="hour"><option value="">시</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
+          <select data-f="minute"><option value="">분 모름</option>${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
+        </div>
+      </div>
+    </div>`;
+}
 /* 주문서 인원 전환 시 입력 중인 출생 정보를 잃지 않도록 보관·복원 */
 let birthStash = {};
 function birthKeyOf(fg){
@@ -6334,6 +6462,7 @@ function readBirthState(){
       breed: fg.querySelector('[data-f="breed"]')?.value || '',
       birthGuess: !!fg.querySelector('[data-f="birthGuess"]')?.checked,
       familyDay: fg.querySelector('[data-f="familyDay"]')?.value || '',
+      relation: fg.querySelector('[data-x="relation"]')?.value || '',
     };
   });
 }
@@ -6350,6 +6479,7 @@ function writeBirthState(){
     if(v.species) setVal('[data-f="species"]', v.species);
     if(v.breed !== undefined) setVal('[data-f="breed"]', v.breed);
     if(v.familyDay !== undefined) setVal('[data-f="familyDay"]', v.familyDay);
+    if(v.relation) setVal('[data-x="relation"]', v.relation);
     const bg = fg.querySelector('[data-f="birthGuess"]');
     if(bg && v.birthGuess) bg.checked = true;
     if(v.gender){ const r = fg.querySelector(`[data-f="gender"][value="${v.gender}"]`); if(r) r.checked = true; }
@@ -6474,6 +6604,13 @@ function renderOrderForm(){
           ${elemsOf(p.id).map(w => `<button type="button" data-elem-line="${lineKeyOf(l)}" data-elem="${w.key}" aria-pressed="${(l.elem || pickOf(p.id)) === w.key}">${w.name}</button>`).join('')}
         </span>
         <span class="oitem__note">고른 ${p.wallSet === 'zodiac' ? '띠' : '오행'}마다 선택한 기기 파일을 드립니다 · 모바일 1,000원 / 태블릿 2,500원 / 세트 3,000원, 페이앱 결제 완료 즉시 사이트에서(무통장은 입금 확인 후) 다운로드하실 수 있습니다</span>
+      </div>` : ''}${p.guardianAdd ? `
+      <div class="oitem__foot oitem__cover">
+        <span class="oitem__coverlab">추가 보호자 · 1인당 ${won(p.guardianAdd.price)}</span>
+        <span class="ptoggle" role="group" aria-label="추가 보호자 인원 선택">
+          ${Array.from({length:(p.guardianAdd.max || 4)+1},(_,i)=>`<button type="button" data-owner-line="${lineKeyOf(l)}" data-owner="${i}" aria-pressed="${ownersOf(l) === i}">${i ? `+${i}인` : '없음'}</button>`).join('')}
+        </span>
+        <span class="oitem__note">${ownersOf(l) ? `추가 ${ownersOf(l)}인 · +${won(ownersOf(l) * p.guardianAdd.price)} — 아래 ‘추가 보호자’ 칸에 그분들의 이름·생년월일시를 적어 주세요` : `기본 보호자 1인(주문자)은 ${won(p.price)}에 포함 — 추가하실 때만 1인당 ${won(p.guardianAdd.price)}`}</span>
       </div>` : ''}
     </div>`;
   }).join('') + (hasOne ? `
@@ -6487,6 +6624,8 @@ function renderOrderForm(){
     const p = byId(l.id);
     if(!needsBirth(p)) return;
     for(let n = 1; n <= (p.persons || 1); n++) blocks.push(birthBlock(p, n));
+    const gAdd = ownersOf(l);
+    for(let k = 1; k <= gAdd; k++) blocks.push(guardianBlock(p, k, l.qty, gAdd));   /* 추가 보호자 정보 */
     blocks.push(orderExtraBlock(p));                    /* 상품 단위 입력(궁합운의 관계·궁금한 점) */
   });
   $('#birthArea').innerHTML = blocks.length ? `
@@ -6598,6 +6737,7 @@ function collectOrder(){
     const tb = dv && dv !== 'mobile' ? tabOf(l) : '';
     const gfs = isSajuP(p) ? giftPayloads(giftsOf(l)) : [];
     return { id:p.id, name:dispName(p), qty:l.qty, price:priceOf(p, l), amount:priceOf(p, l) * l.qty,
+             owners:ownersOf(l), ownerFee:ownerFeeOf(p, l), ownerUnit:p.guardianAdd ? p.guardianAdd.price : 0,
              type:p.type, option:p.variant || '', cover:l.cover || '', elem:l.elem || '',
              device:dv, tablet:tb,
              gift:gfs[0] || null, gifts:gfs, giftText:gfs.map(g => g.text).join(' / ') };
@@ -6607,7 +6747,7 @@ function collectOrder(){
     const type = fg.dataset.type;
     const key = fg.dataset.birth || '';                 // 예) 'ziwei2-2', 'tal-custom-1'
     const cut = key.lastIndexOf('-');
-    const pId = cut > 0 ? key.slice(0, cut) : '';
+    const pId = fg.dataset.pid || (cut > 0 ? key.slice(0, cut) : '');   /* 추가 보호자 칸은 data-pid로 상품을 가리킨다 */
     const p = byId(pId) || {};
     const ex = [];
     fg.querySelectorAll('[data-x]').forEach(el => {
@@ -6630,10 +6770,10 @@ function collectOrder(){
       생년월일: fg.querySelector('[data-f="birth"]').value,
       달력: fg.querySelector('[data-f="cal"]:checked')?.value || '양력',
       태어난시간: birthTimeText(fg),
-      종류: type === 'ziwei' ? '자미두수' : type === 'diary' ? (p.birthKind || '다이어리 원국') : type === 'naming' ? (p.kindLabel || '작명·택일') : type === 'pet' ? '반려동물' : '사주',
+      종류: type === 'owner' ? '보호자' : type === 'ziwei' ? '자미두수' : type === 'diary' ? (p.birthKind || '다이어리 원국') : type === 'naming' ? (p.kindLabel || '작명·택일') : type === 'pet' ? '반려동물' : '사주',
       상품ID: pId,
       상품명: p.name || '',
-      인원: cut > 0 ? Number(key.slice(cut + 1)) || 1 : 1,
+      인원: Number(fg.dataset.person) || (cut > 0 ? Number(key.slice(cut + 1)) || 1 : 1),
       총인원: p.persons || 1,
       추가질문: '',                                      // 주문서에 추가 질문 입력칸이 생기면 여기로 연결
       추가정보: ex,                                      // 작명·택일 추가 입력(한자·업종·택일 목적 등)
@@ -6683,6 +6823,7 @@ function buildMessage(o, no){
   lines.push('■ 주문 상품');
   o.items.forEach(i => {
     lines.push(`- ${i.name}${i.elem ? ` (${wallLabel(i.elem)})` : i.cover ? ` (${i.cover} 표지)` : ''}${i.device ? ` [${DEV[i.device].label}${i.tablet ? ' · ' + TABLET[i.tablet].label : ''}]` : ''} × ${i.qty} = ${(i.price * i.qty).toLocaleString('ko-KR')}원`);
+    if(i.owners) lines.push(`   · 추가 보호자 ${i.owners}인 × ${Number(i.ownerUnit || 0).toLocaleString('ko-KR')}원 = ${Number(i.ownerFee || 0).toLocaleString('ko-KR')}원 (기본 보호자 1인 포함)`);
     if(i.gifts && i.gifts.length){
       i.gifts.forEach((g, k) => lines.push(`   🎁 사은품${i.gifts.length > 1 ? ` ${k + 1}` : ''}(0원): ${g.text} — ${g.files}`));
     }
@@ -6713,7 +6854,7 @@ function buildMessage(o, no){
 function itemOption(p){
   if(!p) return '';
   if(p.type === 'saju' || p.type === 'ziwei') return `${p.persons || 1}인`;
-  if(p.type === 'pet') return '반려동물 사주분석지 · 맞춤 표지 + 보호자 궁합 포함 (약 18~20쪽)';
+  if(p.type === 'pet') return '반려동물 사주분석지 · 맞춤 표지 + 보호자 1인 궁합 포함 (약 18~20쪽)';
   if(p.type === 'diary') return p.optLabel || (p.birth ? '원국 기입형 · 사주 1회 기입' : '기본형 · 16페이지 PDF');
   if(p.type === 'naming') return p.optLabel || '작명·택일 PDF';
   if(p.type === 'wall') return p.optLabel || '2027 오행 개운 배경화면 · 5종';
@@ -6724,8 +6865,8 @@ function buildOrderRecord(o, no){
   const items = o.items.map(i => {
     const p = byId(i.id) || {};
     return {
-      id:i.id, name:i.name, option:itemOption(p) + (i.cover ? ` · ${i.cover} 표지` : '') + (i.elem ? ` · ${wallLabel(i.elem)}` : ''), cover:i.cover || '', elem:i.elem || '',
-      qty:i.qty, price:i.price, amount:i.amount,
+      id:i.id, name:i.name, option:itemOption(p) + (i.owners ? ` · 추가 보호자 ${i.owners}인 (+${Number(i.ownerFee || 0).toLocaleString('ko-KR')}원)` : '') + (i.cover ? ` · ${i.cover} 표지` : '') + (i.elem ? ` · ${wallLabel(i.elem)}` : ''), cover:i.cover || '', elem:i.elem || '',
+      qty:i.qty, price:i.price, amount:i.amount, owners:i.owners || 0, ownerFee:i.ownerFee || 0,
       type:p.type || i.type || '', cat:p.cat || '',
       gift:i.gift || null, gifts:Array.isArray(i.gifts) ? i.gifts : (i.gift ? [i.gift] : []), giftText:i.giftText || '',
     };

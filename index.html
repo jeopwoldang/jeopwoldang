@@ -5570,7 +5570,7 @@ function setLineOwners(key, n){
   if(dup){ dup.qty = Math.min(9, dup.qty + line.qty); cart = cart.filter(l => l !== line); }
   else cart[cart.indexOf(line)] = next;
   saveCart(); renderCart(); updateCount(); renderOrderForm();
-  toast(want ? `추가 보호자를 ${want}인으로 바꿨습니다 · 1인당 ${won(g.price)}가 더해집니다` : '추가 보호자를 뺐습니다 · 기본 보호자 1인만 봅니다');
+  toast(want ? `추가 보호자를 ${want}인으로 바꿨습니다 · 1인당 ${won(g.price)}이 더해집니다` : '추가 보호자를 뺐습니다 · 기본 보호자 1인만 봅니다');
 }
 function updateCount(){
   const n = cartCount();
@@ -6440,6 +6440,8 @@ function guardianBlock(p, k, qty, owners){
 /* 주문서 인원 전환 시 입력 중인 출생 정보를 잃지 않도록 보관·복원 */
 let birthStash = {};
 function birthKeyOf(fg){
+  /* 추가 보호자 칸은 인원수를 바꿔도(data-birth가 바뀌어도) 적어 둔 값이 남도록 상품·순번으로 기억한다 */
+  if(fg.dataset.pid) return `${fg.dataset.pid}|${fg.dataset.person || 1}`;
   const key = fg.dataset.birth || '';
   const cut = key.lastIndexOf('-');
   const pId = cut > 0 ? key.slice(0, cut) : key;

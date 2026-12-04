@@ -804,6 +804,22 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .citem__giftfree{margin-left:4px;font-weight:600;color:rgba(203,189,231,.75)}
 .oitem__gift{margin-top:5px;font-size:11.5px;font-weight:600;color:#F2D89B}
 .oitem__gift span{color:var(--mut);font-weight:500;margin-left:4px}
+/* 주문서 사은품 선택 — 테마·디자인 셀렉트(2인은 두 칸을 각각) */
+#orderItems .oitem__gift{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+#orderItems .oitem__giftlab{font-size:11.5px;font-weight:700;color:#F2D89B;white-space:nowrap}
+#orderItems .giftpick{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:0}
+#orderItems .giftpick select{
+  min-height:30px;padding:5px 22px 5px 8px;border-radius:8px;font-size:11.5px;color:#EEE6FF;
+  background-color:rgba(255,255,255,.07);border:1px solid rgba(216,192,255,.28);
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23F2D89B'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;
+}
+#orderItems .giftpick select:focus{outline:none;border-color:rgba(242,216,155,.6);box-shadow:0 0 0 3px rgba(242,216,155,.13)}
+#orderItems .giftpick select option{background:#241a48;color:#FAF7FF}
+#orderItems .oitem__giftnote{font-size:10.5px;color:var(--mut);font-weight:500}
+#orderItems .oitem__giftwarn{flex-basis:100%;font-size:10.5px;font-weight:600;color:#F3C08A}
+@media (max-width:520px){#orderItems .giftpick select{font-size:11px;padding:5px 20px 5px 7px}}
 @media (max-width:520px){.giftgrid{grid-template-columns:repeat(4,1fr);gap:5px}.giftcard__nm{font-size:9.5px}.giftcard{padding:4px}}
 .wallview{display:flex;gap:16px;align-items:flex-start}
 .wallview__img{flex:0 0 168px;border-radius:12px;overflow:hidden;border:1px solid rgba(242,216,155,.32);background:#F4EBD8;box-shadow:0 18px 36px -26px rgba(0,0,0,.95)}
@@ -1334,6 +1350,7 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 }
 .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23F2D89B'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:30px}
 .field select option{background:#241a48;color:#FAF7FF}
+.field select.is-empty{color:#8B7CAE}   /* 시·분 미선택(빈 값)은 흐리게 표시 */
 .field input::placeholder{color:#8B7CAE}
 .field input:focus,.field select:focus{outline:none;border-color:rgba(242,216,155,.6);box-shadow:0 0 0 3px rgba(242,216,155,.13);background:rgba(255,255,255,.09)}
 .field input:disabled,.field select:disabled{opacity:.45;background:rgba(255,255,255,.03)}
@@ -1715,6 +1732,14 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .pd__name{font-size:22px}
   .pd__price b{font-size:24px}
   .row2,.row3,.pay{grid-template-columns:1fr}
+  /* 태어난 시간 오전·시·분 — 모바일에서도 세로로 늘어지지 않고 한 줄 3칸 */
+  .row3{grid-template-columns:1.15fr .9fr .95fr;gap:6px}
+  .row3 select{padding:11px 22px 11px 9px;font-size:13.5px;background-position:right 8px center}
+}
+@media (max-width:380px){
+  .row3{gap:5px}
+  .row3 select{padding:10px 18px 10px 7px;font-size:12px;background-position:right 6px center}
+}
   .fgroup{padding:18px 16px}
   .form{padding:20px 16px 130px}
   .checkout__bar .in{padding:14px 16px}
@@ -5050,9 +5075,15 @@ const giftItemsOf = k => giftThemeOf(k).items();
 const isGiftItem = (th, k) => giftItemsOf(th).some(w => w.key === k);
 const giftItemOf = (th, k) => giftItemsOf(th).find(w => w.key === k) || giftItemsOf(th)[0];
 const isSajuP = p => !!p && (p.id === 'saju1' || p.id === 'saju2');
-/* 지금 상세 모달에서 고르고 있는 사은품 — 1인은 1칸, 2인은 2칸(한 분당 1종). 기본값 오행 개운 목 / 모바일 */
+/* 지금 상세 모달에서 고르고 있는 사은품 — 1인은 1칸, 2인은 2칸(한 분당 1종). 기본값 오행 개운 목 / 둘째 칸은 그와 다른 그림 */
 const giftDefault = () => ({ theme: GIFT_THEMES[0].key, item: WALL[0].key, device: 'mobile' });
-let pdGifts = [giftDefault(), giftDefault()];
+/* 아직 안 고른 칸은 앞 칸과 다른 그림으로 채운다 — 2인으로 늘렸을 때 같은 그림이 저절로 복제되지 않게 */
+function giftDefaultDistinct(used){
+  const taken = (used || []).filter(Boolean);
+  const all = GIFT_THEMES.reduce((acc, th) => acc.concat(giftItemsOf(th.key).map(w => ({ theme: th.key, item: w.key, device: 'mobile' }))), []);
+  return all.find(g => !taken.some(u => u.theme === g.theme && u.item === g.item)) || giftDefault();
+}
+let pdGifts = [giftDefault(), giftDefaultDistinct([giftDefault()])];
 /* 종합사주 사은품 개수 — 1인 1종 · 2인 2종 */
 const giftCountOf = p => (p && p.id === 'saju2') ? 2 : 1;
 const normalizeGift = g => {
@@ -5061,12 +5092,12 @@ const normalizeGift = g => {
   const item = isGiftItem(theme, g.item) ? g.item : giftItemsOf(theme)[0].key;
   return { theme, item, device:'mobile' };   /* 사은품은 모바일 9:16 1장으로 한정 */
 };
-/* 사은품 1~2종을 사람 수에 맞춰 정리한다(모자라면 기본값, 넘치면 자른다) */
+/* 사은품 1~2종을 사람 수에 맞춰 정리한다(모자라면 앞 칸과 다른 기본값, 넘치면 자른다) */
 function normalizeGifts(src, n){
   const arr = Array.isArray(src) ? src : (src ? [src] : []);
   const cnt = Math.max(0, n || arr.length);
   const out = [];
-  for(let i = 0; i < cnt; i++) out.push(normalizeGift(arr[i]) || giftDefault());
+  for(let i = 0; i < cnt; i++) out.push((i < arr.length ? normalizeGift(arr[i]) : null) || giftDefaultDistinct(out));
   return out;
 }
 /* 장바구니 줄의 사은품 목록(예전에 담긴 단일 gift도 읽는다) */
@@ -5785,6 +5816,28 @@ function setLineOwners(key, n){
   saveCart(); renderCart(); updateCount(); renderOrderForm();
   toast(want ? `추가 보호자를 ${want}인으로 바꿨습니다 · 1인당 ${won(g.price)}이 더해집니다` : '추가 보호자를 뺐습니다 · 기본 보호자 1인만 봅니다');
 }
+/* 주문서 안에서 사은품(개운 배경화면) 테마·디자인 바꾸기 — 2인은 두 칸을 따로 고른다 */
+function setLineGift(key, slot, kind, val){
+  const line = findLine(key); if(!line) return;
+  const p = byId(line.id); if(!isSajuP(p)) return;
+  const gs = normalizeGifts(giftsOf(line), giftCountOf(p));
+  if(!gs[slot]) return;
+  if(kind === 'theme'){
+    if(!GIFT_THEMES.some(t => t.key === val)) return;
+    gs[slot] = { theme: val, item: giftItemsOf(val)[0].key, device: 'mobile' };
+  }else{
+    if(!isGiftItem(gs[slot].theme, val)) return;
+    gs[slot] = Object.assign({}, gs[slot], { item: val });
+  }
+  line.gifts = gs;
+  saveCart(); renderCart(); renderOrderForm();
+  toast(`사은품${gs.length > 1 ? ` ${slot + 1}` : ''}을 ${giftLabel(gs[slot])}로 바꿨습니다`);
+}
+document.addEventListener('change', e => {
+  const sel = e.target.closest && e.target.closest('[data-gift-line][data-gift-kind]');
+  if(!sel) return;
+  setLineGift(sel.dataset.giftLine, Number(sel.dataset.giftSlot) || 0, sel.dataset.giftKind, sel.value);
+});
 function updateCount(){
   const n = cartCount();
   const el = $('#cartCount');
@@ -5980,7 +6033,7 @@ function giftPicker(p){
   return `<div class="pd__gift" id="pdGift">
     <div class="pd__gifth"><span aria-hidden="true">🎁</span><b>구매 사은품: 개운 배경화면 ${n === 2 ? '2인 2종' : '1인 1종'} 무료 증정</b><span class="pd__giftfree">0원</span></div>
     <p class="pd__giftnote">${n === 2
-      ? '두 분 각각의 잠금화면에 둘 <b>모바일 배경화면 1종씩, 모두 2종</b>을 골라 주세요. 같은 그림을 두 번 고르셔도 그대로 하나씩 담깁니다.'
+      ? '두 분 각각의 잠금화면에 둘 <b>모바일 배경화면 1종씩, 모두 2종</b>을 골라 주세요. 두 번째 칸은 첫 번째와 다른 그림으로 채워 두었습니다(같은 그림을 두 번 고르셔도 그대로 하나씩 담깁니다).'
       : '분석지와 함께, 잠금화면에 둘 <b>모바일 배경화면 1종</b>을 골라 주세요.'} 고르신 그림은 <b>페이앱 결제가 끝나면 이 사이트의 「디지털 굿즈 다운로드」에서 바로</b> 내려받으실 수 있습니다(무통장은 입금 확인 후 · 3일·파일별 10회). (개별 구매 불가 · 사은품 전용)</p>
     ${slots.map((g, i) => giftSlotHTML(i, n)).join('')}
   </div>`;
@@ -6496,7 +6549,8 @@ function birthTimeText(fg){
   const m = fg.querySelector('[data-f="minute"]')?.value || '';
   if(!h) return '미상';
   const ampm = fg.querySelector('[data-f="ampm"]')?.value || '';
-  return m === '' ? `${ampm} ${h}시 무렵 (분 미상)` : `${ampm} ${h}시 ${m}분`;
+  const hm = ampm ? `${ampm} ${h}시` : `${h}시`;      /* 오전·오후를 고르지 않으면 시만 적는다(제출 검증이 먼저 짚는다) */
+  return m === '' ? `${hm} 무렵 (분 미상)` : `${hm} ${m}분`;
 }
 function birthHint(p){
   if(p.birthHint) return p.birthHint;
@@ -6560,11 +6614,16 @@ function orderExtraBlock(p){
       ${p.orderExtra.map(one).join('')}
     </div>`;
 }
+/* 출생정보 '이름' 자동 채움 대상 — 주문자 본인이 당사자인 일반 사주·운세(종합사주·자미두수·연애운·재회운·궁합운·다이어리 원국)까지만.
+   신생아 작명·택일·이름 감명·성인 개명·상호 작명은 당사자가 아이·다른 사람·상호일 수 있어 빈 칸으로 둔다. */
+const autoNameFits = p => !!p && (p.type === 'saju' || p.type === 'ziwei' || p.type === 'diary');
 function birthBlock(p, n){
   const persons = p.persons || 1;
   /* secondOptional: 둘째(상대방) 정보를 모를 수 있는 상품(재회운)은 그 블록을 선택으로 둔다 */
   const optional = !!(p.secondOptional && persons > 1 && n === persons);
   const isPet = p.type === 'pet';
+  /* 이름 자동 채움은 주문자 본인이 당사자인 일반 사주·운세에만 — 작명·택일은 당사자가 아이·다른 사람·상호일 수 있어 빈 칸으로 둔다 */
+  const autoName = n === 1 && autoNameFits(p);
   const who = isPet ? '우리 아이 정보' : (persons === 2 ? (n === 1 ? '나의 정보' : (optional ? '상대방 정보 (선택)' : '상대방 정보')) : '나의 정보');
   const titleName = p.blockName || (persons === 2 ? p.name.replace(/\s*·\s*2인$/, '') : p.name);
   const key = `${p.id}-${n}`;
@@ -6577,8 +6636,8 @@ function birthBlock(p, n){
       <p class="fgroup__hint">${birthHint(p)}${oneHint}</p>
       <div class="row2">
         <div class="field"><label>${isPet ? '반려동물 이름' : '이름'} ${optional ? '' : '<span class="req">*</span>'}</label>
-          <input type="text" data-f="name"${(!isPet && n === 1) ? ' data-autoname="1"' : ''} placeholder="${isPet ? '예) 몽글' : '이름'}">
-          ${(!isPet && n === 1) ? '<span class="hint">주문자 이름으로 채워집니다. 다른 분이면 직접 고치세요.</span>' : ''}
+          <input type="text" data-f="name"${autoName ? ' data-autoname="1"' : ''} placeholder="${isPet ? '예) 몽글' : '이름'}">
+          ${autoName ? '<span class="hint">주문자 이름으로 채워집니다. 다른 분이면 직접 고치세요.</span>' : ''}
           <span class="errtxt">${optional ? '상대방 정보를 적으실 때는 이름도 함께 적어 주세요.' : (isPet ? '반려동물 이름을 입력해 주세요.' : '이름을 입력해 주세요.')}</span></div>
         <div class="field"><label>성별 ${isPet ? '(선택)' : (optional ? '' : '<span class="req">*</span>')}</label>
           <div class="seg">
@@ -6612,11 +6671,11 @@ function birthBlock(p, n){
         </div>
       </div>
       <div class="field">
-        <label>태어난 시간${isPet ? '(선택 · 모르면 그대로 두세요)' : timeRequired ? '(대략 가능)' : ''} ${timeRequired ? '<span class="req">*</span>' : ''}</label>
+        <label>태어난 시간${isPet ? '(선택 · 모르면 그대로 두세요)' : timeRequired ? '(대략 가능)' : '(선택 · 모르면 그대로 두세요)'} ${timeRequired ? '<span class="req">*</span>' : ''}</label>
         <div class="row3">
-          <select data-f="ampm"><option value="오전">오전</option><option value="오후">오후</option></select>
-          <select data-f="hour">${(timeRequired || optional || isPet) ? '<option value="">시</option>' : ''}${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
-          <select data-f="minute">${(timeRequired || optional || isPet) ? '<option value="">분 모름</option>' : ''}${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
+          <select data-f="ampm"><option value="">오전/오후</option><option value="오전">오전</option><option value="오후">오후</option></select>
+          <select data-f="hour"><option value="">시</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
+          <select data-f="minute"><option value="">분 모름</option>${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
         </div>
         ${(timeRequired || isPet) ? '' : '<label class="check"><input type="checkbox" data-f="noTime"> 태어난 시간을 모릅니다 (일주 중심으로 해석)</label>'}
         <span class="errtxt">${timeRequired ? '태어난 시간대(시)를 골라 주세요. 분은 몰라도 됩니다.' : '태어난 시간을 골라 주세요.'}</span>
@@ -6665,7 +6724,7 @@ function guardianBlock(p, k, qty, owners){
       <div class="field">
         <label>태어난 시간 <span style="font-size:11px;color:var(--mut);font-weight:400">(선택 · 모르면 그대로 두세요)</span></label>
         <div class="row3">
-          <select data-f="ampm"><option value="오전">오전</option><option value="오후">오후</option></select>
+          <select data-f="ampm"><option value="">오전/오후</option><option value="오전">오전</option><option value="오후">오후</option></select>
           <select data-f="hour"><option value="">시</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
           <select data-f="minute"><option value="">분 모름</option>${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
         </div>
@@ -6800,6 +6859,25 @@ function renderOrderSummary(){
   if($('#orderTotal')) $('#orderTotal').textContent = t;
   if($('#submitTotal')) $('#submitTotal').textContent = t;
 }
+/* 주문서 사은품 줄 — 2인은 두 칸을 주문서 안에서 각각 바꾸고, 두 칸이 같은 그림이면 한 번 더 짚어 준다 */
+function orderGiftHTML(l){
+  const gs = giftsOf(l); if(!gs.length) return '';
+  const key = lineKeyOf(l);
+  const dup = gs.length > 1 && gs[0].theme === gs[1].theme && gs[0].item === gs[1].item;
+  return gs.map((g, i) => {
+    const n = normalizeGift(g);
+    const lab = gs.length > 1 ? ` ${i + 1}` : '';
+    return `<div class="oitem__gift">
+        <b class="oitem__giftlab">🎁 사은품${lab}</b>
+        <span class="giftpick">
+          <select data-gift-line="${key}" data-gift-slot="${i}" data-gift-kind="theme" aria-label="사은품${lab} 테마">${GIFT_THEMES.map(t => `<option value="${t.key}"${t.key === n.theme ? ' selected' : ''}>${t.name}</option>`).join('')}</select>
+          <select data-gift-line="${key}" data-gift-slot="${i}" data-gift-kind="item" aria-label="사은품${lab} 디자인">${giftItemsOf(n.theme).map(x => `<option value="${x.key}"${x.key === n.item ? ' selected' : ''}>${x.full}</option>`).join('')}</select>
+        </span>
+        <span class="oitem__giftnote">0원 · 모바일 1장 · 결제(입금) 확인 후 다운로드</span>
+        ${(dup && i === 1) ? '<b class="oitem__giftwarn">⚠ 두 분이 같은 그림을 골랐습니다 — 위에서 바꾸실 수 있어요</b>' : ''}
+      </div>`;
+  }).join('');
+}
 function renderOrderForm(){
   const onePersonIds = ['saju1','ziwei1'];
   const hasOne = cart.some(l => onePersonIds.includes(l.id));
@@ -6812,8 +6890,7 @@ function renderOrderForm(){
       <div class="oitem__top">
         <span class="oitem__name">${dispName(p)}${l.cover ? ` · ${l.cover} 표지` : ''}${l.elem ? ` · ${wallLabel(l.elem)}` : ''} <span class="oitem__qty">× ${l.qty}</span></span>
         <b class="oitem__price">${won(lineTotal(l))}</b>
-      </div>${giftsOf(l).map((g, i, arr) => `
-      <div class="oitem__gift">🎁 사은품${arr.length > 1 ? ` ${i + 1}` : ''} · ${giftLabel(g)} <span>0원 · 결제(입금) 확인 후 사이트에서 다운로드</span></div>`).join('')}${tk ? `
+      </div>${orderGiftHTML(l)}${tk ? `
       <div class="oitem__foot">
         <span class="ptoggle" role="group" aria-label="${dispName(p).replace(/\s*·.*$/, '')} 옵션 선택">
           ${(TIER_LABEL[tk] || ['1인', '2인']).map((lb, i) => `<button type="button" data-person="${tk}" data-n="${i + 1}" data-line="${lineKeyOf(l)}" aria-pressed="${cur === i + 1}">${lb}</button>`).join('')}
@@ -6924,7 +7001,16 @@ function renderOrderForm(){
   };
   writeBirthState();
   syncBirthAutoName();          /* 본인 칸 이름은 주문자 이름으로 */
+  syncTimeEmpty();              /* 시·분을 고르지 않은 셀렉트는 흐린 글씨로 */
   syncPayUI();                  /* 결제수단 기본값(카드)·입금자명 칸 노출 여부 */
+}
+/* 태어난 시간(시·분) 미선택 상태를 흐리게 보여 준다 — 기본값으로 시간이 박혀 있지 않다는 것을 눈으로 확인 */
+function syncTimeEmpty(){
+  $$('#birthArea select[data-f="hour"],#birthArea select[data-f="minute"]').forEach(s => {
+    const sync = () => s.classList.toggle('is-empty', !s.value);
+    sync();
+    if(!s.dataset.emptyHooked){ s.dataset.emptyHooked = '1'; s.addEventListener('change', sync); }
+  });
 }
 
 /* 출생정보 '이름' — 본인 칸은 주문자 이름을 따라간다.
@@ -6976,6 +7062,11 @@ function validateOrder(){
       const hour = fg.querySelector('[data-f="hour"]');
       ok = fieldErr(hour, !hour.value) && ok;
     }
+    /* 시를 골랐는데 오전/오후를 비워 두면 3시가 오전·오후 어느 쪽인지 알 수 없으니 짚어 준다 */
+    const hourSel = fg.querySelector('[data-f="hour"]');
+    const ampmSel = fg.querySelector('[data-f="ampm"]');
+    const timeUnknown = !!fg.querySelector('[data-f="noTime"]')?.checked;
+    if(!timeUnknown && hourSel && ampmSel && hourSel.value) ok = fieldErr(ampmSel, !ampmSel.value) && ok;
     fg.querySelectorAll('[data-x][data-req="1"]').forEach(el => {
       ok = fieldErr(el, !String(el.value || '').trim()) && ok;
     });

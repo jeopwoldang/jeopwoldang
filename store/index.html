@@ -6729,6 +6729,7 @@ function guardianBlock(p, k, qty, owners){
           <select data-f="hour"><option value="">시</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
           <select data-f="minute"><option value="">분 모름</option>${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
         </div>
+        <span class="errtxt" data-time-err>오전·오후를 골라 주세요.</span>
       </div>
     </div>`;
 }
@@ -7059,20 +7060,18 @@ function validateOrder(){
     if(species) ok = fieldErr(species, !species.value) && ok;
     const birth = fg.querySelector('[data-f="birth"]');
     ok = fieldErr(birth, birth.value.replace(/\D/g,'').length !== 8) && ok;
-    if(fg.dataset.timeRequired === '1'){
-      const hour = fg.querySelector('[data-f="hour"]');
-      ok = fieldErr(hour, !hour.value) && ok;
-    }
-    /* 시를 골랐는데 오전/오후를 비워 두면 3시가 오전·오후 어느 쪽인지 알 수 없으니 짚어 준다 */
+    /* 태어난 시간 — 자반두수는 시가 필수, 그 밖에는 시를 골랐을 때만 오전·오후를 함께 받는다.
+       (3시가 오전·오후 어느 쏙인지 모르는 채 집수되지 않게) 오류 표시는 한 번에 토글해 풀리는 길도 남긴다. */
     const hourSel = fg.querySelector('[data-f="hour"]');
     const ampmSel = fg.querySelector('[data-f="ampm"]');
     const timeUnknown = !!fg.querySelector('[data-f="noTime"]')?.checked;
-    const needAmpm = !timeUnknown && hourSel && ampmSel && !!hourSel.value && !ampmSel.value;
+    const needHour = fg.dataset.timeRequired === '1' && !!hourSel && !hourSel.value;
+    const needAmpm = !timeUnknown && !!hourSel && !!ampmSel && !!hourSel.value && !ampmSel.value;
     const tErr = fg.querySelector('[data-time-err]');
-    if(tErr) tErr.textContent = needAmpm
+    if(tErr) tErr.textContent = (needAmpm && !needHour)
       ? '오전·오후를 골라 주세요.'
       : (fg.dataset.timeRequired === '1' ? '태어난 시간대(시)를 골라 주세요. 분은 몰라도 됩니다.' : '태어난 시간을 골라 주세요.');
-    if(needAmpm) ok = fieldErr(ampmSel, true) && ok;
+    if(hourSel) ok = fieldErr(hourSel, !!(needHour || needAmpm)) && ok;
     fg.querySelectorAll('[data-x][data-req="1"]').forEach(el => {
       ok = fieldErr(el, !String(el.value || '').trim()) && ok;
     });

@@ -1132,6 +1132,43 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
   border-radius:999px;padding:2px 8px;color:#FFF6E4;
 }
 
+/* 2027 신년운세 — 실제 리포트 미리보기 (좌우 넘기기 · 썸네일 · 크게 보기) */
+.pd__pv{margin:2px 0 18px}
+.pd__pvh{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-bottom:9px}
+.pd__pvh b{font-family:var(--serif);font-size:13px;font-weight:600;color:#F6E7C2;letter-spacing:.01em}
+.pd__pvh span{font-size:11px;line-height:1.5;color:var(--mut)}
+.pd__pvtrack{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:12px;overscroll-behavior-x:contain}
+.pd__pvtrack::-webkit-scrollbar{display:none}
+.pd__pvslide{position:relative;flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0;border:1px solid rgba(242,216,155,.32);border-radius:12px;overflow:hidden;background:#F4EBD8;box-shadow:0 24px 44px -32px rgba(0,0,0,1);cursor:zoom-in}
+.pd__pvslide img{display:block;width:100%;height:auto;aspect-ratio:875/1240;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.pd__pvcap{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-size:11px;color:var(--mut);line-height:1.5}
+.pd__pvcap span{flex:0 0 auto;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--gold-d)}
+.pd__pvcap b{flex:1 1 auto;min-width:0;color:#E4D3A8;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd__pvcap em{flex:0 0 auto;font-style:normal;font-size:10.5px;color:rgba(203,189,231,.78)}
+.pd__pvthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+.pd__pvthumb{padding:0;border-radius:8px;overflow:hidden;border:1px solid rgba(242,216,155,.2);background:#F4EBD8;opacity:.6;transition:opacity .18s,border-color .18s,box-shadow .18s}
+.pd__pvthumb img{display:block;width:100%;height:auto;aspect-ratio:875/1240;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pd__pvthumb[aria-current="true"]{opacity:1;border-color:rgba(242,216,155,.85);box-shadow:0 0 0 1px rgba(242,216,155,.5)}
+/* 미리보기 크게 보기 — 헤더(50)·상단 띠(210) 아래에서 열려 상품 모달(45) 위에 겹친다 */
+.pvl{position:fixed;left:0;right:0;bottom:0;top:var(--ovtop, var(--hnav));z-index:46;display:none;flex-direction:column;background:rgba(8,4,18,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pvl.is-open{display:flex}
+.pvl__bar{display:flex;align-items:center;gap:10px;padding:13px 15px;flex:0 0 auto;border-bottom:1px solid rgba(242,216,155,.16)}
+.pvl__cap{flex:1 1 auto;min-width:0;font-size:12px;color:#F0E4C8;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvl__idx{flex:0 0 auto;font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:var(--gold-d)}
+.pvl__x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(242,216,155,.3);color:#E8DBBC;font-size:14px}
+.pvl__x:hover{background:rgba(242,216,155,.14);color:#FBEFD0}
+.pvl__stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center}
+.pvl__track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pvl__track::-webkit-scrollbar{display:none}
+.pvl__slide{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;padding:12px}
+.pvl__slide img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 30px 70px -40px rgba(0,0,0,1);pointer-events:none;-webkit-user-drag:none}
+.pvl__nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:#F6EAD2;background:rgba(20,12,40,.74);border:1px solid rgba(242,216,155,.34)}
+.pvl__nav:hover{background:rgba(242,216,155,.2)}
+.pvl__nav--prev{left:8px}
+.pvl__nav--next{right:8px}
+.pvl__note{margin:0;padding:10px 16px 16px;flex:0 0 auto;font-size:11px;line-height:1.6;color:var(--mut);text-align:center}
+@media (max-width:520px){.pvl__nav{width:34px;height:34px;font-size:18px}}
+
 /* 상품 이미지 도용·저장 방지 */
 .tcard2__media img,.pd__media img,.citem__thumb img,.plate--img img{
   -webkit-touch-callout:none;
@@ -1167,11 +1204,18 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .mini-qty button:disabled:hover{background:transparent}
 .mini-qty span{min-width:22px;text-align:center;font-size:12px;color:#F2ECFD}
 /* 상품 모달 하단 푸터 — 스테퍼는 절대 줄어들지 않고 담기 버튼이 남는 폭을 쓴다 */
-.pd__foot{display:flex;align-items:center;gap:10px}
+.pd__foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pd__foot .pd__step{flex:0 0 auto;height:44px}
 .pd__foot .pd__step button{width:34px;height:42px;font-size:15px}
 .pd__foot .pd__step span{min-width:0;padding:0 9px;font-size:12.5px;white-space:nowrap;letter-spacing:-.01em}
 .pd__foot .pd__add{flex:1 1 0;min-width:0;height:44px;padding:0 10px;font-size:13px;letter-spacing:0}
+/* 바로 결제 — 장바구니를 거치지 않고 주문서로 가는 버튼(담기와 나란히) */
+.pd__foot .pd__buy{flex:0 0 auto;height:44px;padding:0 18px;font-size:13.5px;font-weight:700;letter-spacing:0;border-radius:12px;
+  color:#FBEDCB;border:1px solid rgba(242,216,155,.72);
+  background:linear-gradient(135deg,rgba(242,216,155,.34),rgba(168,120,206,.26));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 12px 24px -18px rgba(0,0,0,.9)}
+.pd__foot .pd__buy:hover{transform:translateY(-1px);border-color:rgba(242,216,155,.9);background:linear-gradient(135deg,rgba(242,216,155,.34),rgba(242,216,155,.14))}
+@media (max-width:560px){.pd__foot .pd__buy{flex:1 1 100%;padding:0 12px}}
 @media (max-width:360px){
   .pd__foot{gap:8px}
   .pd__foot .pd__step button{width:30px}
@@ -2054,7 +2098,9 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 }
 
 .pdrev{margin-top:24px;border-top:1px solid rgba(216,192,255,.16);padding-top:20px}
-.pdrev__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pdrev__head{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap}
+.pdrev__hl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.pdrev__wt{flex:0 0 auto;white-space:nowrap}
 .pdrev__title{margin:0;font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 .pdrev__score{display:flex;align-items:center;gap:9px}
 .pdrev__avg{font-family:var(--disp);font-size:29px;line-height:1;color:var(--gold-l)}
@@ -4134,6 +4180,21 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   </div>
 </div>
 
+<!-- ===== 2027 신년운세 리포트 미리보기 — 크게 보기 (좌우로 넘기기) ===== -->
+<div class="pvl" id="pvOverlay" role="dialog" aria-modal="true" aria-label="리포트 미리보기 크게 보기">
+  <div class="pvl__bar">
+    <span class="pvl__cap" id="pvlCap"></span>
+    <span class="pvl__idx" id="pvlIdx">1 / 4</span>
+    <button type="button" class="pvl__x" data-pvl-close aria-label="닫기">✕</button>
+  </div>
+  <div class="pvl__stage">
+    <div class="pvl__track" id="pvlTrack"></div>
+    <button type="button" class="pvl__nav pvl__nav--prev" data-pvl-step="-1" aria-label="이전 페이지">‹</button>
+    <button type="button" class="pvl__nav pvl__nav--next" data-pvl-step="1" aria-label="다음 페이지">›</button>
+  </div>
+  <p class="pvl__note">실제 발송되는 리포트의 편집 예시입니다 · 이름과 생년월일은 가렸습니다</p>
+</div>
+
 <!-- ===== 장바구니 ===== -->
 <div class="ov" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="sheet sheet--right">
@@ -4476,7 +4537,14 @@ const PRODUCTS = [
     short:'내년 이직·재물·인간관계, 언제 밀고 언제 멈춰야 후회 없을지 12달로 미리 짚어 드립니다',
     desc:'2027년, 뭘 시작해야 할지 모르겠다면 달력보다 먼저 봐야 할 건 내 사주입니다. 정미년 한 해의 흐름을 1월부터 12월까지 달마다 풀어, 돈이 붙는 달과 조심해야 할 달, 이직·이사 같은 큰 이동의 타이밍을 미리 짚어 드립니다. 11년 경력 사주명리사가 내 명식에 맞춰 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석을 약 60페이지로 정리해, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
     bullets:['월별로 돈이 붙는 달 vs 지출·충돌 조심할 달, 한눈에 구분','상반기·하반기 이직·이사·이동수 — 기회가 열리는 타이밍','재물·직업·관계 키워드와, 내 사주 기준으로 피해야 할 변수','약 60페이지 정밀 리포트 · 평균 6시간(최대 12시간) 내 메일 발송'],
-    meta:[['분량','약 60페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','미포함']] },
+    meta:[['분량','약 60페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','미포함']],
+    /* 실제 리포트 미리보기 4장 — 이름은 가린 편집 예시(2026-12-05) */
+    preview:[
+      { src:'/store/assets/new2027_pv1.webp', label:'차례 · 제1부~제10부 구성', alt:'2027 정미년 신년운세 리포트 차례 — 제1부 나의 사주팔자부터 제10부 열두 달 운세까지' },
+      { src:'/store/assets/new2027_pv2.webp', label:'2027년 한 장 · 흐름 그래프·신호표', alt:'2027년 한 장 — 한 해 바람 흐름 그래프와 재물·일·인연·몸·사람 신호표' },
+      { src:'/store/assets/new2027_pv3.webp', label:'여덟 글자 한눈에 · 명식표·오행 막대', alt:'여덟 글자 한눈에 — 사주 명식표와 오행 기운 막대, 용신 자리' },
+      { src:'/store/assets/new2027_pv4.webp', label:'열두 달 한눈에 · 월별 요약표', alt:'열두 달 한눈에 — 2027년 1월부터 12월까지 달별 흐름과 분야 신호 요약표' },
+    ] },
 
   { id:'ziwei1', cat:'ziwei', type:'ziwei', persons:1, timeRequired:true,
     name:'자미두수 명반 정밀 분석지 · 1인', price:49800, orig:55000, off:10, badge:'NEW', photo:'/store/assets/card_ziwei.jpg',
@@ -5333,6 +5401,122 @@ function mediaHTML(p, mini=false){
   return coverHTML(p, mini ? 'cover--mini' : '');
 }
 
+/* ---------- 2027 신년운세 — 실제 리포트 미리보기 ----------
+   상세 모달에서 4장을 좌우로 넘겨 보고, 썸네일로 바로 가고, 누르면 크게 본다.
+   이름·생년월일은 가린 편집 예시(p.preview)만 쓴다. */
+const PV = { list:[], idx:0 };
+function previewHTML(p){
+  if(!p || !p.preview || !p.preview.length) return '';
+  const n = p.preview.length;
+  return `<section class="pd__pv" aria-label="실제 리포트 미리보기">
+    <div class="pd__pvh"><b>실제 리포트 미리보기</b><span>이름 비공개 예시 ${n}장 · 좌우로 넘기고 눌러서 크게 보세요</span></div>
+    <div class="pd__pvtrack" id="pvTrack" aria-label="리포트 미리보기 ${n}장 — 좌우로 넘겨 보세요">
+      ${p.preview.map((v, i) => `<button type="button" class="pd__pvslide" data-pv="${i}" aria-label="${i+1}번째 미리보기 크게 보기 — ${v.label}">
+        <img src="${v.src}" alt="${v.alt || v.label}" width="875" height="1240"${i ? ' loading="lazy"' : ''}></button>`).join('')}
+    </div>
+    <p class="pd__pvcap"><span id="pvIdx">1 / ${n}</span><b id="pvCap">${p.preview[0].label}</b><em>눌러서 크게</em></p>
+    <div class="pd__pvthumbs">
+      ${p.preview.map((v, i) => `<button type="button" class="pd__pvthumb" data-pvgo="${i}" aria-current="${i === 0}" aria-label="${i+1}번째 미리보기 — ${v.label}"><img src="${v.src}" alt="" loading="lazy"></button>`).join('')}
+    </div>
+  </section>`;
+}
+function pvMark(i){
+  const n = PV.list.length; if(!n) return;
+  const k = Math.max(0, Math.min(n - 1, i));
+  PV.idx = k;
+  const cap = $('#pvCap'); if(cap) cap.textContent = PV.list[k].label;
+  const idx = $('#pvIdx'); if(idx) idx.textContent = `${k+1} / ${n}`;
+  $$('.pd__pvthumb').forEach(b => b.setAttribute('aria-current', String(Number(b.dataset.pvgo) === k)));
+}
+function initPv(p){
+  PV.list = (p && p.preview) || [];
+  const tr = $('#pvTrack');
+  if(!tr || !PV.list.length) return;
+  PV.idx = 0;
+  pvMark(0);
+  let raf = 0;
+  tr.addEventListener('scroll', () => {
+    if(raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const step = tr.clientWidth + 10;            /* 슬라이드 폭 + gap */
+      if(!tr.clientWidth) return;
+      pvMark(Math.round(tr.scrollLeft / step));
+    });
+  }, { passive:true });
+}
+function pvGoTo(i){
+  const tr = $('#pvTrack'); if(!tr) return;
+  const n = PV.list.length; if(!n) return;
+  const k = Math.max(0, Math.min(n - 1, i));
+  tr.scrollTo({ left: k * (tr.clientWidth + 10), behavior:'smooth' });
+  pvMark(k);
+}
+let pvlWired = false;
+function pvlSync(){
+  const n = PV.list.length; if(!n) return;
+  PV.idx = Math.max(0, Math.min(n - 1, PV.idx));
+  const cap = $('#pvlCap'); if(cap) cap.textContent = PV.list[PV.idx].label;
+  const idx = $('#pvlIdx'); if(idx) idx.textContent = `${PV.idx + 1} / ${n}`;
+}
+function openPv(i){
+  const wrap = $('#pvOverlay'), tr = $('#pvlTrack');
+  if(!wrap || !tr || !PV.list.length) return;
+  if(!pvlWired){
+    pvlWired = true;
+    let raf = 0;
+    tr.addEventListener('scroll', () => {
+      if(raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if(!tr.clientWidth) return;
+        const k = Math.round(tr.scrollLeft / tr.clientWidth);
+        if(k !== PV.idx){ PV.idx = k; pvlSync(); }
+      });
+    }, { passive:true });
+  }
+  tr.innerHTML = PV.list.map((v) => `<figure class="pvl__slide"><img src="${v.src}" alt="${v.alt || v.label}" width="875" height="1240"></figure>`).join('');
+  PV.idx = Math.max(0, Math.min(PV.list.length - 1, Math.round(Number(i) || 0)));
+  wrap.classList.add('is-open');
+  tr.scrollLeft = PV.idx * tr.clientWidth;          /* 펼친 뒤 폭을 재서 바로 그 장으로 */
+  pvlSync();
+  const x = wrap.querySelector('[data-pvl-close]');
+  if(x) x.focus({ preventScroll:true });
+}
+function closePv(){
+  const wrap = $('#pvOverlay'); if(!wrap || !wrap.classList.contains('is-open')) return;
+  wrap.classList.remove('is-open');
+  const back = $(`#pvTrack [data-pv="${PV.idx}"]`);
+  if(back) back.focus({ preventScroll:true });
+}
+function pvStep(d){
+  const wrap = $('#pvOverlay'), tr = $('#pvlTrack');
+  if(wrap && wrap.classList.contains('is-open') && tr){
+    const k = Math.max(0, Math.min(PV.list.length - 1, PV.idx + d));
+    tr.scrollTo({ left: k * tr.clientWidth, behavior:'smooth' });
+    PV.idx = k; pvlSync();
+    return;
+  }
+  pvGoTo(PV.idx + d);
+}
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-pvgo]');
+  if(go){ pvGoTo(Number(go.dataset.pvgo)); return; }
+  const sl = e.target.closest('[data-pv]');
+  if(sl){ openPv(sl.dataset.pv); return; }
+  const st = e.target.closest('[data-pvl-step]');
+  if(st){ pvStep(Number(st.dataset.pvlStep)); return; }
+  if(e.target.closest('[data-pvl-close]')){ closePv(); return; }
+  if(e.target.id === 'pvOverlay' || (e.target.classList && e.target.classList.contains('pvl__stage'))) closePv();
+});
+/* 크게 보기에서 화살표·Esc — 상품 모달까지 같이 닫히지 않게 캡처 단계에서 멈춘다 */
+document.addEventListener('keydown', e => {
+  const wrap = $('#pvOverlay');
+  if(!wrap || !wrap.classList.contains('is-open')) return;
+  if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); closePv(); }
+  else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.stopPropagation(); e.preventDefault(); pvStep(e.key === 'ArrowLeft' ? -1 : 1); }
+}, true);
+
 /* ---------- 인기 상품 (2027 신년운세 · 종합 사주 2종) ---------- */
 const FEATURED = [
   { key:'newyear', badge:'🔥 12월 마지막 할인', name:'2027 신년운세', tab:'2027 신년운세', cat:'New Year 2027',
@@ -5555,6 +5739,7 @@ function setSajuPersons(n){ setPersons('saju', n); }
 function setZiweiPersons(n){ setPersons('ziwei', n); }
 
 /* ---------- 장바구니 ---------- */
+let ADD_SILENT = false;   /* 바로 결제처럼 담기 알림 없이 주문서로 넘어갈 때 */
 function addToCart(id, qty=1, cover, elem, dev, tab, gift, owners){
   const p = byId(id); if(!p) return;
   if(p.giftOnly){ toast('이 배경화면은 개별 구매가 불가한 사은품입니다 · 종합사주분석을 담으면 함께 담을 수 있어요'); return; }
@@ -5579,7 +5764,7 @@ function addToCart(id, qty=1, cover, elem, dev, tab, gift, owners){
   const dvTxt = dv ? ` (${DEV[dv].short}${dv !== 'mobile' ? ' · ' + TABLET[tb].label : ''})` : '';
   const gfTxt = gfs.length ? ` · 🎁 ${gfs.map(giftLabel).join(' / ')}` : '';
   const owTxt = own ? ` · 추가 보호자 ${own}인 (+${won(own * p.guardianAdd.price)})` : '';
-  toast(`${nm}${dvTxt}${gfTxt}${owTxt} 장바구니에 담았습니다${dv === 'mobile' ? ' · 장바구니에서 태블릿·세트로 바꿀 수 있어요' : ''}`);
+  if(!ADD_SILENT) toast(`${nm}${dvTxt}${gfTxt}${owTxt} 장바구니에 담았습니다${dv === 'mobile' ? ' · 장바구니에서 태블릿·세트로 바꿀 수 있어요' : ''}`);
 }
 function setQty(id, qty){
   const line = findLine(id);
@@ -5947,6 +6132,7 @@ function paintProduct(){
           ${p.orig ? `<em class="pcut">${pctLabel(p)}</em>` : ''}`}
         </div>
         ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}
+        ${previewHTML(p)}
         ${p.type === 'diary' ? `<div class="pd__cover">
           <span>표지 선택 · 3종 중 택 1</span>
           <div class="covgrid">${DIARY_COVERS.map((c, i) => `<button type="button" class="covbtn" data-cover="${c}" aria-pressed="${diaryCover === c}" aria-label="${c} 표지 선택">
@@ -5982,8 +6168,10 @@ function paintProduct(){
         <button data-pdq="1" aria-label="수량 늘리기"${pdQty >= (tierKind(pdId) ? (TIER_COUNT[tierKind(pdId)] || 2) : 9) ? ' disabled' : ''}>+</button>
       </span>
       <button class="btn btn--gold pd__add" id="pdAdd">장바구니 담기 · ${won(p.type === 'wall' ? DEV[pdDev].price * pdQty : (tierKind(pdId) ? p.price : (p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners})) * pdQty))}</button>
+      <button class="btn pd__buy" id="pdBuy">바로 결제</button>
     </div>`;
   if(p.type === 'diary') applyCoverImg();   /* 고른 표지를 모달 상단 이미지에 유지 */
+  initPv(p);                                 /* 리포트 미리보기 4장 — 좌우 넘기기 상태 다시 연결 */
 }
 
 /* ---------- 오버레이 ---------- */
@@ -5998,6 +6186,7 @@ function openOverlay(sel){
 }
 function closeAll(){
   $$('.ov').forEach(o => o.classList.remove('is-open'));
+  const pv = $('#pvOverlay'); if(pv) pv.classList.remove('is-open');   /* 리포트 미리보기 크게 보기도 함께 닫는다 */
   document.body.classList.remove('lock');
 }
 $$('.ov').forEach(o => o.addEventListener('click', ev => { if(ev.target === o) closeAll(); }));
@@ -6093,7 +6282,7 @@ function openNotice(id){
 
 /* ---------- 클릭 위임 ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-notice],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
+  const t = e.target.closest('[data-open],[data-notice],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#pdBuy,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
   if(!t) return;
 
   if(t.dataset.gifttheme){ setGiftTheme(Number(t.dataset.giftslot) || 0, t.dataset.gifttheme); return; }
@@ -6214,6 +6403,7 @@ document.addEventListener('click', e => {
     else addToCart(pdId, tk ? 1 : pdQty);   // 1·2인은 각각 별도 상품(39,800/70,000)으로 담김
     closeAll(); openCart(); return;
   }
+  if(t.id === 'pdBuy'){ buyNow(); return; }
   if(t.id === 'goCheckout'){ startCheckout(); return; }
   if(t.dataset.notice){ e.preventDefault(); openNotice(t.dataset.notice); return; }
   if(t.dataset.open){ e.preventDefault(); openProduct(t.dataset.open); return; }   /* 배너 등 링크도 페이지 이동 없이 상세 모달만 */
@@ -6251,6 +6441,22 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- 주문서 ---------- */
+/* 바로 결제 — 지금 보고 있는 상품을 담고(이미 담겨 있으면 수량을 늘리지 않고) 주문서로 직행 */
+function buyNow(){
+  const cur = byId(pdId); if(!cur) return;
+  if(!cart.some(l => l.id === pdId)){
+    const tk = tierKind(pdId);
+    ADD_SILENT = true;
+    try{
+      if(cur.type === 'wall') addWallSelection(pdId);
+      else if(isSajuP(cur)) addToCart(pdId, 1, null, null, null, null, pdGifts.slice(0, giftCountOf(cur)));
+      else if(cur.guardianAdd) addToCart(pdId, pdQty, null, null, null, null, null, pdOwners);
+      else addToCart(pdId, tk ? 1 : pdQty);
+    } finally { ADD_SILENT = false; }
+  }
+  if(!cart.length) return;
+  startCheckout();
+}
 function startCheckout(){
   if(!cart.length){ toast('장바구니가 비어 있습니다'); return; }
   /* 방문 통계: 결제 시도 (장바구니 줄마다 상품 기준 1건) */
@@ -7547,9 +7753,15 @@ function reviewFamilyIds(id){
 function rvEsc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+/* 실구매자 후기(체험단 배지 없음)를 위로, 체험단 후기를 아래로 — 같은 묶음 안에서는 최신순 */
+const rvIsTrial = r => r.source === 'experience';
+function rvSorted(list){
+  return list.slice().sort((a, b) => (rvIsTrial(a) - rvIsTrial(b))
+    || ((Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0)));
+}
 function rvOf(ids){
   const fam = new Set(ids.map(reviewFamily));
-  return (REVIEW.rows || []).filter(r => fam.has(reviewFamily(r.product_id)));
+  return rvSorted((REVIEW.rows || []).filter(r => fam.has(reviewFamily(r.product_id))));
 }
 function rvSummary(ids){
   const list = rvOf(ids);
@@ -7587,23 +7799,21 @@ function reviewSectionHTML(ids){
     : '';
   return `<section class="pdrev" aria-label="구매 후기">
     <div class="pdrev__head">
-      <h4 class="pdrev__title">구매 후기</h4>
-      ${s ? `<div class="pdrev__score">
-        <span class="pdrev__avg">${s.avg.toFixed(1)}</span>
-        <div><div class="pdrev__stars" aria-label="평균 별점 ${s.avg}점">${rvStars(s.avg)}</div>
-        <span class="pdrev__count">후기 ${s.count}개</span></div>
-      </div>` : `<span class="pdrev__count">아직 등록된 후기가 없습니다</span>`}
+      <div class="pdrev__hl">
+        <h4 class="pdrev__title">구매 후기</h4>
+        ${s ? `<div class="pdrev__score">
+          <span class="pdrev__avg">${s.avg.toFixed(1)}</span>
+          <div><div class="pdrev__stars" aria-label="평균 별점 ${s.avg}점">${rvStars(s.avg)}</div>
+          <span class="pdrev__count">후기 ${s.count}개</span></div>
+        </div>` : `<span class="pdrev__count">아직 등록된 후기가 없습니다</span>`}
+      </div>
+      <button type="button" class="btn btn--ghost pdrev__btn pdrev__wt" id="pdRevOpen" aria-expanded="false" aria-controls="pdRevFlow">후기 작성</button>
     </div>
     <p class="pdrev__rule">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16"/></svg>
       <span><b>실제 구매자만 후기를 남길 수 있습니다.</b> 주문하실 때 적은 성함·연락처로 구매 내역을 확인한 뒤 등록할 수 있습니다.</span>
     </p>
-    ${all.length
-      ? `<ul class="pdrev__list">${shown.map(rvItemHTML).join('')}</ul>${more}`
-      : `<p class="pdrev__empty">이 상품의 첫 후기를 남겨 주세요. 실제 구매자만 남길 수 있습니다.</p>`}
-    <div class="pdrev__write">
-      <button type="button" class="btn btn--ghost pdrev__btn" id="pdRevOpen" aria-expanded="false" aria-controls="pdRevFlow">후기 작성</button>
-      <div id="pdRevFlow" hidden>
+    <div class="pdrev__write" id="pdRevFlow" hidden>
         <div class="pdrev__steps">
           <span class="pdrev__step is-on" id="pdRevS1">1 구매자 확인</span>
           <span class="pdrev__arrow" aria-hidden="true">›</span>
@@ -7636,9 +7846,11 @@ function reviewSectionHTML(ids){
           <p class="pdrev__msg" id="rvMsg2" role="status"></p>
           <div><button type="submit" class="btn btn--gold pdrev__btn" id="rvSubmit">후기 등록</button></div>
         </form>
-      </div>
-      <p class="pdrev__msg" id="rvDone" role="status"></p>
     </div>
+    <p class="pdrev__msg" id="rvDone" role="status"></p>
+    ${all.length
+      ? `<ul class="pdrev__list">${shown.map(rvItemHTML).join('')}</ul>${more}`
+      : `<p class="pdrev__empty">이 상품의 첫 후기를 남겨 주세요. 실제 구매자만 남길 수 있습니다.</p>`}
   </section>`;
 }
 function fillRateChips(){

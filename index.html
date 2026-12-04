@@ -210,6 +210,8 @@ button.topbar__link{font:inherit;letter-spacing:inherit;background:none;border:0
 @media (prefers-reduced-motion:reduce){
   .tkbar__row{transition:none}
 }
+/* 주문서·완료 화면이 열려 있는 동안에는 띠배너를 접는다 — 주문서 상단 ORDER·'← 장바구니로'를 덮지 않도록 */
+body:has(.checkout.is-open) .topbar.tkbar{display:none}
 
 /* ---------- 헤더 ---------- */
 .hdr{
@@ -1308,6 +1310,29 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .seg input{accent-color:#C9B2F7;margin:0}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.7;color:#C6B8E3;cursor:pointer;margin-top:10px}
 .check input{accent-color:#C9B2F7;margin-top:3px;flex-shrink:0}
+/* 동의 — 전체 동의 한 칸 */
+.check--all{
+  align-items:center;margin-top:2px;margin-bottom:2px;padding:11px 13px;border-radius:11px;
+  font-size:12.5px;font-weight:600;color:#FBF3E2;
+  background:rgba(242,216,155,.09);border:1px solid rgba(242,216,155,.3);
+}
+.check--all input{margin-top:0}
+.check--all b{color:#F6E3B8;font-weight:700}
+/* 동의 — 환불 규정 전문은 기본 접힘 */
+.refundmore{margin:-2px 0 2px}
+.refundmore summary{
+  list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  padding:3px 0;font-size:11.5px;color:#B7A6D6;
+}
+.refundmore summary::-webkit-details-marker{display:none}
+.refundmore summary::after{content:"⌄";font-size:12px;line-height:1;color:var(--gold-d);transition:transform .2s}
+.refundmore[open] summary::after{transform:rotate(180deg)}
+.refundmore summary:hover{color:#F6E3B8}
+.refundmore p{
+  margin:6px 0 2px;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.8;color:#A99BC9;
+  background:rgba(255,255,255,.045);border:1px solid rgba(216,192,255,.16);
+}
+.field[hidden]{display:none}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .pay label{
   position:relative;display:flex;flex-direction:column;gap:3px;padding:16px;border-radius:12px;
@@ -1672,7 +1697,9 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .fslide{grid-template-columns:44% 1fr}
   .fslide__media{min-height:0;aspect-ratio:auto}
   .fslide__body{padding:16px 16px 16px}
-  .pcar__nav{top:42%}
+  /* 화살표는 사진(왼쪽 44%) 위로 — 오른쪽 글자 칸을 덮지 않게 */
+  .pcar__nav{top:50%}
+  .pcar__nav--next{left:calc(44% - 54px);right:auto}
   .consult{padding:24px 20px}
   .trust{margin-top:30px}
   .faq{gap:22px}
@@ -1690,9 +1717,9 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .tcard2__lines{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hero__sub{margin-bottom:0}
   .pcar__foot{margin-top:12px;gap:10px}
-  .pcar__nav{width:36px;height:36px;top:30%}
+  .pcar__nav{width:34px;height:34px;top:50%}
   .pcar__nav--prev{left:6px}
-  .pcar__nav--next{right:6px}
+  .pcar__nav--next{left:calc(44% - 42px);right:auto}
   .fslide__body{padding:14px 14px 14px;min-width:0}
   .fslide .fcard__foot{flex-direction:row;align-items:center;gap:8px}
   .fslide .addbtn{display:none}
@@ -4191,7 +4218,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <span class="hint">분석지·작명서 PDF를 받으실 주소입니다. 오타가 없는지 꼭 확인해 주세요.</span>
         <span class="errtxt">이메일 주소를 확인해 주세요.</span>
       </div>
-      <div class="field">
+      <div class="field" id="payerField" hidden>
         <label>입금자명 <span class="req">*</span></label>
         <input type="text" id="payerName" name="payerName" placeholder="입금하실 때 쓰는 이름">
         <label class="check"><input type="checkbox" id="samePayer" checked> 주문자와 동일합니다</label>
@@ -4205,16 +4232,16 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <div class="fgroup__title"><i></i>결제 방법</div>
       <div class="pay">
         <label>
-          <input type="radio" name="payMethod" value="bank" checked>
-          <b>무통장 입금</b>
-          <span><span>케이뱅크 100-301-474580 (예금주 접월당)</span></span>
-          <span class="tag">바로 이용</span>
-        </label>
-        <label>
-          <input type="radio" name="payMethod" value="card">
+          <input type="radio" name="payMethod" value="card" checked>
           <b>카드 · 간편결제</b>
           <span><span>신용카드 · 네이버페이 · 토스페이</span></span>
           <span class="tag">바로 결제</span>
+        </label>
+        <label>
+          <input type="radio" name="payMethod" value="bank">
+          <b>무통장 입금</b>
+          <span><span>케이뱅크 100-301-474580 (예금주 접월당)</span></span>
+          <span class="tag">입금 후 시작</span>
         </label>
       </div>
     </div>
@@ -4222,12 +4249,16 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <div class="fgroup">
       <div class="fgroup__title"><i></i>동의</div>
       <p class="fgroup__hint">아래 항목에 모두 동의해 주셔야 주문이 접수됩니다.</p>
+      <label class="check check--all"><input type="checkbox" id="agreeAll">
+        <span><b>전체 동의</b> — 아래 필수 항목 세 가지에 모두 동의합니다.</span></label>
       <label class="check"><input type="checkbox" id="agreePrivacy">
         <span>[필수] 개인정보 수집·이용에 동의합니다. (이름·연락처·이메일·출생정보 / 분석 및 파일 발송 목적 / 발송 후 1개월 보관)
         <button type="button" class="linklike" data-open-terms="privacy">내용 보기</button></span></label>
       <label class="check"><input type="checkbox" id="agreeRefund">
         <span>[필수] 디지털 콘텐츠의 청약철회 제한 및 <button type="button" class="linklike" data-open-terms="refund">환불 규정</button>을 확인했습니다.</span></label>
-<p class="fgroup__hint" style="margin:-6px 0 14px">분석지·신년운세는 입금 확인과 동시에 제작이 시작되어, 발송 전 중도 취소 시 작업비 50% 공제 후 50%만 환불되며 발송 완료 후에는 환불이 불가합니다. 다이어리 기본형(즉시 다운로드형)은 결제 확인 즉시 사이트에서 다운로드가 열려(3일·파일별 최대 10회) 다운로드 개시 후 환불이 불가하며, 원국 기입형·프리미엄 맞춤 일진형은 제작 착수 후 발송 전 취소 시 작업비 50% 공제 후 50%만 환불됩니다. 작명·택일은 작업 시작 전 취소 시 100% 전액 환불, 작업 진행 단계에 따라 완료율 20~80%를 공제한 나머지 환불(출생 정보 확인·사주 분석 20% · 작명·택일 방향 설정 40% · 후보 1차 검토 60% · 음양오행·수리·길일 대조 80%), 최종 선정 및 결과물(PDF) 완료 후에는 환불 0%로 단순 변심·개인 사유로 인한 환불이 불가합니다(판매자 귀책 시 100% 환불).</p>
+<details class="refundmore"><summary>환불 규정 전문 보기</summary>
+      <p>분석지·신년운세는 입금 확인과 동시에 제작이 시작되어, 발송 전 중도 취소 시 작업비 50% 공제 후 50%만 환불되며 발송 완료 후에는 환불이 불가합니다. 다이어리 기본형(즉시 다운로드형)은 결제 확인 즉시 사이트에서 다운로드가 열려(3일·파일별 최대 10회) 다운로드 개시 후 환불이 불가하며, 원국 기입형·프리미엄 맞춤 일진형은 제작 착수 후 발송 전 취소 시 작업비 50% 공제 후 50%만 환불됩니다. 작명·택일은 작업 시작 전 취소 시 100% 전액 환불, 작업 진행 단계에 따라 완료율 20~80%를 공제한 나머지 환불(출생 정보 확인·사주 분석 20% · 작명·택일 방향 설정 40% · 후보 1차 검토 60% · 음양오행·수리·길일 대조 80%), 최종 선정 및 결과물(PDF) 완료 후에는 환불 0%로 단순 변심·개인 사유로 인한 환불이 불가합니다(판매자 귀책 시 100% 환불).</p>
+      </details>
       <label class="check"><input type="checkbox" id="agreeAge">
         <span>[필수] 만 14세 이상이며, 주문 내용과 가격을 확인했습니다.</span></label>
       <div class="errtxt" id="agreeErr" style="display:none;font-size:11.5px;margin-top:8px">필수 동의 항목을 모두 체크해 주세요.</div>
@@ -5304,10 +5335,10 @@ function mediaHTML(p, mini=false){
 
 /* ---------- 인기 상품 (2027 신년운세 · 종합 사주 2종) ---------- */
 const FEATURED = [
-  { key:'newyear', badge:'🔥 12월 찐막 할인', name:'2027 신년운세', tab:'2027 신년운세', cat:'New Year 2027',
+  { key:'newyear', badge:'🔥 12월 마지막 할인', name:'2027 신년운세', tab:'2027 신년운세', cat:'New Year 2027',
     lines:['내년 이직·재물·인간관계','언제 밀고 언제 멈출지','12달로 미리 짚는 60p'],
-    spec:'<b>26년 12월 찐막 할인</b> · 28,900원 (정가 34,900원) · <b>27년 1월 1일부터 칼같이 정가 34,900원</b><br>맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송',
-    sale:'26년 12월 한 달만 · 27년 1월 1일부터 정가 34,900원',
+    spec:'맞춤형 PDF 60p · 결제 후 평균 6시간(최대 12시간) 내 발송',
+    sale:'12월 한 달만 · 1월 1일부터 정가 34,900원',
     img:'/store/assets/card_newyear.jpg', ids:['new2027'] },
   { key:'saju', badge:'인기 상품', name:'종합 사주 분석지', tab:'종합 사주', cat:'Saju Reading',
     alt:'금빛 선으로 그린 사주 명리 원반과 사계절 꽃',
@@ -5352,7 +5383,7 @@ function fslideHTML(f){
   const price = f.dual
     ? personPick(f.ids)
     : (first.orig
-        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b><em class="pcut">${pctLabel(first)}</em><span class="sale">${f.sale || ''}</span></div>`
+        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b>${f.key === 'newyear' ? '' : `<em class="pcut">${pctLabel(first)}</em>`}<span class="sale">${f.sale || ''}</span></div>`
         : `<div class="fcard__price fcard__price--row"><b>${won(first.price)}</b></div>`);
   return `<article class="fslide" id="${f.key}"${f.dual ? ` data-card="${f.key}"` : ''} aria-roledescription="슬라이드" aria-label="${f.name}">
     <button class="fslide__media" ${openAttr} aria-label="${f.name} 상세 보기">
@@ -6343,7 +6374,8 @@ function birthBlock(p, n){
       <p class="fgroup__hint">${birthHint(p)}${oneHint}</p>
       <div class="row2">
         <div class="field"><label>${isPet ? '반려동물 이름' : '이름'} ${optional ? '' : '<span class="req">*</span>'}</label>
-          <input type="text" data-f="name" placeholder="${isPet ? '예) 몽글' : '이름'}">
+          <input type="text" data-f="name"${(!isPet && n === 1) ? ' data-autoname="1"' : ''} placeholder="${isPet ? '예) 몽글' : '이름'}">
+          ${(!isPet && n === 1) ? '<span class="hint">주문자 이름으로 채워집니다. 다른 분이면 직접 고치세요.</span>' : ''}
           <span class="errtxt">${optional ? '상대방 정보를 적으실 때는 이름도 함께 적어 주세요.' : (isPet ? '반려동물 이름을 입력해 주세요.' : '이름을 입력해 주세요.')}</span></div>
         <div class="field"><label>성별 ${isPet ? '(선택)' : (optional ? '' : '<span class="req">*</span>')}</label>
           <div class="seg">
@@ -6637,21 +6669,37 @@ function renderOrderForm(){
       </div>
     </div>` + blocks.join('') : '';
 
-  ['#agreePrivacy','#agreeRefund','#agreeAge'].forEach(sel => {
+  const agreeBoxes = ['#agreePrivacy','#agreeRefund','#agreeAge'];
+  const agreeAll = $('#agreeAll');
+  const syncAgreeAll = () => {
+    const all = agreeBoxes.every(sel => $(sel).checked);
+    if(agreeAll) agreeAll.checked = all;
+    if(all) $('#agreeErr').style.display = 'none';
+  };
+  agreeBoxes.forEach(sel => {
     const el = $(sel);
-    if(el) el.onchange = () => {
-      const all = $('#agreePrivacy').checked && $('#agreeRefund').checked && $('#agreeAge').checked;
-      if(all) $('#agreeErr').style.display = 'none';
-    };
+    if(el) el.onchange = syncAgreeAll;
   });
+  if(agreeAll) agreeAll.onchange = () => {
+    agreeBoxes.forEach(sel => { $(sel).checked = agreeAll.checked; });
+    if(agreeAll.checked) $('#agreeErr').style.display = 'none';
+  };
+  syncAgreeAll();
 
   $('#samePayer').onchange = () => {
     const p = $('#payerName');
     p.value = $('#samePayer').checked ? $('#buyerName').value : '';
     p.readOnly = $('#samePayer').checked;
   };
-  $('#buyerName').oninput = () => { if($('#samePayer').checked) $('#payerName').value = $('#buyerName').value; };
+  $('#buyerName').oninput = () => {
+    if($('#samePayer').checked) $('#payerName').value = $('#buyerName').value;
+    syncBirthAutoName();
+  };
   if($('#samePayer').checked){ $('#payerName').readOnly = true; $('#payerName').value = $('#buyerName').value; }
+
+  $$('#birthArea [data-autoname]').forEach(inp => {
+    inp.addEventListener('input', () => { inp.dataset.auto = '0'; });
+  });
 
   $$('#birthArea input[data-f="birth"], #birthArea input[data-f="familyDay"]').forEach(inp => {
     inp.addEventListener('input', () => {
@@ -6672,6 +6720,20 @@ function renderOrderForm(){
              : d.length > 3 ? `${d.slice(0,3)}-${d.slice(3)}` : d;
   };
   writeBirthState();
+  syncBirthAutoName();          /* 본인 칸 이름은 주문자 이름으로 */
+  syncPayUI();                  /* 결제수단 기본값(카드)·입금자명 칸 노출 여부 */
+}
+
+/* 출생정보 '이름' — 본인 칸은 주문자 이름을 따라간다.
+   사용자가 직접 고친 칸(data-auto='0')은 그대로 둔다. */
+function syncBirthAutoName(){
+  const bn = ($('#buyerName').value || '').trim();
+  $$('#birthArea [data-autoname]').forEach(inp => {
+    if(inp.dataset.auto === '1' || !inp.value.trim()){
+      inp.value = bn;
+      inp.dataset.auto = bn ? '1' : '0';
+    }
+  });
 }
 
 function fieldErr(el, bad){
@@ -6686,7 +6748,7 @@ function validateOrder(){
   ok = fieldErr(name, !name.value.trim()) && ok;
   ok = fieldErr(phone, phone.value.replace(/\D/g,'').length < 10) && ok;
   ok = fieldErr(email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) && ok;
-  ok = fieldErr(payer, !payer.value.trim()) && ok;
+  ok = fieldErr(payer, payMethodValue() === 'bank' && !payer.value.trim()) && ok;
 
   $$('#birthArea [data-birth]').forEach(fg => {
     /* 재회운의 상대방(선택) 블록 — 아무것도 적지 않았으면 검사하지 않는다 */
@@ -6805,7 +6867,7 @@ function collectOrder(){
     email: $('#buyerEmail').value.trim(),
     payer: $('#payerName').value.trim(),
     total: orderTotal(),
-    payMethod: document.querySelector('input[name="payMethod"]:checked')?.value || 'bank',
+    payMethod: document.querySelector('input[name="payMethod"]:checked')?.value || 'card',
     agree: { privacy:$('#agreePrivacy').checked, refund:$('#agreeRefund').checked, age:$('#agreeAge').checked },
   };
 }
@@ -7089,12 +7151,18 @@ document.addEventListener('click', e => {
 
 /* ---------- 결제 수단 UI ---------- */
 function payMethodValue(){
-  return document.querySelector('input[name="payMethod"]:checked')?.value || 'bank';
+  return document.querySelector('input[name="payMethod"]:checked')?.value || 'card';
 }
 function syncPayUI(){
   const card = payMethodValue() === 'card';
   const btn = $('#submitOrder');
   if(btn && !btn.disabled) btn.textContent = card ? '결제하기' : '주문서 보내기';
+  /* 입금자명은 무통장 입금을 골랐을 때만 — 카드·간편결제에는 필요하지 않다 */
+  const pf = $('#payerField');
+  if(pf){
+    pf.hidden = card;
+    if(card) pf.classList.remove('has-err');
+  }
   const notice = $('#payNotice');
   if(notice) notice.innerHTML = card
     ? '결제하기를 누르면 <b>페이앱 결제창</b>이 열립니다. 결제가 끝나면 이 사이트로 돌아오며, <b>다이어리 기본형과 종합사주 사은품 개운 배경화면은 결제 완료 즉시 이 사이트에서 다운로드</b>(3일 이내·파일별 최대 10회)하실 수 있습니다. 분석지·다이어리는 상품별 안내된 납기(1인 6~12시간 · 2인 12~24시간 · 이름 감명·택일 1~3일 · 작명 3~7일) 내에 이메일로 보내드립니다.'

@@ -436,7 +436,7 @@ function buildMail(input: MailInput) {
     "",
     greeting,
     "",
-    ...(guide ? ["[후기 작성 가이드라인]", guide, ""] : []),
+    ...(guide ? [/^\[후기/.test(guide) ? guide : "[후기 작성 가이드라인]\n" + guide, ""] : []),
     "▶ 내 사주 분석지 열어보기",
     input.preview ? "(미리보기 — 실제 링크는 발송할 때 만들어집니다)" : link,
     "",

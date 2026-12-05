@@ -2630,7 +2630,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     if (!file) { toast('분석지 PDF 파일을 골라 주세요'); return; }
     if (!/\.pdf$/i.test(file.name)) { toast('PDF 파일만 올릴 수 있습니다'); return; }
     if (file.size > ML_MAX) { toast('PDF가 25MB를 넘습니다. 나눠서 보내 주세요'); return; }
-    if (!window.confirm(`📧 ${v.name} 님(${v.email})에게\n『${v.product}』 분석지를 보낼까요?\n\n메일에는 PDF 대신 7일 열람 링크가 들어갑니다.`)) return;
+    /* 관리자 본인 주소로 보내는 건 테스트 — 제목 앞에 [테스트]를 붙입니다 */
+    const isTest = v.email.toLowerCase() === String(CFG.ADMIN_EMAIL || '').toLowerCase();
+    const testNote = isTest ? '\n\n(내 주소로 보내는 테스트 — 제목에 [테스트]가 붙습니다)' : '';
+    if (!window.confirm(`📧 ${v.name} 님(${v.email})에게\n『${v.product}』 분석지를 보낼까요?\n\n메일에는 PDF 대신 7일 열람 링크가 들어갑니다.${testNote}`)) return;
 
     mlBusy = true;
     const btn = $('#mlSend');
@@ -2654,6 +2657,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         name: v.name, email: v.email, product: v.product,
         greeting: v.greeting, guide: v.guide,
         storage_path: up.data.path, file_name: file.name,
+        test: isTest,
       });
       if (s.state !== 'ok') throw new Error(mlErrText(s));
 
@@ -2661,7 +2665,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const until = d.expires_at ? fmtD(d.expires_at) : '';
       if (d.mail === 'sent') {
         mlShowResult('ok',
-          `<div><b>✅ ${esc(v.name)} 님(${esc(d.to || v.email)})에게 메일을 보냈습니다.</b></div>` +
+          `<div><b>✅ ${esc(v.name)} 님(${esc(d.to || v.email)})에게 메일을 보냈습니다.</b>${d.test ? ' <span style="color:var(--mut)">(테스트 — 제목에 [테스트])</span>' : ''}</div>` +
           `<div>열람 기간: <b>${esc(until)}까지 (7일)</b></div>` + mlLinkRow(d.link));
         toast('메일을 보냈습니다');
       } else {

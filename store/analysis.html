@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>접월당 · 내 사주 분석지</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root{
+    --bg:#f3f1ef; --card:#fff; --ink:#1c1a1f; --ink2:#4a4650; --sub:#8b8592; --mut:#a29da8;
+    --line:#edebee; --gold:#b8925a;
+    --font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;
+    --serif:'Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font);
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:22px 14px 34px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:440px}
+  .card{
+    background:var(--card); border-radius:20px; overflow:hidden;
+    box-shadow:0 10px 30px rgba(28,26,31,.07), 0 1px 2px rgba(28,26,31,.05);
+  }
+  .banner{display:block;width:100%;height:auto}
+  .body{padding:26px 24px 26px;text-align:center}
+  .pill{
+    display:inline-block;background:#efeeF0;color:#3a3444;font-size:12.5px;font-weight:700;
+    letter-spacing:.02em;padding:7px 16px;border-radius:999px;
+  }
+  .sub{font-size:13px;color:var(--sub);margin-top:16px;letter-spacing:-.01em}
+  h1{
+    font-size:23px;line-height:1.5;letter-spacing:-.03em;margin:12px 0 0;font-weight:700;
+    word-break:keep-all;
+  }
+  .meta{
+    margin-top:18px;padding:14px 16px;background:#f7f6f7;border-radius:12px;
+    font-size:12.5px;color:#5c5665;line-height:1.75;text-align:left;
+  }
+  .meta b{color:#2b2438;font-weight:600}
+  .btn{
+    display:block;width:100%;border:0;border-radius:999px;padding:16px 10px;font-family:var(--font);
+    font-size:15.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;text-decoration:none;text-align:center;
+  }
+  .btn--main{background:#1c1a1f;color:#fff;margin-top:20px}
+  .btn--main:active{transform:translateY(1px)}
+  .btn--ghost{background:#fff;color:#3a3444;border:1px solid #ded9e0;margin-top:9px;font-weight:600;font-size:14px}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .note{margin-top:16px;font-size:11.5px;color:var(--mut);line-height:1.85}
+  .foot{
+    margin-top:20px;font-size:11px;color:var(--mut);line-height:1.9;text-align:center;
+  }
+  .foot a{color:#8b8592;text-decoration:none;border-bottom:1px solid #ddd8de}
+  .state{padding:8px 0 4px}
+  .state h2{font-size:17px;margin:0 0 10px;letter-spacing:-.02em}
+  .state p{font-size:13px;color:var(--ink2);line-height:1.85;margin:0}
+  .state .kakao{
+    display:inline-block;margin-top:18px;background:#b8925a;color:#231b2e;text-decoration:none;
+    border-radius:10px;padding:11px 18px;font-size:13.5px;font-weight:700;
+  }
+  .spin{
+    width:34px;height:34px;border-radius:50%;border:2.5px solid #e6e1e7;border-top-color:#1c1a1f;
+    margin:14px auto 4px;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <img class="banner" src="/store/assets/mail_banner.jpg" alt="접월당 蝶月堂">
+    <div class="body">
+
+      <!-- 불러오는 중 -->
+      <div id="stLoad" class="state">
+        <div class="spin"></div>
+        <p>분석지를 확인하고 있습니다…</p>
+      </div>
+
+      <!-- 정상 -->
+      <div id="stOk" class="state hidden">
+        <span class="pill">접월당</span>
+        <div class="sub" id="okSub">접월당 蝶月堂 · 1:1 맞춤 사주 분석지</div>
+        <h1 id="okTitle">내 사주 분석지</h1>
+        <div class="meta">
+          <div id="okName"></div>
+          <div id="okUntil"></div>
+        </div>
+        <a class="btn btn--main" id="btnOpen" href="#" rel="noopener">내 사주 분석지 열어보기</a>
+        <a class="btn btn--ghost" id="btnSave" href="#" rel="noopener" download>기기에 저장하기</a>
+        <div class="note">
+          단추를 누르면 PDF가 열립니다. 기기에 남겨 두시려면 <b>기기에 저장하기</b>를 눌러 주세요.<br>
+          열람 기간이 지나면 링크가 자동으로 닫힙니다.
+        </div>
+      </div>
+
+      <!-- 만료 -->
+      <div id="stExpired" class="state hidden">
+        <span class="pill">접월당</span>
+        <h2>열람 기간이 끝났습니다</h2>
+        <p id="expDesc">이 분석지의 열람 기간(7일)이 지나 링크가 닫혔습니다.<br>다시 받아 보시려면 카카오채널로 알려 주세요.</p>
+        <a class="kakao" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 ‘접월당’에 문의하기</a>
+      </div>
+
+      <!-- 잘못된 링크 -->
+      <div id="stBad" class="state hidden">
+        <span class="pill">접월당</span>
+        <h2>링크를 확인해 주세요</h2>
+        <p id="badDesc">주소가 잘못되었거나 더 이상 열 수 없는 링크입니다.<br>메일의 <b>내 사주 분석지 열어보기</b> 단추를 다시 눌러 주세요.</p>
+        <a class="kakao" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 ‘접월당’에 문의하기</a>
+      </div>
+
+    </div>
+  </div>
+  <div class="foot">
+    달빛 아래 나비가 길을 찾아가듯,<br>중요한 순간마다 꺼내 보실 수 있는 작은 이정표가 되기를 바랍니다.<br>
+    <span style="color:#8e8a96">© 접월당 蝶月堂</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var FN = 'https://oxolhemvfmjabcxmxeuh.supabase.co/functions/v1/analysis-mail';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94b2xoZW12Zm1qYWJjeG14ZXVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzMDg4NDcsImV4cCI6MjExMDg4NDg0N30.AnlFaWE5U5rp-xDO8xKAQ6TlMNxMoezlotqj7ZReWZI';
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id) {
+    ['stLoad', 'stOk', 'stExpired', 'stBad'].forEach(function (k) { $(k).classList.toggle('hidden', k !== id); });
+  };
+  var ymd = function (iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return k.getUTCFullYear() + '.' + String(k.getUTCMonth() + 1).padStart(2, '0') + '.' + String(k.getUTCDate()).padStart(2, '0');
+  };
+  var hhmm = function (iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return String(k.getUTCHours()).padStart(2, '0') + ':' + String(k.getUTCMinutes()).padStart(2, '0');
+  };
+
+  var tok = new URL(location.href).searchParams.get('d') || '';
+  if (!tok) { show('stBad'); return; }
+
+  fetch(FN, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+    body: JSON.stringify({ action: 'view', d: tok })
+  })
+    .then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function (d) {
+      if (d && d.ok && d.url) {
+        var who = (d.name || '').trim();
+        var prod = (d.product || '').trim();
+        $('okTitle').textContent = (who ? who + '님의 ' : '') + '분석지가 도착했습니다';
+        $('okSub').textContent = '접월당 蝶月堂 · 1:1 맞춤 ' + (prod || '사주 분석지');
+        $('okName').innerHTML = (d.file_name ? '분석지 <b>' + String(d.file_name).replace(/[&<>"]/g, '') + '</b>' : '');
+        $('okUntil').innerHTML = '열람 기간 <b>' + ymd(d.expires_at) + ' ' + hhmm(d.expires_at) + '까지</b>';
+        $('btnOpen').href = d.url;
+        $('btnSave').href = d.download_url || d.url;
+        show('stOk');
+        try { history.replaceState(null, '', location.pathname + '?d=' + encodeURIComponent(tok)); } catch (e) {}
+        return;
+      }
+      if (d && d.code === 'expired') {
+        $('expDesc').innerHTML = '이 분석지의 열람 기간(7일)이 ' + (d.expires_at ? ymd(d.expires_at) + '에 ' : '') + '끝나 링크가 닫혔습니다.<br>다시 받아 보시려면 카카오채널로 알려 주세요.';
+        show('stExpired');
+        return;
+      }
+      if (d && d.code === 'not_found') { show('stBad'); return; }
+      $('badDesc').innerHTML = '지금은 링크를 열 수 없습니다. 잠시 뒤 다시 눌러 주시고, 계속 열리지 않으면 카카오채널로 알려 주세요.';
+      show('stBad');
+    })
+    .catch(function () {
+      $('badDesc').innerHTML = '연결이 잠시 끊겼습니다. 네트워크를 확인한 뒤 다시 눌러 주세요.';
+      show('stBad');
+    });
+})();
+</script>
+</body>
+</html>

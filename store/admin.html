@@ -647,6 +647,59 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .stbl .nm{max-width:150px}
   .stnote{width:100%}
 }
+
+/* ================= 분석지 메일 발송 ================= */
+.mailwrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start;padding:0 14px 16px}
+@media (max-width:1020px){ .mailwrap{grid-template-columns:1fr;padding-bottom:8px} }
+.mform{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mfld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mfld>label{font-size:11.5px;font-weight:600;color:var(--sub);letter-spacing:.01em}
+.mfld>label .req{color:var(--err);margin-left:2px}
+.mfld input[type=text],.mfld input[type=email],.mfld input[type=url],.mfld select,.mfld textarea{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:13px;font-family:var(--sans);
+}
+.mfld textarea{min-height:66px;line-height:1.75;resize:vertical}
+.mfld input:focus,.mfld select:focus,.mfld textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,67,151,.12)}
+.mfld input::placeholder,.mfld textarea::placeholder{color:#A9AFBA}
+.mrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){ .mrow2{grid-template-columns:1fr} }
+.mfile{display:flex;flex-direction:column;gap:7px}
+.mfile__drop{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 13px;border-radius:11px;
+  border:1.5px dashed #D6D2E4;background:#FBFBFE;font-size:12.5px;color:var(--ink-2);cursor:pointer;
+}
+.mfile__drop:hover{border-color:var(--acc-l);background:#F8F5FF}
+.mfile__drop b{font-weight:600}
+.mfile__drop em{font-style:normal;color:var(--mut);font-size:11.5px}
+.mfile input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mchk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.mchk input{width:15px;height:15px;accent-color:var(--acc);flex-shrink:0}
+.mguide{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:11px;background:#F8F7FA;border:1px solid var(--line-2)}
+.mguide .hintline{margin:0}
+.macts{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.macts .btn{flex:1 1 auto;justify-content:center}
+.mres{border-radius:12px;padding:13px 14px;font-size:12.5px;line-height:1.85;border:1px solid var(--line);background:var(--sunken);color:var(--ink-2);word-break:break-all}
+.mres--ok{border-color:#A7F3D0;background:#F0FDF7}
+.mres--warn{border-color:var(--amber-bd);background:#FFFCF2}
+.mres b{color:var(--ink)}
+.mres .lnk{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.mres .lnk a{color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc-bd)}
+.mpv{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#FFFFFF;min-width:0}
+.mpv__head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 13px;border-bottom:1px solid var(--line-2);background:#FAFBFD;
+  font-size:11.5px;font-weight:600;color:var(--sub);letter-spacing:.01em;
+}
+.mpv__head span{font-weight:500;color:var(--mut);font-size:11px}
+.mpv iframe{display:block;width:100%;height:640px;border:0;background:#F3F1EF}
+@media (max-width:1020px){ .mpv iframe{height:560px} }
+@media (max-width:560px){ .mpv iframe{height:520px} }
+.mhist .stbl td{vertical-align:top}
+.mhist .who{font-weight:600;color:var(--ink)}
+.mhist .em{font-size:11px;color:var(--mut);word-break:break-all}
+.mhist .bad{color:var(--err);font-weight:600}
+.mhist .good{color:var(--ok);font-weight:600}
 </style>
 </head>
 <body>
@@ -740,6 +793,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       <button type="button" class="view" data-view="reviews" role="tab" aria-selected="false">후기 관리 <span class="view__n" id="revPendingN" hidden>0</span></button>
       <button type="button" class="view" data-view="stats" role="tab" aria-selected="false">방문·클릭 통계</button>
       <button type="button" class="view" data-view="coupons" role="tab" aria-selected="false">이용권 쿠폰</button>
+      <button type="button" class="view" data-view="mail" role="tab" aria-selected="false">📧 분석지 메일 발송</button>
     </div>
 
     <div id="viewOrders">
@@ -880,6 +934,104 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
           <table class="stbl" id="cpTable">
             <thead><tr><th>쿠폰 코드</th><th>메모</th><th>발급</th><th>사용</th><th>상태</th><th style="text-align:right">관리</th></tr></thead>
             <tbody><tr><td colspan="6" class="stempty">불러오는 중…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= 분석지 메일 발송 ================= -->
+    <div id="viewMail" hidden>
+      <section class="panel" aria-label="분석지 메일 발송">
+        <div class="panel__head">
+          <div class="stpanel__title">📧 분석지 메일 발송 <span>카드형 메일 · 7일 열람 링크</span></div>
+          <div class="sttools"><span class="stnote" id="mlNote">PDF는 첨부하지 않고 열람 링크만 보냅니다</span></div>
+        </div>
+
+        <div class="mailwrap">
+          <div class="mform">
+            <div class="mrow2">
+              <div class="mfld">
+                <label for="mlName">받는 분 이름<span class="req">*</span></label>
+                <input id="mlName" type="text" maxlength="20" placeholder="예: 양은아" autocomplete="off">
+              </div>
+              <div class="mfld">
+                <label for="mlEmail">받는 분 이메일<span class="req">*</span></label>
+                <input id="mlEmail" type="email" maxlength="80" placeholder="example@naver.com" autocomplete="off" inputmode="email">
+              </div>
+            </div>
+
+            <div class="mfld">
+              <label for="mlProduct">상품명<span class="req">*</span></label>
+              <select id="mlProduct">
+                <option value="2027 정미년 신년운세">2027 정미년 신년운세</option>
+                <option value="연애운 (솔로)">연애운 (솔로)</option>
+                <option value="재회운">재회운</option>
+                <option value="궁합운 (커플)">궁합운 (커플)</option>
+                <option value="반려동물 사주분석지">반려동물 사주분석지</option>
+                <option value="종합 사주분석지">종합 사주분석지</option>
+                <option value="__custom">직접 입력…</option>
+              </select>
+              <input id="mlProductCustom" type="text" maxlength="60" placeholder="상품명을 직접 입력 (예: 자미두수 분석지)" hidden>
+            </div>
+
+            <div class="mfld mfile">
+              <label for="mlFile">분석지 PDF 파일<span class="req">*</span></label>
+              <label class="mfile__drop" for="mlFile" id="mlDrop">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#7C64BE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <span id="mlFileLabel"><b>PDF 파일 고르기</b> <em>· 25MB까지 · 휴대폰에서도 바로 고를 수 있어요</em></span>
+              </label>
+              <input id="mlFile" type="file" accept="application/pdf,.pdf">
+            </div>
+
+            <div class="mfld">
+              <label class="mchk" for="mlGuideOn">
+                <input id="mlGuideOn" type="checkbox">
+                <span>체험단 후기 작성 가이드라인 포함 <span style="color:var(--mut);font-weight:400">(기본: 끄기)</span></span>
+              </label>
+              <div class="mguide" id="mlGuideBox" hidden>
+                <textarea id="mlGuide" rows="7" spellcheck="false"></textarea>
+                <p class="hintline">켜면 메일 가운데에 회색 <b>[후기 작성 가이드라인]</b> 박스가 들어갑니다. 문구는 상품에 맞게 고쳐 쓰세요.</p>
+              </div>
+            </div>
+
+            <div class="mfld">
+              <label for="mlGreeting">추가 메모 · 인사말 <span style="color:var(--mut);font-weight:400">(선택)</span></label>
+              <textarea id="mlGreeting" rows="3" maxlength="600" placeholder="비워 두면 기본 인사말이 들어갑니다"></textarea>
+            </div>
+
+            <div id="mlResult" class="mres" hidden></div>
+
+            <div class="macts">
+              <button class="btn btn--gold" id="mlSend" type="button">
+                <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg>발송하기
+              </button>
+              <button class="btn btn--ghost" id="mlPreviewBtn" type="button">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>미리보기 새로고침
+              </button>
+            </div>
+          </div>
+
+          <div class="mpv">
+            <div class="mpv__head">받는 분이 보게 되는 메일 <span id="mlPvState">—</span></div>
+            <iframe id="mlPreview" title="메일 미리보기" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mhist" aria-label="분석지 메일 발송 기록">
+        <div class="panel__head">
+          <div class="stpanel__title">발송 기록 <span>최근 40건 · 열람 횟수는 링크를 열 때마다 늘어납니다</span></div>
+          <div class="sttools">
+            <span class="stnote" id="mlListNote">—</span>
+            <button class="btn btn--ghost btn--sm" type="button" id="mlReload">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>새로고침
+            </button>
+          </div>
+        </div>
+        <div class="stscroll">
+          <table class="stbl" id="mlTable">
+            <thead><tr><th>받는 분</th><th>상품</th><th>발송</th><th>열람</th><th style="text-align:right">링크</th></tr></thead>
+            <tbody><tr><td colspan="5" class="stempty">불러오는 중…</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -2357,22 +2509,284 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     }
   }
 
+  /* ============================================================
+     📧 분석지 메일 발송 — 카드형 메일 · 7일 열람 링크
+     Edge Function(analysis-mail)이 메일 본문을 만들고 네이버 SMTP로 보냅니다.
+     관리자 화면은 PDF를 Storage에 올리고, 미리보기·발송·기록을 다룹니다.
+     ============================================================ */
+  const ML_FN = () => FN_BASE() + '/analysis-mail';
+  const ML_DAYS = 7;
+  const ML_MAX = 25 * 1024 * 1024;
+  const ML_GUIDE_DEFAULT = [
+    '[후기 작성 가이드라인]',
+    '• 작성 기한: 수령 후 일주일 이내 블로그 후기 포스팅 1편',
+    '• 공정위 표기: 포스팅 맨 위(본문이 시작되기 전)에 아래 문구를 먼저 적어 주세요.',
+    '"접월당으로부터 분석지를 무료 제공받아 작성한 후기입니다."',
+    '• 가격 안내: 정가 34,900원 (12월 말까지만 마지막 할인 28,900원 진행 중)',
+    "• 필수 키워드: '접월당', '2027 신년운세', '온라인 사주'(또는 '온라인사주'), '비대면 사주'를 제목·본문·태그에 자연스럽게 넣어 주세요.",
+    '• 공식 홈페이지 링크: https://jeopwoldang.com',
+    '• 좋았던 점과 아쉬운 점을 솔직하게 적어 주시면 됩니다!',
+  ].join('\n');
+
+  let mlBound = false, mlBusy = false, mlPvTimer = null, mlPvSeq = 0;
+
+  async function mlCall(payload) {
+    const token = await JWDOrders.token();
+    if (!token) return { state: 'denied', code: 'no_session' };
+    try {
+      const res = await fetch(ML_FN(), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: (window.JWD_CFG && window.JWD_CFG.SUPABASE_ANON_KEY) || '',
+          Authorization: 'Bearer ' + token,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data && data.ok) return { state: 'ok', data };
+      if (res.status === 401 || res.status === 403) return { state: 'denied', data, code: res.status };
+      return { state: 'failed', data, code: res.status };
+    } catch (e) {
+      return { state: 'failed', error: e, code: 'network' };
+    }
+  }
+  function mlErrText(r) {
+    const d = (r && r.data) || {};
+    const code = d.error || d.reason || (r && r.code) || '';
+    const map = {
+      bad_email: '받는 분 이메일을 확인해 주세요',
+      name_required: '받는 분 이름을 적어 주세요',
+      storage_path_required: 'PDF를 다시 올려 주세요',
+      file_not_found: '올린 PDF를 서버에서 찾지 못했습니다. 처음부터 다시 시도해 주세요',
+      mail_not_configured: '메일 발송 설정(SMTP)이 비어 있습니다. Supabase 시크릿을 확인해 주세요',
+      upload_url_failed: 'PDF를 올릴 주소를 받지 못했습니다. 잠시 후 다시 시도해 주세요',
+      unauthorized: '로그인 세션이 만료되었습니다. 다시 로그인해 주세요',
+      no_session: '로그인 세션이 없습니다. 다시 로그인해 주세요',
+      network: '서버에 연결하지 못했습니다',
+    };
+    return map[code] || ('처리하지 못했습니다' + (code ? ' (' + code + ')' : ''));
+  }
+
+  function mlVals() {
+    const sel = $('#mlProduct').value;
+    const product = sel === '__custom' ? ($('#mlProductCustom').value || '').trim() : sel;
+    const guideOn = $('#mlGuideOn').checked;
+    return {
+      name: ($('#mlName').value || '').trim(),
+      email: ($('#mlEmail').value || '').trim(),
+      product,
+      guide: guideOn ? ($('#mlGuide').value || '').trim() : '',
+      greeting: ($('#mlGreeting').value || '').trim(),
+    };
+  }
+
+  function mlPaintPreview(pv) {
+    const st = $('#mlPvState');
+    if (!pv) { if (st) st.textContent = '—'; return; }
+    const doc = $('#mlPreview').contentDocument;
+    $('#mlPreview').srcdoc = pv.html;
+    if (st) st.textContent = '미리보기 · ' + pv.subject;
+    void doc;
+  }
+
+  async function mlPreview(showBusy) {
+    const st = $('#mlPvState');
+    const seq = ++mlPvSeq;
+    if (st) st.textContent = '만드는 중…';
+    const r = await mlCall({ action: 'preview', ...mlVals() });
+    if (seq !== mlPvSeq) return;          // 늦게 도착한 옛 요청은 버립니다
+    if (r.state === 'ok') { mlPaintPreview(r.data); return; }
+    if (st) st.textContent = mlErrText(r);
+    if (showBusy) toast(mlErrText(r));
+  }
+  function mlPreviewSoon() {
+    clearTimeout(mlPvTimer);
+    const st = $('#mlPvState');
+    if (st) st.textContent = '입력 반영 중…';
+    mlPvTimer = setTimeout(() => mlPreview(false), 550);
+  }
+
+  function mlShowResult(kind, html) {
+    const box = $('#mlResult');
+    if (!box) return;
+    box.hidden = false;
+    box.className = 'mres' + (kind === 'ok' ? ' mres--ok' : kind === 'warn' ? ' mres--warn' : '');
+    box.innerHTML = html;
+  }
+  function mlLinkRow(link) {
+    return `<div class="lnk"><span>열람 링크</span><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>` +
+      `<button class="btn btn--ghost btn--sm" type="button" data-mlcopy="${esc(link)}">복사</button></div>`;
+  }
+
+  async function mlSend() {
+    if (mlBusy) return;
+    const v = mlVals();
+    if (!v.name) { toast('받는 분 이름을 적어 주세요'); $('#mlName').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) { toast('받는 분 이메일을 확인해 주세요'); $('#mlEmail').focus(); return; }
+    if (!v.product) { toast('상품명을 골라 주세요'); return; }
+    const file = ($('#mlFile').files || [])[0];
+    if (!file) { toast('분석지 PDF 파일을 골라 주세요'); return; }
+    if (!/\.pdf$/i.test(file.name)) { toast('PDF 파일만 올릴 수 있습니다'); return; }
+    if (file.size > ML_MAX) { toast('PDF가 25MB를 넘습니다. 나눠서 보내 주세요'); return; }
+    if (!window.confirm(`📧 ${v.name} 님(${v.email})에게\n『${v.product}』 분석지를 보낼까요?\n\n메일에는 PDF 대신 7일 열람 링크가 들어갑니다.`)) return;
+
+    mlBusy = true;
+    const btn = $('#mlSend');
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    $('#mlPreviewBtn').disabled = true;
+    try {
+      btn.textContent = 'PDF 올리는 중…';
+      const up = await mlCall({ action: 'upload-url', file_name: file.name });
+      if (up.state !== 'ok') throw new Error(mlErrText(up));
+      const put = await fetch(up.data.upload_url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/pdf', 'x-upsert': 'false' },
+        body: file,
+      });
+      if (!put.ok) throw new Error('PDF 업로드에 실패했습니다 (' + put.status + ')');
+
+      btn.textContent = '발송 중…';
+      const s = await mlCall({
+        action: 'send',
+        name: v.name, email: v.email, product: v.product,
+        greeting: v.greeting, guide: v.guide,
+        storage_path: up.data.path, file_name: file.name,
+      });
+      if (s.state !== 'ok') throw new Error(mlErrText(s));
+
+      const d = s.data;
+      const until = d.expires_at ? fmtD(d.expires_at) : '';
+      if (d.mail === 'sent') {
+        mlShowResult('ok',
+          `<div><b>✅ ${esc(v.name)} 님(${esc(d.to || v.email)})에게 메일을 보냈습니다.</b></div>` +
+          `<div>열람 기간: <b>${esc(until)}까지 (7일)</b></div>` + mlLinkRow(d.link));
+        toast('메일을 보냈습니다');
+      } else {
+        mlShowResult('warn',
+          `<div><b>⚠️ 메일 발송에 실패했습니다.</b> 분석지와 열람 링크는 만들어졌습니다.</div>` +
+          `<div>사유: ${esc(d.reason || 'SMTP 오류')}</div>` +
+          `<div>아래 링크를 복사해 직접 보내 주세요. (열람 기간 ${esc(until)}까지)</div>` + mlLinkRow(d.link));
+        toast('메일 발송에 실패했습니다 — 링크를 복사해 보내 주세요');
+      }
+      $('#mlFile').value = '';
+      mlFileLabel();
+      mlLoadDocs();
+    } catch (e) {
+      mlShowResult('warn', `<div><b>발송하지 못했습니다.</b> ${esc(e && e.message ? e.message : '잠시 후 다시 시도해 주세요')}</div>`);
+      toast(e && e.message ? e.message : '발송하지 못했습니다');
+    } finally {
+      mlBusy = false;
+      btn.disabled = false;
+      btn.innerHTML = label;
+      $('#mlPreviewBtn').disabled = false;
+    }
+  }
+
+  function mlFileLabel() {
+    const f = ($('#mlFile').files || [])[0];
+    const el = $('#mlFileLabel');
+    if (!el) return;
+    if (!f) {
+      el.innerHTML = '<b>PDF 파일 고르기</b> <em>· 25MB까지 · 휴대폰에서도 바로 고를 수 있어요</em>';
+      $('#mlFileLabel').classList.remove('is-on');
+      return;
+    }
+    const mb = (f.size / (1024 * 1024)).toFixed(1);
+    el.innerHTML = `<b>${esc(f.name)}</b> <em>· ${mb}MB · 다른 파일을 고르려면 누르세요</em>`;
+  }
+
+  async function mlLoadDocs() {
+    const tb = $('#mlTable tbody');
+    if (!tb) return;
+    const r = await mlCall({ action: 'list' });
+    if (r.state !== 'ok') {
+      tb.innerHTML = `<tr><td colspan="5" class="stempty">${esc(mlErrText(r))}</td></tr>`;
+      $('#mlListNote').textContent = '—';
+      return;
+    }
+    const docs = r.data.docs || [];
+    $('#mlListNote').textContent = docs.length ? '' + docs.length + '건' : '아직 보낸 메일이 없습니다';
+    if (!docs.length) {
+      tb.innerHTML = '<tr><td colspan="5" class="stempty">아직 보낸 메일이 없습니다. 위에서 PDF를 골라 처음 보내 보세요.</td></tr>';
+      return;
+    }
+    tb.innerHTML = docs.map((d) => {
+      const link = d.token ? `https://jeopwoldang.com/store/analysis.html?d=${encodeURIComponent(d.token)}` : '';
+      const sent = d.sent_at ? fmtDT(d.sent_at) : fmtDT(d.created_at);
+      const mailBadge = d.mail_status === 'failed' ? '<span class="bad">발송 실패</span>' : '<span class="good">발송</span>';
+      const exp = d.expires_at ? fmtD(d.expires_at) : '';
+      const opened = Number(d.open_count || 0);
+      const last = d.last_opened_at ? fmtDT(d.last_opened_at) : '';
+      const untilEnd = d.expires_at && new Date(d.expires_at).getTime() < Date.now();
+      return `<tr>
+        <td><div class="who">${esc(d.name || '')}${d.is_test ? ' <span style="font-size:10.5px;color:var(--mut)">(테스트)</span>' : ''}</div><div class="em">${esc(d.email || '')}</div></td>
+        <td class="lft"><div class="nm">${esc(d.product || '—')}</div><div class="utmsub">${esc(d.file_name || '')}</div></td>
+        <td><div>${esc(sent)}</div><div class="utmsub">${mailBadge}</div></td>
+        <td><div>${opened ? opened + '회' : '—'}</div><div class="utmsub">${last ? esc(last) : (untilEnd ? '기간 만료' : exp + '까지')}</div></td>
+        <td style="text-align:right;white-space:nowrap">${link ? `<button class="btn btn--ghost btn--sm" type="button" data-mlcopy="${esc(link)}">링크 복사</button>` : '—'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function mlBind() {
+    if (mlBound) return;
+    mlBound = true;
+    $('#mlGuide').value = ML_GUIDE_DEFAULT;
+    $('#mlGuideOn').addEventListener('change', (e) => {
+      $('#mlGuideBox').hidden = !e.target.checked;
+      mlPreviewSoon();
+    });
+    $('#mlProduct').addEventListener('change', (e) => {
+      $('#mlProductCustom').hidden = e.target.value !== '__custom';
+      if (e.target.value === '__custom') $('#mlProductCustom').focus();
+      mlPreviewSoon();
+    });
+    ['#mlName', '#mlEmail', '#mlProductCustom', '#mlGreeting', '#mlGuide'].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      el.addEventListener('input', mlPreviewSoon);
+    });
+    $('#mlFile').addEventListener('change', mlFileLabel);
+    $('#mlSend').addEventListener('click', mlSend);
+    $('#mlPreviewBtn').addEventListener('click', () => mlPreview(true));
+    $('#mlReload').addEventListener('click', mlLoadDocs);
+    $('#mlResult').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mlcopy]');
+      if (b) copyText(b.dataset.mlcopy, '열람 링크를 복사했습니다');
+    });
+    $('#mlTable').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mlcopy]');
+      if (b) copyText(b.dataset.mlcopy, '열람 링크를 복사했습니다');
+    });
+  }
+
+  function mlInit() {
+    mlBind();
+    mlPreview(false);
+    mlLoadDocs();
+  }
+
   function switchView(view) {
     const isRev = view === 'reviews';
     const isStats = view === 'stats';
     const isCp = view === 'coupons';
+    const isMail = view === 'mail';
     $$('.view').forEach(b => {
       const on = b.dataset.view === view;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', String(on));
     });
-    $('#viewOrders').hidden = isRev || isStats || isCp;
+    $('#viewOrders').hidden = isRev || isStats || isCp || isMail;
     $('#viewReviews').hidden = !isRev;
     $('#viewStats').hidden = !isStats;
     if ($('#viewCoupons')) $('#viewCoupons').hidden = !isCp;
+    if ($('#viewMail')) $('#viewMail').hidden = !isMail;
     if (isRev) renderReviews();
     if (isStats) { paintNotrack(); stLoad(); }
     if (isCp) cpLoad();
+    if (isMail) mlInit();
   }
 
   /* ============================================================

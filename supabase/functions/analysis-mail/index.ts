@@ -621,7 +621,7 @@ async function handleView(body: Record<string, unknown>, url: URL) {
 }
 
 async function handleList() {
-  const q = await sb("analysis_docs?select=id,name,email,product,file_name,expires_at,created_at,sent_at,mail_status,is_test,open_count,last_opened_at&order=created_at.desc&limit=40");
+  const q = await sb("analysis_docs?select=id,token,name,email,product,file_name,expires_at,created_at,sent_at,mail_status,is_test,open_count,last_opened_at&order=created_at.desc&limit=40");
   const rows = Array.isArray(q.data) ? q.data : [];
   return json({ ok: true, docs: rows });
 }

@@ -283,7 +283,7 @@ const GUIDE = "[후기 작성 가이드라인]\n• 작성 기한: 수령 후 �
   const d = await res.json();
   check("미리보기: 200", res.status === 200 && d.ok === true);
   check("미리보기: 제목", d.subject === "[접월당] 양은아님의 2027 정미년 신년운세 분석지가 도착했습니다", String(d.subject));
-  check("미리보기: 큰 제목 문구", typeof d.html === "string" && d.html.includes("양은아님의<br>사주 풀이가 도착했습니다."));
+  check("미리보기: 큰 제목 문구", typeof d.html === "string" && d.html.includes("양은아님의 사주 풀이가 도착했습니다."));
   check("미리보기: 1:1 맞춤 부제", typeof d.html === "string" && d.html.includes("1:1 맞춤 2027 정미년 신년운세"));
   check("미리보기: 버튼 문구", typeof d.html === "string" && d.html.includes("내 사주 분석지 열어보기"));
   check("미리보기: 배너 절대 URL", typeof d.html === "string" && d.html.includes("https://jeopwoldang.com/store/assets/mail_banner.jpg"));

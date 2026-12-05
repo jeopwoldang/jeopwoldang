@@ -399,7 +399,7 @@ function buildMail(input: MailInput) {
         <tr><td align="center">
           <span style="display:inline-block;background:#efeeF0;color:#3a3444;font-family:${FONT};font-size:13px;font-weight:700;letter-spacing:.02em;padding:8px 18px;border-radius:999px">접월당</span>
           <div style="font-family:${FONT};font-size:13.5px;color:#8b8592;margin-top:18px;letter-spacing:-.01em">접월당 蝶月堂 · 1:1 맞춤 ${esc(product || "사주 분석지")}</div>
-          <div style="font-family:${FONT};font-size:26px;font-weight:700;color:#1c1a1f;line-height:1.5;letter-spacing:-.03em;margin-top:14px">${esc(who)}의<br>${esc(kind)}가 도착했습니다.</div>
+          <div style="font-family:${FONT};font-size:26px;font-weight:700;color:#1c1a1f;line-height:1.5;letter-spacing:-.03em;margin-top:14px">${esc(who)}의 ${esc(kind)}가 도착했습니다.</div>
           <div style="font-family:${FONT};font-size:14.5px;color:#4a4650;line-height:2.05;margin-top:24px;text-align:center">${greetingHtml}</div>
         </td></tr>${guideBlock}
         <tr><td style="padding:30px 0 0">

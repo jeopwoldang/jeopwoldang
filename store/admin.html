@@ -2594,7 +2594,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const st = $('#mlPvState');
     const seq = ++mlPvSeq;
     if (st) st.textContent = '만드는 중…';
-    const r = await mlCall({ action: 'preview', ...mlVals() });
+    const vals = mlVals();
+    const r = await mlCall({ action: 'preview', ...vals, name: vals.name || '○○' });
     if (seq !== mlPvSeq) return;          // 늦게 도착한 옛 요청은 버립니다
     if (r.state === 'ok') { mlPaintPreview(r.data); return; }
     if (st) st.textContent = mlErrText(r);

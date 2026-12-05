@@ -5732,6 +5732,29 @@ function catFromHash(){
   if(h === 'digital' || h === 'ziwei' || h === 'naming' || h === 'notice' || h === 'saju' || h === 'newyear' || h === 'love'){ setCat(h, {smooth:false}); return true; }
   return false;
 }
+/* ---------- ?open=<상품id> — 링크 하나로 그 상품 상세를 바로 연다 ----------
+   예) https://jeopwoldang.com/?open=new2027#newyear  (2027 신년운세 링크 · /2027/ 도 이 주소로 보낸다)
+   · 상품이 들어 있는 카테고리를 함께 세워 두어, 모달을 닫았을 때 엉뚱한 화면이 남지 않게 한다.
+   · 모달을 닫으면 주소에서 open만 지운다(replaceState) — 새로고침·뒤로가기로 다시 열리지 않게. */
+function openFromQuery(){
+  let id = '';
+  try{ id = new URLSearchParams(location.search).get('open') || ''; }catch(e){ id = ''; }
+  if(!id || !byId(id)) return false;
+  const p = byId(id);
+  const k = FEATURED.findIndex(f => f.ids.indexOf(id) >= 0 || (TIER_IDS[f.key] && Object.values(TIER_IDS[f.key]).indexOf(id) >= 0));
+  if(k >= 0) setCat(FEATURED[k].key, {scroll:false});
+  else if(p.cat) setCat(p.cat, {scroll:false});
+  openProduct(id);
+  return true;
+}
+function stripOpenParam(){
+  try{
+    const u = new URL(location.href);
+    if(!u.searchParams.has('open')) return;
+    u.searchParams.delete('open');                      /* 다른 파라미터(utm 등)는 그대로 둔다 */
+    history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+  }catch(e){}
+}
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-cat]');
   if(!b) return;
@@ -6236,9 +6259,11 @@ function openOverlay(sel){
   $(sel).classList.add('is-open');
 }
 function closeAll(){
+  const pdWasOpen = !!($('#pdOverlay') && $('#pdOverlay').classList.contains('is-open'));
   $$('.ov').forEach(o => o.classList.remove('is-open'));
   const pv = $('#pvOverlay'); if(pv) pv.classList.remove('is-open');   /* 리포트 미리보기 크게 보기도 함께 닫는다 */
   document.body.classList.remove('lock');
+  if(pdWasOpen) stripOpenParam();   /* ?open=... 로 들어와 상세를 연 경우, 닫으면서 주소에서 open을 지운다 */
 }
 $$('.ov').forEach(o => o.addEventListener('click', ev => { if(ev.target === o) closeAll(); }));
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
@@ -6269,7 +6294,7 @@ const NOTICES = {
       </div>
       <h4>구매 방법</h4>
       <ol>
-        <li><a href="/#newyear">2027 신년운세 자세히 보기</a>에서 내용을 확인하시거나, 이 페이지의 <b>2027 신년운세</b> 상품에서 <b>장바구니 담기</b>를 눌러 주세요.</li>
+        <li><a href="/?open=new2027#newyear">2027 신년운세 자세히 보기</a>에서 내용을 확인하시거나, 이 페이지의 <b>2027 신년운세</b> 상품에서 <b>장바구니 담기</b>를 눌러 주세요.</li>
         <li>주문서 금액이 <b>28,900원</b>으로 표시됩니다.</li>
         <li>입금(결제) 확인 후 평균 6시간 · 최대 12시간 안에 이메일로 분석지를 보내드립니다.</li>
       </ol>
@@ -8142,6 +8167,7 @@ document.addEventListener('submit', e => {
 initCarousel();
 renderFeatured();
 catFromHash();                       /* #digital · #diary · #ziwei · #naming · #notice · #saju · #newyear 로 들어온 경우 그 카테고리를 연다 */
+openFromQuery();                     /* ?open=new2027 처럼 상품을 지정해 들어온 링크는 그 상품 상세를 바로 연다 */
 renderCart();
 updateCount();
 loadReviews();

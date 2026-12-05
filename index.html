@@ -1103,6 +1103,11 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .pd__cat{font-family:var(--disp);font-size:10.5px;letter-spacing:.24em;color:var(--gold-d);text-transform:uppercase}
 .pd__name{font-family:var(--serif);font-weight:600;font-size:26px;color:#FBF7FF;margin:8px 0 8px;letter-spacing:-.01em}
 .pd__short{font-size:13.5px;color:#C4B6E2;line-height:1.8}
+/* 재물운 모달 상단 메인 카피 — 90쪽·납기보다 앞세우는 문장(2026-12-05 쥔님 지시) */
+.pd__lead{margin:10px 0 2px;padding:14px 15px;border-radius:12px;background:rgba(242,216,155,.07);border:1px solid rgba(242,216,155,.24)}
+.pd__lead .q{display:block;font-family:var(--serif);font-size:17px;line-height:1.5;font-weight:600;color:#F6E7C2;letter-spacing:-.01em;word-break:keep-all}
+.pd__lead p{margin:9px 0 0;font-size:12.8px;line-height:1.78;color:#C4B6E2;word-break:keep-all}
+.pd__lead .nm{display:block;margin-top:10px;font-family:var(--serif);font-size:13px;font-weight:600;color:#F2D89B;letter-spacing:.01em}
 .pd__price{display:flex;align-items:baseline;gap:9px;margin:16px 0 18px;flex-wrap:wrap}
 .pd__price s{font-size:12.5px;color:var(--mut)}
 .pd__price b{font-family:var(--serif);font-size:27px;font-weight:600;color:#FDF8FF}
@@ -1121,6 +1126,10 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .pd__toc li em{font-style:normal;color:var(--mut);font-size:11.3px}
 .pd__toc li.is-key{padding:7px 9px 7px 27px;border-radius:8px;background:rgba(242,216,155,.08);border:1px solid rgba(242,216,155,.2)}
 .pd__toc li.is-key::before{left:9px;top:7px;color:#F6E7C2}
+/* '제1부 ·' 처럼 부(部) 이름을 직접 쓴 항목은 앞 번호를 붙이지 않는다(재물운 8부 목차) */
+.pd__toc li.is-part{padding-left:0}
+.pd__toc li.is-part::before{display:none}
+.pd__toc li.is-key.is-part{padding-left:9px}
 .pd__meta{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(216,192,255,.16);margin-bottom:16px}
 .pd__meta > div{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(216,192,255,.12);font-size:12.5px}
 .pd__meta b{flex:0 0 74px;font-weight:400;color:var(--mut)}
@@ -3210,7 +3219,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
             "@type": "Product",
             "@id": "https://jeopwoldang.com/store/#wealth1",
             "name": "재물운",
-            "description": "타고난 금전 성향과 돈이 붙는 자리·새는 구조, 투자 vs 적금·현금성으로 보는 내 사주에 맞는 재테크, 의뢰한 달부터 12개월 월별 금전운 흐름과 향후 10년 대운·세운 자산 타이밍을 담은 1인 재물 전용 정밀 사주 분석지 PDF. 본인 사주 1인 기준, 11년 경력 사주명리 상담가가 직접 해석·검수해 이메일로 발송합니다.",
+            "description": "종합사주의 재물 파트를 5배 깊이로 쪼개 돈과 자산의 흐름만 끝까지 파헤치는 1인 재물 전문 심화서. 타고난 재물 그릇(재성·식상)과 돈이 새는 구조, 직장·사업·부업 적합도, 자산관리 성향과 재물 보존 방식, 평생 대운의 재물 곡선, 향후 10년과 의뢰한 달부터 12개월 수입·지출·경제활동 타이밍을 프리미엄 8부 약 90쪽 PDF에 담았습니다. 본인 사주 1인 기준, 11년 경력 사주명리 상담가가 직접 해석·검수해 이메일로 발송합니다.",
             "image": "https://jeopwoldang.com/store/assets/card_wealth.jpg",
             "category": "재물운 분석",
             "brand": {
@@ -3236,7 +3245,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               {
                 "@type": "PropertyValue",
                 "name": "분량",
-                "value": "약 60페이지 내외 PDF"
+                "value": "약 90쪽 내외 PDF · 프리미엄 8부"
               },
               {
                 "@type": "PropertyValue",
@@ -3427,7 +3436,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           "name": "재물운은 어떤 분석인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "재물운(50,000원)은 본인 사주 1인으로 보는 재물 전용 정밀 분석지입니다. 타고난 금전 성향과 돈이 붙는 자리·새는 구조를 짚고, 내 사주에 맞는 재테크가 투자인지 적금·현금성인지 방향을 잡아 드립니다. 의뢰하신 달부터 12개월 월별 금전운 흐름과 향후 10년 대운·세운에서 자산이 커지는 시기·지켜야 할 시기를 약 60페이지 PDF로 정리하며, 결제 후 평균 6시간(최대 12시간) 안에 이메일로 보내드립니다. 추가 질문 없이 분석지로 완결됩니다."
+            "text": "재물운(50,000원)은 본인 사주 1인으로 보는 재물 전문 심화서입니다. 종합사주의 재물 파트를 5배 깊이로 쪼개 돈과 자산의 흐름만 끝까지 파헤치는 약 90쪽 프리미엄 8부 리포트로, 타고난 재물 그릇과 돈이 새는 구조, 직장·사업·부업 적합도, 자산관리 성향과 재물 보존 방식, 평생 대운의 재물 곡선, 향후 10년과 의뢰하신 달부터 12개월 수입·지출·경제활동 타이밍을 담았습니다. 결제 후 평균 6시간(최대 12시간) 안에 이메일로 보내드리며, 추가 질문 없이 분석지로 완결됩니다."
           }
         },
         {
@@ -3610,7 +3619,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원 (정가 44,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
           <li>재회운 — 50,000원. 본인과 헤어진 상대방, 두 사람의 사주 원국·대운·세운으로 이별 원인·재회 가능성·연락·재회 골든 타이밍·관계 재정비 전략을 담은 재회 전용 정밀 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li>궁합운 (커플) — 50,000원. 본인과 상대방 두 사람의 명식으로 성격·기질·감정·합충과 갈등·화해법·결혼과 장기 인연까지 짚는 2인 궁합 정밀 PDF(약 60페이지), 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
-          <li>재물운 — 50,000원. 본인 1인 사주로 타고난 금전 성향과 돈이 붙고 새는 구조, 투자 vs 적금·현금성 재테크, 의뢰한 달부터 12개월 월별 금전운, 향후 10년 대운·세운 자산 타이밍을 담은 재물 전용 정밀 PDF(약 60페이지), 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
+          <li>재물운 — 50,000원. 종합사주의 재물 파트를 5배 깊이로 파헤치는 재물 전문 심화서로, 타고난 재물 그릇(재성·식상)과 돈이 새는 구조, 직장·사업·부업 적합도, 자산관리 성향과 재물 보존 방식, 평생 대운의 재물 곡선, 향후 10년과 의뢰한 달부터 12개월 수입·지출·경제활동 타이밍을 담은 프리미엄 8부 약 90쪽 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
           <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원 (정가 78,000원). 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
           <li><a href="/#newyear">2027 정미년 신년운세</a> — 28,900원 (정가 34,900원 · 12월 한 달 진짜 마지막 할인, 2027년 1월 1일부터 정가). 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원 (정가 55,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
@@ -3762,8 +3771,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <div class="ncard__body">
           <span class="fcard__cat">Wealth Saju · 1인</span>
           <h3 class="fcard__name" data-open="wealth1">재물운</h3>
-          <p class="fcard__lines">돈이 붙는 자리와 새는 구멍,<br>내 사주에 맞는 투자와 적금,<br>12개월·10년 자산 타이밍을 짚는 리포트</p>
-          <p class="fcard__spec">맞춤형 PDF 리포트 · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
+          <p class="fcard__lines">돈이 붙는 자리와 새는 구멍,<br>내 사주에 맞는 자산관리·재물 보존,<br>12개월·10년 경제활동 타이밍</p>
+          <p class="fcard__spec">프리미엄 8부 · 약 90쪽 맞춤 PDF · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>50,000원</b></div>
             <button class="addbtn" data-add="wealth1">담기</button>
@@ -4213,7 +4222,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </details>
       <details>
         <summary>재물운은 어떤 분석인가요?</summary>
-        <p><b>재물운(50,000원)</b>은 본인 사주 1인으로 보는 재물 전용 정밀 분석지입니다. 타고난 <b>금전 성향</b>과 <b>돈이 붙는 자리·돈이 새는 구조</b>를 짚고, 내 사주에 맞는 재테크가 <b>투자인지 적금·현금성인지</b> 방향을 잡아 드립니다. 여기에 <b>의뢰하신 달부터 12개월 월별 금전운 흐름</b>과 <b>향후 10년 대운·세운으로 보는 자산 타이밍</b>까지 약 60페이지 PDF로 정리하며, 결제 후 평균 6시간(최대 12시간) 안에 이메일로 보내드립니다. 태어난 시간을 모르셔도 일주 중심으로 보고, 추가 질문 없이 분석지로 완결됩니다.</p>
+        <p><b>재물운(50,000원)</b>은 <b>종합사주의 재물 파트를 5배 깊이로 쪼개 돈과 자산의 흐름만 끝까지 파헤치는 재물 전문 심화서</b>입니다. 타고난 <b>재물 그릇</b>과 <b>돈이 새는 구조</b>, 직장·사업·부업 적합도, <b>자산관리 성향과 재물 보존 방식</b>, <b>평생 대운의 재물 곡선</b>, 향후 10년과 <b>의뢰하신 달부터 12개월 수입·지출·경제활동 타이밍</b>을 <b>프리미엄 8부 약 90쪽 PDF</b>로 정리하며, 결제 후 평균 6시간(최대 12시간) 안에 이메일로 보내드립니다. 태어난 시간을 모르셔도 일주 중심으로 보고, 추가 질문 없이 분석지로 완결됩니다.</p>
       </details>
       <details>
         <summary>연애운·재회운·궁합도 볼 수 있나요?</summary>
@@ -4678,7 +4687,7 @@ const PRODUCTS = [
    - 연애운 (솔로) 30,000원 : 본인 1인 생년월일시만 받는다.
    - 재회운 50,000원 : 본인 + 헤어진 상대방 2인 생년월일시를 받는다(상대 정보는 아는 만큼만).
    - 궁합운 (커플) 50,000원 : 본인 + 상대방 2인 + 현재 관계·궁금한 점을 받는다.
-   - 재물운 50,000원 : 본인 1인. 금전 성향·투자 vs 적금·12개월·10년 흐름까지 약 60쪽.
+   - 재물운 50,000원 : 본인 1인. 재물 파트를 5배 깊이로 파는 프리미엄 8부 약 90쪽.
    네 상품 모두 '수령 후 10일 추가 질문'을 두지 않는다(그 안내는 종합사주·자미두수에만 해당).
    type:'saju'로 두어 주문서의 출생 정보 블록을 그대로 쓴다. */
 PRODUCTS.push({
@@ -4738,26 +4747,36 @@ PRODUCTS.push({
 });
 
 /* ---------- 재물운 · 1인 금전 분석지 (2026-12-05 · 50,000원 정가 판매) ----------
-   쥔님 확정: 금전 성향 + 투자 vs 적금·현금성 + 의뢰한 달부터 12개월 월별 금전운 + 향후 10년
-   대운·세운 자산 타이밍을 담은 약 60쪽 PDF. 본인 1인 생년월일시만 받고(태어난 시간 비필수),
-   연애운과 같은 1인 구조를 쓴다. 종합사주·자미두수와 달리 추가 질문은 없다. */
+   쥔님 확정(2026-12-05): 프리미엄 8부 · 약 90쪽 심화 리포트.
+   종합사주의 재물 파트를 5배 깊이로 쪼개 돈과 자산의 흐름만 파헤치는 재물 전문 심화서다.
+   8부 = ①타고난 재물 그릇(재성·식상) ②돈을 버는 방법 ③돈이 새는 이유(소비·금전관계 주의점)
+   ④불리고 지키는 법(자산관리 성향·재물 보존) ⑤평생 재물 대운 ⑥향후 10년 재물 흐름
+   ⑦의뢰월 기준 12개월(수입·지출·경제활동) ⑧맞춤 전략 & 접월당의 조언.
+   ※ 자본시장법(유사투자자문) 이슈로 투자·종목·비중·매수 시점을 권하는 표현은 쓰지 않는다.
+     '자산관리 성향·재물 보존·경제활동 타이밍'으로만 적는다.
+   본인 1인 생년월일시만 받고(태어난 시간 비필수), 연애운과 같은 1인 구조를 쓴다.
+   종합사주·자미두수와 달리 추가 질문은 없다. 가격 50,000원 · 평균 6시간(최대 12시간)은 그대로. */
 PRODUCTS.push({
   id:'wealth1', cat:'saju', catTitle:'재물운', type:'saju', persons:1, timeRequired:false, kindLabel:'재물운',
   name:'재물운', price:50000, badge:'NEW',
   photo:'/store/assets/card_wealth.jpg', square:true,
   cover:{hanja:'財運', en:'WEALTH SAJU READING', top:'WEALTH · 1 PERSON', sub:'1인 사주 재물·금전 분석'},
-  short:'돈이 붙는 자리와 새는 구멍, 내 사주에 맞는 투자와 적금, 의뢰한 달부터 12개월과 향후 10년 자산 타이밍까지 짚는 재물 전용 리포트',
-  desc:'같은 월급을 받아도 어떤 사람은 모이고 어떤 사람은 새어 나갑니다. 이 분석지는 내 명식에서 돈과 인연이 되는 기운부터 짚습니다 — 타고난 금전 성향과 돈이 붙는 자리, 돈이 새는 구조, 돈을 대하는 습관의 뿌리, 내 사주에 맞는 재테크가 투자인지 적금·현금성인지, 의뢰하신 달부터 12개월 월별 금전운의 흐름, 그리고 향후 10년 대운·세운에서 자산이 커지는 시기와 지켜야 할 시기를 정리합니다. 11년 경력 사주명리사가 명식을 <b>직접 해석하고 검수</b>해 약 60페이지 PDF로, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
-  bullets:['타고난 금전 성향 — 돈이 붙는 자리와 돈이 새는 구조','내 사주에 맞는 재테크 — 투자 vs 적금·현금성, 어느 쪽이 맞는지','의뢰한 달부터 12개월 월별 금전운 — 들어오는 달과 나가는 달','향후 10년 대운·세운 — 자산이 커지는 시기와 지켜야 할 시기','약 60페이지 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
-  tocTitle:'목차 · 약 60쪽 5장',
+  short:'열심히 일해도 돈이 모이지 않는 이유를, 내 사주에서 찾는 재물 전문 심화서',
+  lead:'<span class="q">“나는 왜 열심히 일해도 돈이 모이지 않을까?”</span><p>타고난 재물 그릇부터 돈을 버는 방식, 재물이 새는 이유, 평생의 재물 흐름까지. 나의 사주를 통해 알아보는 나만의 재물 관리 방향.</p><span class="nm">접월당 프리미엄 재물운 정밀 분석지</span>',
+  desc:'종합사주가 인생 전체를 한 번 훑는다면, 이 분석지는 그중 <b>재물 파트만 5배 깊이로 쪼개 돈과 자산의 흐름만 끝까지 파헤치는 재물 전문 심화서</b>입니다. 같은 월급을 받아도 어떤 사람은 모이고 어떤 사람은 새어 나가는데, 그 차이는 타고난 재물 그릇과 돈이 새는 구조에서 갈립니다. 원국 8글자에서 재성·식상의 강약으로 돈이 모이는 기본 구조를 세우고, 직장형·사업형·부업형 중 내 사주에 맞는 자리가 어디인지, 돈이 어디서 새는지, 내 사주에 맞는 자산관리 성향이 안정형인지 활동형인지와 재물을 지키는 방식, 평생 대운의 재물 곡선과 다가오는 10년·의뢰하신 달부터 12개월의 수입·지출·경제활동 타이밍까지 <b>프리미엄 8부</b>에 담았습니다. 11년 경력 사주명리사가 명식을 <b>직접 해석하고 검수</b>합니다.',
+  bullets:['종합사주에서 몇 장으로 끝나던 재물 이야기를 5배 깊이로 — 돈과 자산만 파는 재물 전문 심화서','돈이 붙는 자리와 새는 구멍 — 타고난 재물 그릇부터 소비 성향·금전관계 주의점까지','직장·사업·부업·프리랜서 적합도와, 내 사주에 맞는 자산관리 성향·재물 보존 방식','평생 대운의 재물 곡선 + 향후 10년·의뢰월 기준 12개월 수입·지출·경제활동 타이밍'],
+  tocTitle:'목차 · 프리미엄 8부',
   toc:[
-    { t:'여는 글 — 돈과 나 사이의 거리' },
-    { t:'타고난 금전 성향 — 돈이 붙는 자리와 새는 구조', key:true },
-    { t:'투자 vs 적금·현금성 — 내 사주에 맞는 재테크', key:true },
-    { t:'의뢰한 달부터 12개월 — 월별 금전운 흐름', key:true },
-    { t:'향후 10년 — 대운·세운으로 보는 자산 타이밍', key:true },
+    { t:'제1부 · 타고난 재물 그릇 — 재성·식상 구조', key:true },
+    { t:'제2부 · 돈을 버는 방법 — 직장·사업·부업 적합도' },
+    { t:'제3부 · 돈이 새는 이유 — 소비 성향·금전관계에서 주의할 점' },
+    { t:'제4부 · 불리고 지키는 법 — 자산관리 성향과 재물 보존 방식', key:true },
+    { t:'제5부 · 평생 재물 대운 — 대운별 재물 곡선·변곡점', key:true },
+    { t:'제6부 · 향후 10년 재물 흐름 — 5년 심층 + 10년 물결' },
+    { t:'제7부 · 의뢰월 기준 12개월 — 수입·지출·경제활동의 기회와 주의 시기', key:true },
+    { t:'제8부 · 맞춤 전략 & 접월당의 조언' },
   ],
-  meta:[['기준','본인 사주 1인 기준'],['분량','약 60페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['필요 정보','본인 이름·성별·양/음력 생년월일·태어난 시간(모르면 일주 중심)']],
+  meta:[['기준','본인 사주 1인 기준'],['분량','약 90쪽 내외 PDF · 프리미엄 8부'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['필요 정보','본인 이름·성별·양/음력 생년월일·태어난 시간(모르면 일주 중심)']],
   notice:'※ 본인 한 분의 사주로 보는 1인 재물운 분석지입니다. 두 사람이 함께 보는 재물·동업 흐름은 종합 사주분석지 2인에서 두 분의 명식을 각각 풀어 짚습니다.',
   birthHint:'재물운은 본인 사주 원국으로 풉니다. 이름·성별·생년월일시를 적어 주세요. 태어난 시간을 모르면 일주 중심으로 봅니다.',
 });
@@ -6309,7 +6328,7 @@ function paintProduct(){
       <div class="pd__info">
         <span class="pd__cat">${cat}</span>
         <h3 class="pd__name">${tk ? tierName : dispName(p)}</h3>
-        <p class="pd__short">${p.short}</p>
+        ${p.lead ? `<div class="pd__lead">${p.lead}</div>` : `<p class="pd__short">${p.short}</p>`}
         <div class="pd__price${p.giftOnly ? ' pd__price--gift' : ''}">
           ${p.giftOnly ? `<b class="pd__giftprice">🎁 무료 증정</b><span class="pd__giftcond">개별 구매 불가 · 종합사주분석 구매 시 1인 1종 · 2인 2종 증정</span>` : `
           ${p.type === 'wall' ? `<span class="pd__tier">${DEV[pdDev].label} · 장당</span>` : ''}
@@ -6333,7 +6352,7 @@ function paintProduct(){
         ${petGuardPicker(p)}
 
         <ul class="pd__list">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-        ${p.toc ? `<div class="pd__toc"><b>${p.tocTitle || '목차'}</b><ol>${p.toc.map(t => `<li${t.key ? ' class="is-key"' : ''}>${t.t}</li>`).join('')}</ol></div>` : ''}
+        ${p.toc ? `<div class="pd__toc"><b>${p.tocTitle || '목차'}</b><ol>${p.toc.map(t => `<li class="${[t.key ? 'is-key' : '', /^제\d+부/.test(t.t) ? 'is-part' : ''].filter(Boolean).join(' ')}">${t.t}</li>`).join('')}</ol></div>` : ''}
         <div class="pd__meta">${p.meta.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
         <p class="pd__desc">${p.desc}</p>
         ${p.notice ? `<p class="pd__notice">${p.notice}</p>` : ''}

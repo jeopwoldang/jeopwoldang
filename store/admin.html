@@ -1771,8 +1771,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const gi = giftsOf(i);
       gi.forEach((g, k) => L.push(`   · 🎁 사은품${gi.length > 1 ? ` ${k + 1}(${k === 0 ? '1번째 분' : '2번째 분'})` : ''}: ${giftOneText(g)} — ${g.files || '배경화면 원본'} 파일은 결제 확인 후 스토어 「디지털 굿즈 다운로드 / 내 주문 조회」에서 받으실 수 있습니다(0원 증정 · 결제 확인 후 3일·파일별 최대 ${o.downloadMax || DL_MAX}회).`));
     });
-    /* 10일 추가 질문은 종합사주·자미두수에만 있다 — 연애운·재회운·궁합운·재물운은 분석지로 완결 */
-    const askables = items.filter(i => (i.type === 'saju' || i.type === 'ziwei') && !['new2027', 'love1', 'love2', 'gunghap', 'wealth1'].includes(i.id));
+    /* 10일 추가 질문은 종합사주·자미두수 전용 — 연애운·재회운·궁합운·재물운·반려동물 사주는 분석지로 완결된다.
+       반려동물은 type이 'pet'이라 이미 빠지지만, 주문 기록의 type이 'saju'로 남은 건까지 막으려고 id로도 뺀다. */
+    const NO_ASK_IDS = ['new2027', 'love1', 'love2', 'gunghap', 'wealth1', 'pet1'];
+    const askables = items.filter(i => (i.type === 'saju' || i.type === 'ziwei') && !NO_ASK_IDS.includes(i.id));
     if (items.some(i => i.type === 'event')) {
       L.push('');
       L.push('후기를 남기신 뒤 링크를 카카오채널로 보내주시면 확인 후 3영업일 이내에 참가비 10,000원을 계좌로 환급해 드립니다.');

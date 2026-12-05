@@ -1148,22 +1148,24 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
   border-radius:999px;padding:2px 8px;color:#FFF6E4;
 }
 
-/* 2027 신년운세 — 실제 리포트 미리보기 (좌우 넘기기 · 썸네일 · 크게 보기) */
-.pd__pv{margin:2px 0 18px}
+/* 2027 신년운세 — 실제 리포트 미리보기 (좌우 넘기기 · 썸네일 · 크게 보기)
+   모달 안에서는 아담한 카드 높이로 두고(비율 유지 · 여백은 어두운 매트), 누르면 크게 본다 */
+.pd__pv{margin:2px 0 18px;--pv-h:280px}
 .pd__pvh{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-bottom:9px}
 .pd__pvh b{font-family:var(--serif);font-size:13px;font-weight:600;color:#F6E7C2;letter-spacing:.01em}
 .pd__pvh span{font-size:11px;line-height:1.5;color:var(--mut)}
-.pd__pvtrack{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:12px;overscroll-behavior-x:contain}
+.pd__pvtrack{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:12px;overscroll-behavior-x:contain;border:1px solid rgba(242,216,155,.16);background:radial-gradient(120% 90% at 50% 0%,rgba(242,216,155,.08),rgba(8,4,18,.34))}
 .pd__pvtrack::-webkit-scrollbar{display:none}
-.pd__pvslide{position:relative;flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0;border:1px solid rgba(242,216,155,.32);border-radius:12px;overflow:hidden;background:#F4EBD8;box-shadow:0 24px 44px -32px rgba(0,0,0,1);cursor:zoom-in}
-.pd__pvslide img{display:block;width:100%;height:auto;aspect-ratio:875/1240;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.pd__pvslide{position:relative;flex:0 0 100%;scroll-snap-align:center;margin:0;padding:10px;border:0;border-radius:12px;overflow:hidden;background:transparent;box-shadow:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center;height:var(--pv-h)}
+.pd__pvslide img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:7px;border:1px solid rgba(242,216,155,.3);box-shadow:0 16px 30px -24px rgba(0,0,0,1);background:#F4EBD8;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (max-width:620px){.pd__pv{--pv-h:262px}.pd__pvslide{padding:8px}}
 .pd__pvcap{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-size:11px;color:var(--mut);line-height:1.5}
 .pd__pvcap span{flex:0 0 auto;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--gold-d)}
 .pd__pvcap b{flex:1 1 auto;min-width:0;color:#E4D3A8;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd__pvcap em{flex:0 0 auto;font-style:normal;font-size:10.5px;color:rgba(203,189,231,.78)}
 .pd__pvthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
 .pd__pvthumb{padding:0;border-radius:8px;overflow:hidden;border:1px solid rgba(242,216,155,.2);background:#F4EBD8;opacity:.6;transition:opacity .18s,border-color .18s,box-shadow .18s}
-.pd__pvthumb img{display:block;width:100%;height:auto;aspect-ratio:875/1240;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pd__pvthumb img{display:block;width:100%;height:auto;aspect-ratio:875/1240;object-fit:contain;background:#F4EBD8;pointer-events:none;-webkit-user-drag:none}
 .pd__pvthumb[aria-current="true"]{opacity:1;border-color:rgba(242,216,155,.85);box-shadow:0 0 0 1px rgba(242,216,155,.5)}
 /* 미리보기 크게 보기 — 헤더(50)·상단 띠(210) 아래에서 열려 상품 모달(45) 위에 겹친다 */
 .pvl{position:fixed;left:0;right:0;bottom:0;top:var(--ovtop, var(--hnav));z-index:46;display:none;flex-direction:column;background:rgba(8,4,18,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}

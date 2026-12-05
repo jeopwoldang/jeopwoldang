@@ -3672,7 +3672,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <article class="ncard">
         <button class="ncard__media" data-open="love1" aria-label="연애운 (솔로) 상세 보기">
           <img src="/store/assets/card_love.jpg" alt="금빛 선으로 그린 백목련과 나비 — 연애운 (솔로) 표지" width="1000" height="1000" loading="lazy">
-          <span class="fbadge">NEW</span>
+          <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">Love Saju · 솔로</span>
@@ -3724,7 +3724,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <article class="ncard">
         <button class="ncard__media" data-open="love2" aria-label="재회운 상세 보기">
           <img src="/store/assets/card_reunion.jpg" alt="수묵 보름달 아래 마주 보는 두 나비 — 재회운 표지" width="1000" height="1000" loading="lazy">
-          <span class="fbadge">심화 분석</span>
+          <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">Reunion Saju · 2인</span>
@@ -3745,7 +3745,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <article class="ncard">
         <button class="ncard__media" data-open="gunghap" aria-label="궁합운 (커플) 상세 보기">
           <img src="/store/assets/card_gunghap.jpg" alt="수채 월광 아래 마주 보는 두 나비 — 궁합운 (커플) 표지" width="1000" height="1000" loading="lazy">
-          <span class="fbadge">NEW</span>
+          <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">Gunghap Saju · 커플</span>
@@ -3766,7 +3766,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <article class="ncard">
         <button class="ncard__media" data-open="wealth1" aria-label="재물운 상세 보기">
           <img src="/store/assets/card_wealth.jpg" alt="금빛 선으로 그린 감나무와 나비, 보름달 — 재물운 표지" width="1000" height="1000" loading="lazy">
-          <span class="fbadge">NEW</span>
+          <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">Wealth Saju · 1인</span>
@@ -4692,7 +4692,7 @@ const PRODUCTS = [
    type:'saju'로 두어 주문서의 출생 정보 블록을 그대로 쓴다. */
 PRODUCTS.push({
   id:'love1', cat:'love', catTitle:'연애운', type:'saju', persons:1, timeRequired:false, kindLabel:'연애운',
-  name:'연애운 (솔로)', price:30000, badge:'NEW',
+  name:'연애운 (솔로)', price:30000, badge:'PREMIUM',
   photo:'/store/assets/card_love.jpg', square:true,
   short:'타고난 연애 기질과 매력 포인트, 내 사주가 부르는 인연의 특징, 1년 만남·고백 타이밍을 짚는 리포트',
   desc:'종합 사주가 인생 전체를 훑는다면, 이 분석지는 내 명식에서 연애와 인연에 해당하는 부분만 깊게 파고듭니다 — 타고난 연애 기질과 사람을 끄는 매력 포인트, 내 사주가 부르는 인연의 특징과 직업군, 앞으로 1년 안에 만남이 열리고 고백이 통하는 시기와 개운법까지. 11년 경력 사주명리사가 내 명식을 <b>직접 해석하고 검수</b>해, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
@@ -4704,7 +4704,7 @@ PRODUCTS.push({
 
 PRODUCTS.push({
   id:'love2', cat:'love', catTitle:'재회운', type:'saju', persons:2, secondOptional:true, timeRequired:false, kindLabel:'재회운',
-  name:'재회운', price:50000, badge:'심화 분석',
+  name:'재회운', price:50000, badge:'PREMIUM',
   photo:'/store/assets/card_reunion.jpg', square:true,
   short:'본인과 헤어진 상대방, 두 사람의 사주로 이별의 원인과 재회 가능성, 연락·재회 타이밍을 짚는 리포트',
   desc:'이별이 왜 그 시점에 왔는지, 재회 가능성은 어느 정도인지, 연락과 재회가 열리는 골든 타이밍이 언제인지 — 본인과 헤어진 상대방, 두 분의 사주 원국과 대운·세운의 흐름으로 짚습니다. 지금 다시 잡아야 할지, 관계를 어떻게 재정비해야 할지까지 11년 경력 사주명리사가 두 분의 명식을 <b>직접 해석하고 검수</b>해 정리하고, 평균 12시간(최대 24시간) 안에 메일로 보내드립니다.',
@@ -4726,7 +4726,7 @@ PRODUCTS.push({
    각각 받고, 현재 관계와 궁금한 점은 orderExtra로 한 번만 받아 둘째(상대방) 줄에 저장한다. */
 PRODUCTS.push({
   id:'gunghap', cat:'saju', catTitle:'궁합운', type:'saju', persons:2, timeRequired:false, kindLabel:'궁합운',
-  name:'궁합운 (커플)', price:50000, badge:'NEW',
+  name:'궁합운 (커플)', price:50000, badge:'PREMIUM',
   photo:'/store/assets/card_gunghap.jpg', square:true,
   cover:{hanja:'宮合', en:'GUNGHAP READING', top:'GUNGHAP · COUPLE', sub:'2인 사주 궁합 분석'},
   short:'두 사람의 명식을 겹쳐, 어디서 끌리고 어디서 부딪히는지 — 결혼까지 갈 수 있는 사이인지 짚는 2인 궁합 리포트',
@@ -4758,7 +4758,7 @@ PRODUCTS.push({
    종합사주·자미두수와 달리 추가 질문은 없다. 가격 50,000원 · 평균 6시간(최대 12시간)은 그대로. */
 PRODUCTS.push({
   id:'wealth1', cat:'saju', catTitle:'재물운', type:'saju', persons:1, timeRequired:false, kindLabel:'재물운',
-  name:'재물운', price:50000, badge:'NEW',
+  name:'재물운', price:50000, badge:'PREMIUM',
   photo:'/store/assets/card_wealth.jpg', square:true,
   cover:{hanja:'財運', en:'WEALTH SAJU READING', top:'WEALTH · 1 PERSON', sub:'1인 사주 재물·금전 분석'},
   short:'열심히 일해도 돈이 모이지 않는 이유를, 내 사주에서 찾는 재물 전문 심화서',

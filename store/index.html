@@ -2242,6 +2242,38 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 .mnav__list a.mnav__sub::after{margin-left:auto}
 @media (max-width:560px){ .devgrid{grid-template-columns:1fr} .devbtn{padding:10px 12px} }
 
+/* ---------- 고객 후기 작성 (실구매자 인증 · 메일 전용 링크) ---------- */
+.rvw{display:flex;flex-direction:column;gap:12px}
+.rvw[hidden]{display:none!important}
+.rvw__lead{margin:0;font-size:12.6px;line-height:1.85;color:var(--tx2)}
+.rvw__lead b{color:#F6E3B8;font-weight:700}
+.rvw__steps{display:flex;align-items:center;gap:7px;font-size:11px;margin:0}
+.rvw__steps[hidden]{display:none}
+.rvw__row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.rvw__f label{display:block;margin-bottom:6px;font-size:11.4px;color:var(--tx2);letter-spacing:.01em}
+.rvw__f label em{font-style:normal;color:var(--mut)}
+.rvw__f input,.rvw__f select,.rvw__f textarea{
+  width:100%;padding:11px 12px;border-radius:11px;font-family:var(--sans);font-size:13px;
+  border:1px solid rgba(216,192,255,.22);background:rgba(15,9,34,.55);color:var(--tx);letter-spacing:-.01em;
+}
+.rvw__f textarea{min-height:112px;resize:vertical;line-height:1.8}
+.rvw__f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(242,216,155,.85) 50%),linear-gradient(135deg,rgba(242,216,155,.85) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+.rvw__f input::placeholder,.rvw__f textarea::placeholder{color:rgba(158,143,194,.75)}
+.rvw__f input:focus,.rvw__f select:focus,.rvw__f textarea:focus{outline:none;border-color:rgba(242,216,155,.6);box-shadow:0 0 0 3px rgba(242,216,155,.12)}
+.rvw__meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:10.6px;color:var(--mut)}
+.rvw__help{margin:8px 0 0;font-size:11px;line-height:1.7;color:var(--mut)}
+.rvw__help b{color:var(--tx2);font-weight:600}
+.rvw__fixed{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:11px;font-size:13px;font-weight:600;color:#F7DFAE;border:1px solid rgba(242,216,155,.32);background:rgba(242,216,155,.09)}
+.rvw__fixed[hidden]{display:none}
+.rvw__hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.rvw__act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.rvw__done{display:flex;flex-direction:column;align-items:center;gap:9px;padding:28px 18px;text-align:center;border-radius:16px;border:1px solid rgba(159,227,184,.34);background:rgba(159,227,184,.08)}
+.rvw__done[hidden]{display:none}
+.rvw__done svg{width:34px;height:34px;stroke:#9FE3B8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rvw__done b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:#E4F8EC;letter-spacing:-.01em}
+.rvw__done p{margin:0;font-size:12.6px;line-height:1.85;color:#CFE9DA}
+.rvw__done .btn{margin-top:6px}
+@media (max-width:640px){.rvw__row{grid-template-columns:1fr}}
 </style>
 
 <!-- Schema.org 구조화 데이터 (GEO/AEO) — 접월당 · 판매 상품 · FAQ -->
@@ -4294,6 +4326,70 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     </div>
   </div>
 </footer>
+
+
+<!-- ===== 후기 작성 (실구매자 인증 / 메일 전용 링크) ===== -->
+<div class="ov" id="rvwOverlay" role="dialog" aria-modal="true" aria-labelledby="rvwTitle">
+  <div class="sheet sheet--modal">
+    <div class="sheet__head">
+      <span class="sheet__title" id="rvwTitle">후기 작성</span>
+      <button class="sheet__close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet__body">
+      <form class="rvw" id="rvwForm" novalidate>
+        <div class="rvw__steps" id="rvwSteps">
+          <span class="pdrev__step is-on" id="rvwS1">1 구매 확인</span>
+          <span class="pdrev__arrow" aria-hidden="true">›</span>
+          <span class="pdrev__step" id="rvwS2">2 후기 작성</span>
+        </div>
+        <p class="rvw__lead" id="rvwLead"></p>
+
+        <div id="rvwStep1">
+          <div class="rvw__row">
+            <div class="rvw__f"><label for="rvwOrder">주문번호</label><input id="rvwOrder" type="text" autocomplete="off" maxlength="40" placeholder="예) JWD-20261206-5465"></div>
+            <div class="rvw__f"><label for="rvwName">주문자 성함</label><input id="rvwName" type="text" autocomplete="name" maxlength="30" placeholder="주문서에 적은 성함"></div>
+          </div>
+          <p class="rvw__help">주문 확인 메일의 <b>주문번호</b>와 주문서에 적은 <b>성함</b>이 같으면 바로 후기를 남길 수 있어요.</p>
+          <p class="pdrev__msg" id="rvwMsg1" role="status"></p>
+          <div class="rvw__act"><button type="submit" class="btn btn--gold pdrev__btn" id="rvwVerifyBtn">구매 확인</button></div>
+        </div>
+
+        <div id="rvwStep2" hidden>
+          <p class="pdrev__ok" id="rvwOrderOk" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            <span>구매 확인 완료<span class="pdrev__ord" id="rvwOrderHint"></span></span>
+          </p>
+          <div class="rvw__f" style="margin-top:12px">
+            <label for="rvwProduct">상품</label>
+            <span class="rvw__fixed" id="rvwProductFixed" hidden></span>
+            <select id="rvwProduct" hidden></select>
+          </div>
+          <div class="rvw__row" style="margin-top:12px">
+            <div class="rvw__f"><label for="rvwNick">닉네임 <em>(실명 대신 닉네임을 권해요)</em></label><input id="rvwNick" type="text" maxlength="20" autocomplete="nickname" placeholder="예) 달빛소녀 · 단골고객"></div>
+            <div class="rvw__f"><label>별점</label>
+              <div class="pdrev__stars" id="rvwStars" role="group" aria-label="별점 선택"></div>
+            </div>
+          </div>
+          <div class="rvw__f" style="margin-top:12px">
+            <label for="rvwText">후기</label>
+            <textarea id="rvwText" maxlength="500" placeholder="받아보신 분석지나 상담이 어떠셨는지 한 줄로 편하게 남겨주세요"></textarea>
+            <div class="rvw__meta"><span id="rvwCount">0 / 500</span><span>광고·링크가 들어간 글은 등록할 수 없어요</span></div>
+          </div>
+          <div class="rvw__hp" aria-hidden="true"><label for="rvwSite">웹사이트</label><input id="rvwSite" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="pdrev__msg" id="rvwMsg2" role="status"></p>
+          <div class="rvw__act"><button type="submit" class="btn btn--gold pdrev__btn" id="rvwSubmit">후기 등록</button></div>
+        </div>
+      </form>
+
+      <div class="rvw__done" id="rvwDone" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        <b id="rvwDoneT">소중한 후기가 등록되었습니다!</b>
+        <p id="rvwDoneP"></p>
+        <button type="button" class="btn btn--gold pdrev__btn" data-close>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ===== 상품 상세 ===== -->
 <div class="ov" id="pdOverlay" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
@@ -6413,7 +6509,7 @@ function paintProduct(){
         ${p.photos ? `<div class="pd__gal${p.type === 'diary' ? ' pd__gal--wide' : ''}">${p.photos.map((src, i) => `<button class="pd__thumb" data-gal="${src}" aria-label="미리보기 ${i + 1}"><img src="${src}" alt=""></button>`).join('')}</div>` : ''}
       </div>
     </div>
-    <div id="pdReviewBox">${reviewSectionHTML(reviewFamilyIds(pdId))}</div>
+    <div id="pdReviewBox">${reviewSectionHTML(reviewFamilyIds(pdId), pdId)}</div>
     ${relatedHTML(pdId)}`;
   $('#pdFoot').innerHTML = p.giftOnly
     ? `<div class="pd__foot pd__foot--gift">
@@ -8032,13 +8128,17 @@ function toast(msg){
 }
 
 /* ============================================================
-   상품 별점 · 후기 (실구매자 후기 즉시 자동 노출)
-   - 손님은 성함·연락처로 구매 확인 후 후기를 남기면 서버가 주문을
-     재확인하고, 실구매자 후기는 곧바로 approved 로 저장되어 사이트에
-     바로 보입니다. 관리자센터에서는 필요 시 숨김/삭제할 수 있습니다.
-   - 읽기/쓰기는 Supabase RLS + RPC(submit_review)가 서버에서 검사합니다.
+   상품 별점 · 후기
+   A 실구매자 — 후기란의 [후기 작성하기] → 주문번호 + 주문자 성함을
+     SECURITY DEFINER RPC(verify_order_for_review → submit_order_review)로
+     서버에서 확인하고, 일치하면 곧바로 '✓ 실구매자' 후기로 게시합니다.
+     (orders 테이블은 anon 에 열지 않습니다.)
+   B 메일 링크 — 분석지 발송 메일에 넣어 드린 ?write_review=1&product=…
+     로 들어오면 인증 없이 닉네임·별점·후기만 받아 '승인 대기'로 접수하고,
+     관리자센터에서 확인 후 게시합니다.
+   - 공개 화면은 status='approved' 후기만 그리고, 모든 출력은 이스케이프합니다.
    ============================================================ */
-const REVIEW_SRC = { verified:'실구매자', experience:'체험단', kakao:'카톡 후기', none:'' };
+const REVIEW_SRC = { verified:'✓ 실구매자', experience:'체험단', kakao:'카톡 후기', none:'' };
 /* 한 상품군(1인·2인, 다이어리 3종)은 후기를 함께 보여 준다 */
 const REVIEW_FAMILY = {
   saju1:'f-saju', saju2:'f-saju',
@@ -8046,7 +8146,7 @@ const REVIEW_FAMILY = {
   love1:'f-love', love2:'f-reunion', gunghap:'f-gunghap', pet1:'f-pet',
   'diary-basic':'f-diary', 'diary-saju':'f-diary', 'diary-premium':'f-diary',
 };
-const REVIEW = { rows:null, loading:null, showAll:false, rating:5 };
+const REVIEW = { rows:null, loading:null, showAll:false };
 const reviewFamily = id => REVIEW_FAMILY[id] || id;
 function reviewFamilyIds(id){
   const fam = reviewFamily(id);
@@ -8093,7 +8193,7 @@ function rvItemHTML(r){
     <p class="pdrev__txt">${rvEsc(r.content)}</p>
   </li>`;
 }
-function reviewSectionHTML(ids){
+function reviewSectionHTML(ids, cur){
   const s = rvSummary(ids);
   const all = rvOf(ids);
   const shown = REVIEW.showAll ? all : all.slice(0, 5);
@@ -8110,50 +8210,15 @@ function reviewSectionHTML(ids){
           <span class="pdrev__count">후기 ${s.count}개</span></div>
         </div>` : `<span class="pdrev__count">아직 등록된 후기가 없습니다</span>`}
       </div>
-      <button type="button" class="btn btn--ghost pdrev__btn pdrev__wt" id="pdRevOpen" aria-expanded="false" aria-controls="pdRevFlow">후기 작성</button>
+      <button type="button" class="btn btn--gold pdrev__btn pdrev__wt" data-rvw-open data-rvw-product="${rvEsc(cur || ids[0] || '')}">후기 작성하기</button>
     </div>
     <p class="pdrev__rule">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16"/></svg>
-      <span><b>실제 구매자만 후기를 남길 수 있습니다.</b> 주문하실 때 적은 성함·연락처로 구매 내역을 확인한 뒤 등록할 수 있습니다.</span>
+      <span><b>구매하신 분만 후기를 남길 수 있습니다.</b> 주문번호와 주문하실 때 적은 성함으로 확인되면 바로 게시되고, 후기에 ‘✓ 실구매자’ 표시가 붙습니다.</span>
     </p>
-    <div class="pdrev__write" id="pdRevFlow" hidden>
-        <div class="pdrev__steps">
-          <span class="pdrev__step is-on" id="pdRevS1">1 구매자 확인</span>
-          <span class="pdrev__arrow" aria-hidden="true">›</span>
-          <span class="pdrev__step" id="pdRevS2">2 후기 작성</span>
-        </div>
-
-        <form class="pdrev__form" id="rvVerifyForm" novalidate>
-          <p class="pdrev__hint">주문서에 적은 <b>성함과 연락처</b>로 이 상품의 구매 내역을 확인합니다. 확인되면 후기 작성이 열립니다.</p>
-          <div class="pdrev__row">
-            <div class="pdrev__f"><label for="rvName">주문자 성함</label><input id="rvName" name="rvName" type="text" autocomplete="name" maxlength="30" placeholder="주문서에 적은 이름"></div>
-            <div class="pdrev__f"><label for="rvPhone">연락처</label><input id="rvPhone" name="rvPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="010-0000-0000"></div>
-          </div>
-          <p class="pdrev__msg" id="rvMsg1" role="status"></p>
-          <div><button type="submit" class="btn btn--gold pdrev__btn" id="rvVerifyBtn">구매 확인</button></div>
-        </form>
-
-        <form class="pdrev__form" id="rvWriteForm" novalidate hidden>
-          <p class="pdrev__ok">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
-            <span>구매 확인 완료<span class="pdrev__ord" id="rvOrderHint">주문 확인됨</span></span>
-          </p>
-          <div class="pdrev__f"><label for="rvNick">공개 닉네임 <em>(필수 · 실명은 공개되지 않습니다)</em></label><input id="rvNick" name="rvNick" type="text" maxlength="20" placeholder="예) 달빛소녀 · 김*연"></div>
-          <div class="pdrev__f"><label>별점</label>
-            <div class="pdrev__stars" id="rvStars" role="group" aria-label="별점 선택">
-              ${[1,2,3,4,5].map(n => `<button type="button" class="pdrev__star${n <= REVIEW.rating ? ' is-on' : ''}" data-star="${n}" aria-label="${n}점" aria-pressed="${n <= REVIEW.rating}">★</button>`).join('')}
-            </div>
-          </div>
-          <div class="pdrev__f"><label for="rvText">후기</label><textarea id="rvText" name="rvText" maxlength="1000" placeholder="받으신 분석지·다이어리에서 어떤 점이 도움이 되셨는지 적어 주세요."></textarea></div>
-          <p class="pdrev__hint">후기에는 입력하신 닉네임만 표시되며, 등록되면 바로 공개됩니다.</p>
-          <p class="pdrev__msg" id="rvMsg2" role="status"></p>
-          <div><button type="submit" class="btn btn--gold pdrev__btn" id="rvSubmit">후기 등록</button></div>
-        </form>
-    </div>
-    <p class="pdrev__msg" id="rvDone" role="status"></p>
     ${all.length
       ? `<ul class="pdrev__list">${shown.map(rvItemHTML).join('')}</ul>${more}`
-      : `<p class="pdrev__empty">이 상품의 첫 후기를 남겨 주세요. 실제 구매자만 남길 수 있습니다.</p>`}
+      : `<p class="pdrev__empty">이 상품의 첫 후기를 기다리고 있습니다.</p>`}
   </section>`;
 }
 function fillRateChips(){
@@ -8170,9 +8235,7 @@ function fillRateChips(){
 function refreshReviewSection(){
   const box = $('#pdReviewBox');
   if(!box || !pdId) return;
-  const flow = $('#pdRevFlow');
-  if(flow && !flow.hidden) return;   // 작성 중인 입력은 지우지 않는다
-  box.innerHTML = reviewSectionHTML(reviewFamilyIds(pdId));
+  box.innerHTML = reviewSectionHTML(reviewFamilyIds(pdId), pdId);
 }
 async function loadReviews(force){
   if(REVIEW.loading && !force) return REVIEW.loading;
@@ -8188,164 +8251,283 @@ async function loadReviews(force){
     .then(rows => { REVIEW.loading = null; return rows; });
   return REVIEW.loading;
 }
-function setReviewRating(n){
-  REVIEW.rating = Math.max(1, Math.min(5, Number(n) || 5));
-  $$('#rvStars [data-star]').forEach(b => {
-    const on = Number(b.dataset.star) <= REVIEW.rating;
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-pressed', String(on));
-  });
-}
-function rvMsg(text, kind, sel){
-  const el = $(sel || '#rvMsg1');
-  if(!el) return;
-  el.textContent = text;
-  el.classList.remove('is-err', 'is-ok');
-  el.classList.add('is-on', kind === 'ok' ? 'is-ok' : 'is-err');
-}
-const RV_ERROR = {
-  not_found:'입력하신 성함·연락처로 이 상품의 구매 내역을 찾지 못했습니다. 주문서에 적은 이름과 연락처 그대로 적어 주세요. (입금 확인 전 주문은 아직 후기를 남길 수 없습니다.)',
-  duplicate:'이 주문으로 이미 후기를 남기셨습니다.',
-  rate_limited:'확인 요청이 잠시 몰렸습니다. 잠시 후 다시 시도해 주세요.',
-  verify_expired:'구매 확인이 만료되었습니다. 성함·연락처로 다시 확인해 주세요.',
-  content_short:'후기를 5자 이상 적어 주세요.',
-  content_long:'후기는 1,000자까지 쓸 수 있습니다.',
-  phone:'연락처를 정확히 입력해 주세요.',
-  name:'성함을 정확히 적어 주세요.',
-  rating:'별점을 선택해 주세요.',
-  nickname:'공개할 닉네임을 적어 주세요. (20자까지)',
-  product:'상품 정보를 확인하지 못했습니다. 페이지를 새로고침해 주세요.',
+
+/* ---------- 후기 작성 모달 (A 실구매자 인증 / B 메일 링크) ---------- */
+const RVW = { mode:'verified', rating:5, order:null, products:[], product:'', hint:'', busy:false };
+const RVW_CD_KEY = 'jwd_review_last';
+const RVW_CD_MS = 60000;
+const RVW_EXTRA = { 'tal-wish':'인쇄용 부적 (기원부적)', 'tal-custom':'나만의 부적 (사주 맞춤)' };
+/* 상품별 후기 링크 코드(메일·관리자센터와 같다) */
+const RVW_ALIAS = {
+  new2027:'new2027', newyear:'new2027', saju:'saju1', saju1:'saju1', saju2:'saju2',
+  ziwei:'ziwei1', ziwei1:'ziwei1', ziwei2:'ziwei2',
+  love:'love1', love1:'love1', reunion:'love2', love2:'love2', gunghap:'gunghap',
+  wealth:'wealth1', wealth1:'wealth1', pet:'pet1', pet1:'pet1',
+  diary:'diary-basic', 'diary-basic':'diary-basic', 'diary-saju':'diary-saju', 'diary-premium':'diary-premium',
+  talisman:'tal-wish', 'tal-wish':'tal-wish', 'tal-custom':'tal-custom',
+  naming:'name-read', 'name-read':'name-read', 'name-adult':'name-adult', 'name-baby':'name-baby', 'name-shop':'name-shop', 'date-pick':'date-pick',
 };
-/* 1단계 — 구매자 확인 (서버 RPC가 주문과 대조) */
-async function verifyReviewBuyer(form){
-  const name = ($('#rvName').value || '').trim();
-  const phone = ($('#rvPhone').value || '').trim();
-  if(!name){ rvMsg('주문하실 때 적은 성함을 입력해 주세요.', 'err'); $('#rvName').focus(); return; }
-  if(phone.replace(/\D/g, '').length < 9){ rvMsg('연락처를 정확히 입력해 주세요.', 'err'); $('#rvPhone').focus(); return; }
-  const btn = $('#rvVerifyBtn');
+const RVW_ERR = {
+  name:'주문자 성함을 정확히 적어 주세요.',
+  order:'주문번호를 정확히 적어 주세요.',
+  not_found:'입력하신 주문번호와 성함으로 구매 내역을 찾지 못했어요. 주문 확인 메일의 주문번호와 주문서에 적은 성함 그대로 적어 주세요.',
+  duplicate:'이 주문으로 이미 후기를 남기셨어요. 남겨 주셔서 감사합니다!',
+  product:'상품 정보를 확인하지 못했어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.',
+  nickname:'공개할 닉네임을 적어 주세요. (20자까지)',
+  rating:'별점을 선택해 주세요.',
+  content_short:'후기를 5자 이상 적어 주세요.',
+  content_long:'후기는 500자까지 쓸 수 있어요.',
+  link:'광고·링크가 들어간 후기는 등록할 수 없어요. 링크를 빼고 다시 적어 주세요.',
+  server:'후기를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.',
+};
+/* 화면에서 한 번 더 거르는 링크·광고 패턴 (서버 RPC도 같은 규칙으로 검사한다) */
+const RVW_LINK_RE = /(https?:\/\/|www\.|bit\.ly|t\.me|open\.kakao|[a-z0-9-]+@[a-z0-9-]+\.[a-z]{2,}|\.(com|kr|net|co|me|ly|io|gl)([^a-z0-9]|$))/i;
+function rvwName(id){
+  const p = byId(id);
+  if(p) return dispName(p);
+  return RVW_EXTRA[id] || id || '선택한 상품';
+}
+function rvwFromLink(v){
+  const k = String(v || '').trim().toLowerCase();
+  if(RVW_ALIAS[k]) return RVW_ALIAS[k];
+  return byId(k) ? k : '';
+}
+function rvwAllProducts(){
+  const list = PRODUCTS.filter(p => !p.giftOnly).map(p => [p.id, dispName(p)]);
+  return list.concat(Object.keys(RVW_EXTRA).map(id => [id, RVW_EXTRA[id]]));
+}
+function rvwCooldownLeft(){
+  const t = Number(localStorage.getItem(RVW_CD_KEY) || 0);
+  return Math.max(0, RVW_CD_MS - (Date.now() - t));
+}
+function rvwPaintStars(){
+  const box = $('#rvwStars');
+  if(!box) return;
+  box.innerHTML = [1,2,3,4,5].map(n =>
+    `<button type="button" class="pdrev__star${n <= RVW.rating ? ' is-on' : ''}" data-star="${n}" aria-label="${n}점" aria-pressed="${n <= RVW.rating}">★</button>`
+  ).join('');
+}
+function setRvwRating(n){
+  RVW.rating = Math.max(1, Math.min(5, Number(n) || 5));
+  rvwPaintStars();
+}
+function rvwMsg(sel, text, kind){
+  const el = $(sel);
+  if(!el) return;
+  el.textContent = text || '';
+  el.classList.remove('is-err', 'is-ok');
+  if(text) el.classList.add('is-on', kind === 'ok' ? 'is-ok' : 'is-err');
+  else el.classList.remove('is-on');
+}
+function rvwFillSelect(ids, pick){
+  const sel = $('#rvwProduct');
+  sel.innerHTML = ids.map(id => `<option value="${rvEsc(id)}"${id === pick ? ' selected' : ''}>${rvEsc(rvwName(id))}</option>`).join('');
+  if(pick && ids.includes(pick)) sel.value = pick;
+  sel.hidden = ids.length <= 1;
+  const fx = $('#rvwProductFixed');
+  fx.hidden = ids.length !== 1;
+  if(ids.length === 1) fx.textContent = rvwName(ids[0]);
+}
+function openReviewModal(mode, productId){
+  const link = mode === 'link';
+  RVW.mode = link ? 'link' : 'verified';
+  RVW.rating = 5;
+  RVW.order = null;
+  RVW.products = [];
+  RVW.hint = rvwFromLink(productId);
+  RVW.product = '';
+  RVW.busy = false;
+  $('#rvwTitle').textContent = link ? '후기 남기기' : '후기 작성';
+  $('#rvwSteps').hidden = link;
+  $('#rvwStep1').hidden = link;
+  $('#rvwStep2').hidden = !link;
+  $('#rvwOrderOk').hidden = true;
+  $('#rvwForm').hidden = false;
+  $('#rvwDone').hidden = true;
+  $('#rvwOrder').value = '';
+  $('#rvwName').value = '';
+  $('#rvwNick').value = '';
+  $('#rvwText').value = '';
+  $('#rvwSite').value = '';
+  $('#rvwCount').textContent = '0 / 500';
+  rvwMsg('#rvwMsg1', '');
+  rvwMsg('#rvwMsg2', '');
+  $('#rvwS1').classList.add('is-on');
+  $('#rvwS2').classList.remove('is-on');
+  rvwPaintStars();
+  if(link){
+    $('#rvwLead').innerHTML = '받아보신 분석지나 상담이 어떠셨는지 <b>한 줄</b>로 편하게 남겨 주세요. 남겨 주신 후기는 확인 후 접월당 후기란에 정성껏 반영하겠습니다.';
+    if(RVW.hint){
+      RVW.product = RVW.hint;
+      rvwFillSelect([RVW.hint], RVW.hint);
+    } else {
+      const all = rvwAllProducts();
+      rvwFillSelect(all.map(x => x[0]), 'new2027');
+      $('#rvwProduct').hidden = false;
+      $('#rvwProductFixed').hidden = true;
+    }
+    openOverlay('#rvwOverlay');
+    setTimeout(() => { const f = $('#rvwNick'); if(f) f.focus(); }, 70);
+  } else {
+    $('#rvwLead').innerHTML = '주문번호와 주문서에 적은 성함으로 <b>구매 내역을 확인</b>한 뒤 후기를 남길 수 있어요. 확인되면 바로 게시됩니다.';
+    $('#rvwProduct').innerHTML = '';
+    $('#rvwProduct').hidden = true;
+    $('#rvwProductFixed').hidden = true;
+    openOverlay('#rvwOverlay');
+    setTimeout(() => { const f = $('#rvwOrder'); if(f) f.focus(); }, 70);
+  }
+}
+function rvwShowStep2(hint){
+  $('#rvwStep1').hidden = true;
+  $('#rvwStep2').hidden = false;
+  $('#rvwOrderOk').hidden = false;
+  $('#rvwOrderHint').textContent = hint ? ` · 주문 ${hint}` : '';
+  $('#rvwS1').classList.remove('is-on');
+  $('#rvwS2').classList.add('is-on');
+  const ids = RVW.products.length ? RVW.products.slice() : (RVW.hint ? [RVW.hint] : []);
+  const pick = ids.includes(RVW.hint) ? RVW.hint : ids[0];
+  rvwFillSelect(ids, pick);
+  if(ids.length > 1) $('#rvwProduct').hidden = false;
+  setTimeout(() => { const f = $('#rvwNick'); if(f) f.focus(); }, 50);
+}
+async function rvwVerify(e){
+  if(e) e.preventDefault();
+  const order = ($('#rvwOrder').value || '').trim();
+  const name = ($('#rvwName').value || '').trim();
+  if(!order){ rvwMsg('#rvwMsg1', '주문번호를 적어 주세요.', 'err'); $('#rvwOrder').focus(); return; }
+  if(!name){ rvwMsg('#rvwMsg1', '주문자 성함을 적어 주세요.', 'err'); $('#rvwName').focus(); return; }
+  const btn = $('#rvwVerifyBtn');
   const label = btn.textContent;
-  form.classList.add('pdrev__saving');
-  btn.disabled = true; btn.textContent = '구매 내역 확인 중…';
-  rvMsg('', 'ok');
+  btn.disabled = true; btn.textContent = '확인 중…';
+  rvwMsg('#rvwMsg1', '');
   try {
-    const out = await JWDOrders.rest('rpc/verify_review_buyer', {
+    const out = await JWDOrders.rest('rpc/verify_order_for_review', {
       method:'POST',
-      body: JSON.stringify({ p_buyer_name:name, p_buyer_phone:phone, p_product_id:pdId }),
+      body: JSON.stringify({ p_order_id:order, p_buyer_name:name }),
     });
     const res = Array.isArray(out) ? out[0] : out;
     if(res && res.ok){
-      REVIEW.token = res.token || null;
-      REVIEW.verified = true;
-      form.hidden = true;
-      $('#rvWriteForm').hidden = false;
-      $('#pdRevS1').classList.remove('is-on');
-      $('#pdRevS2').classList.add('is-on');
-      const hint = $('#rvOrderHint');
-      if(hint) hint.textContent = res.order_hint ? `주문 ${res.order_hint}` : '구매 내역 확인됨';
-      setReviewRating(REVIEW.rating);
-      $('#rvNick').focus();
+      RVW.order = { id: order, name };
+      RVW.products = Array.isArray(res.products) ? res.products.map(String) : [];
+      if(res.product_id) RVW.product = String(res.product_id);
+      rvwShowStep2(res.order_hint || '');
     } else {
-      rvMsg(RV_ERROR[(res && res.error)] || '구매 내역을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err');
+      rvwMsg('#rvwMsg1', RVW_ERR[(res && res.error)] || RVW_ERR.server, 'err');
     }
-  } catch (e) {
-    console.warn('[reviews] 구매 확인 실패', e);
-    rvMsg('구매 내역을 확인하지 못했습니다. 네트워크를 확인하고 잠시 후 다시 시도해 주세요.', 'err');
+  } catch (err) {
+    console.warn('[reviews] 구매 확인 실패', err);
+    rvwMsg('#rvwMsg1', '구매 내역을 확인하지 못했어요. 네트워크를 확인하고 잠시 후 다시 시도해 주세요.', 'err');
   } finally {
-    form.classList.remove('pdrev__saving');
     btn.disabled = false; btn.textContent = label;
   }
 }
-/* 2단계 — 후기 작성 (닉네임 필수) */
-async function submitReview(form){
-  const name = ($('#rvName').value || '').trim();
-  const phone = ($('#rvPhone').value || '').trim();
-  const nick = ($('#rvNick').value || '').trim();
-  const content = ($('#rvText').value || '').trim();
-  if(!nick){ rvMsg('후기에 표시할 닉네임을 적어 주세요.', 'err', '#rvMsg2'); $('#rvNick').focus(); return; }
-  if(content.length < 5){ rvMsg('후기를 5자 이상 적어 주세요.', 'err', '#rvMsg2'); $('#rvText').focus(); return; }
-  if(!REVIEW.token){ rvMsg(RV_ERROR.verify_expired, 'err', '#rvMsg2'); return; }
-  const btn = $('#rvSubmit');
-  const label = btn.textContent;
-  form.classList.add('pdrev__saving');
-  btn.disabled = true; btn.textContent = '등록 중…';
-  rvMsg('', 'ok', '#rvMsg2');
-  try {
-    const out = await JWDOrders.rest('rpc/submit_review', {
-      method:'POST',
-      body: JSON.stringify({
-        p_buyer_name:name, p_buyer_phone:phone, p_product_id:pdId,
-        p_rating:REVIEW.rating, p_content:content, p_nickname:nick, p_token:REVIEW.token,
-      }),
-    });
-    const res = Array.isArray(out) ? out[0] : out;
-    if(res && res.ok){
-      const flow = $('#pdRevFlow');
-      if(flow) flow.hidden = true;
-      $('#pdRevOpen').setAttribute('aria-expanded', 'false');
-      form.reset();
-      REVIEW.rating = 5;
-      REVIEW.token = null;
-      REVIEW.verified = false;
-      const vf = $('#rvVerifyForm');
-      if(vf) vf.hidden = false;
-      const wf = $('#rvWriteForm');
-      if(wf) wf.hidden = true;
-      const s1 = $('#pdRevS1'), s2 = $('#pdRevS2');
-      if(s1) s1.classList.add('is-on');
-      if(s2) s2.classList.remove('is-on');
-      toast('소중한 후기가 등록되었습니다');
-      await loadReviews(true);
-      refreshReviewSection();
-      rvMsg('소중한 후기가 등록되었습니다.', 'ok', '#rvDone');
-    } else {
-      const code = res && res.error;
-      if(code === 'verify_expired' || code === 'not_found' || code === 'duplicate'){
-        REVIEW.token = null;
-        const wf = $('#rvWriteForm');
-        if(wf) wf.hidden = true;
-        const vf = $('#rvVerifyForm');
-        if(vf) vf.hidden = false;
-        const s1 = $('#pdRevS1'), s2 = $('#pdRevS2');
-        if(s1) s1.classList.add('is-on');
-        if(s2) s2.classList.remove('is-on');
-        rvMsg(RV_ERROR[code] || '다시 구매 확인을 해 주세요.', 'err', '#rvMsg1');
-      } else {
-        rvMsg(RV_ERROR[code] || '후기를 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err', '#rvMsg2');
-      }
-    }
-  } catch (e) {
-    console.warn('[reviews] 등록 실패', e);
-    rvMsg('후기를 등록하지 못했습니다. 네트워크를 확인하고 잠시 후 다시 시도해 주세요.', 'err', '#rvMsg2');
-  } finally {
-    form.classList.remove('pdrev__saving');
-    btn.disabled = false; btn.textContent = label;
-  }
+function rvwDone(link){
+  $('#rvwForm').hidden = true;
+  $('#rvwDone').hidden = false;
+  $('#rvwDoneT').textContent = link ? '소중한 후기가 접수되었습니다!' : '소중한 후기가 등록되었습니다!';
+  $('#rvwDoneP').textContent = link
+    ? '확인 후 접월당 후기란에 정성껏 반영하겠습니다.'
+    : '방금 자사몰 후기란에 올라갔어요. 남겨 주셔서 감사합니다.';
 }
-/* 후기 영역 이벤트 (모달이 다시 그려져도 위임으로 동작) */
-document.addEventListener('click', e => {
-  const st = e.target.closest('#rvStars [data-star]');
-  if(st){ setReviewRating(st.dataset.star); return; }
-  if(e.target.closest('#pdRevOpen')){
-    const flow = $('#pdRevFlow');
-    if(!flow) return;
-    flow.hidden = !flow.hidden;
-    $('#pdRevOpen').setAttribute('aria-expanded', String(!flow.hidden));
-    if(!flow.hidden){
-      const writing = REVIEW.verified && !$('#rvWriteForm').hidden;
-      if(!writing) $('#rvName').focus();
-      setReviewRating(REVIEW.rating);
-    }
+async function rvwSubmit(e){
+  if(e) e.preventDefault();
+  if(!$('#rvwStep1').hidden){ rvwVerify(e); return; }
+  if(RVW.busy) return;
+  const link = RVW.mode === 'link';
+  const nick = ($('#rvwNick').value || '').trim();
+  const content = ($('#rvwText').value || '').trim();
+  const rating = RVW.rating;
+  const pid = link ? (RVW.hint || ($('#rvwProduct').value || '')) : ($('#rvwProduct').value || RVW.product || '');
+  if($('#rvwSite').value){ rvwDone(link); return; }        /* 봇이 채우는 칸 — 조용히 성공 화면 */
+  if(!pid){ rvwMsg('#rvwMsg2', RVW_ERR.product, 'err'); return; }
+  if(!nick){ rvwMsg('#rvwMsg2', RVW_ERR.nickname, 'err'); $('#rvwNick').focus(); return; }
+  if(content.length < 5){ rvwMsg('#rvwMsg2', RVW_ERR.content_short, 'err'); $('#rvwText').focus(); return; }
+  if(content.length > 500){ rvwMsg('#rvwMsg2', RVW_ERR.content_long, 'err'); return; }
+  if(RVW_LINK_RE.test(content)){ rvwMsg('#rvwMsg2', RVW_ERR.link, 'err'); $('#rvwText').focus(); return; }
+  if(!link && !RVW.order){ rvwMsg('#rvwMsg2', RVW_ERR.not_found, 'err'); return; }
+  const left = rvwCooldownLeft();
+  if(left > 0){
+    rvwMsg('#rvwMsg2', `방금 후기를 남기셨어요. ${Math.ceil(left / 1000)}초 뒤에 다시 남길 수 있어요.`, 'err');
     return;
   }
+  const btn = $('#rvwSubmit');
+  const label = btn.textContent;
+  RVW.busy = true;
+  btn.disabled = true; btn.textContent = '등록 중…';
+  rvwMsg('#rvwMsg2', '');
+  try {
+    const body = link
+      ? { p_product_id:pid, p_nickname:nick, p_rating:rating, p_content:content }
+      : { p_order_id:RVW.order.id, p_buyer_name:RVW.order.name, p_product_id:pid, p_rating:rating, p_content:content, p_nickname:nick };
+    const out = await JWDOrders.rest('rpc/' + (link ? 'submit_public_review' : 'submit_order_review'), {
+      method:'POST',
+      body: JSON.stringify(body),
+    });
+    const res = Array.isArray(out) ? out[0] : out;
+    if(res && res.ok){
+      localStorage.setItem(RVW_CD_KEY, String(Date.now()));
+      if(!link){
+        REVIEW.rows = [{
+          id:res.id, product_id:pid, author_name:nick, rating:rating,
+          content:content, source:'verified', status:'approved', created_at:new Date().toISOString(),
+        }].concat(REVIEW.rows || []);
+        REVIEW.showAll = false;
+        fillRateChips();
+        refreshReviewSection();
+        toast('소중한 후기가 등록되었습니다');
+      } else {
+        toast('소중한 후기가 접수되었습니다');
+      }
+      rvwDone(link);
+    } else {
+      rvwMsg('#rvwMsg2', RVW_ERR[(res && res.error)] || RVW_ERR.server, 'err');
+    }
+  } catch (err) {
+    console.warn('[reviews] 후기 저장 실패', err);
+    rvwMsg('#rvwMsg2', '후기를 저장하지 못했어요. 네트워크를 확인하고 잠시 후 다시 시도해 주세요.', 'err');
+  } finally {
+    RVW.busy = false;
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+/* 이메일로 보낸 전용 링크(?write_review=1&product=new2027)로 들어온 경우 */
+function openFromReviewLink(){
+  let q;
+  try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+  const flag = q.get('write_review');
+  const hash = location.hash === '#write-review';
+  if(!(flag && flag !== '0' && flag !== 'false') && !hash) return false;
+  openReviewModal('link', q.get('product') || q.get('p') || '');
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete('write_review');
+    u.searchParams.delete('product');
+    u.searchParams.delete('p');
+    if(u.hash === '#write-review') u.hash = '';
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) { /* 주소 정리는 실패해도 무시 */ }
+  return true;
+}
+/* 후기 영역 이벤트 (상품 모달이 다시 그려져도 위임으로 동작) */
+document.addEventListener('click', e => {
+  const st = e.target.closest('#rvwStars [data-star]');
+  if(st){ setRvwRating(st.dataset.star); return; }
+  const op = e.target.closest('[data-rvw-open]');
+  if(op){ openReviewModal('verified', op.dataset.rvwProduct || ''); return; }
   if(e.target.closest('#pdRevMore')){
     REVIEW.showAll = !REVIEW.showAll;
     refreshReviewSection();
   }
 });
+document.addEventListener('input', e => {
+  if(e.target && e.target.id === 'rvwText'){
+    const n = $('#rvwCount');
+    if(n) n.textContent = `${e.target.value.length} / 500`;
+  }
+});
 document.addEventListener('submit', e => {
   if(!e.target) return;
-  if(e.target.id === 'rvVerifyForm'){ e.preventDefault(); verifyReviewBuyer(e.target); }
-  else if(e.target.id === 'rvWriteForm'){ e.preventDefault(); submitReview(e.target); }
+  if(e.target.id === 'rvwForm'){ e.preventDefault(); rvwSubmit(e); }
 });
 
 /* ---------- 초기화 ---------- */
@@ -8353,6 +8535,7 @@ initCarousel();
 renderFeatured();
 catFromHash();                       /* #digital · #diary · #ziwei · #naming · #notice · #saju · #newyear 로 들어온 경우 그 카테고리를 연다 */
 openFromQuery();                     /* ?open=new2027 처럼 상품을 지정해 들어온 링크는 그 상품 상세를 바로 연다 */
+openFromReviewLink();                /* ?write_review=1&product=… 메일 링크는 후기 작성 모달을 바로 연다 */
 renderCart();
 updateCount();
 loadReviews();

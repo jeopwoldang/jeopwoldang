@@ -592,6 +592,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .rv__ver b{color:var(--ink-2);font-weight:600}
 .rv__act{display:flex;gap:6px;flex-wrap:wrap}
 .rv__act .btn{padding:6px 11px;font-size:12px}
+/* ---------- 상품별 후기 링크 복사 ---------- */
+.rvlinks{padding:16px 16px 18px;margin-bottom:16px}
+.rvlinks__head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.rvlinks__head b{font-size:13.5px;color:var(--ink)}
+.rvlinks__head span{font-size:12px;line-height:1.7;color:var(--ink-2)}
+.rvlinks__grid{display:flex;flex-wrap:wrap;gap:7px}
+.rvlink{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.rvlink:hover{border-color:var(--acc-bd);background:var(--acc-bg)}
+.rvlink svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rvlink.is-copied{border-color:var(--acc-bd);background:var(--acc-bg);color:var(--acc);font-weight:700}
+.rv__act .btn.is-on{color:var(--acc);border-color:var(--acc-bd);background:var(--acc-bg)}
+
 .rv__empty{padding:44px 22px;text-align:center;color:var(--mut);font-size:13px;line-height:1.8}
 @media (max-width:700px){
   .rv__date{margin-left:0;flex:1 0 100%}
@@ -820,6 +832,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     <!-- ================= 후기 관리 ================= -->
     <div id="viewReviews" hidden>
       <section class="kpis" id="rvKpis" aria-label="후기 요약"></section>
+
+      <section class="panel rvlinks" aria-label="상품별 후기 작성 링크">
+        <div class="rvlinks__head">
+          <b>상품별 후기 작성 링크</b>
+          <span>분석지·분석 결과를 보내실 때 상품에 맞는 링크를 메일에 함께 넣어 주세요. 링크를 누르면 그 상품이 선택된 후기 작성 화면이 바로 열리고, 접수된 후기는 <b>승인 대기</b>로 들어옵니다. 확인 후 <b>✓ 실구매자로 승인 · 게시</b>를 누르면 자사몰에 노출됩니다.</span>
+        </div>
+        <div class="rvlinks__grid" id="rvLinks"></div>
+      </section>
 
       <section class="panel" aria-label="상품 후기 목록">
         <div class="panel__head">
@@ -2193,7 +2213,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const srcLbl = RV_SRC[r.source] || '';
     const ver = v.order_id || v.buyer_name
       ? `<div class="rv__ver">구매 확인 · 주문 <b>${esc(v.order_id || '—')}</b> · ${esc(v.buyer_name || '—')} / ${esc(maskPhone(v.buyer_phone))} <span style="color:var(--mut)">· ${fmtDT(v.verified_at)}</span></div>`
-      : `<div class="rv__ver">구매 확인 없이 관리자가 직접 등록한 후기</div>`;
+      : (r.source === 'experience' || r.source === 'kakao'
+        ? `<div class="rv__ver">관리자가 직접 등록한 후기 (체험단·카톡)</div>`
+        : `<div class="rv__ver">고객이 후기 링크로 직접 남긴 후기${r.status === 'pending' ? ' · 확인 후 승인해 주세요' : ''}</div>`);
     return `<article class="rv" data-rvid="${esc(r.id)}">
       <div class="rv__top">
         <span class="badge ${RV_ST_CLASS[r.status] || 'st--wait'}">${RV_ST[r.status] || r.status}</span>
@@ -2209,7 +2231,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       <p class="rv__txt">${esc(r.content)}</p>
       ${ver}
       <div class="rv__act">
-        ${r.status !== 'approved' ? `<button class="btn btn--gold btn--sm" type="button" data-rvact="approve" data-rvid="${esc(r.id)}">승인 · 노출</button>` : ''}
+        ${r.status !== 'approved' ? `<button class="btn btn--gold btn--sm" type="button" data-rvact="approve" data-rvid="${esc(r.id)}" data-badge="1">✓ 실구매자로 승인 · 게시</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-rvact="approve" data-rvid="${esc(r.id)}" data-badge="0">일반 후기로 승인</button>` : ''}
+        ${r.status === 'approved' && (!r.source || r.source === 'verified' || r.source === 'none')
+          ? `<button class="btn btn--ghost btn--sm${r.source === 'verified' ? ' is-on' : ''}" type="button" data-rvact="badge" data-rvid="${esc(r.id)}">${r.source === 'verified' ? '✓ 실구매자 배지 끄기' : '✓ 실구매자 배지 켜기'}</button>` : ''}
         ${r.status !== 'rejected' ? `<button class="btn btn--ghost btn--sm" type="button" data-rvact="hide" data-rvid="${esc(r.id)}">숨김</button>` : ''}
         <button class="btn btn--ghost btn--sm" type="button" data-rvact="delete" data-rvid="${esc(r.id)}" style="color:var(--err);border-color:#F1C9C9">삭제</button>
       </div>
@@ -2242,9 +2267,52 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     if (!rows.length) {
       $('#rvEmpty').innerHTML = reviews.length
         ? '<b>조건에 맞는 후기가 없습니다</b><br>필터를 ‘전체’로 바꾸거나 검색어를 지워 보세요.'
-        : '<b>아직 등록된 후기가 없습니다</b><br>손님이 구매 확인으로 남긴 후기는 <b>자동으로 노출 중</b>으로 들어오며, 필요하면 숨김·삭제할 수 있습니다.<br>체험단·카톡 후기는 위의 <b>후기 직접 등록</b>으로 넣을 수 있습니다.';
+        : '<b>아직 등록된 후기가 없습니다</b><br>고객이 후기 링크로 남긴 후기는 <b>승인 대기</b>로 들어오며, 확인 후 승인하면 사이트에 노출됩니다.<br>실구매자 인증 후기가 들어오면 <b>바로 노출 중</b>이 되고, 체험단·카톡 후기는 위의 <b>후기 직접 등록</b>으로 넣을 수 있습니다.';
     }
     paintPendingBadge();
+  }
+
+  /* 승인 — 실구매자 배지 포함/미포함을 골라 게시한다 */
+  async function rvApprove(id, badge) {
+    if (rvBusy) return;
+    const r = reviews.find(x => x.id === id);
+    if (!r) return;
+    const source = badge ? 'verified' : (r.source === 'verified' ? 'none' : (r.source || 'none'));
+    rvBusy = true;
+    try {
+      const body = { status: 'approved', approved_at: new Date().toISOString(), source };
+      await JWDOrders.rest('product_reviews?id=eq.' + encodeURIComponent(id), {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(body),
+      });
+      r.status = 'approved'; r.approved_at = body.approved_at; r.source = source;
+      renderReviews();
+      toast(badge ? '실구매자 배지와 함께 게시했습니다' : '후기를 게시했습니다');
+    } catch (e) {
+      console.warn(e);
+      toast('저장하지 못했습니다');
+      rvLoad(true);
+    } finally { rvBusy = false; }
+  }
+
+  /* 게시된 후기의 ✓ 실구매자 배지 켜기/끄기 */
+  async function rvToggleBadge(id) {
+    if (rvBusy) return;
+    const r = reviews.find(x => x.id === id);
+    if (!r) return;
+    const next = r.source === 'verified' ? 'none' : 'verified';
+    rvBusy = true;
+    try {
+      await JWDOrders.rest('product_reviews?id=eq.' + encodeURIComponent(id), {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ source: next }),
+      });
+      r.source = next;
+      renderReviews();
+      toast(next === 'verified' ? '실구매자 배지를 켰습니다' : '실구매자 배지를 껐습니다');
+    } catch (e) {
+      console.warn(e);
+      toast('저장하지 못했습니다');
+      rvLoad(true);
+    } finally { rvBusy = false; }
   }
 
   async function rvSetStatus(id, status) {
@@ -2991,6 +3059,62 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     renderReviews();
     $('#rvQ').focus();
   });
+  /* 상품별 후기 작성 링크 — 메일에 그대로 붙여 넣을 수 있게 복사 버튼으로 둔다 */
+  const RV_LINKS = [
+    ['new2027', '2027 정미년 신년운세'],
+    ['saju1', '종합 사주분석지 · 1인'],
+    ['saju2', '종합 사주분석지 · 2인'],
+    ['love', '연애운 (솔로)'],
+    ['wealth', '재물운'],
+    ['gunghap', '궁합운 (커플)'],
+    ['reunion', '재회운'],
+    ['pet', '반려동물 사주분석지'],
+    ['ziwei1', '자미두수 · 1인'],
+    ['ziwei2', '자미두수 · 2인'],
+    ['diary', '2027 굿노트 다이어리'],
+    ['talisman', '인쇄용 부적'],
+    ['naming', '작명·택일'],
+  ];
+  const rvLinkUrl = code => `https://jeopwoldang.com/?write_review=1&product=${code}`;
+  function renderRvLinks() {
+    const box = $('#rvLinks');
+    if (!box) return;
+    box.innerHTML = RV_LINKS.map(([code, label]) =>
+      `<button class="rvlink" type="button" data-rvlink="${esc(code)}" title="${esc(rvLinkUrl(code))}">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>${esc(label)}
+      </button>`
+    ).join('');
+  }
+  function rvCopy(text) {
+    const done = () => toast('후기 링크를 복사했습니다');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => rvCopyFallback(text, done));
+    } else {
+      rvCopyFallback(text, done);
+    }
+  }
+  function rvCopyFallback(text, done) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      done();
+    } catch (e) { toast('복사하지 못했습니다 — 링크를 길게 눌러 복사해 주세요'); }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-rvlink]');
+    if (!b) return;
+    rvCopy(rvLinkUrl(b.dataset.rvlink));
+    b.classList.add('is-copied');
+    setTimeout(() => b.classList.remove('is-copied'), 1400);
+  });
+  renderRvLinks();
+
   $('#rvNew').addEventListener('click', openRvModal);
   $('#rvmSave').addEventListener('click', rvSave);
   $('#rvModal').addEventListener('click', e => { if (e.target.closest('[data-rvclose]')) closeRvModal(); });
@@ -2998,7 +3122,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const b = e.target.closest('[data-rvact]');
     if (!b) return;
     const id = b.dataset.rvid;
-    if (b.dataset.rvact === 'approve') rvSetStatus(id, 'approved');
+    if (b.dataset.rvact === 'approve') rvApprove(id, b.dataset.badge === '1');
+    else if (b.dataset.rvact === 'badge') rvToggleBadge(id);
     else if (b.dataset.rvact === 'hide') rvSetStatus(id, 'rejected');
     else if (b.dataset.rvact === 'delete') rvDelete(id);
   });

@@ -591,6 +591,17 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .consult__txt p{margin-top:7px;font-size:14px;color:#CBBDE7;text-shadow:0 2px 16px rgba(8,3,24,.9)}
 .consult__txt .consult__price{margin-top:6px;font-size:13px;line-height:1.7;color:#EAE1FB;letter-spacing:.01em}
 .consult__txt .consult__price b{color:#FBEFD2;font-weight:600}
+.consult__rates{display:grid;gap:8px;margin-top:14px;width:100%}
+.consult__rate{display:grid;grid-template-columns:72px repeat(3,minmax(0,1fr));gap:6px;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(16,10,36,.66);border:1px solid rgba(216,192,255,.24);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.consult__kind{font-size:14px;font-weight:700;color:#FBEFD2;white-space:nowrap}
+.consult__rate span:not(.consult__kind){display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600;color:#FCF8FF;line-height:1.3;white-space:nowrap;text-align:center}
+.consult__rate span:not(.consult__kind) b{font-size:12px;font-weight:600;color:#E3C48F}
+@media (max-width:620px){
+  .consult__rate{grid-template-columns:62px repeat(3,minmax(0,1fr));gap:4px;padding:10px 10px}
+  .consult__kind{font-size:13.5px}
+  .consult__rate span:not(.consult__kind){font-size:13.5px}
+  .consult__rate span:not(.consult__kind) b{font-size:12px}
+}
 .consult .btn{margin-top:6px}
 
 /* ---------- 공통 칩 ---------- */
@@ -4186,10 +4197,23 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         </span>
         <div class="consult__txt">
           <h2>1:1 맞춤 상담</h2>
-          <p>지금, 궁금한 고민을 전문가와 상담해보세요. 카카오채널 ‘접월당’에서 <b>실시간 1:1 채팅 사주 상담</b>과 <b>실시간 1:1 전화 사주 상담</b>을 진행합니다.</p>
-          <p class="consult__price"><b>채팅</b> 10분 10,000원 · 20분 18,000원 · 30분 25,000원<br><b>전화</b> 10분 15,000원 · 20분 25,000원 · 30분 30,000원</p>
+          <p>카카오채널에서 사주명리사와 실시간 채팅·전화 상담을 바로 받아보세요.</p>
+          <div class="consult__rates">
+            <div class="consult__rate">
+              <span class="consult__kind">💬 채팅</span>
+              <span><b>10분</b>10,000원</span>
+              <span><b>20분</b>18,000원</span>
+              <span><b>30분</b>25,000원</span>
+            </div>
+            <div class="consult__rate">
+              <span class="consult__kind">📞 전화</span>
+              <span><b>10분</b>15,000원</span>
+              <span><b>20분</b>25,000원</span>
+              <span><b>30분</b>30,000원</span>
+            </div>
+          </div>
         </div>
-        <a class="btn btn--light" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">상담 예약하기 <span class="ar">›</span></a>
+        <a class="btn btn--light" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카톡으로 1:1 상담 예약 <span class="ar">›</span></a>
       </div>
     </div>
   </div>

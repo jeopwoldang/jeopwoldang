@@ -1876,6 +1876,37 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     return { to: c.email || '', subject, body: L.join('\n') };
   }
 
+  function formatInflow(inf) {
+    if (!inf || typeof inf !== 'object') return '기록 없음 (적용 전 주문)';
+    const srcMap = {
+      instagram: '인스타그램', tiktok: '틱톡', youtube: '유튜브',
+      threads: '스레드', kakao: '카카오채널', blog: '블로그',
+      naver: '네이버', google: '구글'
+    };
+    if (inf.utm_source) {
+      const k = String(inf.utm_source).toLowerCase();
+      const label = srcMap[k] || inf.utm_source;
+      const parts = [inf.utm_source, inf.utm_medium, inf.utm_campaign].filter(Boolean);
+      return `${label} (${parts.join(' · ')})`;
+    }
+    if (inf.referrer) {
+      try {
+        const host = new URL(inf.referrer).hostname.replace(/^www\./, '');
+        if (host.includes('naver.')) return `네이버 유입 (${host})`;
+        if (host.includes('google.')) return `구글 유입 (${host})`;
+        if (host.includes('daum.')) return `다음 유입 (${host})`;
+        if (host.includes('instagram.')) return `인스타그램 (${host})`;
+        if (host.includes('tiktok.')) return `틱톡 (${host})`;
+        if (host.includes('youtube.') || host === 'youtu.be') return `유튜브 (${host})`;
+        if (host.includes('threads.')) return `스레드 (${host})`;
+        return `외부 유입 (${host})`;
+      } catch (e) {
+        return `외부 유입 (${String(inf.referrer).slice(0, 40)})`;
+      }
+    }
+    return '직접 접속';
+  }
+
   function fillDetail() {
     const o = orders.find(x => x.id === currentId);
     if (!o) return;
@@ -1900,6 +1931,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     $('#dtCustomer').innerHTML = [
       ['주문자', c.name], ['입금자명', c.payer],
       ['연락처', c.phone], ['이메일', c.email],
+      ['유입 경로', formatInflow(c.inflow)],
     ].map(([k, v]) => `<div class="kv__i"><span>${esc(k)}</span><b>${esc(v || '—')}</b></div>`).join('');
 
     $('#dtItems').innerHTML = `

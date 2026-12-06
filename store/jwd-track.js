@@ -33,6 +33,7 @@
   var OFF_KEY = 'jwd_notrack';        // '1' 이면 이 기기는 집계 제외
   var SEED_KEY = 'jwd_notrack_seeded';
   var UTM_KEY = 'jwd_utm';            // 유입 경로 (sessionStorage · 탭마다)
+  var REF_KEY = 'jwd_ref';            // 최초 외부 유입 referrer (sessionStorage)
   var UTM_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign'];
   var UTM_MAX = 80;
 
@@ -99,6 +100,32 @@
     return utmStored();
   }
 
+  function firstReferrer() {
+    var cur = ss(function (s) { return s.getItem(REF_KEY); });
+    if (cur) return cur;
+    try {
+      var ref = String(document.referrer || '').trim();
+      if (!ref) return null;
+      var host = new URL(ref).hostname.toLowerCase();
+      if (host === location.hostname.toLowerCase() || host.indexOf('jeopwoldang.') !== -1) return null;
+      var clean = cut(ref, 240);
+      ss(function (s) { s.setItem(REF_KEY, clean); });
+      return clean;
+    } catch (e) { return null; }
+  }
+
+  function inflow() {
+    var u = utm() || {};
+    var r = firstReferrer();
+    var out = {};
+    if (u.utm_source) out.utm_source = u.utm_source;
+    if (u.utm_medium) out.utm_medium = u.utm_medium;
+    if (u.utm_campaign) out.utm_campaign = u.utm_campaign;
+    if (r) out.referrer = r;
+    if (!out.utm_source && !out.referrer) out.direct = true;
+    return out;
+  }
+
   function excluded() {
     try {
       var q = new URLSearchParams(location.search);
@@ -159,6 +186,7 @@
     name: function (pid) { return NAMES[pid] || pid; },
     excluded: excluded,
     utm: utm,
+    inflow: inflow,
     /* 관리자센터 첫 방문 시 자사몰 전체에서 이 기기를 제외 */
     seedOff: function () {
       var done = ls(function (s) { return s.getItem(SEED_KEY); });
@@ -168,6 +196,8 @@
   };
 
   /* ---------- 페이지뷰 ---------- */
+  utm();
+  firstReferrer();
   function pageview() { send('pageview'); }
   if (document.readyState === 'complete') pageview();
   else window.addEventListener('load', pageview);

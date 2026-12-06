@@ -8052,12 +8052,15 @@ function buildOrderRecord(o, no){
     name:b.이름, gender:b.성별, calendar:b.달력,
     birth:b.생년월일, time:b.태어난시간, question:b.추가질문 || '', extras:b.추가정보 || [],
   }));
+  const inflow = (window.JWDTRACK && typeof window.JWDTRACK.inflow === 'function')
+    ? window.JWDTRACK.inflow()
+    : null;
   return {
     id:no, no, orderedAt:at, status:'입금대기',
     history:[{ status:'입금대기', at }],
     test: !!CFG.TEST_MODE,
     items, total:o.total, payMethod:o.payMethod,
-    customer:{ name:o.buyer, phone:o.phone, email:o.email, payer:o.payer },
+    customer:{ name:o.buyer, phone:o.phone, email:o.email, payer:o.payer, ...(inflow ? { inflow } : {}) },
     births, hasBirth:births.length > 0,
     persons:births.reduce((m, b) => Math.max(m, b.persons), 0),
     memo: '',

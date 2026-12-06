@@ -1173,16 +1173,16 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
 .pd__toc{margin:0 0 18px;padding:15px 16px;border-radius:12px;background:rgba(216,192,255,.075);border:1px solid rgba(216,192,255,.24)}
 .pd__toc>b{display:block;font-family:var(--serif);font-weight:700;font-size:14.5px;color:#F9EFD6;letter-spacing:.01em;margin-bottom:11px}
 .pd__toc ol{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;counter-reset:pdtoc}
-.pd__toc li{position:relative;padding-left:21px;font-size:14.4px;line-height:1.78;color:#F0E8FD;word-break:keep-all}
-.pd__toc li::before{counter-increment:pdtoc;content:counter(pdtoc)".";position:absolute;left:0;top:0;font-size:12.5px;font-weight:800;color:#F2D89B}
+.pd__toc li{position:relative;padding:9px 12px 9px 30px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(216,192,255,.16);font-size:14.4px;line-height:1.72;color:#F4EEFF;word-break:keep-all}
+.pd__toc li::before{counter-increment:pdtoc;content:counter(pdtoc)".";position:absolute;left:11px;top:9px;font-size:12.5px;font-weight:800;color:#F2D89B}
 .pd__toc li b{color:#FBE8BA;font-weight:700}
 .pd__toc li em{font-style:normal;color:#CFC1E8;font-size:12.6px}
-.pd__toc li.is-key{padding:7px 9px 7px 27px;border-radius:8px;background:rgba(242,216,155,.08);border:1px solid rgba(242,216,155,.2)}
-.pd__toc li.is-key::before{left:9px;top:7px;color:#F6E7C2}
+.pd__toc li.is-key{padding:9px 12px 9px 30px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(216,192,255,.16)}
+.pd__toc li.is-key::before{left:11px;top:9px;color:#F2D89B}
 /* '제1부 ·' 처럼 부(部) 이름을 직접 쓴 항목은 앞 번호를 붙이지 않는다(재물운 8부 목차) */
-.pd__toc li.is-part{padding-left:0}
+.pd__toc li.is-part{padding:9px 12px}
 .pd__toc li.is-part::before{display:none}
-.pd__toc li.is-key.is-part{padding-left:9px}
+.pd__toc li.is-key.is-part{padding:9px 12px}
 .pd__meta{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(216,192,255,.2);margin-bottom:16px}
 .pd__meta > div{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(216,192,255,.16);font-size:14px;line-height:1.72}
 .pd__meta b{flex:0 0 78px;font-weight:600;color:#C6B8E3}
@@ -1226,9 +1226,9 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
    (.pd__media 는 뒤쪽 이미지 도용 방지 규칙이 position:relative 로 잡으므로 특이도를 올려 이긴다) */
 @media (min-width:981px){.pd .pd__media{position:sticky;top:0}}
 /* 목차 속 번호 — 이미 '제1부'를 직접 쓴 확장 목차에서는 자동 번호를 달지 않는다 */
-.pd__toc.is-ext li{padding-left:0}
+.pd__toc.is-ext li{padding:9px 12px}
 .pd__toc.is-ext li::before{display:none}
-.pd__toc.is-ext li.is-key{padding:8px 11px}
+.pd__toc.is-ext li.is-key{padding:9px 12px}
 .pd__forwho li{position:relative;padding-left:24px;font-size:14.8px;line-height:1.8;color:#F2ECFE;word-break:keep-all}
 .pd__forwho li::before{content:"✓";position:absolute;left:0;top:0;font-size:12.5px;font-weight:900;color:#F5DFAE;line-height:2.1}
 

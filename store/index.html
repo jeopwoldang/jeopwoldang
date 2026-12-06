@@ -1211,24 +1211,27 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
   background:rgba(216,192,255,.085);border:1px solid rgba(216,192,255,.26)}
 .pd__forwho ul{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
 .pd__forwho + .pd__toc{margin-top:14px}
-/* 데스크톱에서는 상품 이미지가 스크롤을 따라와, 긴 상세를 읽는 동안 상품이 계속 보이게 둔다 */
-@media (min-width:981px){.pd__media{position:sticky;top:0}}
+/* 데스크톱에서는 상품 이미지가 스크롤을 따라와, 긴 상세를 읽는 동안 상품이 계속 보이게 둔다
+   (.pd__media 는 뒤쪽 이미지 도용 방지 규칙이 position:relative 로 잡으므로 특이도를 올려 이긴다) */
+@media (min-width:981px){.pd .pd__media{position:sticky;top:0}}
+/* 목차 속 번호 — 이미 '제1부'를 직접 쓴 확장 목차에서는 자동 번호를 달지 않는다 */
+.pd__toc.is-ext li{padding-left:0}
+.pd__toc.is-ext li::before{display:none}
+.pd__toc.is-ext li.is-key{padding:8px 11px}
 .pd__forwho li{position:relative;padding-left:24px;font-size:14.8px;line-height:1.8;color:#F2ECFE;word-break:keep-all}
 .pd__forwho li::before{content:"✓";position:absolute;left:0;top:0;font-size:12.5px;font-weight:900;color:#F5DFAE;line-height:2.1}
 
-/* 주문부터 발송까지 — 3단계 */
-.pdsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none}
-.pdsteps li{position:relative;padding:12px 11px 11px;border-radius:12px;
-  background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
-  border:1px solid rgba(216,192,255,.24)}
-.pdsteps li::after{content:"›";position:absolute;right:-7px;top:50%;transform:translateY(-50%);
-  font-size:14px;color:rgba(242,216,155,.7);z-index:1}
-.pdsteps li:last-child::after{display:none}
-.pdsteps__n{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;margin-bottom:7px;
+/* 주문부터 발송까지 — 세로 타임라인 (상세 모달 안은 폭이 좁아 3칸 가로는 글자가 눌린다) */
+.pdsteps{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.pdsteps li{position:relative;display:grid;grid-template-columns:22px 1fr;column-gap:11px;padding-bottom:15px}
+.pdsteps li:last-child{padding-bottom:0}
+.pdsteps li:not(:last-child)::after{content:"";position:absolute;left:10px;top:27px;bottom:3px;width:1.5px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(242,216,155,.42),rgba(242,216,155,.1))}
+.pdsteps__n{grid-row:1 / span 2;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
   font-family:var(--disp);font-size:12.5px;font-weight:700;color:#2A1B44;
-  background:linear-gradient(135deg,#FBEDCB,#E3C48F)}
-.pdsteps li b{display:block;font-size:14px;font-weight:700;color:#FCF1D8;line-height:1.45;margin-bottom:3px;word-break:keep-all}
-.pdsteps__d{display:block;font-size:12.8px;line-height:1.68;color:#DDD0F0;word-break:keep-all}
+  background:linear-gradient(135deg,#FBEDCB,#E3C48F);box-shadow:0 0 0 3px rgba(242,216,155,.09)}
+.pdsteps li b{grid-column:2;display:block;font-size:14.4px;font-weight:700;color:#FCF1D8;line-height:1.5;margin:2px 0 2px;word-break:keep-all}
+.pdsteps__d{grid-column:2;display:block;font-size:13.2px;line-height:1.72;color:#DDD0F0;word-break:keep-all}
 
 /* 실구매자 후기 혜택 */
 .pd__perk{margin:20px 0 0;padding:15px 16px 15px;border-radius:14px;
@@ -1251,10 +1254,6 @@ body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;
   .pdspec{padding:11px 6px;border-radius:11px}
   .pdspec b{font-size:14px}
   .pdspec__l{font-size:11px}
-  .pdsteps{grid-template-columns:1fr;gap:7px}
-  .pdsteps li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:0 10px;padding:11px 12px}
-  .pdsteps li::after{display:none}
-  .pdsteps__n{grid-row:1 / span 2;margin:1px 0 0;width:22px;height:22px;font-size:13px}
   .pdsteps li b{font-size:14.2px}
   .pdsteps__d{font-size:13.4px}
   .pd__perkh em{margin-left:0}
@@ -6989,7 +6988,7 @@ function forWhoHTML(p){
 function stepsHTML(p){
   const a = pdX(p).steps; if(!a || !a.length) return '';
   return `<section class="pd__block pd__steps" aria-label="주문부터 발송까지">
-    <h4 class="pd__bh"><i aria-hidden="true">›</i>주문부터 발송까지</h4>
+    <h4 class="pd__bh"><i aria-hidden="true">↳</i>주문부터 발송까지</h4>
     <ol class="pdsteps">${a.map(([t, d], i) => `
       <li><span class="pdsteps__n">${i + 1}</span><b>${t}</b><span class="pdsteps__d">${d}</span></li>`).join('')}</ol></section>`;
 }
@@ -7007,10 +7006,11 @@ function perkHTML(p){
   </section>`;
 }
 function tocHTML(p){
-  const list = (p.toc && p.toc.length) ? p.toc : (PD_TOC[p.id] ? PD_TOC[p.id].list : null);
+  const own = (p.toc && p.toc.length) ? p.toc : null;
+  const list = own || (PD_TOC[p.id] ? PD_TOC[p.id].list : null);
   if(!list || !list.length) return '';
   const title = p.tocTitle || (PD_TOC[p.id] && PD_TOC[p.id].title) || '무엇이 담겨 있나요';
-  return `<div class="pd__toc"><b>${title}</b><ol>${list.map(t => `<li class="${[t.key ? 'is-key' : '', /^제\d+부/.test(t.t) ? 'is-part' : ''].filter(Boolean).join(' ')}">${t.t}</li>`).join('')}</ol></div>`;
+  return `<div class="pd__toc${own ? '' : ' is-ext'}"><b>${title}</b><ol>${list.map(t => `<li class="${[t.key ? 'is-key' : '', /^제\d+부/.test(t.t) ? 'is-part' : ''].filter(Boolean).join(' ')}">${t.t}</li>`).join('')}</ol></div>`;
 }
 
 function paintProduct(){

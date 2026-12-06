@@ -1915,10 +1915,13 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .tcard2__lines{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hero__sub{margin-bottom:0}
   .pcar__foot{margin-top:12px;gap:10px}
-  .pcar__nav{width:34px;height:34px;top:50%}
-  .pcar__nav--prev{left:6px}
-  .pcar__nav--next{left:calc(44% - 42px);right:auto}
-  .fslide__body{padding:14px 14px 14px;min-width:0}
+  .pcar__nav{width:34px;height:34px;top:calc((100vw - 36px) * .375)}
+  .pcar__nav--prev{left:8px}
+  .pcar__nav--next{left:auto;right:8px}
+  .fslide{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .fslide__media{min-height:0;aspect-ratio:4/3}
+  .fslide__media::after{background:linear-gradient(180deg, rgba(25,17,48,0) 68%, rgba(28,19,54,.45) 90%, rgba(30,21,58,.72) 100%)}
+  .fslide__body{padding:15px 16px 16px;min-width:0}
   .fslide .fcard__foot{flex-direction:row;align-items:center;gap:8px}
   .fslide .addbtn{display:none}
   .fslide .fcard__price{min-width:0}

@@ -9100,14 +9100,23 @@ document.addEventListener('dragstart', e => {
   </div>
 </div>
 <script>
-/* 히어로 CTA가 화면에 보이는 동안에는 하단 바를 숨겨 같은 버튼이 겹쳐 보이지 않게 한다 */
+/* 히어로 CTA나 인기 상품 캐러셀이 화면에 보이는 동안에는 하단 바를 숨겨 가격·버튼이 겹쳐 보이지 않게 한다 */
 (function () {
   var bar = document.getElementById('qbar');
   var cta = document.querySelector('.hero__cta');
-  if (!bar || !cta || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    es.forEach(function (en) { bar.classList.toggle('is-off', en.isIntersecting); });
-  }, { threshold: 0.15 }).observe(cta);
+  var pcar = document.querySelector('.pcar');
+  if (!bar || (!cta && !pcar) || !('IntersectionObserver' in window)) return;
+  var onCta = false, onPcar = false;
+  var sync = function () { bar.classList.toggle('is-off', onCta || onPcar); };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (en.target === cta) onCta = en.isIntersecting;
+      if (en.target === pcar) onPcar = en.isIntersecting;
+    });
+    sync();
+  }, { threshold: 0.12 });
+  if (cta) io.observe(cta);
+  if (pcar) io.observe(pcar);
 })();
 </script>
 </body>

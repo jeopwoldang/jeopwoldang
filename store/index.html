@@ -384,6 +384,8 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .hero__cta .btn{padding:16px 28px;font-size:15px}
 .hero__cta .btn--gold{box-shadow:0 20px 44px -20px rgba(224,178,100,.85), inset 0 1px 0 rgba(255,255,255,.65)}
 .hero__cta .btn--gold b{font-weight:800}
+.hero__cta-price{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.hero__cta-was{font-size:.82em;font-weight:600;color:rgba(42,27,68,.6);letter-spacing:0;text-decoration-thickness:.075em}
 .hero__cta-more{font-weight:600}
 .hero__cta .btn--ghost{background:rgba(20,13,42,.52);border-color:rgba(242,216,155,.44);color:#F6EAD2}
 .hero__cta .btn--ghost:hover{background:rgba(242,216,155,.16);color:#FBEFD0;border-color:rgba(242,216,155,.72)}
@@ -2189,6 +2191,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 @media (max-width:380px){
   .hero__cta{grid-template-columns:1.34fr 1fr;gap:8px}
   .hero__cta .btn{font-size:12.8px;padding:14px 6px;gap:4px}
+  .hero__cta-price{gap:5px}
   .hero__cta-more{display:none}
   .hero__cta .btn--ghost svg{width:15px;height:15px}
   .qbar a{font-size:12.8px;gap:5px;height:46px;padding:0 4px}
@@ -3724,7 +3727,8 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <p class="hero__lead">사주명리로 읽어내는<br>당신의 운과 선택의 흐름</p>
       <p class="hero__sub">연애·재회·궁합·직업·재물·진로까지<br>온라인사주·비대면 사주로 확인해보세요.</p>
       <div class="hero__cta">
-        <a class="btn btn--gold" href="#products" data-open="new2027" aria-haspopup="dialog">신년운세 <b>28,900원</b> <span class="hero__cta-more">보기</span> <span class="ar" aria-hidden="true">›</span></a>
+        <!-- 12월 할인: 정가 취소선 + 할인가. 2027-01-01 정가 전환 시 hero__cta-was(정가)만 걷어내면 된다. -->
+        <a class="btn btn--gold" href="#products" data-open="new2027" aria-haspopup="dialog">신년운세 <span class="hero__cta-price"><s class="hero__cta-was"><span class="sr">정가 </span>34,900원</s><b>28,900원</b></span> <span class="hero__cta-more">보기</span> <span class="ar" aria-hidden="true">›</span></a>
         <a class="btn btn--ghost" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-4.3 0-7.8 2.7-7.8 6 0 2 1.2 3.7 3.1 4.9l-.8 2.7 3.1-1.7c.8.1 1.6.2 2.4.2 4.3 0 7.8-2.7 7.8-6.1S16.3 4.2 12 4.2Z"/></svg>
           카톡 1:1 문의

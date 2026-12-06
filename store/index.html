@@ -402,7 +402,7 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   border-top:1px solid rgba(242,216,155,.26);
   box-shadow:0 -18px 40px -24px rgba(0,0,0,.9);
 }
-.qbar__in{display:grid;grid-template-columns:1.28fr 1fr;gap:9px;max-width:520px;margin:0 auto}
+.qbar__in{display:grid;grid-template-columns:1fr;gap:9px;max-width:520px;margin:0 auto}
 .qbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:12px;
   padding:0 6px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .qbar__buy{color:#2A1B44;background:linear-gradient(135deg,#FDF1D4 0%,#F2D89B 42%,#DDB36F 100%);
@@ -9053,34 +9053,27 @@ document.addEventListener('dragstart', e => {
 })();
 </script>
 
-<!-- ===== 모바일 하단 빠른 주문·문의 바 (≤768px) ===== -->
-<div class="qbar" id="qbar" role="region" aria-label="빠른 주문과 카카오채널 1:1 문의">
+<!-- ===== 모바일 하단 카카오채널 1:1 문의 바 (≤768px) ===== -->
+<div class="qbar" id="qbar" role="region" aria-label="카카오채널 1:1 상담 문의">
   <div class="qbar__in">
-    <a class="qbar__buy" href="#products" data-open="new2027" aria-haspopup="dialog">신년운세 <b>28,900원</b><span class="qbar__more"> 보기</span></a>
     <a class="qbar__kakao" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-4.3 0-7.8 2.7-7.8 6 0 2 1.2 3.7 3.1 4.9l-.8 2.7 3.1-1.7c.8.1 1.6.2 2.4.2 4.3 0 7.8-2.7 7.8-6.1S16.3 4.2 12 4.2Z"/></svg>
-      카톡 1:1 문의
+      카톡 1:1 상담 문의하기
     </a>
   </div>
 </div>
 <script>
-/* 히어로 CTA나 인기 상품 캐러셀이 화면에 보이는 동안에는 하단 바를 숨겨 가격·버튼이 겹쳐 보이지 않게 한다 */
+/* 히어로 CTA가 화면에 보이는 동안에는 하단 바를 숨겨 카톡 문의 버튼이 겹쳐 보이지 않게 한다 */
 (function () {
   var bar = document.getElementById('qbar');
   var cta = document.querySelector('.hero__cta');
-  var pcar = document.querySelector('.pcar');
-  if (!bar || (!cta && !pcar) || !('IntersectionObserver' in window)) return;
-  var onCta = false, onPcar = false;
-  var sync = function () { bar.classList.toggle('is-off', onCta || onPcar); };
+  if (!bar || !cta || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (en) {
-      if (en.target === cta) onCta = en.isIntersecting;
-      if (en.target === pcar) onPcar = en.isIntersecting;
+      bar.classList.toggle('is-off', en.isIntersecting);
     });
-    sync();
   }, { threshold: 0.12 });
-  if (cta) io.observe(cta);
-  if (pcar) io.observe(pcar);
+  io.observe(cta);
 })();
 </script>
 </body>

@@ -410,8 +410,8 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .qbar__buy{color:#2A1B44;background:linear-gradient(135deg,#FDF1D4 0%,#F2D89B 42%,#DDB36F 100%);
   box-shadow:0 14px 26px -16px rgba(224,178,100,.95), inset 0 1px 0 rgba(255,255,255,.7)}
 .qbar__buy b{font-weight:800}
-.qbar__kakao{color:#F6EAD2;border:1px solid rgba(242,216,155,.44);background:rgba(242,216,155,.1)}
-.qbar__kakao svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.qbar__kakao{color:#191919;border:none;background:#FEE500;font-weight:800;box-shadow:0 12px 26px -14px rgba(254,229,0,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.qbar__kakao svg{width:18px;height:18px;flex:none;fill:currentColor;stroke:none}
 .qbar{transition:transform .32s cubic-bezier(.22,.9,.28,1),opacity .32s,visibility .32s}
 .qbar.is-off{transform:translateY(115%);opacity:0;pointer-events:none;visibility:hidden}
 
@@ -2210,9 +2210,9 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .hero__note{margin-top:12px}
 }
 @media (max-width:380px){
-  .qbar a{font-size:12.8px;gap:5px;height:46px;padding:0 4px}
+  .qbar a{font-size:14.5px;gap:7px;height:48px;padding:0 12px}
   .qbar__more{display:none}
-  .qbar__kakao svg{width:15px;height:15px}
+  .qbar__kakao svg{width:18px;height:18px}
 }
 /* 621~768px: 히어로 이미지가 430px 높이라 그 아래에서 카피가 시작하도록 */
 @media (min-width:621px) and (max-width:768px){

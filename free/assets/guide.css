@@ -361,6 +361,8 @@ body.has-bar{padding-bottom:78px}
   .hero{padding-top:52px}
   .kws{grid-template-columns:repeat(3,1fr);gap:14px}
   .kw{display:flex;flex-direction:column}
+  .kw__t{display:block}
+  .kw__t small{display:block;margin-top:5px}
   .yr{grid-template-columns:100px 1fr}
   .cta{padding:34px 30px 30px}
   .btn{width:auto;min-width:340px;margin-left:auto;margin-right:auto;display:inline-flex}

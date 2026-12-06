@@ -2215,7 +2215,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       ? `<div class="rv__ver">구매 확인 · 주문 <b>${esc(v.order_id || '—')}</b> · ${esc(v.buyer_name || '—')} / ${esc(maskPhone(v.buyer_phone))} <span style="color:var(--mut)">· ${fmtDT(v.verified_at)}</span></div>`
       : (r.source === 'experience' || r.source === 'kakao'
         ? `<div class="rv__ver">관리자가 직접 등록한 후기 (체험단·카톡)</div>`
-        : `<div class="rv__ver">고객이 후기 링크로 직접 남긴 후기${r.status === 'pending' ? ' · 확인 후 승인해 주세요' : ''}</div>`);
+        : (r.source === 'verified'
+          ? `<div class="rv__ver">관리자가 확인해 ‘✓ 실구매자’로 표시한 후기</div>`
+          : `<div class="rv__ver">고객이 후기 링크로 직접 남긴 후기${r.status === 'pending' ? ' · 확인 후 승인해 주세요' : ''}</div>`));
     return `<article class="rv" data-rvid="${esc(r.id)}">
       <div class="rv__top">
         <span class="badge ${RV_ST_CLASS[r.status] || 'st--wait'}">${RV_ST[r.status] || r.status}</span>

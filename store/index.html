@@ -8304,7 +8304,7 @@ function rvwPaintStars(){
   const box = $('#rvwStars');
   if(!box) return;
   box.innerHTML = [1,2,3,4,5].map(n =>
-    `<button type="button" class="pdrev__star${n <= RVW.rating ? ' is-on' : ''}" data-star="${n}" aria-label="${n}점" aria-pressed="${n <= RVW.rating}">★</button>`
+    `<button type="button" class="pdrev__star${n <= RVW.rating ? ' is-on' : ''}" data-star="${n}" aria-label="${n}점" aria-pressed="${n === RVW.rating}">★</button>`
   ).join('');
 }
 function setRvwRating(n){

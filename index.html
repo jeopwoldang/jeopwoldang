@@ -3781,6 +3781,42 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
 
+<!-- ===== 2027 신년운세 ===== -->
+<section class="sec catsec" id="newyearcat" data-catsec="newyear" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead" data-rev>
+      <div>
+        <span class="kicker">New Year 2027</span>
+        <h2 class="h2">2027 <em>신년운세</em></h2>
+      </div>
+      <p class="shead__note">12월 한 달만 28,900원 · 2027년 1월 1일부터 정가 34,900원</p>
+    </div>
+
+    <div class="sgrid" data-rev>
+      <article class="ncard" data-card="newyear">
+        <button class="ncard__media" data-open="new2027" aria-label="2027 신년운세 상세 보기">
+          <img src="/store/assets/card_newyear.jpg" alt="한지 위에 붉은 해와 푸른 산, 먹선으로 그린 소나무와 붉은 말 — 2027 정미년 신년운세 표지" width="1000" height="1000" loading="lazy">
+          <span class="fbadge fbadge--gold">🔥 12월 마지막 할인</span>
+        </button>
+        <div class="ncard__body">
+          <span class="fcard__cat">New Year 2027 · 1인 전용</span>
+          <h3 class="fcard__name" data-open="new2027">2027 신년운세</h3>
+          <p class="fcard__lines">내년 이직·재물·인간관계<br>언제 밀고 언제 멈출지<br>12달로 미리 짚는 60p</p>
+          <p class="fcard__spec">맞춤형 PDF 60p · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 질문 미포함</p>
+          <div class="fcard__foot">
+            <div class="fcard__price fcard__price--row"><s>34,900원</s><b>28,900원</b><span class="sale">12월 한 달만 · 1월 1일부터 정가 34,900원</span></div>
+            <button class="addbtn" data-add="new2027">담기</button>
+          </div>
+          <div class="ncard__cta">
+            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="new2027" hidden></span></div>
+            <button class="btn btn--gold" data-open="new2027">자세히 보기 · 구매하기 <span class="ar">›</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 사주 분석지 6종 (낮은 가격순: 반려동물 19,800 → 종합 사주 39,800 → 연애운 50,000 → 재물운 50,000 → 궁합운 70,000 → 재회운 70,000) — 2026-12-05 쥔님 지시로 재회운을 70,000원 프리미엄 8부 약 120쪽으로 올리고 카드 순서는 낮은 가격순으로 재배치, 같은 날 반려동물을 19,800원 8부 약 40쪽으로 교체 ===== -->
 <section class="sec catsec" id="sajucat" data-catsec="saju" style="padding-top:0">
   <div class="wrap">
@@ -6350,10 +6386,10 @@ function initCarousel(){
 /* ---------- 카테고리 전환: 인기 상품 밖 카테고리는 고를 때만 펼친다 ----------
    기본 홈 = 인기 상품(신년운세·종합사주)만. 카테고리를 고르면 그 섹션만 열리고,
    '전체보기'를 고르면 자미두수·디지털 굿즈·작명·택일이 모두 펼쳐진다. */
-const CAT_SECTION = { saju:'#sajucat', love:'#sajucat', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
-/* 카테고리별로 펼칠 섹션 — 사주는 인기 상품(종합사주) + 연애운·재회운을 함께 연다 */
-const CAT_OPEN = { saju:['saju'], love:['saju'], ziwei:['ziwei'], digital:['digital'], naming:['naming'], notice:['notice'] };
-const CAT_SLIDE = { newyear:0 };               /* 인기 상품 슬라이드 순서 (사주는 3종 카드 목록으로 이동) */
+const CAT_SECTION = { newyear:'#newyearcat', saju:'#sajucat', love:'#sajucat', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
+/* 카테고리별로 펼칠 섹션 — 신년운세·사주·자미두수·디지털·작명·공지 모두 아래 카드 목록으로 연다 */
+const CAT_OPEN = { newyear:['newyear'], saju:['saju'], love:['saju'], ziwei:['ziwei'], digital:['digital'], naming:['naming'], notice:['notice'] };
+const CAT_SLIDE = {};
 let catNow = 'home';
 let catLock = false;                            /* 카테고리를 고른 뒤에는 자동 회전을 멈춘다 */
 function scrollToNode(el, smooth){
@@ -6377,7 +6413,7 @@ function setCat(key, opt){
   if(key === 'love') key = 'saju';                 /* 연애·재회는 사주 카테고리로 통합(예전 링크 호환) */
   const k = ['saju','newyear','ziwei','digital','naming','notice','all'].indexOf(key) >= 0 ? key : 'home';
   catNow = k;
-  if(k === 'all') openCatSections(['saju','ziwei','digital','naming']);
+  if(k === 'all') openCatSections(['newyear','saju','ziwei','digital','naming']);
   else openCatSections(CAT_OPEN[k] || []);
   if(k !== 'digital' && typeof setDigFilter === 'function' && typeof digNow !== 'undefined' && digNow !== 'all') setDigFilter('all', {scroll:false});
   if(CAT_SLIDE[k] !== undefined){ catLock = true; goSlide(CAT_SLIDE[k], false); }

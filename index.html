@@ -20,21 +20,60 @@
 <meta property="og:title" content="접월당 蝶月堂 — 종합사주·자미두수·2027 신년운세·작명·택일·굿노트 다이어리">
 <meta property="og:description" content="나비가 머무는 달빛의 상담소, 접월당. 11년 경력 사주명리사가 1:1로 읽는 온라인사주·비대면 사주 PDF 분석지 — 종합 사주분석지·자미두수 명반·2027 정미년 신년운세, 사주 맞춤 작명·개명·상호·택일, 2027 개운 굿노트 다이어리를 PDF로 이메일 발송합니다.">
 <meta property="og:url" content="https://jeopwoldang.com/">
-<meta property="og:image" content="https://jeopwoldang.com/store/assets/hero_butterfly_wide.jpg">
-<meta property="og:image:secure_url" content="https://jeopwoldang.com/store/assets/hero_butterfly_wide.jpg">
+<meta property="og:image" content="https://jeopwoldang.com/store/assets/hero_main_wide.jpg">
+<meta property="og:image:secure_url" content="https://jeopwoldang.com/store/assets/hero_main_wide.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
 <meta property="og:image:alt" content="접월당 蝶月堂 — 나비가 머무는 달빛의 상담소">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="접월당 蝶月堂 — 종합사주·자미두수·2027 신년운세·작명·택일·굿노트 다이어리">
 <meta name="twitter:description" content="나비가 머무는 달빛의 상담소, 접월당. 11년 경력 사주명리사가 1:1로 읽는 온라인사주·비대면 사주 PDF 분석지 — 종합 사주분석지·자미두수 명반·2027 정미년 신년운세, 사주 맞춤 작명·개명·상호·택일, 2027 개운 굿노트 다이어리를 PDF로 이메일 발송합니다.">
-<meta name="twitter:image" content="https://jeopwoldang.com/store/assets/hero_butterfly_wide.jpg">
+<meta name="twitter:image" content="https://jeopwoldang.com/store/assets/hero_main_wide.jpg">
 <meta name="twitter:image:alt" content="접월당 蝶月堂 — 나비가 머무는 달빛의 상담소">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/store/assets/hero_butterfly_wide.jpg" type="image/jpeg">
+<link rel="preload" as="image" data-hero-preload href="/store/assets/hero_main_wide.jpg" type="image/jpeg">
+<script>
+/* ============================================================
+   히어로 프로필(?hero=키) — 첫 화면 인물만 바꿔 보여줍니다.
+   · 새 인물(계정)을 추가할 때: 아래 HERO_PROFILES 에 키를 하나 더 넣고,
+     가로형(wide)·모바일형(phone) 이미지를 /store/assets/ 에 올린 뒤
+     그 인물에게는 https://jeopwoldang.com/?hero=키 링크를 보내면 됩니다.
+   · 키가 없거나 모르는 키면 default(지금 첫 화면 인물)로 보입니다.
+   · 같은 탭 안에서는 sessionStorage 에 선택을 기억하고,
+     주소에 새 ?hero= 가 오면 그 값으로 갱신합니다.
+   · 상품·결제·후기·UTM 과는 무관하게 히어로 배경만 바꿉니다.
+   ============================================================ */
+window.HERO_PROFILES = {
+  default: { wide:'/store/assets/hero_main_wide.jpg', phone:'/store/assets/hero_main_phone.jpg',
+             posWide:'50% 0%', posTab:'50% 0%', posPhone:'50% 0%' },
+  /* 이전 첫 화면(달빛 호수 인물) — 필요하면 ?hero=classic 로 되돌릴 수 있게 남겨 둡니다. */
+  classic: { wide:'/store/assets/hero_butterfly_wide.jpg', phone:'/store/assets/hero_butterfly_phone.jpg',
+             posWide:'58% 80%', posTab:'56% 0%', posPhone:'50% 0%' }
+};
+(function(){
+  var KEY='jwdHeroProfile', DEF='default';
+  function has(k){ return !!(k && Object.prototype.hasOwnProperty.call(window.HERO_PROFILES,k)); }
+  var q='';
+  try { q=(new URLSearchParams(location.search).get('hero')||'').trim().toLowerCase(); } catch(e){}
+  var saved='';
+  try { saved=(sessionStorage.getItem(KEY)||'').trim().toLowerCase(); } catch(e){}
+  var key = q ? (has(q) ? q : DEF) : (has(saved) ? saved : DEF);
+  if (q) { try { sessionStorage.setItem(KEY, key); } catch(e){} }
+  var p = window.HERO_PROFILES[key] || window.HERO_PROFILES[DEF];
+  var root = document.documentElement, st = root.style;
+  root.setAttribute('data-hero', key);
+  st.setProperty('--hero-wide', 'url("'+p.wide+'")');
+  st.setProperty('--hero-phone', 'url("'+p.phone+'")');
+  if (p.posWide)  st.setProperty('--hero-pos-wide', p.posWide);
+  if (p.posTab)   st.setProperty('--hero-pos-tab', p.posTab);
+  if (p.posPhone) st.setProperty('--hero-pos-phone', p.posPhone);
+  var pre = document.querySelector('link[data-hero-preload]');
+  if (pre && key !== DEF) pre.setAttribute('href', p.wide);
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..500&family=Noto+Serif+KR:wght@300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
@@ -64,6 +103,12 @@
   --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --hz:76px;
   --hnav:76px;   /* 실제 헤더 높이(JS가 측정해 갱신) · 앵커 이동 시 가림 방지 */
+  /* 히어로 배경(인물) — ?hero= 프로필이 있으면 위 스크립트가 이 값을 덮어씁니다. */
+  --hero-wide:url("/store/assets/hero_main_wide.jpg");
+  --hero-phone:url("/store/assets/hero_main_phone.jpg");
+  --hero-pos-wide:50% 0%;
+  --hero-pos-tab:50% 0%;
+  --hero-pos-phone:50% 0%;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:dark}
@@ -280,14 +325,12 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .hero__bg{
   position:absolute;inset:0;z-index:-2;
   background-color:#150d2c;
-  background-image:url("/store/assets/hero_butterfly_wide.jpg");
-  background-position:58% 80%;
+  background-image:var(--hero-wide);
+  background-position:var(--hero-pos-wide);
   background-size:cover;
   background-repeat:no-repeat;
   transform:scale(1.015);
 }
-/* 고화질 WebP 우선(2880px), 미지원 브라우저는 위 JPG 사용 */
-.hero__bg{ background-image:url("/store/assets/hero_butterfly_wide.jpg"); }
 .hero__veil{
   position:absolute;inset:0;z-index:-1;
   background:
@@ -1621,8 +1664,8 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .hero__in{display:block;min-height:0;padding-top:486px;padding-bottom:92px}
   .hero__bg{
     inset:0 0 auto 0;height:430px;
-    background-image:url("/store/assets/hero_butterfly_wide.jpg");
-    background-position:56% 0;background-size:cover;
+    background-image:var(--hero-wide);
+    background-position:var(--hero-pos-tab);background-size:cover;
     -webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,rgba(0,0,0,.66) 84%,rgba(0,0,0,.18) 94%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0,#000 68%,rgba(0,0,0,.66) 84%,rgba(0,0,0,.18) 94%,transparent 100%);
   }
@@ -1667,8 +1710,8 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .hero__in{padding-top:388px;padding-bottom:74px}
   .hero__bg{
     height:338px;
-    background-image:url("/store/assets/hero_butterfly_phone.jpg");
-    background-position:50% 0;
+    background-image:var(--hero-phone);
+    background-position:var(--hero-pos-phone);
     -webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,rgba(0,0,0,.66) 84%,rgba(0,0,0,.18) 94%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0,#000 68%,rgba(0,0,0,.66) 84%,rgba(0,0,0,.18) 94%,transparent 100%);
   }

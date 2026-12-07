@@ -44,7 +44,8 @@
    · 키가 없거나 모르는 키면 default(지금 첫 화면 인물)로 보입니다.
    · 같은 탭 안에서는 sessionStorage 에 선택을 기억하고,
      주소에 새 ?hero= 가 오면 그 값으로 갱신합니다.
-   · ?utm_campaign=pet_profile 로 들어온 반려동물 유입도 hero=pet 으로 봅니다.
+   · ?utm_campaign=pet_profile 로 들어온 반려동물 유입도 hero=pet 으로,
+     ?utm_campaign=senior_profile 로 들어온 시니어 유입은 hero=senior 로 봅니다.
    · 상품·결제·후기와는 무관하게 히어로 배경만 바꿉니다.
    ============================================================ */
 window.HERO_PROFILES = {
@@ -56,7 +57,11 @@ window.HERO_PROFILES = {
   /* 반려동물 사주분석지 유입(/pet · utm_campaign=pet_profile) 전용 인물 */
   pet: { wide:'/store/assets/hero_pet_wide.jpg', phone:'/store/assets/hero_pet_phone.jpg',
          posWide:'50% 0%', posTab:'50% 0%', posPhone:'50% 0%',
-         alt:'한복을 입은 사주 상담가가 강아지와 고양이를 안고 미소 짓는 모습' }
+         alt:'한복을 입은 사주 상담가가 강아지와 고양이를 안고 미소 짓는 모습' },
+  /* 시니어 유입(/senior · utm_campaign=senior_profile) 전용 인물 — 보라색 한복의 할머니 */
+  senior: { wide:'/store/assets/hero_senior_wide.jpg', phone:'/store/assets/hero_senior_phone.jpg',
+            posWide:'50% 0%', posTab:'50% 0%', posPhone:'50% 0%',
+            alt:'보라색 한복을 입고 미소 짓는 사주 상담가 할머니의 모습' }
 };
 (function(){
   var KEY='jwdHeroProfile', DEF='default';
@@ -68,6 +73,7 @@ window.HERO_PROFILES = {
     if (!q) {
       var uc = (sp.get('utm_campaign')||'').trim().toLowerCase();
       if (uc === 'pet_profile' || uc === 'pet') q = 'pet';
+      else if (uc === 'senior_profile' || uc === 'senior') q = 'senior';
     }
   } catch(e){}
   var saved='';

@@ -9,13 +9,16 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://jeopwoldang.com/?open=pet1&amp;utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=pet_profile">
 
-<!-- 반려동물 사주분석지 직통 짧은 주소. 여기서 0초에 자사몰 반려동물 사주분석지(pet1) 상세로 넘기며 UTM은 자동으로 붙습니다. -->
-<meta http-equiv="refresh" content="0; url=https://jeopwoldang.com/?open=pet1&amp;utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=pet_profile">
+<!-- 반려동물 사주분석지 직통 짧은 주소. 여기서 0초에 자사몰 반려동물 사주분석지(pet1) 상세로 넘기며 UTM·히어로(?hero=pet)는 자동으로 붙습니다. -->
+<meta http-equiv="refresh" content="0; url=https://jeopwoldang.com/?open=pet1&amp;hero=pet&amp;utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=pet_profile">
 <script>
   (function () {
-    /* 기본 값(open=pet1 + UTM) 위에 들어온 쿼리(utm_campaign 등)를 덮어써서 넘긴다 */
-    var q = new URLSearchParams('open=pet1&utm_source=instagram&utm_medium=social&utm_campaign=pet_profile');
+    /* 기본 값(open=pet1 + hero=pet + UTM) 위에 들어온 쿼리(utm_campaign 등)를 덮어써서 넘긴다 */
+    var q = new URLSearchParams('open=pet1&hero=pet&utm_source=instagram&utm_medium=social&utm_campaign=pet_profile');
     new URLSearchParams(location.search || '').forEach(function (v, k) { q.set(k, v); });
+    q.set('hero', 'pet');
+    /* 새로고침·모달 닫기 후에도 반려동물 히어로가 유지되도록 같은 출처 sessionStorage 에 남긴다 */
+    try { sessionStorage.setItem('jwdHeroProfile', 'pet'); } catch (e) {}
     var target = 'https://jeopwoldang.com/?' + q.toString();
     try { location.replace(target); } catch (e) { location.href = target; }
   })();
@@ -40,7 +43,7 @@
 <body>
   <div class="box">
     <p>반려동물 사주분석지로 이동합니다.</p>
-    <p><a href="https://jeopwoldang.com/?open=pet1&amp;utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=pet_profile">반려동물 사주분석지 보러 가기</a></p>
+    <p><a href="https://jeopwoldang.com/?open=pet1&amp;hero=pet&amp;utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=pet_profile">반려동물 사주분석지 보러 가기</a></p>
     <p class="small">자동으로 이동하지 않으면 위 버튼을 눌러 주세요.</p>
   </div>
 </body>

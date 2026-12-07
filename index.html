@@ -34,7 +34,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" data-hero-preload href="/store/assets/hero_main_wide.jpg" type="image/jpeg">
+<!-- 히어로는 기기별로 다른 그림을 쓴다. 데스크톱(621px~)만 와이드 컷을 미리 받고, 모바일은 모바일 컷만 미리 받는다. -->
+<link rel="preload" as="image" data-hero-preload href="/store/assets/hero_main_wide.webp" type="image/webp" media="(min-width: 621px)">
+<link rel="preload" as="image" data-hero-preload-phone href="/store/assets/hero_main_phone.webp" type="image/webp" media="(max-width: 620px)">
 <script>
 /* ============================================================
    히어로 프로필(?hero=키) — 첫 화면 인물만 바꿔 보여줍니다.
@@ -49,17 +51,17 @@
    · 상품·결제·후기와는 무관하게 히어로 배경만 바꿉니다.
    ============================================================ */
 window.HERO_PROFILES = {
-  default: { wide:'/store/assets/hero_main_wide.jpg', phone:'/store/assets/hero_main_phone.jpg',
+  default: { wide:'/store/assets/hero_main_wide.webp', phone:'/store/assets/hero_main_phone.webp',
              posWide:'50% 0%', posTab:'50% 0%', posPhone:'50% 0%' },
   /* 이전 첫 화면(달빛 호수 인물) — 필요하면 ?hero=classic 로 되돌릴 수 있게 남겨 둡니다. */
-  classic: { wide:'/store/assets/hero_butterfly_wide.jpg', phone:'/store/assets/hero_butterfly_phone.jpg',
+  classic: { wide:'/store/assets/hero_butterfly_wide.webp', phone:'/store/assets/hero_butterfly_phone.webp',
              posWide:'58% 80%', posTab:'56% 0%', posPhone:'50% 0%' },
   /* 반려동물 사주분석지 유입(/pet · utm_campaign=pet_profile) 전용 인물 */
-  pet: { wide:'/store/assets/hero_pet_wide.jpg', phone:'/store/assets/hero_pet_phone.jpg',
+  pet: { wide:'/store/assets/hero_pet_wide.webp', phone:'/store/assets/hero_pet_phone.webp',
          posWide:'50% 0%', posTab:'50% 0%', posPhone:'50% 0%',
          alt:'한복을 입은 사주 상담가가 강아지와 고양이를 안고 미소 짓는 모습' },
   /* 시니어 유입(/senior · utm_campaign=senior_profile) 전용 인물 — 보라색 한복의 할머니 */
-  senior: { wide:'/store/assets/hero_senior_wide.jpg', phone:'/store/assets/hero_senior_phone.jpg',
+  senior: { wide:'/store/assets/hero_senior_wide.webp', phone:'/store/assets/hero_senior_phone.webp',
             posWide:'50% 0%', posTab:'50% 0%', posPhone:'50% 0%',
             alt:'보라색 한복을 입고 미소 짓는 사주 상담가 할머니의 모습' }
 };
@@ -89,10 +91,10 @@ window.HERO_PROFILES = {
   if (p.posTab)   st.setProperty('--hero-pos-tab', p.posTab);
   if (p.posPhone) st.setProperty('--hero-pos-phone', p.posPhone);
   var pre = document.querySelector('link[data-hero-preload]');
-  if (pre && key !== DEF) {
-    var small = false;
-    try { small = window.matchMedia('(max-width:620px)').matches; } catch(e){}
-    pre.setAttribute('href', small ? p.phone : p.wide);
+  var prePh = document.querySelector('link[data-hero-preload-phone]');
+  if (key !== DEF) {
+    if (pre) pre.setAttribute('href', p.wide);
+    if (prePh) prePh.setAttribute('href', p.phone);
   }
   /* 히어로 배경은 장식용 div 라, 인물 사진에 설명(alt)이 있는 프로필에서는
      role="img" + aria-label 로 화면 낭독기·검색엔진에 같은 설명을 준다. */
@@ -144,8 +146,8 @@ window.HERO_PROFILES = {
   --hz:76px;
   --hnav:76px;   /* 실제 헤더 높이(JS가 측정해 갱신) · 앵커 이동 시 가림 방지 */
   /* 히어로 배경(인물) — ?hero= 프로필이 있으면 위 스크립트가 이 값을 덮어씁니다. */
-  --hero-wide:url("/store/assets/hero_main_wide.jpg");
-  --hero-phone:url("/store/assets/hero_main_phone.jpg");
+  --hero-wide:url("/store/assets/hero_main_wide.webp");
+  --hero-phone:url("/store/assets/hero_main_phone.webp");
   --hero-pos-wide:50% 0%;
   --hero-pos-tab:50% 0%;
   --hero-pos-phone:50% 0%;
@@ -615,7 +617,7 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 .consult__bg{
-  position:absolute;inset:0;background:url("/store/assets/banner_1on1.jpg") center 46%/cover no-repeat;transform:scale(1.03);
+  position:absolute;inset:0;background:url("/store/assets/banner_1on1.webp") center 46%/cover no-repeat;transform:scale(1.03);
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.52) 20%,rgba(0,0,0,.86) 38%,#000 52%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.52) 20%,rgba(0,0,0,.86) 38%,#000 52%);
 }
@@ -704,23 +706,69 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .pcar__dots{display:flex;align-items:center;gap:6px}
 .pdot{width:7px;height:7px;border-radius:50%;background:rgba(216,192,255,.34);transition:width .25s,background .25s}
 .pdot[aria-current="true"]{width:22px;border-radius:999px;background:linear-gradient(90deg,#FBEDCB,#E3C48F)}
-
 /* ---------- 카테고리 전환 (인기 상품 · 카테고리 섹션) ---------- */
 .js .catsec{display:none}
 .js .catsec.is-open{display:block}
 .catsec{scroll-margin-top:calc(var(--hnav) + 84px)}
 .catbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1320px;margin:0 auto;padding:6px 32px 0}
-body.cat-mode #catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;padding:12px 32px;background:rgba(25,17,50,.9);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(216,192,255,.14);box-shadow:0 14px 26px -22px rgba(0,0,0,.95)}
+/* 카테고리 바는 늘 상단(고정 헤더 아래)에 붙어 있어, 스크롤 중에도 다른 카테고리로 바로 전환할 수 있다. */
+.catbar,#catbar{position:sticky;top:var(--hnav);z-index:40;max-width:none;padding:12px 32px;background:rgba(25,17,50,.9);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(216,192,255,.14);box-shadow:0 14px 26px -22px rgba(0,0,0,.95)}
 .catbar__b{display:inline-flex;align-items:center;gap:5px;padding:9px 17px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:#CBBDE7;border:1px solid rgba(216,192,255,.22);background:rgba(255,255,255,.045);transition:background .2s,color .2s,border-color .2s,transform .2s}
 .catbar__b:hover{border-color:rgba(242,216,155,.55);color:#FBF3E2;transform:translateY(-1px)}
 .catbar__b[aria-selected="true"]{background:linear-gradient(135deg,#FBEDCB,#E3C48F);color:#2A1B44;font-weight:800;border-color:transparent;box-shadow:0 10px 22px -16px rgba(242,216,155,.95)}
 .catbar__b--all{color:var(--gold);border-color:rgba(242,216,155,.42)}
 .catbar__b--all[aria-selected="true"]{color:#2A1B44;border-color:transparent}
 @media (max-width:620px){
-  .catbar{gap:7px;padding:4px 14px 14px}
-  body.cat-mode #catbar{padding:10px 14px}
-  .catbar__b{padding:9px 14px;font-size:13.5px}
+  .catbar{gap:7px;padding:10px 14px}
+  .catbar__b{padding:8px 13px;font-size:13px}
 }
+
+/* ---------- 전체보기 — 유료 상품 전제를 한눈에 보는 간결 2열 그리드 ----------
+   카드 하나에는 썸네일 · 상품명 · 가격/배지 · 분량·납기 한 줄만 담는다. */
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1180px;margin:0 auto}
+.acard{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid rgba(216,192,255,.2);box-shadow:0 18px 40px -30px rgba(0,0,0,.9);transition:border-color .3s,box-shadow .3s,transform .3s}
+.acard:hover,.acard:focus-visible{border-color:rgba(242,216,155,.5);box-shadow:0 26px 52px -32px rgba(0,0,0,1);transform:translateY(-2px);outline:none}
+.acard__media{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#140E2B}
+.acard__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acard__badge{position:absolute;top:8px;left:8px;z-index:2;padding:3px 8px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#2A1B44;background:linear-gradient(135deg,#FBEDCB,#E3C48F)}
+.acard__badge--muted{background:rgba(20,13,42,.72);color:#F6EAD2;border:1px solid rgba(242,216,155,.4)}
+.acard__body{display:flex;flex-direction:column;flex:1;gap:3px;padding:10px 11px 12px}
+.acard__cat{font-size:9.5px;letter-spacing:.14em;color:#9C8CC0}
+.acard__name{font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.35;color:#FAF7FF;word-break:keep-all}
+.acard__spec{font-size:10.5px;line-height:1.45;color:#A99BC8}
+.acard__foot{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:7px}
+.acard__price{font-family:var(--serif);font-size:14.5px;font-weight:800;color:#F2D89B;letter-spacing:0}
+.acard__go{font-size:10.5px;font-weight:700;color:#CBBDE7;white-space:nowrap}
+.acard:hover .acard__go{color:#FBF3E2}
+@media (max-width:980px){.agrid{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media (max-width:620px){
+  .agrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .acard__name{font-size:12.8px}
+  .acard__spec{font-size:10px}
+  .acard__price{font-size:13.5px}
+  .acard__cat{font-size:9px;letter-spacing:.1em}
+}
+/* 사주 카테고리 상단 비교 안내 */
+.catguide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:1080px;margin:0 auto 20px}
+.catguide>div{padding:12px 15px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(216,192,255,.18)}
+.catguide b{display:block;font-size:12.5px;font-weight:700;color:#F2D89B;margin-bottom:4px}
+.catguide span{font-size:11.5px;line-height:1.55;color:#B7A8D6}
+@media (max-width:620px){
+  .catguide{grid-template-columns:1fr;gap:7px;margin-bottom:16px}
+  .catguide>div{display:flex;align-items:baseline;gap:9px;padding:9px 12px}
+  .catguide b{flex:0 0 auto;margin:0;font-size:11.5px}
+  .catguide span{font-size:11px}
+}
+/* 구매 사은품(0원 배경화면) — 모달 맨 위를 막지 않도록 접어 둔다 */
+.pd__giftfold{margin:16px 0 4px;border-radius:12px;overflow:hidden;background:rgba(242,216,155,.05);border:1px solid rgba(242,216,155,.3)}
+.pd__giftfold>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 14px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:#F7DFAE;letter-spacing:.01em}
+.pd__giftfold>summary::-webkit-details-marker{display:none}
+.pd__giftfold>summary .pd__giftfree{margin-left:auto}
+.pd__giftfold>summary .gfold__hint{flex-basis:100%;font-size:11px;font-weight:500;color:#B7A8D6;letter-spacing:0}
+.pd__giftfold[open]>summary{border-bottom:1px solid rgba(242,216,155,.18)}
+.pd__giftfold .pd__gift{margin:0;border:0;background:transparent;border-radius:0}
+.pd__giftfold .pd__gifth{display:none}
+.pd__giftfold .pd__giftnote{margin-top:0}
 
 /* 디지털 굿즈 — 굿노트 다이어리 + 오행 개운 배경화면 (한 섹션) */
 #digital{background:radial-gradient(820px 360px at 50% 0%, rgba(150,116,226,.13), transparent 72%)}
@@ -1770,7 +1818,7 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .nav::-webkit-scrollbar{display:none}
   .nav a{font-size:13px;white-space:nowrap;padding-bottom:6px}
   .cartbtn{margin-left:auto}
-  .hero__in{display:block;min-height:0;padding-top:486px;padding-bottom:92px}
+  .hero__in{display:block;min-height:0;padding-top:440px;padding-bottom:66px}
   .hero__bg{
     inset:0 0 auto 0;height:430px;
     background-image:var(--hero-wide);
@@ -1816,7 +1864,7 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .brand__txt b{font-size:18px}
   .brand__txt i{font-size:12.5px}
   .brand__sub{font-size:9.5px;letter-spacing:.1em}
-  .hero__in{padding-top:388px;padding-bottom:74px}
+  .hero__in{padding-top:344px;padding-bottom:50px}
   .hero__bg{
     height:338px;
     background-image:var(--hero-phone);
@@ -1829,11 +1877,11 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
       linear-gradient(96deg, rgba(23,15,45,.5) 0%, rgba(23,15,45,.22) 30%, rgba(23,15,45,.04) 58%, rgba(23,15,45,0) 76%),
       linear-gradient(180deg, rgba(23,15,45,.3) 0%, rgba(23,15,45,.02) 36%, rgba(24,16,48,.5) 78%, rgba(24,16,48,.92) 100%);
   }
-  .hero__kicker{font-size:11.5px;letter-spacing:.14em;gap:10px;margin-bottom:16px}
+  .hero__kicker{font-size:11.5px;letter-spacing:.14em;gap:10px;margin-bottom:12px}
   .hero__kicker .rule{width:26px}
-  .hero__title{font-size:clamp(40px,11vw,54px);margin-bottom:16px}
-  .hero__lead{font-size:20px;line-height:1.6}
-  .hero__sub{font-size:15px;margin-bottom:0}
+  .hero__title{font-size:clamp(34px,9.4vw,44px);margin-bottom:12px}
+  .hero__lead{font-size:18px;line-height:1.55}
+  .hero__sub{font-size:14px;margin-bottom:0}
   .btn--lg{padding:15px 24px;font-size:15.5px;width:100%}
   .credo{margin-top:-56px}
   .credo__in{padding:13px 18px;gap:9px}
@@ -2336,6 +2384,15 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 .pdrev__txt{margin:6px 0 0;font-size:12.4px;line-height:1.85;color:var(--tx2);white-space:pre-wrap;word-break:break-word}
 .pdrev__more{margin-top:10px;font-size:11.5px;color:var(--gold-d);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pdrev__write{margin-top:15px}
+/* 상세 모달 상단용 — 가격 바로 아래에서 후기 3개만 간단히 보여 준다 */
+.pdrev--compact{margin-top:16px;padding-top:16px}
+.pdrev--compact .pdrev__head{gap:10px}
+.pdrev--compact .pdrev__title{font-size:14.5px}
+.pdrev--compact .pdrev__list{margin-top:11px;gap:7px}
+.pdrev--compact .pdrev__item{padding:10px 12px;border-radius:12px}
+.pdrev--compact .pdrev__txt{font-size:12.2px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pdrev--compact .pdrev__avg{font-size:24px}
+.pdrev--compact .pdrev__btn{font-size:11.5px;padding:8px 12px}
 .pdrev__btn{font-size:12px;padding:9px 14px}
 .pdrev__steps{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:11px}
 .pdrev__step{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid rgba(216,192,255,.18);color:var(--mut);background:rgba(255,255,255,.03)}
@@ -2453,6 +2510,41 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 .rvw__done p{margin:0;font-size:12.6px;line-height:1.85;color:#CFE9DA}
 .rvw__done .btn{margin-top:6px}
 @media (max-width:640px){.rvw__row{grid-template-columns:1fr}}
+
+/* ===== 모바일 인기 상품 컴팩트 (맨 뒤에 두어 위쪽 규칙을 이긴다) ===== */
+@media (max-width:620px){
+  .pcar{margin-top:2px}
+  .pcar__view{border-radius:16px}
+  .fslide{grid-template-columns:116px 1fr;border-radius:16px}
+  .fslide__media{min-height:0;aspect-ratio:1/1}
+  .fslide__media::after{background:linear-gradient(90deg,rgba(25,17,48,0) 76%,rgba(30,20,58,.4) 100%)}
+  .fslide__body{padding:11px 13px 11px}
+  .fslide__body .fcard__cat{font-size:9px;letter-spacing:.14em}
+  .fslide .fcard__name{font-size:16.5px;margin:2px 0 3px}
+  .fslide__body .fcard__lines,.fslide__body .fcard__spec,.fslide .fcard__gift{display:none}
+  .fslide .fcard__foot{padding-top:7px}
+  .fslide .fcard__price b{font-size:17.5px}
+  .fslide .fcard__price .sale{font-size:10px}
+  .fslide .prow:not(.is-on){display:none}
+  .fslide .fcard__foot .opt{display:none}
+  .fslide .prices{margin-top:5px;gap:0}
+  .fslide .fcard__foot .optb{font-size:10.5px;padding:3px 8px}
+  .fslide .prow .prow__top{font-size:10px}
+  .fslide .prow .prow__deal b{font-size:16px}
+  .fslide__cta{margin-top:7px}
+  .fslide__cta .btn{padding:8px 10px;font-size:11.5px}
+  .fslide__cta .ratewrap{margin-bottom:4px}
+  .fslide .addbtn{font-size:11px;padding:6px 11px}
+  .pcar__nav{width:28px;height:28px}
+  .pcar__nav svg{width:14px;height:14px}
+  .pcar__nav--prev{left:6px}
+  .pcar__nav--next{right:6px}
+  .pcar__foot{margin-top:10px;gap:8px}
+  .pcar__track{align-items:stretch}
+  .fslide{height:100%}
+  .fslide__media{height:100%}
+}
+
 </style>
 
 <!-- Schema.org 구조화 데이터 (GEO/AEO) — 접월당 · 판매 상품 · FAQ -->
@@ -3749,6 +3841,19 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   </div>
 </section>
 
+<!-- ===== 카테고리 전환 · 전체보기 (인기 상품 밖 카테고리는 고를 때만 펼쳐집니다) ===== -->
+<div id="catshop">
+  <div class="catbar" id="catbar" role="tablist" aria-label="상품 카테고리">
+    <button class="catbar__b catbar__b--all" type="button" role="tab" data-cat="all" aria-selected="false">전체보기</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="notice" aria-selected="false">📢 공지</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="newyear" aria-selected="false">신년운세</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="saju" aria-selected="false">사주</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="ziwei" aria-selected="false">자미두수</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="digital" aria-selected="false">디지털 굿즈</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
+    <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
+  </div>
+
 <!-- ===== 인기 상품 ===== -->
 <section class="sec" id="products">
   <div class="wrap">
@@ -3780,18 +3885,18 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <p>사주·자미두수·신년운세 분석지는 11년 경력 사주명리사가 생년월일시로 명식을 세워 직접 해석·검수한 1:1 맞춤 PDF이며, 주문 후 이메일로 보내드립니다. 결제는 무통장 입금 또는 신용카드·네이버페이·토스페이로 할 수 있습니다.</p>
         <ul>
           <li>반려동물 사주분석지 — 19,800원. 우리 아이 사진으로 만드는 한지 수묵담채풍 표지와 8부 약 40쪽 반려동물 사주(타고난 기운·속마음·보호자 궁합·이해하는 방법·생활 환경·향후 3년·의뢰월 기준 12개월·오래 함께하기), 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 보호자 1인당 3,000원.</li>
-          <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원 (정가 44,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
-          <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원 (정가 78,000원). 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
+          <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원. 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
+          <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원. 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
           <li>연애운 (솔로) — 50,000원. 종합사주의 연애 파트를 5배 깊이로 파고드는 연애 전문 심화서로, 타고난 사랑의 결, 반복되는 연애 패턴, 도화·홍염으로 보는 나만의 매력, 어울리는 상대의 분위기·성격·직업군 경향과 만남 경로, 평생 연애·결혼운, 향후 10년과 의뢰한 달부터 12개월의 인연 흐름과 연애 전략을 담은 프리미엄 8부 약 90쪽 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
           <li>재물운 — 50,000원. 종합사주의 재물 파트를 5배 깊이로 파헤치는 재물 전문 심화서로, 타고난 재물 그릇(재성·식상)과 돈이 새는 구조, 직장·사업·부업 적합도, 자산관리 성향과 재물 보존 방식, 평생 대운의 재물 곡선, 향후 10년과 의뢰한 달부터 12개월 수입·지출·경제활동 타이밍을 담은 프리미엄 8부 약 90쪽 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
           <li>궁합운 (커플) — 70,000원. 본인과 상대방 두 사람의 원국·오행·연애 기질과 서로 끌리는 이유, 사랑의 온도와 친밀감 성향, 반복되는 갈등의 원인과 화해법, 결혼 후 부부상과 재물 궁합, 향후 10년과 의뢰한 달부터 12개월의 애정운, 오래 사랑하기 위한 대화법까지 담은 프리미엄 8부 약 120쪽 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li>재회운 — 70,000원. 본인과 헤어진 상대방, 두 사람의 사주 원국·대운·세운·월운으로 인연의 시작과 이별 원인, 상대의 현재 운, 재회 가능성과 장애물, 재회 후 관계 지속성, 향후 3년과 의뢰한 달부터 12개월의 재접점 시기, 다시 잇는 법까지 담은 프리미엄 8부 약 120쪽 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li><a href="/#newyear">2027 정미년 신년운세</a> — 28,900원 (정가 34,900원 · 12월 한 달 진짜 마지막 할인, 2027년 1월 1일부터 정가). 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함.</li>
-          <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원 (정가 55,000원). 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
-          <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 90,000원 (정가 100,000원). 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
-          <li>2027 사주 개운 굿노트 다이어리 · 기본형 — 19,800원 (정가 22,000원). A4 가로 16페이지 PDF, 굿노트·노타빌리티용, 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내·파일별 최대 10회), 투명 PNG 스티커 24종 포함.</li>
-          <li>2027 사주 개운 굿노트 다이어리 · 원국 기입형 — 29,000원 (정가 32,000원). 내 사주 원국을 기입한 A4 가로 16페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
-          <li>2027 사주 개운 굿노트 다이어리 · 프리미엄 맞춤 일진형 — 49,000원 (정가 54,000원). 내 사주 기준 365일 맞춤 일진 표기 A4 가로 16페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
+          <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원. 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
+          <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 90,000원. 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
+          <li>2027 사주 개운 굿노트 다이어리 · 기본형 — 19,800원. A4 가로 16페이지 PDF, 굿노트·노타빌리티용, 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내·파일별 최대 10회), 투명 PNG 스티커 24종 포함.</li>
+          <li>2027 사주 개운 굿노트 다이어리 · 원국 기입형 — 29,000원. 내 사주 원국을 기입한 A4 가로 16페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
+          <li>2027 사주 개운 굿노트 다이어리 · 프리미엄 맞춤 일진형 — 49,000원. 내 사주 기준 365일 맞춤 일진 표기 A4 가로 16페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
         </ul>
         <p><b>실시간 1:1 채팅·전화 사주 상담</b> — 카카오채널 ‘접월당’(https://pf.kakao.com/_ubiBX)에서 진행합니다. 채팅 상담 10분 10,000원 · 20분 18,000원 · 30분 25,000원, 전화 상담 10분 15,000원 · 20분 25,000원 · 30분 30,000원이며, 상담 시간을 정해 정해진 시간 동안 상담가가 바로 답합니다.</p>
         <p>이름 감명, 성인 개명, 상호 작명, 신생아 작명, 길일 택일은 아래 작명·택일 상품 안내를 참고해 주세요.</p>
@@ -3808,18 +3913,20 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   </div>
 </section>
 
-<!-- ===== 카테고리 전환 · 전체보기 (인기 상품 밖 카테고리는 고를 때만 펼쳐집니다) ===== -->
-<div id="catshop">
-  <div class="catbar" id="catbar" role="tablist" aria-label="상품 카테고리">
-    <button class="catbar__b catbar__b--all" type="button" role="tab" data-cat="all" aria-selected="false">전체보기</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="notice" aria-selected="false">📢 공지</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="newyear" aria-selected="false">신년운세</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="saju" aria-selected="false">사주</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="ziwei" aria-selected="false">자미두수</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="digital" aria-selected="false">디지털 굿즈</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="naming" aria-selected="false">작명택일</button>
-    <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
+
+<!-- ===== 전체보기 — 유료 상품 18종을 한눈에 (JS가 PRODUCTS에서 그린다) ===== -->
+<section class="sec catsec catsec--all" id="allcat" data-catsec="all" style="padding-top:16px">
+  <div class="wrap">
+    <div class="shead" data-rev>
+      <div>
+        <span class="kicker">All Products</span>
+        <h2 class="h2">전체 상품 <em>한눈에</em></h2>
+      </div>
+      <p class="shead__note">카드를 누르면 상세 설명·실제 리포트 미리보기·후기와 구매 버튼이 열립니다</p>
+    </div>
+    <div class="agrid" id="agrid" data-rev></div>
   </div>
+</section>
 
 <!-- ===== 2027 신년운세 ===== -->
 <section class="sec catsec" id="newyearcat" data-catsec="newyear" style="padding-top:0">
@@ -3835,7 +3942,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <div class="sgrid" data-rev>
       <article class="ncard" data-card="newyear">
         <button class="ncard__media" data-open="new2027" aria-label="2027 신년운세 상세 보기">
-          <img src="/store/assets/card_newyear.jpg" alt="한지 위에 붉은 해와 푸른 산, 먹선으로 그린 소나무와 붉은 말 — 2027 정미년 신년운세 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_newyear.webp" alt="한지 위에 붉은 해와 푸른 산, 먹선으로 그린 소나무와 붉은 말 — 2027 정미년 신년운세 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge fbadge--gold">🔥 12월 마지막 할인</span>
         </button>
         <div class="ncard__body">
@@ -3857,7 +3964,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   </div>
 </section>
 
-<!-- ===== 사주 분석지 6종 (낮은 가격순: 반려동물 19,800 → 종합 사주 39,800 → 연애운 50,000 → 재물운 50,000 → 궁합운 70,000 → 재회운 70,000) — 2026-12-05 쥔님 지시로 재회운을 70,000원 프리미엄 8부 약 120쪽으로 올리고 카드 순서는 낮은 가격순으로 재배치, 같은 날 반려동물을 19,800원 8부 약 40쪽으로 교체 ===== -->
+<!-- ===== 사주 분석지 6종 — 사람 사주 먼저(종합·연애·재물·궁합·재회) → 반려동물은 맨 뒤. 2026-12-07 쥔님 지시로 정렬 ===== -->
 <section class="sec catsec" id="sajucat" data-catsec="saju" style="padding-top:0">
   <div class="wrap">
     <div class="shead" data-rev>
@@ -3867,32 +3974,16 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </div>
     </div>
 
-    <div class="sgrid" data-rev>
-      <article class="ncard" data-card="pet">
-        <button class="ncard__media" data-open="pet1" aria-label="반려동물 사주분석지 상세 보기">
-          <img src="/store/assets/card_pet.jpg" alt="한지 수묵담채풍으로 그린 고양이와 설꽃 — 반려동물 사주분석지 예시 표지" width="1000" height="1000" loading="lazy">
-          <span class="fbadge">NEW</span>
-        </button>
-        <div class="ncard__body">
-          <span class="fcard__cat">Pet Saju · 반려동물</span>
-          <h3 class="fcard__name" data-open="pet1">반려동물 사주분석지</h3>
-          <p class="fcard__lines">수많은 인연 중 왜 우리 아이가 내게 왔을까,<br>타고난 기질·속마음부터 보호자 궁합,<br>함께할 3년과 12개월 돌봄까지 한 권에</p>
-          <p class="fcard__spec">8부 · 약 40쪽 맞춤 PDF · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 보호자 1인당 3,000원</p>
-          <p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함 · 가족 보호자 추가 1인 3,000원</p>
-          <div class="fcard__foot">
-            <div class="fcard__price fcard__price--row"><b>19,800원</b></div>
-            <button class="addbtn" data-add="pet1">담기</button>
-          </div>
-          <div class="ncard__cta">
-            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="pet1" hidden></span></div>
-            <button class="btn btn--gold" data-open="pet1">자세히 보기 · 구매하기 <span class="ar">›</span></button>
-          </div>
-        </div>
-      </article>
+    <div class="catguide" data-rev>
+      <div><b>종합 사주분석지 · 39,800원~</b><span>10년 대운과 평생 흐름을 한 번에 — 인생 전체 지도</span></div>
+      <div><b>테마 심층 · 50,000원~</b><span>연애·재물·궁합·재회 한 영역만 5배 깊이로 1:1 집중</span></div>
+      <div><b>2027 신년운세 · 28,900원</b><span>내년 1월부터 12월까지 시기별로 미리 짚는 한 해 리포트</span></div>
+    </div>
 
+    <div class="sgrid" data-rev>
       <article class="ncard" data-card="saju">
         <button class="ncard__media" data-open="saju1" data-open-saju aria-label="종합 사주 분석지 상세 보기">
-          <img src="/store/assets/card_saju.jpg" alt="금빛 선으로 그린 사주 명리 원반과 사계절 꽃 — 종합 사주 분석지 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_saju.webp" alt="금빛 선으로 그린 사주 명리 원반과 사계절 꽃 — 종합 사주 분석지 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">인기 상품</span>
         </button>
         <div class="ncard__body">
@@ -3908,7 +3999,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
                 <button class="optb" data-persons="2" aria-pressed="false">2인</button>
               </div>
               <div class="prices">
-                <span class="prow is-on" data-persons="1"><span class="prow__top">1인 <s>44,000원</s></span><span class="prow__deal"><b>39,800원</b><em class="pcut">10%</em></span></span>
+                <span class="prow is-on" data-persons="1"><span class="prow__top">1인</span><span class="prow__deal"><b>39,800원</b></span></span>
                 <span class="prow" data-persons="2"><span class="prow__top">2인 <s>78,000원</s></span><span class="prow__deal"><b>70,000원</b><em class="pcut">추가할인</em></span></span>
               </div>
             </div>
@@ -3923,7 +4014,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
       <article class="ncard">
         <button class="ncard__media" data-open="love1" aria-label="연애운 (솔로) 상세 보기">
-          <img src="/store/assets/card_love.jpg" alt="금빛 선으로 그린 백목련과 나비 — 연애운 (솔로) 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_love.webp" alt="금빛 선으로 그린 백목련과 나비 — 연애운 (솔로) 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
@@ -3944,7 +4035,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
       <article class="ncard">
         <button class="ncard__media" data-open="wealth1" aria-label="재물운 상세 보기">
-          <img src="/store/assets/card_wealth.jpg" alt="금빛 선으로 그린 감나무와 나비, 보름달 — 재물운 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_wealth.webp" alt="금빛 선으로 그린 감나무와 나비, 보름달 — 재물운 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
@@ -3965,7 +4056,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
       <article class="ncard">
         <button class="ncard__media" data-open="gunghap" aria-label="궁합운 (커플) 상세 보기">
-          <img src="/store/assets/card_gunghap.jpg" alt="수채 월광 아래 마주 보는 두 나비 — 궁합운 (커플) 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_gunghap.webp" alt="수채 월광 아래 마주 보는 두 나비 — 궁합운 (커플) 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
@@ -3986,7 +4077,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
       <article class="ncard">
         <button class="ncard__media" data-open="love2" aria-label="재회운 상세 보기">
-          <img src="/store/assets/card_reunion.jpg" alt="수묵 보름달 아래 마주 보는 두 나비 — 재회운 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_reunion.webp" alt="수묵 보름달 아래 마주 보는 두 나비 — 재회운 표지" width="1000" height="1000" loading="lazy">
           <span class="fbadge">PREMIUM</span>
         </button>
         <div class="ncard__body">
@@ -4001,6 +4092,28 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <div class="ncard__cta">
             <div class="ratewrap" hidden><span class="ratechip" data-rate-for="love2" hidden></span></div>
             <button class="btn btn--gold" data-open="love2">자세히 보기 · 구매하기 <span class="ar">›</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ncard" data-card="pet">
+        <button class="ncard__media" data-open="pet1" aria-label="반려동물 사주분석지 상세 보기">
+          <img src="/store/assets/card_pet.webp" alt="한지 수묵담채풍으로 그린 고양이와 설꽃 — 반려동물 사주분석지 예시 표지" width="1000" height="1000" loading="lazy">
+          <span class="fbadge">NEW</span>
+        </button>
+        <div class="ncard__body">
+          <span class="fcard__cat">Pet Saju · 반려동물</span>
+          <h3 class="fcard__name" data-open="pet1">반려동물 사주분석지</h3>
+          <p class="fcard__lines">수많은 인연 중 왜 우리 아이가 내게 왔을까,<br>타고난 기질·속마음부터 보호자 궁합,<br>함께할 3년과 12개월 돌봄까지 한 권에</p>
+          <p class="fcard__spec">8부 · 약 40쪽 맞춤 PDF · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 보호자 1인당 3,000원</p>
+          <p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함 · 가족 보호자 추가 1인 3,000원</p>
+          <div class="fcard__foot">
+            <div class="fcard__price fcard__price--row"><b>19,800원</b></div>
+            <button class="addbtn" data-add="pet1">담기</button>
+          </div>
+          <div class="ncard__cta">
+            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="pet1" hidden></span></div>
+            <button class="btn btn--gold" data-open="pet1">자세히 보기 · 구매하기 <span class="ar">›</span></button>
           </div>
         </div>
       </article>
@@ -4022,7 +4135,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
     <article class="dcard" data-rev data-card="ziwei">
       <button class="dcard__media" data-open="ziwei1" data-open-ziwei aria-label="자미두수 명반 정밀 분석지 상세 보기">
-        <img src="/store/assets/card_ziwei.jpg" alt="열두 궁위와 열네 주성이 그려진 자미두수 명반" width="1448" height="1086" loading="lazy">
+        <img src="/store/assets/card_ziwei.webp" alt="열두 궁위와 열네 주성이 그려진 자미두수 명반" width="1448" height="1086" loading="lazy">
         <span class="fbadge">심화 분석</span>
       </button>
       <div class="dcard__body">
@@ -4037,7 +4150,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               <button class="optb" data-persons="2" aria-pressed="false">2인</button>
             </div>
             <div class="prices">
-              <span class="prow is-on" data-persons="1"><span class="prow__top">1인 <s>55,000원</s></span><span class="prow__deal"><b>49,800원</b><em class="pcut">10%</em></span></span>
+              <span class="prow is-on" data-persons="1"><span class="prow__top">1인</span><span class="prow__deal"><b>49,800원</b></span></span>
               <span class="prow" data-persons="2"><span class="prow__top">2인 <s>100,000원</s></span><span class="prow__deal"><b>90,000원</b><em class="pcut">추가할인</em></span></span>
             </div>
           </div>
@@ -4068,7 +4181,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 
     <article class="dcard" id="diary" data-rev data-card="diary">
       <button class="dcard__media" data-open="diary-basic" data-open-diary aria-label="2027 사주 개운 굿노트 다이어리 상세 보기">
-        <img src="/store/assets/card_diary.jpg?v=3" alt="자개 달빛 표지의 2027 사주 개운 굿노트 다이어리 16페이지 정식판" width="1600" height="1200" loading="lazy">
+        <img src="/store/assets/card_diary.webp" alt="자개 달빛 표지의 2027 사주 개운 굿노트 다이어리 16페이지 정식판" width="1600" height="1200" loading="lazy">
         <span class="fbadge">NEW · 굿노트</span>
       </button>
       <div class="dcard__body">
@@ -4084,9 +4197,9 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               <button class="optb" data-persons="3" aria-pressed="false">프리미엄</button>
             </div>
             <div class="prices">
-              <span class="prow is-on" data-persons="1"><span class="prow__top">기본형 <s>22,000원</s></span><span class="prow__deal"><b>19,800원</b><em class="pcut">10%</em></span></span>
-              <span class="prow" data-persons="2"><span class="prow__top">원국 기입형 <s>32,000원</s></span><span class="prow__deal"><b>29,000원</b><em class="pcut">10%</em></span></span>
-              <span class="prow" data-persons="3"><span class="prow__top">프리미엄 맞춤 일진형 <s>54,000원</s></span><span class="prow__deal"><b>49,000원</b><em class="pcut">10%</em></span></span>
+              <span class="prow is-on" data-persons="1"><span class="prow__top">기본형</span><span class="prow__deal"><b>19,800원</b></span></span>
+              <span class="prow" data-persons="2"><span class="prow__top">원국 기입형</span><span class="prow__deal"><b>29,000원</b></span></span>
+              <span class="prow" data-persons="3"><span class="prow__top">프리미엄 맞춤 일진형</span><span class="prow__deal"><b>49,000원</b></span></span>
             </div>
           </div>
           <button class="addbtn" data-add-diary>담기</button>
@@ -4124,7 +4237,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <div class="ngrid" data-rev>
       <article class="ncard" data-card="naming">
         <button class="ncard__media" data-open="name-read" aria-label="정통 사주 기반 이름 감명 상세 보기">
-          <img src="/store/assets/card_naming_read.jpg?v=4" alt="금박 테두리 위 달과 나비 — 이름감명 분석지 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_naming_read.webp" alt="금박 테두리 위 달과 나비 — 이름감명 분석지 표지" width="1000" height="1000" loading="lazy">
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">01 · 감명 · Name Reading</span>
@@ -4132,7 +4245,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <p class="fcard__lines">지금 쓰는 이름, 그대로 써도 될까요?</p>
           <p class="fcard__spec">이름 감명 진단서 PDF · 접수 후 1~3일</p>
           <div class="fcard__foot">
-            <div class="fcard__price fcard__price--row"><s>89,000원</s><b>80,000원</b><em class="pcut">10%</em></div>
+            <div class="fcard__price fcard__price--row"><b>80,000원</b></div>
             <button class="addbtn" data-add="name-read">담기</button>
           </div>
           <div class="ncard__cta">
@@ -4143,7 +4256,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </article>
       <article class="ncard" data-card="naming">
         <button class="ncard__media" data-open="date-pick" aria-label="개업·이사·결혼·계약 정통 길일 택일 상세 보기">
-          <img src="/store/assets/card_naming_date.jpg?v=4" alt="달의 위상과 붉은 금박 — 택일 분석지 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_naming_date.webp" alt="달의 위상과 붉은 금박 — 택일 분석지 표지" width="1000" height="1000" loading="lazy">
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">02 · 택일 · Auspicious Date</span>
@@ -4151,7 +4264,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <p class="fcard__lines">개업·이사·결혼날, 아직 못 정했다면 사주로</p>
           <p class="fcard__spec">최선 1일 + 차선 1일 (총 2안) PDF · 접수 후 1~3일</p>
           <div class="fcard__foot">
-            <div class="fcard__price fcard__price--row"><s>220,000원</s><b>200,000원</b><em class="pcut">10%</em></div>
+            <div class="fcard__price fcard__price--row"><b>200,000원</b></div>
             <button class="addbtn" data-add="date-pick">담기</button>
           </div>
           <div class="ncard__cta">
@@ -4162,7 +4275,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </article>
       <article class="ncard" data-card="naming">
         <button class="ncard__media" data-open="name-adult" aria-label="사주 맞춤 성인 개명 작명 상세 보기">
-          <img src="/store/assets/card_naming_adult.jpg?v=4" alt="달과 등불, 금빛 테두리 — 성인 개명·작명 분석지 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_naming_adult.webp" alt="달과 등불, 금빛 테두리 — 성인 개명·작명 분석지 표지" width="1000" height="1000" loading="lazy">
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">03 · 성인 개명 · Adult Naming</span>
@@ -4170,7 +4283,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <p class="fcard__lines">평생 쓰는 이름, 지금 바꿀까 고민된다면</p>
           <p class="fcard__spec">추천 이름 3안 + 정밀 작명서 PDF · 접수 후 3~7일</p>
           <div class="fcard__foot">
-            <div class="fcard__price fcard__price--row"><s>550,000원</s><b>500,000원</b><em class="pcut">10%</em></div>
+            <div class="fcard__price fcard__price--row"><b>500,000원</b></div>
             <button class="addbtn" data-add="name-adult">담기</button>
           </div>
           <div class="ncard__cta">
@@ -4181,7 +4294,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </article>
       <article class="ncard" data-card="naming">
         <button class="ncard__media" data-open="name-shop" aria-label="대표자 사주·업종 맞춤 사업 상호 작명 상세 보기">
-          <img src="/store/assets/card_naming_shop.jpg?v=4" alt="금박 액자와 달 — 상호작명 분석지 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_naming_shop.webp" alt="금박 액자와 달 — 상호작명 분석지 표지" width="1000" height="1000" loading="lazy">
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">04 · 상호 · Business Naming</span>
@@ -4189,7 +4302,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <p class="fcard__lines">손님이 기억하는 상호, 사주와 업종을 함께 보고</p>
           <p class="fcard__spec">추천 상호 3안 + 상호 작명서 PDF · 접수 후 3~7일</p>
           <div class="fcard__foot">
-            <div class="fcard__price fcard__price--row"><s>550,000원</s><b>500,000원</b><em class="pcut">10%</em></div>
+            <div class="fcard__price fcard__price--row"><b>500,000원</b></div>
             <button class="addbtn" data-add="name-shop">담기</button>
           </div>
           <div class="ncard__cta">
@@ -4200,7 +4313,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       </article>
       <article class="ncard" data-card="naming">
         <button class="ncard__media" data-open="name-baby" aria-label="사주 용신 맞춤 신생아 작명 상세 보기">
-          <img src="/store/assets/card_naming_baby.jpg?v=4" alt="연둣빛 달과 목련 — 신생아 작명 분석지 표지" width="1000" height="1000" loading="lazy">
+          <img src="/store/assets/card_naming_baby.webp" alt="연둣빛 달과 목련 — 신생아 작명 분석지 표지" width="1000" height="1000" loading="lazy">
         </button>
         <div class="ncard__body">
           <span class="fcard__cat">05 · 신생아 · Baby Naming</span>
@@ -4208,7 +4321,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <p class="fcard__lines">아이의 첫 이름, 태어난 시간까지 반영해 3안으로</p>
           <p class="fcard__spec">추천 이름 3안 + 정밀 작명서 PDF · 접수 후 3~7일</p>
           <div class="fcard__foot">
-            <div class="fcard__price fcard__price--row"><s>1,220,000원</s><b>1,100,000원</b><em class="pcut">10%</em></div>
+            <div class="fcard__price fcard__price--row"><b>1,100,000원</b></div>
             <button class="addbtn" data-add="name-baby">담기</button>
           </div>
           <div class="ncard__cta">
@@ -4846,25 +4959,39 @@ function payNoticeHTML(){
 /* ---------- 분석지 ---------- */
 const PRODUCTS = [
   { id:'saju1', cat:'saju', type:'saju', persons:1, timeRequired:false,
-    name:'종합 사주분석지 · 1인', price:39800, orig:44000, off:10, badge:'BEST', photo:'/store/assets/card_saju.jpg',
+    name:'종합 사주분석지 · 1인', price:39800, orig:44000, off:10, badge:'BEST', photo:'/store/assets/card_saju.webp',
     cover:{hanja:'四柱', en:'SAJU READING', top:'SAJU · 1 PERSON', sub:'1:1 종합 사주분석'},
     short:'이직·재물·연애가 꼬일 때, 내 사주에서 답을 찾는 10년 대운 리포트',
     desc:'이직할까, 버틸까. 돈은 왜 계속 새는지, 그 사람과 계속 가도 되는지 — 답이 안 나올 때 명식을 펴 보는 게 가장 빠릅니다. 태어난 연·월·일·시로 명식을 세워 기운의 세기와 균형, 10년 대운과 올해 월별 흐름을 약 120페이지로 정리합니다. 11년 경력 사주명리사가 명식을 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석으로, 결제 후 평균 6시간(최대 12시간) 안에 메일로 보내드립니다.',
     bullets:['내 여덟 글자에 원래 무엇이 많고 무엇이 비었는지, 기운의 세기와 균형','10년 대운 + 올해 12달 — 언제 밀고 언제 멈출지 시기별로','재물·직업·관계·건강, 지금 새는 곳과 채워야 할 곳을 영역별로','받은 날부터 10일간 1:1 추가 질문 — 실시간이 아니니 궁금한 건 한 번에 모아서','약 120페이지 PDF · 평균 6시간(최대 12시간) 내 메일 발송'],
     meta:[['분량','약 120페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','수령일부터 10일 (본인 질문만 · 궁합 불가)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서'],['사은품','개운 배경화면 1종 무료(모바일) — 오행 개운 · 수채화 밤 · 달빛 · 민화풍 중 테마와 세부 디자인 선택 · 개별 구매 불가']],
+    /* 실제 리포트 미리보기 4장 — 이름은 가린 편집 예시(2026-12-07) */
+    preview:[
+      { src:'/store/assets/saju_pv1.webp', label:'표지 · 종합 사주분석지', alt:'종합 사주분석지 표지 — 목련과 나비, 이름을 가린 예시' },
+      { src:'/store/assets/saju_pv2.webp', label:'01 · 여덟 글자 한눈에 (명식표·오행)', alt:'여덟 글자 한눈에 — 사주 명식표와 오행 기운 막대' },
+      { src:'/store/assets/saju_pv3.webp', label:'02 · 십 년 대운 (흐름 곡선)', alt:'십 년 대운 — 대운 여덟 구간과 흐름 곡선' },
+      { src:'/store/assets/saju_pv4.webp', label:'09 · 열두 달 한눈에 (월별 신호표)', alt:'열두 달 한눈에 — 의뢰월부터 12개월 재물·일·인연·몸·사람 신호표' },
+    ],
     notice:'※ 1인 상품은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 불가합니다. (궁합·2인 비교는 2인을 선택해 주세요.) 추가 질문은 실시간 상담이 아니므로, 분석지를 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아 카카오채널로 남겨 주세요.' },
 
   { id:'saju2', cat:'saju', type:'saju', persons:2, timeRequired:false,
-    name:'종합 사주분석지 · 2인', price:70000, orig:78000, off:10, photo:'/store/assets/card_saju.jpg',
+    name:'종합 사주분석지 · 2인', price:70000, orig:78000, off:10, photo:'/store/assets/card_saju.webp',
     cover:{hanja:'緣', en:'SAJU FOR TWO', top:'SAJU · 2 PERSONS', sub:'2인 궁합 · 동업 분석'},
     short:'결혼·동업·동거 — 두 사람 사이가 어디서 어긋나는지 명식 두 장을 겹쳐 봅니다',
     desc:'연애만 보는 궁합이 아니라, 같이 살아도 되고 같이 벌어도 되는 사이인지까지 봅니다. 두 분의 명식을 각각 세우고 궁합·동업·동거의 조합을 함께 짚어, 어디서 부딪히고 어떻게 풀어야 하는지 정리합니다. 두 분 모두에게 같은 분석지를 보내드리며, 11년 경력 사주명리사가 명식을 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석으로 평균 12시간(최대 24시간) 안에 메일로 발송합니다.',
     bullets:['두 사람 명식을 각각 풀고, 만나면 어디서 부딪히고 어디서 맞는지','결혼·동업·동거 — 지금 관계를 계속 가도 되는지 판단할 기준','두 사람 각자의 10년 대운과 올해 흐름','받은 날부터 10일간 두 사람 관계 질문까지 1:1 답변 — 실시간이 아니니 한 번에 모아서','약 120페이지 PDF · 평균 12시간(최대 24시간) 내 메일 발송'],
     meta:[['분량','약 120페이지 내외 PDF'],['발송','평균 12시간 · 최대 24시간 내 이메일'],['추가 질문','수령일부터 10일 (2인·궁합 질문 포함)'],['답변 방식','실시간 상담 아님 — 질문은 한 번에 모아서'],['사은품','개운 배경화면 2종 무료(모바일) — 두 분 각각 1종씩, 오행 개운 · 수채화 밤 · 달빛 · 민화풍 중 테마와 세부 디자인 선택 · 개별 구매 불가']],
+    /* 실제 리포트 미리보기 4장 — 2인 분석지도 같은 구성으로, 두 분의 명식을 각각 세워 나란히 놓는다(이름 가린 예시) */
+    preview:[
+      { src:'/store/assets/saju_pv1.webp', label:'표지 · 종합 사주분석지', alt:'종합 사주분석지 표지 — 목련과 나비, 이름을 가린 예시' },
+      { src:'/store/assets/saju_pv2.webp', label:'01 · 명식표 (두 분 각각)', alt:'여덟 글자 한눈에 — 사주 명식표와 오행 기운 막대' },
+      { src:'/store/assets/saju_pv3.webp', label:'02 · 십 년 대운 (두 분 흐름)', alt:'십 년 대운 — 대운 여덟 구간과 흐름 곡선' },
+      { src:'/store/assets/saju_pv4.webp', label:'09 · 열두 달 한눈에', alt:'열두 달 한눈에 — 의뢰월부터 12개월 재물·일·인연·몸·사람 신호표' },
+    ],
     notice:'※ 추가 질문은 실시간 상담이 아니므로, 분석지를 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아 카카오채널로 남겨 주세요. 두 사람 관계·궁합 질문도 함께 받습니다.' },
 
   { id:'new2027', cat:'saju', type:'saju', persons:1, timeRequired:false,
-    name:'2027 정미년 신년운세', price:28900, orig:34900, photo:'/store/assets/card_newyear.jpg',
+    name:'2027 정미년 신년운세', price:28900, orig:34900, photo:'/store/assets/card_newyear.webp',
     sale:'🔥 26년 12월 찐막 할인 · 27년 1월 1일부터 칼같이 정가 34,900원',
     cover:{hanja:'丁未', en:'2027 NEW YEAR', top:'NEW YEAR · 2027', sub:'정미년 신년운세', variant:'sun'},
     short:'내년 이직·재물·인간관계, 언제 밀고 언제 멈춰야 후회 없을지 12달로 미리 짚어 드립니다',
@@ -4881,7 +5008,7 @@ const PRODUCTS = [
     ] },
 
   { id:'ziwei1', cat:'ziwei', type:'ziwei', persons:1, timeRequired:true,
-    name:'자미두수 명반 정밀 분석지 · 1인', price:49800, orig:55000, off:10, badge:'NEW', photo:'/store/assets/card_ziwei.jpg',
+    name:'자미두수 명반 정밀 분석지 · 1인', price:49800, orig:55000, off:10, badge:'NEW', photo:'/store/assets/card_ziwei.webp',
     cover:{hanja:'紫微', en:'ZIWEI DOU SHU', top:'ZIWEI · 12 PALACES', sub:'12궁 명반 정밀 분석', variant:'wheel'},
     short:'같은 생년월일시, 더 촘촘하게 — 12궁 명반으로 재물·직업·인연의 결을 영역별로',
     desc:'사주가 큰 흐름을 보는 지도라면, 자미두수는 인생의 방을 하나씩 열어 보는 분석입니다. 대략적인 태어난 시간(시진)으로 명반을 그려 명궁을 중심으로 열두 궁위에 열네 주성과 살성을 배치하고, 사화(화록·화권·화과·화기)의 흐름까지 읽어 재물·직업·관계·건강을 나눠 짚습니다. 11년 경력 사주명리사가 1:1 맞춤 정밀 분석으로 명반을 <b>직접 해석하고 검수</b>해 약 120페이지 PDF로, 결제 후 평균 6시간(최대 12시간) 안에 보내드립니다. 태어난 시간대만 아셔도 시작하실 수 있습니다.',
@@ -4890,7 +5017,7 @@ const PRODUCTS = [
     notice:'※ 1인 상품은 본인 개인 질문만 가능하며, 타인 명반·궁합 질문은 불가합니다. (궁합·2인 비교는 2인을 선택해 주세요.) 추가 질문은 실시간 상담이 아니므로, 분석지를 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아 카카오채널로 남겨 주세요.' },
 
   { id:'ziwei2', cat:'ziwei', type:'ziwei', persons:2, timeRequired:true,
-    name:'자미두수 명반 정밀 분석지 · 2인', price:90000, orig:100000, off:10, photo:'/store/assets/card_ziwei.jpg',
+    name:'자미두수 명반 정밀 분석지 · 2인', price:90000, orig:100000, off:10, photo:'/store/assets/card_ziwei.webp',
     cover:{hanja:'紫微', en:'ZIWEI FOR TWO', top:'ZIWEI · 2 PERSONS', sub:'2인 명반 · 궁합·관계 분석', variant:'wheel'},
     short:'두 사람의 12궁을 겹쳐 보면, 어디서 끌리고 어디서 부딪히는지 보입니다',
     desc:'왜 저 사람 앞에서만 말이 꼬이는지, 같이 일하면 왜 자꾸 부딪히는지 — 두 사람 명반을 겹쳐 보면 답이 보입니다. 두 분의 시진으로 명반을 각각 그려 12궁과 14주성, 사화의 배치를 나란히 읽고 관계·궁합·동업의 흐름을 정리합니다. 두 분 모두에게 같은 분석지를 보내드리며, 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석으로 평균 12시간(최대 24시간) 안에 메일로 발송합니다.',
@@ -4910,7 +5037,7 @@ const PRODUCTS = [
 PRODUCTS.push({
   id:'love1', cat:'love', catTitle:'연애운', type:'saju', persons:1, timeRequired:false, kindLabel:'연애운',
   name:'연애운 (솔로)', price:50000, badge:'PREMIUM',
-  photo:'/store/assets/card_love.jpg', square:true,
+  photo:'/store/assets/card_love.webp', square:true,
   short:'열심히 좋아해도 인연이 이어지지 않는 이유를, 내 사주에서 찾는 연애 전문 심화서',
   lead:'<span class="q">“나는 왜 사랑이 잘 되지 않을까?”</span><p>반복되는 연애 패턴의 원인부터 내 매력·맞는 상대·향후 10년·12개월 만남 시기까지. 11년 경력 상담사가 연애 한 분야만 약 90페이지로 파고든 소장용 심화서입니다.</p><span class="nm">접월당 프리미엄 연애운 · 1:1 대면 상담 절반 가격</span>',
   desc:'종합사주가 인생 전체를 한 번 훑는다면, 이 분석지는 그중 <b>연애와 인연에 해당하는 부분만 5배 깊이로 파고드는 연애 전문 심화서</b>입니다. 원국과 배우자성·배우자궁에서 타고난 사랑의 결, 애정 표현 방식을 세우고, 인연이 이어지지 않고 같은 패턴이 반복되던 이유를 짚은 다음, 도화·홍염으로 드러나는 나만의 매력과 나와 결이 맞는 상대의 분위기·성격·직업군 경향, 만남이 열리는 경로를 명리학적 경향으로 풀어 드립니다. 여기에 평생 대운의 연애·결혼운 변곡점, 향후 10년(가까운 5년 심층 + 이후 5년)과 의뢰하신 달부터 12개월의 월별 만남·썸·고백 기회, 나만의 연애 전략과 개운법까지 <b>프리미엄 8부</b>에 담았습니다. 11년 경력 사주명리사가 명식을 <b>직접 해석하고 검수</b>합니다.',
@@ -4934,7 +5061,7 @@ PRODUCTS.push({
 PRODUCTS.push({
   id:'love2', cat:'love', catTitle:'재회운', type:'saju', persons:2, secondOptional:true, timeRequired:false, kindLabel:'재회운',
   name:'재회운', price:70000, badge:'PREMIUM',
-  photo:'/store/assets/card_reunion.jpg', square:true,
+  photo:'/store/assets/card_reunion.webp', square:true,
   short:'다시 연락해도 될까 — 두 사람의 원국과 이별의 원인, 재회 타이밍과 관계 지속성까지 8부로 짚는 재회 전문 심화서',
   lead:'<span class="q">“다시 연락해도 될까, 여기서 멈춰야 할까?”</span><p>이별 시점의 운 교차부터 상대의 성향, 월별 재접점 타이밍과 다시 만났을 때의 지속성까지. 타이밍 없는 연락으로 후회하지 않도록 두 사람 사주를 약 120페이지로 겹쳐 봅니다.</p><span class="nm">접월당 프리미엄 재회운 · 2인 교차 정밀 분석</span>',
   desc:'이별이 왜 그 시점에 왔는지, 다시 이어질 수 있는지, 이어진다면 얼마나 오래 갈 수 있는지 — 본인과 헤어진 상대방, 두 분의 사주 원국과 대운·세운·월운을 겹쳐 <b>재회라는 한 가지 질문만 8부로 파고드는 재회 전문 심화서</b>입니다. 두 사람이 어디서 끌렸는지, 궁합에서 무엇이 부딪혔는지, 이별 무렵 두 사람의 운이 어떻게 교차했는지 짚고, 상대의 연애 성향과 이별 후 반응 경향, 지금의 운 흐름을 명리학적 경향으로 풀어 드립니다. 여기에 재회에 유리한 요소와 걸림돌, 다시 만났을 때 관계가 이어질 힘과 반복될 이별의 위험, 향후 3년의 인연 흐름과 의뢰하신 달부터 12개월의 월별 연락·만남·관계 회복 시기, 상황별 대응과 첫 연락, 개운법까지 <b>프리미엄 8부</b>에 담았습니다. 11년 경력 사주명리사가 두 분의 명식을 <b>직접 해석하고 검수</b>합니다.',
@@ -4969,7 +5096,7 @@ PRODUCTS.push({
 PRODUCTS.push({
   id:'gunghap', cat:'saju', catTitle:'궁합운', type:'saju', persons:2, timeRequired:false, kindLabel:'궁합운',
   name:'궁합운 (커플)', price:70000, badge:'PREMIUM',
-  photo:'/store/assets/card_gunghap.jpg', square:true,
+  photo:'/store/assets/card_gunghap.webp', square:true,
   cover:{hanja:'宮合', en:'GUNGHAP READING', top:'GUNGHAP · COUPLE', sub:'2인 사주 궁합 분석'},
   short:'서로에게 끌리는 이유부터 반복되는 다툼, 결혼 후의 모습과 앞으로의 10년까지 짚는 2인 궁합 전문 심화서',
   lead:'<span class="q">“지금 사랑하는 이 사람, 평생을 함께해도 괜찮을까?”</span><p>두 분의 원국을 각각 세우고 겹쳐 보며 다툼의 원인·화해법·결혼 후 10년까지 정리합니다. 2인 정밀 궁합(약 120페이지)을 1인 3만 원대 비용으로 평생 소장하세요.</p><span class="nm">접월당 프리미엄 궁합운 · 2인 정밀 분석</span>',
@@ -5013,7 +5140,7 @@ PRODUCTS.push({
 PRODUCTS.push({
   id:'wealth1', cat:'saju', catTitle:'재물운', type:'saju', persons:1, timeRequired:false, kindLabel:'재물운',
   name:'재물운', price:50000, badge:'PREMIUM',
-  photo:'/store/assets/card_wealth.jpg', square:true,
+  photo:'/store/assets/card_wealth.webp', square:true,
   cover:{hanja:'財運', en:'WEALTH SAJU READING', top:'WEALTH · 1 PERSON', sub:'1인 사주 재물·금전 분석'},
   short:'열심히 일해도 돈이 모이지 않는 이유를, 내 사주에서 찾는 재물 전문 심화서',
   lead:'<span class="q">“나는 왜 열심히 일해도 돈이 모이지 않을까?”</span><p>타고난 재물 그릇부터 돈이 새는 이유, 앞으로 10년·12개월의 계약·투자 타이밍까지. 한 번 감으로 결정했다가 놓치는 비용을 막아주는 약 90페이지 소장용 심화서입니다.</p><span class="nm">접월당 프리미엄 재물운 · 1:1 대면 상담 절반 가격</span>',
@@ -5053,7 +5180,7 @@ PRODUCTS.push({
   /* 추가 보호자 — 기본 포함된 보호자님(주문자) 외에 가족·지인을 더 넣으면 1인당 3,000원.
      인원수만큼 금액이 가산되고, 주문서에서 그분들 이름·생년월일시를 따로 받는다. */
   guardianAdd:{ price:3000, max:4 },
-  name:'반려동물 사주분석지', price:19800, badge:'NEW', photo:'/store/assets/card_pet.jpg', square:true,
+  name:'반려동물 사주분석지', price:19800, badge:'NEW', photo:'/store/assets/card_pet.webp', square:true,
   cover:{hanja:'寵物', en:'PET SAJU READING', top:'PET · SAJU', sub:'반려동물 사주 · 보호자 궁합'},
   short:'수많은 인연 중 왜 우리 아이가 내게 왔을까 — 세상에 하나뿐인 맞춤 표지에 타고난 기질·속마음, 보호자 궁합·교감 방식, 함께할 3년과 의뢰월 기준 12개월 돌봄까지 8부 약 40쪽',
   lead:'<span class="q">“수많은 인연 중, 우리 아이는 왜 나에게 찾아왔을까?”</span><p>말로 표현하지 못하는 우리 아이의 기질부터 서로를 이해하는 방법, 앞으로 함께할 소중한 시간까지. 세상에 하나뿐인 우리 아이의 이야기.</p><span class="nm">접월당 프리미엄 반려동물 사주분석지</span>',
@@ -5097,7 +5224,7 @@ PRODUCTS.push({
   id:'diary-basic', cat:'diary', type:'diary', persons:1, birth:false,
   optLabel:'기본형 · 16페이지 PDF',
   name:'2027 사주 개운 굿노트 다이어리 · 기본형', price:19800, orig:22000, off:10, badge:'NEW',
-  photo:'/store/assets/card_diary.jpg?v=3', photos:DIARY_PHOTOS,
+  photo:'/store/assets/card_diary.webp', photos:DIARY_PHOTOS,
   short:'2027년 365일을 내 사주로 관리하는 아이패드 다이어리 — 일진·손 없는 날·절기까지 한 장에',
   desc:'매일 아침, 오늘 날짜가 내게 어떤 날인지 3초면 확인되는 다이어리입니다. 아이패드 전용 PDF입니다. 굿노트·노타빌리티에 넣어 쓰는 A4 가로 16페이지에 내 사주 원국 8칸과 오행 밸런스 게이지, 2027년 1월부터 12월까지 월별 일진 플래너(60갑자 일진·음력·24절기·손 없는 날·공휴일), 동양풍 스티커 24종을 담았습니다. 표지 3종 중 하나를 고르시면 속지 바탕은 필기용 그대로 두고 테두리·장식 포인트만 그 색에 맞춰 보내드리며, 페이앱 결제 시 결제 완료 즉시 사이트에서 다운로드하실 수 있습니다.',
   bullets:[
@@ -5117,7 +5244,7 @@ PRODUCTS.push({
   optLabel:'원국 기입형 · 사주 1회 기입', birthKind:'다이어리 원국',
   name:'2027 사주 개운 굿노트 다이어리 · 원국 기입형', price:29000, orig:32000, off:10, badge:'1:1 기입',
   blockName:'2027 사주 개운 다이어리 · 원국 기입',
-  photo:'/store/assets/card_diary.jpg?v=3', photos:DIARY_PHOTOS,
+  photo:'/store/assets/card_diary.webp', photos:DIARY_PHOTOS,
   short:'내 사주 8칸을 비워 두지 마세요 — 접월당이 명식을 세워 채워 보내는 2027 다이어리',
   desc:'사주 원국은 직접 쓰려면 막막하고, 비워 두면 그냥 예쁜 노트가 됩니다. 주문서에 적어주신 생년월일과 태어난 시간으로 명식을 세워, 다이어리 3페이지의 사주 원국 8칸(년·월·일·시)과 오행 밸런스 게이지, 올해의 키워드와 조심할 달을 채운 채로 보내드립니다. 11년 경력 사주명리사가 명식을 <b>직접 해석하고 검수</b>해 1:1로 채우고, 입금 확인 후 평균 6시간(최대 12시간) 안에 메일로 발송합니다. 태어난 시간을 모르셔도 일주 중심으로 채워 드리니 받자마자 그대로 쓰시면 됩니다.',
   bullets:[
@@ -5137,7 +5264,7 @@ PRODUCTS.push({
   optLabel:'프리미엄 맞춤 일진형 · 365일 맞춤 표기', birthKind:'다이어리 프리미엄 일진',
   name:'2027 사주 개운 굿노트 다이어리 · 프리미엄 맞춤 일진형', price:49000, orig:54000, off:10, badge:'PREMIUM',
   blockName:'2027 사주 개운 다이어리 · 프리미엄 맞춤 일진',
-  photo:'/store/assets/card_diary.jpg?v=3', photos:DIARY_PREMIUM_PHOTOS,
+  photo:'/store/assets/card_diary_red.webp', photos:DIARY_PREMIUM_PHOTOS,
   short:'내 사주로 365일을 찍어 드립니다 — 풀리는 날·조심할 날·이동수까지 날짜마다',
   desc:'중요한 계약, 이사, 고백 — 날짜 하나로 흐름이 갈릴 때가 있습니다. 내 사주 일간·일지와 용신·희신·기신을 그날의 60갑자 일진과 하루 단위로 대조해, 1월부터 12월까지 365일 모든 날짜 칸에 🌸 풀리는 날(용신·희신·천을귀인·합이 드는 날), ⚠️ 조심할 날(일지와 충·형이 걸리는 날), ✈️ 이동·변동수 있는 날(역마)을 배지로 표시해 드립니다. 아침에 오늘 칸만 봐도 그날 어떻게 움직이면 좋을지 바로 판단됩니다. 11년 경력 사주명리사가 사주를 보고 표식을 <b>직접 해석하고 검수</b>해 만들며, 입금 확인 후 평균 6시간(최대 12시간) 안에 메일로 발송합니다.',
   bullets:[
@@ -5569,7 +5696,7 @@ PRODUCTS.push({
   id:'name-read', cat:'naming', type:'naming', persons:1, birth:true,
   kindLabel:'이름 감명', blockName:'이름 감명', optLabel:'이름 감명 진단서 PDF',
   name:'정통 사주 기반 이름 감명', price:80000, orig:89000, off:10, badge:'01 · 감명',
-  photo:'/store/assets/card_naming_read.jpg?v=4', square:true,
+  photo:'/store/assets/card_naming_read.webp', square:true,
   short:'지금 쓰는 이름, 그대로 써도 될까요? 바꾸기 전에 사주와 성명학으로 먼저 진단합니다',
   desc:'이름 때문에 계속 마음에 걸린다면, 바꾸기 전에 진단부터 받아 보세요. 지금 쓰고 계신 이름을 사주 원국과 성명학(수리·음양·자원오행)으로 함께 풀어 강점과 걸리는 부분을 짚어 드립니다. 그대로 써도 되는 이름이면 왜 괜찮은지, 바꾸는 게 좋으면 어느 글자에서 기운이 걸리는지 근거와 함께 정리합니다. 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>한 1:1 맞춤 정밀 분석으로, 접수 확인 후 1~3일 안에 이메일로 보내드립니다.',
   bullets:['지금 이름을 사주 원국과 성명학(수리·음양·자원오행)으로 대조', '그대로 써도 되는지 · 바꾸는 게 좋은지 판단과 근거', '어느 글자에서 기운이 걸리는지, 개선 방향까지', '이름 감명 진단서 PDF · 접수 확인 후 1~3일 이내 이메일'],
@@ -5586,7 +5713,7 @@ PRODUCTS.push({
   id:'name-adult', cat:'naming', type:'naming', persons:1, birth:true,
   kindLabel:'성인 개명 작명', blockName:'성인 개명 작명', optLabel:'추천 3안 · 정밀 작명서 PDF',
   name:'사주 맞춤 성인 개명 작명 (추천 3안)', price:500000, orig:550000, off:10, badge:'03 · 성인 개명',
-  photo:'/store/assets/card_naming_adult.jpg?v=4', square:true,
+  photo:'/store/assets/card_naming_adult.webp', square:true,
   short:'평생 쓰는 이름, 지금 바꿀까 고민된다면 — 사주에 맞춘 추천 3안과 정밀 작명서',
   desc:'개명은 한 번 하면 되돌리기 어렵습니다. 그래서 한 안만 드리지 않고, 사주 원국과 용신을 세운 뒤 부족한 기운을 채우면서 부르기 좋고 뜻이 좋은 이름을 3안으로 지어 나란히 비교해 드립니다. 안마다 사주 적합도·수리·자원오행·한자 풀이를 담고, 개명 신청에 바로 쓰실 수 있도록 한자와 획수도 정리합니다. 11년 경력 사주명리사가 명식과 한자를 1:1로 대조해 <b>직접 해석하고 검수</b>하고, 접수 확인 후 3~7일 안에 이메일로 보내드립니다.',
   bullets:['사주 원국·용신으로 부족한 기운을 채우는 이름 3안', '안마다 사주 적합도 · 수리 · 자원오행 · 한자 풀이를 나란히 비교', '개명 신청에 바로 쓰는 한자 · 획수 정리', '정밀 작명서 PDF · 접수 확인 후 3~7일 이내 이메일'],
@@ -5604,7 +5731,7 @@ PRODUCTS.push({
   id:'name-baby', cat:'naming', type:'naming', persons:1, birth:true,
   kindLabel:'신생아 작명', blockName:'신생아 작명', optLabel:'추천 3안 · 정밀 작명서 PDF',
   name:'사주 용신 맞춤 신생아 작명 (추천 3안)', price:1100000, orig:1220000, off:10, badge:'05 · 신생아',
-  photo:'/store/assets/card_naming_baby.jpg?v=4', square:true,
+  photo:'/store/assets/card_naming_baby.webp', square:true,
   short:'아이의 첫 이름, 태어난 시간까지 반영해 짓습니다 — 추천 3안과 정밀 작명서',
   desc:'이름은 부모가 아이에게 처음 주는 평생의 그릇입니다. 태어난 시간까지 반영한 사주에서 용신과 희용신을 잡고, 아이의 후천운을 보완하는 이름을 3안으로 지어 드립니다. 세 안을 나란히 비교해 드려 가족이 함께 보고 고르실 수 있고, 출생신고에 바로 쓰실 수 있도록 한글·한자·획수·수리·뜻을 정리한 정밀 작명서 PDF로 보내드립니다. 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해, 접수 확인 후 3~7일 안에 이메일로 발송합니다.',
   bullets:['태어난 시간까지 반영한 용신 · 희용신 기준 작명', '추천 이름 3안을 나란히 비교해 가족이 함께 고르기', '출생신고에 바로 쓰는 한글 · 한자 · 획수 · 수리 정리', '정밀 작명서 PDF · 접수 확인 후 3~7일 이내 이메일'],
@@ -5622,7 +5749,7 @@ PRODUCTS.push({
   id:'name-shop', cat:'naming', type:'naming', persons:1, birth:true,
   kindLabel:'상호 작명', blockName:'상호 작명', optLabel:'추천 상호 3안 · 상호 작명서 PDF',
   name:'대표자 사주·업종 맞춤 사업 상호 작명 (추천 3안)', price:500000, orig:550000, off:10, badge:'04 · 상호',
-  photo:'/store/assets/card_naming_shop.jpg?v=4', square:true,
+  photo:'/store/assets/card_naming_shop.webp', square:true,
   short:'사업의 첫인상이 되는 상호 — 대표자 사주와 업종까지 함께 보고 짓는 맞춤 작명',
   desc:'손님은 간판을 보고 첫 판단을 합니다. 그 이름이 대표자 사주와 업종에 맞으면 부르기도 쉽고 오래 남습니다. 대표자 생년월일시로 사주 원국을 세우고, 업종과 취급 아이템에 맞는 상호를 3안으로 지어 사주 적합도·업종 궁합·수리·음령오행·부르기 좋은 정도까지 함께 풀어 드립니다. 사업자등록·간판·로고 작업에 바로 쓰실 수 있는 형태로 정리해, 11년 경력 사주명리사가 대표자 사주와 업종을 1:1로 대조해 <b>직접 해석하고 검수</b>한 뒤, 접수 확인 후 3~7일 안에 보내드립니다.',
   bullets:['대표자 사주와 업종을 함께 보는 상호 3안', '상호별 사주 적합도 · 업종 궁합 · 수리 · 음령오행', '부르기 · 기억하기 쉬운 정도까지 나란히 비교', '사업자등록 · 간판 · 로고에 바로 쓸 수 있는 형태로 정리', '상호 작명서 PDF · 접수 확인 후 3~7일 이내 이메일'],
@@ -5640,7 +5767,7 @@ PRODUCTS.push({
   id:'date-pick', cat:'naming', type:'naming', persons:1, birth:true,
   kindLabel:'길일 택일', blockName:'길일 택일', optLabel:'최선 1일 + 차선 1일 · 택일서 PDF',
   name:'개업·이사·결혼·계약 정통 길일 택일 (총 2안)', price:200000, orig:220000, off:10, badge:'02 · 택일',
-  photo:'/store/assets/card_naming_date.jpg?v=4', square:true,
+  photo:'/store/assets/card_naming_date.webp', square:true,
   short:'한 번 정하면 되돌리기 어려운 날 — 개업·이사·결혼·계약, 사주로 뽑는 정통 길일',
   desc:'개업날, 이사날, 결혼날 — 한 번 정하면 되돌리기 어렵습니다. 그래서 신청하신 분(과 상대방)의 사주를 기준으로 겹치지 않는 날을 뽑아, 최선의 날 1일과 차선일 1일 총 2안을 드립니다. 각 날짜를 고른 이유와 피한 날의 근거, 좋은 시간대까지 정리해 택일서 PDF로 보내드리며, 11년 경력 사주명리사가 <b>직접 해석하고 검수</b>해 접수 확인 후 1~3일 안에 발송합니다.',
   bullets:['행사 당사자 사주로 뽑는 최선 1일 + 차선 1일 (총 2안)', '날짜마다 고른 이유와 피한 날의 근거까지', '좋은 시간대까지 함께 정리한 택일서 PDF', '접수 확인 후 1~3일 이내 이메일'],
@@ -5887,7 +6014,7 @@ const PD_EXTRA = {
 /* ---------- 상세 모달 '무엇이 담겨 있나요' — toc가 없던 상품(14종)의 구성을 PDF·파일 구조에 맞춰 적었다.
    이미 PRODUCTS에 toc가 있는 5종(연애운·재회운·궁합운·재물운·반려동물)은 그 목차를 그대로 쓴다. */
 const PD_TOC = {
-  saju1:{ title:'무엇이 담겨 있나요 · 10장 구성', list:[
+  saju1:{ title:'무엇이 담겨 있나요 · 10개 챕터 · 약 120쪽', list:[
     { t:'01 · 나의 사주팔자 상세분석', key:true },
     { t:'02 · 내 인생의 황금기', key:true },
     { t:'03 · 연애운과 배우자운' },
@@ -5898,7 +6025,7 @@ const PD_TOC = {
     { t:'08 · 운명을 바꾸는 방법' },
     { t:'09 · 월별 상세 운세', key:true },
     { t:'10 · 앞으로의 10년간 운명 분석', key:true } ] },
-  saju2:{ title:'무엇이 담겨 있나요 · 두 사람의 사주', list:[
+  saju2:{ title:'무엇이 담겨 있나요 · 9개 챕터 · 약 120쪽', list:[
     { t:'두 사람의 원국을 각각 세우고 오행 분포를 나란히 놓기', key:true },
     { t:'각자의 타고난 결 — 성향과 애정 표현 방식' },
     { t:'만나면 어디서 맞고 어디서 부딪히는지 — 일주·배우자궁·합충', key:true },
@@ -6029,8 +6156,10 @@ const PD_TOC = {
 const won = n => n.toLocaleString('ko-KR') + '원';
 /* 정가 대비 할인율(%) — 1원도 가격을 바꾸지 않고 표기만 계산한다 */
 const pct = p => (p && p.orig && p.orig > p.price) ? (p.off || Math.round((1 - p.price / p.orig) * 100)) : 0;
-/* 2027 신년운세는 할인율(%) 대신 '12월 한정', 2인 상품(종합사주·자미두수)은 '추가할인'으로 표기 — 1인·다이어리·작명·택일의 10% 표기는 그대로 둔다 */
-const pctLabel = p => (p && p.id === 'new2027') ? '12월 한정' : (p && (p.id === 'saju2' || p.id === 'ziwei2')) ? '추가할인' : `${pct(p)}%`;
+/* 2026-12-07 쥔님 지시: '10%' 할인 배지와 그에 묶인 취소선 정가는 없앴다.
+   남기는 것은 ① 2027 신년운세의 '12월 마지막 할인'(34,900→28,900) ② 2인 상품의 '추가할인' 둘뿐이다. */
+const pctLabel = p => (p && (p.id === 'saju2' || p.id === 'ziwei2')) ? '추가할인' : '';
+const showOrig = p => !!p && !!p.orig && (p.id === 'new2027' || pctLabel(p) === '추가할인');
 /* 받침에 맞는 목적격 조사 */
 function eul(word){
   const ch = String(word).trim().slice(-1);
@@ -6050,7 +6179,7 @@ const catLabel = c => c === 'saju' ? '종합사주' : c === 'love' ? '사주 분
 const DIARY_COVERS = ['자개 달빛', '연보라 클래식', '붉은 양 · 달과 나비'];
 const DIARY_COVER_IMG = ['/store/assets/diary_p1.jpg?v=3', '/store/assets/diary_p2.jpg?v=3', '/store/assets/diary_cover_red.jpg?v=3'];
 /* 카드·상세 모달 상단 이미지용 4:3 표지 (1600×1200) — 표지를 고르면 이 이미지로 바뀐다 */
-const DIARY_COVER_CARD = ['/store/assets/card_diary.jpg?v=3', '/store/assets/card_diary_lav.jpg?v=1', '/store/assets/card_diary_red.jpg?v=1'];
+const DIARY_COVER_CARD = ['/store/assets/card_diary.webp', '/store/assets/card_diary_lav.webp', '/store/assets/card_diary_red.webp'];
 let diaryCover = DIARY_COVERS[0];
 const coverCardImg = c => DIARY_COVER_CARD[Math.max(0, DIARY_COVERS.indexOf(c))];
 /* 고른 표지를 상품 카드 상단 이미지와 상세 모달 이미지에 함께 반영 */
@@ -6313,12 +6442,12 @@ const FEATURED = [
     lines:['내년 이직·재물·인간관계','언제 밀고 언제 멈출지','12달로 미리 짚는 60p'],
     spec:'맞춤형 PDF 60p · 결제 후 평균 6시간(최대 12시간) 내 발송',
     sale:'12월 한 달만 · 1월 1일부터 정가 34,900원',
-    img:'/store/assets/card_newyear.jpg', ids:['new2027'] },
+    img:'/store/assets/card_newyear.webp', ids:['new2027'] },
   { key:'saju', badge:'인기 상품', name:'종합 사주 분석지', tab:'종합 사주', cat:'Saju Reading',
     alt:'금빛 선으로 그린 사주 명리 원반과 사계절 꽃',
     lines:['내 사주가 어디서 새는지','재물·직업·관계·시기까지','한 번에 짚는 종합 리포트'],
     spec:'맞춤형 PDF 리포트 · 결제 후 1인 평균 6시간(최대 12시간) · 2인 평균 12시간(최대 24시간) 내 발송 · <b>10일 추가 질문 포함</b>',
-    img:'/store/assets/card_saju.jpg', dual:true, ids:['saju1','saju2'] },
+    img:'/store/assets/card_saju.webp', dual:true, ids:['saju1','saju2'] },
 ];
 
 let sajuPersons = 1, ziweiPersons = 1, diaryPersons = 1;
@@ -6344,8 +6473,8 @@ function personPick(ids){
                 <button class="optb" data-persons="2" aria-pressed="false">${lab[1]}</button>
               </div>
               <div class="prices">
-                <span class="prow is-on" data-persons="1"><span class="prow__top">${lab[0]} <s>${won(byId(ids[0]).orig)}</s></span><span class="prow__deal"><b>${won(byId(ids[0]).price)}</b><em class="pcut">${pctLabel(byId(ids[0]))}</em></span></span>
-                <span class="prow" data-persons="2"><span class="prow__top">${lab[1]} <s>${won(byId(ids[1]).orig)}</s></span><span class="prow__deal"><b>${won(byId(ids[1]).price)}</b><em class="pcut">${pctLabel(byId(ids[1]))}</em></span></span>
+                <span class="prow is-on" data-persons="1"><span class="prow__top">${lab[0]}</span><span class="prow__deal"><b>${won(byId(ids[0]).price)}</b></span></span>
+                <span class="prow" data-persons="2"><span class="prow__top">${lab[1]}${showOrig(byId(ids[1])) ? ` <s>${won(byId(ids[1]).orig)}</s>` : ''}</span><span class="prow__deal"><b>${won(byId(ids[1]).price)}</b>${pctLabel(byId(ids[1])) ? `<em class="pcut">${pctLabel(byId(ids[1]))}</em>` : ''}</span></span>
               </div>
             </div>`;
 }
@@ -6356,9 +6485,9 @@ function fslideHTML(f){
   const openAttr = `data-open="${openId}"${f.dual ? ` data-open-${f.key}` : ''}`;
   const price = f.dual
     ? personPick(f.ids)
-    : (first.orig
-        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b>${f.key === 'newyear' ? '' : `<em class="pcut">${pctLabel(first)}</em>`}<span class="sale">${f.sale || ''}</span></div>`
-        : `<div class="fcard__price fcard__price--row"><b>${won(first.price)}</b></div>`);
+    : (showOrig(first)
+        ? `<div class="fcard__price fcard__price--row"><s>${won(first.orig)}</s><b>${won(first.price)}</b>${pctLabel(first) ? `<em class="pcut">${pctLabel(first)}</em>` : ''}<span class="sale">${f.sale || ''}</span></div>`
+        : `<div class="fcard__price fcard__price--row"><b>${won(first.price)}</b>${f.sale ? `<span class="sale">${f.sale}</span>` : ''}</div>`);
   return `<article class="fslide" id="${f.key}"${f.dual ? ` data-card="${f.key}"` : ''} aria-roledescription="슬라이드" aria-label="${f.name}">
     <button class="fslide__media" ${openAttr} aria-label="${f.name} 상세 보기">
       <img src="${f.img}" alt="${f.alt || f.name}" width="1448" height="1086" loading="lazy">
@@ -6390,6 +6519,46 @@ function renderFeatured(){
   $('#fdots').innerHTML = FEATURED.map((f, i) =>
     `<button class="pdot" data-goto="${i}" aria-current="${i === sIdx}" aria-label="${f.name} 보기"></button>`).join('');
   goSlide(sIdx, true);
+}
+
+/* ---------- 전체보기 — 유료 상품 18종을 눈에 보는 간결 그리드(모바일 2열 · 데스크톱 3~4열) ----------
+   카드에는 썸네일 · 상품명 · 가격 · 분량·납기 한 줄만 넣고, 누르면 상세 모달을 연다. */
+const ALL_CARDS = [
+  { id:'saju1',   cat:'사주 · 1인',      name:'종합 사주분석지 · 1인', spec:'10개 챕터 · 약 120쪽 · 평균 6시간 발송', price:'39,800원',   img:'/store/assets/card_saju-sm.webp',   badge:'BEST' },
+  { id:'saju2',   cat:'사주 · 2인',      name:'종합 사주분석지 · 2인', spec:'약 120쪽 · 평균 12시간 · 두 분께 발송',   price:'70,000원',   img:'/store/assets/card_saju-sm.webp' },
+  { id:'new2027', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'/store/assets/card_newyear-sm.webp', badge:'🔥 12월 마지막 할인' },
+  { id:'love1',   cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'/store/assets/card_love-sm.webp',   badge:'PREMIUM' },
+  { id:'wealth1', cat:'사주 · 1인',      name:'재물운',                spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'/store/assets/card_wealth-sm.webp', badge:'PREMIUM' },
+  { id:'gunghap', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'/store/assets/card_gunghap-sm.webp', badge:'PREMIUM' },
+  { id:'love2',   cat:'사주 · 2인',      name:'재회운',                spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'/store/assets/card_reunion-sm.webp', badge:'PREMIUM' },
+  { id:'ziwei1',  cat:'자미두수 · 1인',  name:'자미두수 분석지 · 1인', spec:'약 120쪽 · 평균 6시간 발송',              price:'49,800원',   img:'/store/assets/card_ziwei-sm.webp' },
+  { id:'ziwei2',  cat:'자미두수 · 2인',  name:'자미두수 분석지 · 2인', spec:'약 120쪽 · 평균 12시간 발송',             price:'90,000원',   img:'/store/assets/card_ziwei-sm.webp' },
+  { id:'pet1',    cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'8부 · 약 40쪽 · 평균 6시간 발송',          price:'19,800원',   img:'/store/assets/card_pet-sm.webp',    badge:'NEW' },
+  { id:'diary-basic',    cat:'디지털 굿즈', name:'2027 개운 다이어리 · 기본형',   spec:'A4 16p · 결제 즉시 다운로드',      price:'19,800원', img:'/store/assets/card_diary-sm.webp' },
+  { id:'diary-saju',     cat:'디지털 굿즈', name:'2027 개운 다이어리 · 원국 기입형', spec:'A4 16p · 평균 6시간 발송',        price:'29,000원', img:'/store/assets/card_diary-sm.webp' },
+  { id:'diary-premium',  cat:'디지털 굿즈', name:'2027 개운 다이어리 · 프리미엄',   spec:'A4 16p · 365일 맞춤 일진',          price:'49,000원', img:'/store/assets/card_diary_red-sm.webp' },
+  { id:'name-read', cat:'작명 · 감명',   name:'이름 감명',             spec:'감명 진단서 PDF · 접수 후 1~3일',           price:'80,000원',   img:'/store/assets/card_naming_read-sm.webp' },
+  { id:'date-pick', cat:'작명 · 택일',   name:'길일 택일 (2안)',       spec:'최선·차선 2안 PDF · 접수 후 1~3일',         price:'200,000원',  img:'/store/assets/card_naming_date-sm.webp' },
+  { id:'name-adult',cat:'작명 · 개명',   name:'성인 개명 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'/store/assets/card_naming_adult-sm.webp' },
+  { id:'name-shop', cat:'작명 · 상호',   name:'사업 상호 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'/store/assets/card_naming_shop-sm.webp' },
+  { id:'name-baby', cat:'작명 · 신생아', name:'신생아 작명 (3안)',     spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'1,100,000원',img:'/store/assets/card_naming_baby-sm.webp' },
+];
+function renderAllGrid(){
+  const box = $('#agrid');
+  if(!box) return;
+  box.innerHTML = ALL_CARDS.map(c => `
+    <button type="button" class="acard" data-open="${c.id}" aria-label="${c.name} 상세 보기">
+      <span class="acard__media">
+        <img src="${c.img}" alt="${c.name} 표지" width="1000" height="1000" loading="lazy" decoding="async">
+        ${c.badge ? `<span class="acard__badge">${c.badge}</span>` : ''}
+      </span>
+      <span class="acard__body">
+        <span class="acard__cat">${c.cat}</span>
+        <span class="acard__name">${c.name}</span>
+        <span class="acard__spec">${c.spec}</span>
+        <span class="acard__foot"><span class="acard__price">${c.price}</span><span class="acard__go">자세히 보기 ›</span></span>
+      </span>
+    </button>`).join('');
 }
 
 /* ---------- 대표 상품 자동 회전 (4.5초) ---------- */
@@ -6428,7 +6597,7 @@ function initCarousel(){
    '전체보기'를 고르면 자미두수·디지털 굿즈·작명·택일이 모두 펼쳐진다. */
 const CAT_SECTION = { newyear:'#newyearcat', saju:'#sajucat', love:'#sajucat', ziwei:'#ziwei', digital:'#digital', naming:'#naming', notice:'#notice' };
 /* 카테고리별로 펼칠 섹션 — 신년운세·사주·자미두수·디지털·작명·공지 모두 아래 카드 목록으로 연다 */
-const CAT_OPEN = { newyear:['newyear'], saju:['saju'], love:['saju'], ziwei:['ziwei'], digital:['digital'], naming:['naming'], notice:['notice'] };
+const CAT_OPEN = { newyear:['newyear'], saju:['saju'], love:['saju'], ziwei:['ziwei'], digital:['digital'], naming:['naming'], notice:['notice'], all:['all'] };
 const CAT_SLIDE = {};
 let catNow = 'home';
 let catLock = false;                            /* 카테고리를 고른 뒤에는 자동 회전을 멈춘다 */
@@ -6436,7 +6605,7 @@ function scrollToNode(el, smooth){
   if(!el) return;
   const hn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hnav')) || 64;
   const bar = $('#catbar');
-  const barH = (document.body.classList.contains('cat-mode') && bar) ? bar.offsetHeight : 0;
+  const barH = bar ? bar.offsetHeight : 0;
   let y = 0;
   for(let n = el; n; n = n.offsetParent) y += n.offsetTop;
   window.scrollTo({top: Math.max(0, y - hn - barH - 10), behavior: smooth === false ? 'auto' : 'smooth'});
@@ -6453,7 +6622,7 @@ function setCat(key, opt){
   if(key === 'love') key = 'saju';                 /* 연애·재회는 사주 카테고리로 통합(예전 링크 호환) */
   const k = ['saju','newyear','ziwei','digital','naming','notice','all'].indexOf(key) >= 0 ? key : 'home';
   catNow = k;
-  if(k === 'all') openCatSections(['newyear','saju','ziwei','digital','naming']);
+  if(k === 'all') openCatSections(['all']);
   else openCatSections(CAT_OPEN[k] || []);
   if(k !== 'digital' && typeof setDigFilter === 'function' && typeof digNow !== 'undefined' && digNow !== 'all') setDigFilter('all', {scroll:false});
   if(CAT_SLIDE[k] !== undefined){ catLock = true; goSlide(CAT_SLIDE[k], false); }
@@ -6462,7 +6631,7 @@ function setCat(key, opt){
   if(opt.anchor){ const a = $(opt.anchor); if(a){ scrollToNode(a, opt.smooth); return; } }
   if(CAT_SLIDE[k] !== undefined){ scrollToNode($('#products'), opt.smooth); return; }
   if(CAT_SECTION[k]){ scrollToNode($(CAT_SECTION[k]), opt.smooth); return; }
-  if(k === 'all'){ scrollToNode($('#catshop'), opt.smooth); return; }
+  if(k === 'all'){ scrollToNode($('#allcat'), opt.smooth); return; }
 }
 /* 디지털 굿즈 하위 분류 — 전체 / 모바일·태블릿 배경화면 / 굿노트 다이어리 */
 let digNow = 'all';
@@ -6824,6 +6993,15 @@ function giftPicker(p){
     ${slots.map((g, i) => giftSlotHTML(i, n)).join('')}
   </div>`;
 }
+/* 사은품(0원 배경화면) 고르기는 모달 맨 위를 막지 않도록 접이식으로 — 기능은 그대로 동작한다. */
+function giftFoldHTML(p){
+  const n = giftCountOf(p);
+  return `<details class="pd__giftfold" id="pdGiftFold">
+    <summary><span aria-hidden="true">🎁</span><b>구매 사은품 · 개운 배경화면 ${n === 2 ? '2인 2종' : '1인 1종'} 무료</b><span class="pd__giftfree">0원</span>
+      <span class="gfold__hint">펼쳐서 테마와 그림을 고르세요. 고르지 않아도 기본 1종이 함께 담기고, 페이앱 결제가 끝나면 이 사이트 「디지털 굿즈 다운로드」에서 바로 내려받습니다.</span></summary>
+    ${giftPicker(p)}
+  </details>`;
+}
 function paintGift(){
   const box = $('#pdGift'); if(!box) return;
   const p = byId(pdId); if(!isSajuP(p)) return;
@@ -6990,16 +7168,18 @@ function paintProduct(){
         <span class="pd__cat">${cat}</span>
         <h3 class="pd__name">${tk ? tierName : dispName(p)}</h3>
         ${p.lead ? `<div class="pd__lead">${p.lead}</div>` : `<p class="pd__short">${p.short}</p>`}
-        ${specsHTML(p)}
         <div class="pd__price${p.giftOnly ? ' pd__price--gift' : ''}">
           ${p.giftOnly ? `<b class="pd__giftprice">🎁 무료 증정</b><span class="pd__giftcond">개별 구매 불가 · 종합사주분석 구매 시 1인 1종 · 2인 2종 증정</span>` : `
           ${p.type === 'wall' ? `<span class="pd__tier">${DEV[pdDev].label} · 장당</span>` : ''}
           ${tk ? `<span class="pd__tier">${tierLabel(pdId, pdQty)}</span>` : ''}
-          ${p.orig ? `<s>${won(p.orig)}</s>` : ''}
+          ${showOrig(p) ? `<s>${won(p.orig)}</s>` : ''}
           <b id="pdPriceNow">${won(p.type === 'wall' ? DEV[pdDev].price : p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners}))}</b>
-          ${p.orig ? `<em class="pcut">${pctLabel(p)}</em>` : ''}`}
+          ${pctLabel(p) ? `<em class="pcut">${pctLabel(p)}</em>` : ''}`}
         </div>
         ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}
+        ${specsHTML(p)}
+        ${petGuardPicker(p)}
+        <div id="pdReviewBox">${reviewSectionHTML(reviewFamilyIds(pdId), pdId, {compact:true})}</div>
         ${previewHTML(p)}
         ${p.type === 'diary' ? `<div class="pd__cover">
           <span>표지 선택 · 3종 중 택 1</span>
@@ -7010,8 +7190,6 @@ function paintProduct(){
           <p class="covhint" id="pdCoverNow">선택 · <b>${diaryCover} 표지</b> — 속지 바탕은 그대로, 테두리·장식 포인트만 이 색에 맞춥니다</p>
         </div>` : ''}
         ${p.type === 'wall' ? (p.giftOnly ? wallPicker(p) : devPicker() + wallPicker(p)) : ''}
-        ${isSajuP(p) ? giftPicker(p) : ''}
-        ${petGuardPicker(p)}
 
         <section class="pd__block pd__points"><h4 class="pd__bh"><i aria-hidden="true">✦</i>이 상품의 핵심 포인트</h4><ul class="pd__list">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul></section>
         ${forWhoHTML(p)}
@@ -7022,9 +7200,9 @@ function paintProduct(){
         ${p.notice ? `<p class="pd__notice">${p.notice}</p>` : ''}
         ${isDigitalCat(p) && !p.giftOnly ? legalHTML(p) : ''}
         ${p.photos ? `<div class="pd__gal${p.type === 'diary' ? ' pd__gal--wide' : ''}">${p.photos.map((src, i) => `<button class="pd__thumb" data-gal="${src}" aria-label="미리보기 ${i + 1}"><img src="${src}" alt=""></button>`).join('')}</div>` : ''}
+        ${isSajuP(p) ? giftFoldHTML(p) : ''}
       </div>
     </div>
-    <div id="pdReviewBox">${reviewSectionHTML(reviewFamilyIds(pdId), pdId)}</div>
     ${relatedHTML(pdId)}`;
   $('#pdFoot').innerHTML = p.giftOnly
     ? `<div class="pd__foot pd__foot--gift">
@@ -8706,14 +8884,17 @@ function rvItemHTML(r){
     <p class="pdrev__txt">${rvEsc(r.content)}</p>
   </li>`;
 }
-function reviewSectionHTML(ids, cur){
+function reviewSectionHTML(ids, cur, opt){
+  opt = opt || {};
+  const compact = opt.compact !== false;      /* 상세 모달 상단용 — 후기 3개만 간단히 */
   const s = rvSummary(ids);
   const all = rvOf(ids);
-  const shown = REVIEW.showAll ? all : all.slice(0, 5);
-  const more = all.length > 5
-    ? `<button type="button" class="pdrev__more" id="pdRevMore" data-more="${REVIEW.showAll ? '0' : '1'}">${REVIEW.showAll ? '접기' : `후기 ${all.length - 5}개 더 보기`}</button>`
+  const LIMIT = compact ? 3 : 5;
+  const shown = REVIEW.showAll ? all : all.slice(0, LIMIT);
+  const more = all.length > LIMIT
+    ? `<button type="button" class="pdrev__more" id="pdRevMore" data-more="${REVIEW.showAll ? '0' : '1'}">${REVIEW.showAll ? '접기' : `후기 ${all.length - LIMIT}개 더 보기`}</button>`
     : '';
-  return `<section class="pdrev" aria-label="구매 후기">
+  return `<section class="pdrev${compact ? ' pdrev--compact' : ''}" aria-label="구매 후기">
     <div class="pdrev__head">
       <div class="pdrev__hl">
         <h4 class="pdrev__title">구매 후기</h4>
@@ -8725,13 +8906,13 @@ function reviewSectionHTML(ids, cur){
       </div>
       <button type="button" class="btn btn--gold pdrev__btn pdrev__wt" data-rvw-open data-rvw-product="${rvEsc(cur || ids[0] || '')}">후기 작성하기</button>
     </div>
-    <p class="pdrev__rule">
+    ${compact ? '' : `<p class="pdrev__rule">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16"/></svg>
       <span><b>누구나 자유롭게 후기를 남길 수 있습니다.</b> 작성한 후기는 바로 후기란에 올라가고, 광고·링크가 들어간 글은 자동으로 걸러집니다.</span>
-    </p>
+    </p>`}
     ${all.length
       ? `<ul class="pdrev__list">${shown.map(rvItemHTML).join('')}</ul>${more}`
-      : `<p class="pdrev__empty">이 상품의 첫 후기를 기다리고 있습니다.</p>`}
+      : `<p class="pdrev__empty">이 상품의 첫 후기를 기다리고 있습니다. 받으신 분의 한 줄이 다음 분께 큰 도움이 됩니다.</p>`}
   </section>`;
 }
 function fillRateChips(){
@@ -8748,7 +8929,7 @@ function fillRateChips(){
 function refreshReviewSection(){
   const box = $('#pdReviewBox');
   if(!box || !pdId) return;
-  box.innerHTML = reviewSectionHTML(reviewFamilyIds(pdId), pdId);
+  box.innerHTML = reviewSectionHTML(reviewFamilyIds(pdId), pdId, {compact:true});
 }
 async function loadReviews(force){
   if(REVIEW.loading && !force) return REVIEW.loading;
@@ -8963,8 +9144,10 @@ document.addEventListener('submit', e => {
 /* ---------- 초기화 ---------- */
 initCarousel();
 renderFeatured();
-catFromHash();                       /* #digital · #diary · #ziwei · #naming · #notice · #saju · #newyear 로 들어온 경우 그 카테고리를 연다 */
-openFromQuery();                     /* ?open=new2027 처럼 상품을 지정해 들어온 링크는 그 상품 상세를 바로 연다 */
+renderAllGrid();                    /* 전체보기 — 유료 18종 간결 그리드 */
+const hashCatOpened = catFromHash();  /* #digital · #diary · #ziwei · #naming · #notice · #saju · #newyear 로 들어온 경우 그 카테고리를 연다 */
+const queryOpened = openFromQuery();  /* ?open=new2027 처럼 상품을 지정해 들어온 링크는 그 상품 상세를 바로 연다 */
+if(!hashCatOpened && !queryOpened) setCat('all', {scroll:false});   /* 기본 첫 화면 = 전체보기 18종 */
 openFromReviewLink();                /* ?write_review=1&product=… 링크는 그 상품으로 후기 작성 모달을 바로 연다 */
 renderCart();
 updateCount();

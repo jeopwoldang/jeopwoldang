@@ -6488,7 +6488,7 @@ function fslideHTML(f){
         : `<div class="fcard__price fcard__price--row"><b>${won(first.price)}</b>${f.sale ? `<span class="sale">${f.sale}</span>` : ''}</div>`);
   return `<article class="fslide" id="${f.key}"${f.dual ? ` data-card="${f.key}"` : ''} aria-roledescription="슬라이드" aria-label="${f.name}">
     <button class="fslide__media" ${openAttr} aria-label="${f.name} 상세 보기">
-      <img src="${f.img}" alt="${f.alt || f.name}" width="1448" height="1086" loading="lazy">
+      <img src="${f.img}" srcset="${f.img} 900w, ${f.img.replace(/\.webp$/, '-sm.webp')} 420w" sizes="(max-width:620px) 120px, 620px" alt="${f.alt || f.name}" width="1448" height="1086" loading="lazy">
       <span class="fbadge${f.key === 'newyear' ? ' fbadge--gold' : ''}">${f.badge}</span>
     </button>
     <div class="fslide__body">

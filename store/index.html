@@ -1294,6 +1294,17 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   word-break:keep-all;
 }
 .pd__notice b{color:#FFEFCB;font-weight:700}
+/* 반려동물 상세 안내 — 소제목 + 불릿 구조 (2026-12-08 가독성 개선) */
+.pd__notice--rich{padding:16px 18px;border-radius:12px;background:rgba(242,216,155,.075);font-size:13.1px;line-height:1.85}
+.pd__notice--rich .ntc-g{display:flex;flex-direction:column;gap:8px}
+.pd__notice--rich .ntc-g + .ntc-g{margin-top:14px;padding-top:14px;border-top:1px solid rgba(242,216,155,.2)}
+.pd__notice--rich .ntc-g__t{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--serif);font-size:13.8px;font-weight:700;line-height:1.4;color:#FFEFCB;letter-spacing:.01em}
+.pd__notice--rich .ntc-g__t::before{content:"";flex:0 0 auto;width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,#F9E7BC,#D6B476)}
+.pd__notice--rich .ntc-g__l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.pd__notice--rich .ntc-g__l li{position:relative;padding-left:13px;color:#F1E5C9}
+.pd__notice--rich .ntc-g__l li::before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;border-radius:50%;background:rgba(242,216,155,.8)}
+.pd__notice--rich .ntc-g__p{margin:0;color:#EFE2C4}
+.pd__notice--rich .ntc-g__l + .ntc-g__p{margin-top:8px}
 
 /* ===== 상세 모달 리뉴얼 (2026-12-07) — 스펙 배지 · 추천 대상 · 진행 순서 ===== */
 /* 상단 핵심 스펙 배지 카드 (3~4칸) */
@@ -1984,6 +1995,12 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .pd__meta b{flex:0 0 70px}
   .pd__desc{font-size:13.9px;line-height:1.9}
   .pd__notice{font-size:12.6px;line-height:1.8;padding:11px 12px}
+  .pd__notice--rich{padding:14px 15px;font-size:12.7px;line-height:1.82}
+  .pd__notice--rich .ntc-g{gap:7px}
+  .pd__notice--rich .ntc-g + .ntc-g{margin-top:13px;padding-top:13px}
+  .pd__notice--rich .ntc-g__t{font-size:13.2px}
+  .pd__notice--rich .ntc-g__l{gap:6px}
+  .pd__notice--rich .ntc-g__l li{padding-left:12px}
   .pd__bh{font-size:14px}
   .pd__forwho{padding:13px 14px}
   .pd__forwho li{font-size:14px}
@@ -5447,7 +5464,22 @@ PRODUCTS.push({
     { src:'assets/pet_pv3.webp', label:'보호자 궁합', alt:'보호자님과 망고의 오행 궁합 — 경금·임수, 반합' },
     { src:'assets/pet_pv4.webp', label:'열두 달 한눈에', alt:'12개월 카드 — 달마다 간지·한 줄 주제·할 일' },
   ],
-  notice:'※ 추가 보호자는 1인당 3,000원으로, 추가하신 인원만큼 그분과 아이의 궁합·교감 방식을 분석지에 함께 담습니다(기본 포함 1인 제외 · 최대 4인). 돌봄 흐름은 주문하신 달(의뢰월)을 기준으로 12개월을 담습니다(연중 상시 주문 가능). 표지에 넣을 우리 아이 사진 1장을 보내 주세요. 사진은 한지 수묵담채풍 표지 일러스트 제작에만 쓰고, 분석지 발송 후 1개월 이내에 파기합니다. 생일을 정확히 모르시면 가족이 된 날(입양일)로 적고 ‘생일을 모름’을 체크해 주세요.<br><b>생일·입양일이 정확하지 않으셔도 괜찮습니다.</b><br><b>· ‘2022년 5월’처럼 몇 월인지만 아실 때</b> — 그달 15일을 기준으로 분석해 드립니다.<br><b>· ‘2~3월쯤’처럼 몇 월인지도 애매할 때</b> — 원하시는 달을 먼저 여쭤보고 잡아 드리며, 정확한 날짜를 알 때보다 정확도가 조금 떨어질 수 있습니다.<br>이 분석지는 사주명리 해석으로, 특정 질병·수명·사고·사망 시기를 예측하지 않고 일반적인 돌봄·관찰 안내로 풀어 드립니다. 수의학적 진단·치료를 대신하지 않으니 아이가 아프면 동물병원 진료를 먼저 받아 주세요. 추가 질문 없이 분석지 한 권으로 완결됩니다.',
+  /* 안내 박스 — 소제목 + 불릿 구조로 나눠 읽기 쉽게 (2026-12-08) */
+  noticeRich:true,
+  notice:'<div class="ntc-g"><b class="ntc-g__t">이용 안내</b><ul class="ntc-g__l">'
+    + '<li><b>추가 보호자</b> — 1인당 3,000원, 기본 보호자 포함 최대 4인. 추가하신 분과 아이의 궁합·교감 방식도 함께 담습니다.</li>'
+    + '<li><b>돌봄 흐름</b> — 주문하신 달(의뢰월)부터 12개월, 연중 상시 주문하실 수 있습니다.</li>'
+    + '<li><b>표지 사진</b> — 우리 아이 사진 1장을 보내 주세요. 한지 수묵담채풍 표지 일러스트 제작에만 쓰고, 분석지 발송 후 1개월 이내에 파기합니다.</li>'
+    + '</ul></div>'
+    + '<div class="ntc-g"><b class="ntc-g__t">생일·입양일을 모르실 때</b>'
+    + '<p class="ntc-g__p">생일을 정확히 모르시면 가족이 된 날(입양일)로 적고 ‘생일을 모름’을 체크해 주세요. 정확하지 않으셔도 괜찮습니다.</p>'
+    + '<ul class="ntc-g__l">'
+    + '<li><b>몇 월인지만 아실 때</b> (‘2022년 5월’ 등) — 그달 15일을 기준으로 분석해 드립니다.</li>'
+    + '<li><b>몇 월인지도 애매할 때</b> (‘2~3월쯤’ 등) — 원하시는 달을 먼저 여쭤보고 잡아 드리며, 정확한 날짜를 알 때보다 정확도가 조금 떨어질 수 있습니다.</li>'
+    + '</ul></div>'
+    + '<div class="ntc-g"><b class="ntc-g__t">참고</b>'
+    + '<p class="ntc-g__p">사주명리 해석으로, 특정 질병·수명·사고·사망 시기를 예측하지 않고 일반적인 돌봄·관찰 안내로 풀어 드립니다. 수의학적 진단·치료를 대신하지 않으니 아이가 아프면 동물병원 진료를 먼저 받아 주세요.</p>'
+    + '<p class="ntc-g__p">추가 질문 없이 분석지 한 권으로 완결됩니다.</p></div>',
   birthHint:'반려동물의 이름·종류와 태어난 날을 적어 주세요. 정확한 날짜를 모르고 몇 월인지만 아시면 그 달 15일 기준으로 세웁니다.',
   orderExtraTitle:'표지 사진 · 보호자님 정보',
   orderExtraHint:'우리 아이 사진 1장은 결제 후 카카오채널 ‘접월당’이나 jeopwoldang@naver.com으로 보내 주세요. 보호자님 생년월일시는 선택 입력이며, 적어 주시면 아이와의 궁합·소통법을 분석지에 넣어 드립니다. 가족·지인 보호자를 더 넣으시면 1인당 3,000원이 가산되고, 그분들의 이름·생년월일시 칸이 함께 열립니다.',
@@ -7459,7 +7491,7 @@ function paintProduct(){
         ${stepsHTML(p)}
         <div class="pd__meta">${p.meta.map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
         <p class="pd__desc">${p.desc}</p>
-        ${p.notice ? `<p class="pd__notice">${p.notice}</p>` : ''}
+        ${p.notice ? `<div class="pd__notice${p.noticeRich ? ' pd__notice--rich' : ''}">${p.notice}</div>` : ''}
         ${isDigitalCat(p) && !p.giftOnly ? legalHTML(p) : ''}
         ${p.photos ? `<div class="pd__gal${p.type === 'diary' ? ' pd__gal--wide' : ''}">${p.photos.map((src, i) => `<button class="pd__thumb" data-gal="${src}" aria-label="미리보기 ${i + 1}"><img src="${src}" alt=""></button>`).join('')}</div>` : ''}
         ${isSajuP(p) ? giftFoldHTML(p) : ''}

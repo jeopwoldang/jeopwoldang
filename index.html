@@ -3965,6 +3965,20 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
 
+<!-- ===== 전체보기 — 유료 상품 18종을 한눈에 (JS가 PRODUCTS에서 그린다) ===== -->
+<section class="sec catsec catsec--all" id="allcat" data-catsec="all" style="padding-top:16px">
+  <div class="wrap">
+    <div class="shead" data-rev>
+      <div>
+        <span class="kicker">All Products</span>
+        <h2 class="h2">전체 상품 <em>한눈에</em></h2>
+      </div>
+      <p class="shead__note">카드를 누르면 상세 설명·실제 리포트 미리보기·후기와 구매 버튼이 열립니다</p>
+    </div>
+    <div class="agrid" id="agrid" data-rev></div>
+  </div>
+</section>
+
 <!-- ===== 인기 상품 ===== -->
 <section class="sec" id="products">
   <div class="wrap">
@@ -4021,21 +4035,6 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <span>입력하신 개인정보와 기록은 발송 완료 후 1개월 이내에 파기합니다.</span>
       </p>
     </div>
-  </div>
-</section>
-
-
-<!-- ===== 전체보기 — 유료 상품 18종을 한눈에 (JS가 PRODUCTS에서 그린다) ===== -->
-<section class="sec catsec catsec--all" id="allcat" data-catsec="all" style="padding-top:16px">
-  <div class="wrap">
-    <div class="shead" data-rev>
-      <div>
-        <span class="kicker">All Products</span>
-        <h2 class="h2">전체 상품 <em>한눈에</em></h2>
-      </div>
-      <p class="shead__note">카드를 누르면 상세 설명·실제 리포트 미리보기·후기와 구매 버튼이 열립니다</p>
-    </div>
-    <div class="agrid" id="agrid" data-rev></div>
   </div>
 </section>
 
@@ -6693,20 +6692,20 @@ function renderFeatured(){
 /* ---------- 전체보기 — 유료 상품 18종을 눈에 보는 간결 그리드(모바일 2열 · 데스크톱 3~4열) ----------
    카드에는 썸네일 · 상품명 · 가격 · 분량·납기 한 줄만 넣고, 누르면 상세 모달을 연다. */
 const ALL_CARDS = [
+  { id:'new2027', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'/store/assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
   { id:'saju1',   cat:'사주 · 1인',      name:'종합 사주분석지 · 1인', spec:'10개 챕터 · 약 120쪽 · 평균 6시간 발송', price:'39,800원',   img:'/store/assets/card_saju-sm.webp',   badge:'BEST' },
   { id:'saju2',   cat:'사주 · 2인',      name:'종합 사주분석지 · 2인', spec:'약 120쪽 · 평균 12시간 · 두 분께 발송',   price:'70,000원',   img:'/store/assets/card_saju-sm.webp' },
-  { id:'new2027', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'/store/assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
-  { id:'love1',   cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'/store/assets/card_love-sm.webp',   badge:'PREMIUM' },
-  { id:'wealth1', cat:'사주 · 1인',      name:'재물운',                spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'/store/assets/card_wealth-sm.webp', badge:'PREMIUM' },
-  { id:'gunghap', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'/store/assets/card_gunghap-sm.webp', badge:'PREMIUM' },
-  { id:'love2',   cat:'사주 · 2인',      name:'재회운',                spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'/store/assets/card_reunion-sm.webp', badge:'PREMIUM' },
-  { id:'ziwei1',  cat:'자미두수 · 1인',  name:'자미두수 분석지 · 1인', spec:'약 120쪽 · 평균 6시간 발송',              price:'49,800원',   img:'/store/assets/card_ziwei-sq.webp' },
-  { id:'ziwei2',  cat:'자미두수 · 2인',  name:'자미두수 분석지 · 2인', spec:'약 120쪽 · 평균 12시간 발송',             price:'90,000원',   img:'/store/assets/card_ziwei-sq.webp' },
   { id:'pet1',    cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'8부 · 약 40쪽 · 평균 6시간 발송',          price:'19,800원',   img:'/store/assets/card_pet-sm.webp',    badge:'NEW' },
   { id:'diary-basic',    cat:'디지털 굿즈', name:'2027 개운 다이어리 · 기본형',   spec:'A4 16p · 결제 즉시 다운로드',      price:'19,800원', img:'/store/assets/card_diary-sq.webp' },
   { id:'diary-saju',     cat:'디지털 굿즈', name:'2027 개운 다이어리 · 원국 기입형', spec:'A4 16p · 평균 6시간 발송',        price:'29,000원', img:'/store/assets/card_diary-sq.webp' },
   { id:'diary-premium',  cat:'디지털 굿즈', name:'2027 개운 다이어리 · 프리미엄',   spec:'A4 16p · 365일 맞춤 일진',          price:'49,000원', img:'/store/assets/card_diary_red-sq.webp' },
+  { id:'ziwei1',  cat:'자미두수 · 1인',  name:'자미두수 분석지 · 1인', spec:'약 120쪽 · 평균 6시간 발송',              price:'49,800원',   img:'/store/assets/card_ziwei-sq.webp' },
+  { id:'love1',   cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'/store/assets/card_love-sm.webp',   badge:'PREMIUM' },
+  { id:'wealth1', cat:'사주 · 1인',      name:'재물운',                spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'/store/assets/card_wealth-sm.webp', badge:'PREMIUM' },
+  { id:'gunghap', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'/store/assets/card_gunghap-sm.webp', badge:'PREMIUM' },
+  { id:'love2',   cat:'사주 · 2인',      name:'재회운',                spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'/store/assets/card_reunion-sm.webp', badge:'PREMIUM' },
   { id:'name-read', cat:'작명 · 감명',   name:'이름 감명',             spec:'감명 진단서 PDF · 접수 후 1~3일',           price:'80,000원',   img:'/store/assets/card_naming_read-sm.webp' },
+  { id:'ziwei2',  cat:'자미두수 · 2인',  name:'자미두수 분석지 · 2인', spec:'약 120쪽 · 평균 12시간 발송',             price:'90,000원',   img:'/store/assets/card_ziwei-sq.webp' },
   { id:'date-pick', cat:'작명 · 택일',   name:'길일 택일 (2안)',       spec:'최선·차선 2안 PDF · 접수 후 1~3일',         price:'200,000원',  img:'/store/assets/card_naming_date-sm.webp' },
   { id:'name-adult',cat:'작명 · 개명',   name:'성인 개명 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'/store/assets/card_naming_adult-sm.webp' },
   { id:'name-shop', cat:'작명 · 상호',   name:'사업 상호 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'/store/assets/card_naming_shop-sm.webp' },

@@ -1207,6 +1207,17 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   transition:background .2s,color .2s,border-color .2s;
 }
 .sheet__close:hover{background:rgba(242,216,155,.14);color:#FBEFD0;border-color:rgba(242,216,155,.5)}
+/* 시트 상단 좌측 '‹ 뒤로' — ✕를 찾지 않아도 한눈에 돌아갈 수 있게 (2026-12-08) */
+.sheet__lead{display:flex;align-items:center;gap:10px;min-width:0}
+.sheet__back{
+  display:inline-flex;align-items:center;height:30px;padding:0 12px 0 9px;border-radius:999px;
+  border:1px solid rgba(242,216,155,.26);background:rgba(255,255,255,.04);color:#D9CBB4;
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;flex:none;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.sheet__back i{font-style:normal;font-size:15px;line-height:1;margin-right:3px}
+.sheet__back:hover{background:rgba(242,216,155,.14);color:#FBEFD0;border-color:rgba(242,216,155,.5)}
+@media (max-width:620px){.sheet__back{font-size:11.5px;height:29px;padding:0 10px 0 7px}}
 .sheet__body{padding:24px 22px;overflow-y:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet__foot{padding:16px 22px 20px;border-top:1px solid rgba(242,216,155,.14);background:rgba(255,255,255,.022);flex-shrink:0}
 
@@ -1449,6 +1460,22 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 @media (max-width:310px){
   .pd__foot{flex-wrap:wrap;justify-content:space-between}
   .pd__foot .pd__add{flex:1 0 100%}
+}
+/* 상세 하단 1:1 상담 안내 박스 — 망설이는 방문자를 상담으로 (2026-12-08) */
+.pdhelp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(242,216,155,.09),rgba(216,192,255,.05));border:1px solid rgba(242,216,155,.24)}
+.pdhelp__txt{display:grid;gap:3px;min-width:0}
+.pdhelp__txt b{font-family:var(--serif);font-size:14.5px;font-weight:600;color:#FBEFD2}
+.pdhelp__txt span{font-size:12px;line-height:1.65;color:#CBBDE7}
+.pdhelp__txt span b{font-family:inherit;font-size:inherit;font-weight:800;color:#F7E4B8}
+.pdhelp__tel{font-style:normal;font-weight:600;color:#B7A8D6;white-space:nowrap}
+.pdhelp__btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;height:38px;padding:0 15px;border-radius:999px;background:rgba(242,216,155,.14);border:1px solid rgba(242,216,155,.42);color:#FBEFD2;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.pdhelp__btn em{font-style:normal;font-weight:600;font-size:11.5px;color:#E3C48F}
+.pdhelp__btn:hover{background:rgba(242,216,155,.24);border-color:rgba(242,216,155,.72);transform:translateY(-1px)}
+@media (max-width:620px){
+  .pdhelp{padding:12px 13px;gap:10px}
+  .pdhelp__txt b{font-size:13.5px}
+  .pdhelp__txt span{font-size:11.5px;line-height:1.6}
+  .pdhelp__btn{width:100%;height:40px;font-size:12.5px}
 }
 .citem__price{font-size:13px;font-weight:600;color:#F3DFB6}
 .citem__del{font-size:11px;color:#8F80B2;border-bottom:1px solid rgba(143,128,178,.5);align-self:flex-start;margin-top:4px}
@@ -4685,7 +4712,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="rvwOverlay" role="dialog" aria-modal="true" aria-labelledby="rvwTitle">
   <div class="sheet sheet--modal">
     <div class="sheet__head">
-      <span class="sheet__title" id="rvwTitle">후기 작성</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="rvwTitle">후기 작성</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body">
@@ -4726,7 +4756,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="pdOverlay" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
   <div class="sheet sheet--modal">
     <div class="sheet__head">
-      <span class="sheet__title" id="pdTitle">Product</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="pdTitle">Product</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body" id="pdBody"></div>
@@ -4753,7 +4786,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="sheet sheet--right">
     <div class="sheet__head">
-      <span class="sheet__title" id="cartTitle">Cart</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="cartTitle">Cart</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body" id="cartBody"></div>
@@ -4765,7 +4801,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="dlOverlay" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
   <div class="sheet sheet--modal">
     <div class="sheet__head">
-      <span class="sheet__title" id="dlTitle">디지털 굿즈 다운로드</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="dlTitle">디지털 굿즈 다운로드</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body" id="dlBody"></div>
@@ -4776,7 +4815,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="ntcTitle">
   <div class="sheet sheet--modal">
     <div class="sheet__head">
-      <span class="sheet__title" id="ntcTitle">Notice</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="ntcTitle">Notice</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body ntc-detail" id="noticeBody"></div>
@@ -4787,7 +4829,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="termsOverlay" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
   <div class="sheet sheet--modal">
     <div class="sheet__head">
-      <span class="sheet__title" id="termsTitle">Policy</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="termsTitle">Policy</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="tabs" role="tablist" id="termsTabs">
@@ -4804,7 +4849,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <div class="ov" id="credOverlay" role="dialog" aria-modal="true" aria-labelledby="credTitle">
   <div class="sheet sheet--modal cred">
     <div class="sheet__head">
-      <span class="sheet__title" id="credTitle">Profile · 약력</span>
+      <div class="sheet__lead">
+        <button class="sheet__back" type="button" data-close aria-label="뒤로 가기"><i aria-hidden="true">‹</i>뒤로</button>
+        <span class="sheet__title" id="credTitle">Profile · 약력</span>
+      </div>
       <button class="sheet__close" data-close aria-label="닫기">✕</button>
     </div>
     <div class="sheet__body">
@@ -6563,6 +6611,7 @@ function openPv(i){
   tr.innerHTML = PV.list.map((v) => `<figure class="pvl__slide"><img src="${v.src}" alt="${v.alt || v.label}" width="875" height="1240"></figure>`).join('');
   PV.idx = Math.max(0, Math.min(PV.list.length - 1, Math.round(Number(i) || 0)));
   wrap.classList.add('is-open');
+  ovArm();                                           /* 뒤로가기로 이 미리보기만 닫기 */
   tr.scrollLeft = PV.idx * tr.clientWidth;          /* 펼친 뒤 폭을 재서 바로 그 장으로 */
   pvlSync();
   const x = wrap.querySelector('[data-pvl-close]');
@@ -6571,6 +6620,7 @@ function openPv(i){
 function closePv(){
   const wrap = $('#pvOverlay'); if(!wrap || !wrap.classList.contains('is-open')) return;
   wrap.classList.remove('is-open');
+  ovMaybeDisarm();
   const back = $(`#pvTrack [data-pv="${PV.idx}"]`);
   if(back) back.focus({ preventScroll:true });
 }
@@ -6691,23 +6741,23 @@ function renderFeatured(){
    카드에는 썸네일 · 상품명 · 가격 · 분량·납기 한 줄만 넣고, 누르면 상세 모달을 연다. */
 const ALL_CARDS = [
   { id:'new2027', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
+  { id:'love1',   cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'assets/card_love-sm.webp',   badge:'PREMIUM' },
   { id:'saju1',   cat:'사주 · 1인',      name:'종합 사주분석지 · 1인', spec:'10개 챕터 · 약 120쪽 · 평균 6시간 발송', price:'39,800원',   img:'assets/card_saju-sm.webp',   badge:'BEST' },
   { id:'saju2',   cat:'사주 · 2인',      name:'종합 사주분석지 · 2인', spec:'약 120쪽 · 평균 12시간 · 두 분께 발송',   price:'70,000원',   img:'assets/card_saju-sm.webp' },
-  { id:'pet1',    cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'8부 · 약 40쪽 · 평균 6시간 발송',          price:'19,800원',   img:'assets/card_pet-sm.webp',    badge:'NEW' },
-  { id:'diary-basic',    cat:'디지털 굿즈', name:'2027 개운 다이어리 · 기본형',   spec:'A4 16p · 결제 즉시 다운로드',      price:'19,800원', img:'assets/card_diary-sq.webp' },
-  { id:'diary-saju',     cat:'디지털 굿즈', name:'2027 개운 다이어리 · 원국 기입형', spec:'A4 16p · 평균 6시간 발송',        price:'29,000원', img:'assets/card_diary-sq.webp' },
-  { id:'diary-premium',  cat:'디지털 굿즈', name:'2027 개운 다이어리 · 프리미엄',   spec:'A4 16p · 365일 맞춤 일진',          price:'49,000원', img:'assets/card_diary_red-sq.webp' },
-  { id:'ziwei1',  cat:'자미두수 · 1인',  name:'자미두수 분석지 · 1인', spec:'약 120쪽 · 평균 6시간 발송',              price:'49,800원',   img:'assets/card_ziwei-sq.webp' },
-  { id:'love1',   cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'assets/card_love-sm.webp',   badge:'PREMIUM' },
   { id:'wealth1', cat:'사주 · 1인',      name:'재물운',                spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'assets/card_wealth-sm.webp', badge:'PREMIUM' },
-  { id:'gunghap', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_gunghap-sm.webp', badge:'PREMIUM' },
   { id:'love2',   cat:'사주 · 2인',      name:'재회운',                spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_reunion-sm.webp', badge:'PREMIUM' },
+  { id:'gunghap', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_gunghap-sm.webp', badge:'PREMIUM' },
+  { id:'pet1',    cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'8부 · 약 40쪽 · 평균 6시간 발송',          price:'19,800원',   img:'assets/card_pet-sm.webp',    badge:'NEW' },
+  { id:'ziwei1',  cat:'자미두수 · 1인',  name:'자미두수 분석지 · 1인', spec:'약 120쪽 · 평균 6시간 발송',              price:'49,800원',   img:'assets/card_ziwei-sq.webp' },
   { id:'name-read', cat:'작명 · 감명',   name:'이름 감명',             spec:'감명 진단서 PDF · 접수 후 1~3일',           price:'80,000원',   img:'assets/card_naming_read-sm.webp' },
   { id:'ziwei2',  cat:'자미두수 · 2인',  name:'자미두수 분석지 · 2인', spec:'약 120쪽 · 평균 12시간 발송',             price:'90,000원',   img:'assets/card_ziwei-sq.webp' },
   { id:'date-pick', cat:'작명 · 택일',   name:'길일 택일 (2안)',       spec:'최선·차선 2안 PDF · 접수 후 1~3일',         price:'200,000원',  img:'assets/card_naming_date-sm.webp' },
   { id:'name-adult',cat:'작명 · 개명',   name:'성인 개명 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'assets/card_naming_adult-sm.webp' },
   { id:'name-shop', cat:'작명 · 상호',   name:'사업 상호 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'assets/card_naming_shop-sm.webp' },
   { id:'name-baby', cat:'작명 · 신생아', name:'신생아 작명 (3안)',     spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'1,100,000원',img:'assets/card_naming_baby-sm.webp' },
+  { id:'diary-basic',    cat:'디지털 굿즈', name:'2027 개운 다이어리 · 기본형',   spec:'A4 16p · 결제 즉시 다운로드',      price:'19,800원', img:'assets/card_diary-sq.webp' },
+  { id:'diary-saju',     cat:'디지털 굿즈', name:'2027 개운 다이어리 · 원국 기입형', spec:'A4 16p · 평균 6시간 발송',        price:'29,000원', img:'assets/card_diary-sq.webp' },
+  { id:'diary-premium',  cat:'디지털 굿즈', name:'2027 개운 다이어리 · 프리미엄',   spec:'A4 16p · 365일 맞춤 일진',          price:'49,000원', img:'assets/card_diary_red-sq.webp' },
 ];
 function renderAllGrid(){
   const box = $('#agrid');
@@ -7311,12 +7361,22 @@ function stepsHTML(p){
     <ol class="pdsteps">${a.map(([t, d], i) => `
       <li><span class="pdsteps__n">${i + 1}</span><b>${t}</b><span class="pdsteps__d">${d}</span></li>`).join('')}</ol></section>`;
 }
-function tocHTML(p){
-  const own = (p.toc && p.toc.length) ? p.toc : null;
+function tocHTML(p){  const own = (p.toc && p.toc.length) ? p.toc : null;
   const list = own || (PD_TOC[p.id] ? PD_TOC[p.id].list : null);
   if(!list || !list.length) return '';
   const title = p.tocTitle || (PD_TOC[p.id] && PD_TOC[p.id].title) || '무엇이 담겨 있나요';
   return `<div class="pd__toc${own ? '' : ' is-ext'}"><b>${title}</b><ol>${list.map(t => `<li class="${[t.key ? 'is-key' : '', /^제\d+부/.test(t.t) ? 'is-part' : ''].filter(Boolean).join(' ')}">${t.t}</li>`).join('')}</ol></div>`;
+}
+
+/* 상세 하단 1:1 상담 안내 — 구매 버튼 바로 위에서 망서이는 방문자를 카톡 상담으로 (2026-12-08) */
+function consultNudgeHTML(){
+  return `<section class="pdhelp" aria-label="1:1 상담 안내">
+    <div class="pdhelp__txt">
+      <b>아직 망설여지신다면</b>
+      <span>부담 없이 <b>10분 10,000원</b> 실시간 1:1 채팅 상담부터 받아보세요. <em class="pdhelp__tel">전화 상담 10분 15,000원~</em></span>
+    </div>
+    <a class="pdhelp__btn" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">1:1 상담하기 <em>(10분 10,000원~)</em> <span class="ar" aria-hidden="true">›</span></a>
+  </section>`;
 }
 
 function paintProduct(){
@@ -7367,6 +7427,7 @@ function paintProduct(){
         ${isDigitalCat(p) && !p.giftOnly ? legalHTML(p) : ''}
         ${p.photos ? `<div class="pd__gal${p.type === 'diary' ? ' pd__gal--wide' : ''}">${p.photos.map((src, i) => `<button class="pd__thumb" data-gal="${src}" aria-label="미리보기 ${i + 1}"><img src="${src}" alt=""></button>`).join('')}</div>` : ''}
         ${isSajuP(p) ? giftFoldHTML(p) : ''}
+        ${p.giftOnly ? '' : consultNudgeHTML()}
       </div>
     </div>
     ${relatedHTML(pdId)}`;
@@ -7397,6 +7458,7 @@ function openOverlay(sel){
   const top = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) : 0;
   document.documentElement.style.setProperty('--ovtop', top + 'px');
   $(sel).classList.add('is-open');
+  ovArm();                              /* 뒤로가기 한 번으로 이 모달만 닫히게 히스토리 한 칸 */
 }
 function closeAll(){
   const pdWasOpen = !!($('#pdOverlay') && $('#pdOverlay').classList.contains('is-open'));
@@ -7404,8 +7466,58 @@ function closeAll(){
   const pv = $('#pvOverlay'); if(pv) pv.classList.remove('is-open');   /* 리포트 미리보기 크게 보기도 함께 닫는다 */
   document.body.classList.remove('lock');
   if(pdWasOpen) stripOpenParam();   /* ?open=... 로 들어와 상세를 연 경우, 닫으면서 주소에서 open을 지운다 */
+  ovMaybeDisarm();                  /* 모달이 다 닫혔으면 얹어 둔 히스토리 한 칸도 되돌린다 */
 }
 $$('.ov').forEach(o => o.addEventListener('click', ev => { if(ev.target === o) closeAll(); }));
+
+/* ---------- 모달·오버레이 ↔ 브라우저(폰) 뒤로가기 연동 — 2026-12-08 ----------
+   모달을 열면 히스토리에 한 칸을 얹어 두고, 폰의 뒤로가기·뒤로 제스처를 누르면 사이트를 나가지 않고
+   맨 위에 열린 모달 하나만 닫는다. ✕·배경·Escape로 닫으면 얹어 둔 칸을 함께 되돌려(history.back)
+   뒤로가기가 곧바로 사이트 밖으로 나가거나 모달이 두 번 닫히는 일이 없다. */
+const OV_ORDER = ['czoom', 'pv', 'checkout', 'done', 'ov'];   /* 위에 뜨는 것부터 */
+let ovToken = false;      /* 지금 히스토리에 우리 모달용 칸이 얹혀 있는지 */
+let ovSelf = 0;           /* 우리가 프로그램으로 되돌린 이동(history.back) 수 — 이 popstate는 무시 */
+let ovDisarmT = null;
+function ovEl(name){
+  if(name === 'czoom') return $('#credZoom');
+  if(name === 'pv') return $('#pvOverlay');
+  if(name === 'checkout') return $('#checkout');
+  if(name === 'done') return $('#doneView');
+  return $$('.ov').find(el => el.classList.contains('is-open')) || null;
+}
+function ovTop(){
+  for(const n of OV_ORDER){ const el = ovEl(n); if(el && el.classList.contains('is-open')) return n; }
+  return null;
+}
+function ovArm(){
+  if(ovDisarmT){ clearTimeout(ovDisarmT); ovDisarmT = null; }
+  if(ovToken || !ovTop()) return;
+  try{ history.pushState({ jwdOv: 1 }, '', location.href); ovToken = true; }catch(e){}
+}
+function ovDisarm(){
+  if(!ovToken) return;
+  ovToken = false; ovSelf++;
+  try{ history.back(); }catch(e){ ovSelf--; }
+}
+function ovMaybeDisarm(){
+  if(ovDisarmT) clearTimeout(ovDisarmT);
+  ovDisarmT = setTimeout(() => { ovDisarmT = null; if(!ovTop()) ovDisarm(); }, 0);   /* 같은 동작 안에서 다른 모달이 열리면 취소된다 */
+}
+function ovCloseTop(){
+  const n = ovTop(); if(!n) return;
+  if(n === 'czoom'){ closeCredZoom(); return; }
+  if(n === 'pv'){ closePv(); return; }
+  if(n === 'checkout'){ closeCheckout(); openCart(); return; }   /* 주문서에서 뒤로 = 장바구니로 */
+  if(n === 'done'){ closeDoneView(); return; }
+  closeAll();
+}
+window.addEventListener('popstate', () => {
+  if(ovSelf > 0){ ovSelf--; return; }                 /* 우리가 되돌린 이동은 그냥 넘긴다 */
+  if(!ovTop()){ ovToken = false; return; }            /* 열린 모달이 없으면 평소처럼 동작 */
+  ovToken = false;                                    /* 이 뒤로가기가 소비한 칸 */
+  ovCloseTop();                                       /* 맨 위 모달 하나만 닫는다 */
+  if(ovTop()) ovArm();                                /* 아직 열려 있으면 한 칸 더 얹어 둔다 */
+});
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
   const z = $('#credZoom');
@@ -7515,8 +7627,9 @@ function openCredZoom(i){
   const st = $('.czoom__stage');
   if(st){ st.scrollTop = 0; st.scrollLeft = Math.max(0, (st.scrollWidth - st.clientWidth) / 2); }   /* 문서 가운데부터 */
   z.classList.add('is-open');
+  ovArm();
 }
-function closeCredZoom(){ const z = $('#credZoom'); if(z) z.classList.remove('is-open'); }
+function closeCredZoom(){ const z = $('#credZoom'); if(z) z.classList.remove('is-open'); ovMaybeDisarm(); }
 /* 증명서 이미지는 길게 눌러 저장·드래그가 되지 않도록 막는다(브라우저 기본 동작 억제) */
 document.addEventListener('contextmenu', e => {
   if(e.target.closest('#credOverlay img, #credZoom img, .cred__frame')) e.preventDefault();
@@ -7720,17 +7833,23 @@ function startCheckout(){
   $('#checkout').classList.add('is-open');
   document.body.classList.add('lock');
   $('#checkout').scrollTop = 0;
+  ovArm();                                           /* 주문서도 뒤로가기로만 닫힌다 */
   window.scrollTo(0,0);
 }
-$('#checkoutBack').addEventListener('click', () => {
-  $('#checkout').classList.remove('is-open');
+function closeCheckout(){
+  const c = $('#checkout'); if(c) c.classList.remove('is-open');
   document.body.classList.remove('lock');
-  openCart();
-});
-$('#doneHome').addEventListener('click', () => {
-  $('#doneView').classList.remove('is-open');
+  ovMaybeDisarm();
+}
+$('#checkoutBack').addEventListener('click', () => { closeCheckout(); openCart(); });
+function closeDoneView(){
+  const d = $('#doneView'); if(d) d.classList.remove('is-open');
   document.body.classList.remove('lock');
   cart = []; saveCart(); updateCount(); renderCart();
+  ovMaybeDisarm();
+}
+$('#doneHome').addEventListener('click', () => {
+  closeDoneView();
   window.scrollTo({top:0, behavior:'smooth'});
 });
 $('#copyAccount').addEventListener('click', async () => {

@@ -4150,7 +4150,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <button class="worrybar__b" type="button" role="tab" data-worry="ziwei" aria-selected="false">자미두수</button>
       <button class="worrybar__b" type="button" role="tab" data-worry="naming" aria-selected="false">작명·택일·다이어리</button>
     </div>
-    <p class="worrynote" id="worryNote" aria-live="polite">전체 16종 · 카드를 누르면 상세 설명·미리보기·후기와 구매 버튼이 열립니다</p>
+    <p class="worrynote" id="worryNote" aria-live="polite">전체 16종 · 카드를 누르면 상세와 구매 버튼이 열립니다</p>
     <div class="agrid" id="agrid" data-rev></div>
   </div>
 </section>
@@ -6970,7 +6970,7 @@ function renderAllGrid(){
   }).join('');
   $$('#worrybar .worrybar__b').forEach(b => b.setAttribute('aria-selected', String(b.dataset.worry === worryNow)));
   const note = $('#worryNote');
-  if(note) note.textContent = `${WORRY_LABEL[worryNow] || '전체'} ${list.length}종 · 카드를 누르면 상세 설명·미리보기·후기와 구매 버튼이 열립니다`;
+  if(note) note.textContent = `${WORRY_LABEL[worryNow] || '전체'} ${list.length}종 · 카드를 누르면 상세와 구매 버튼이 열립니다`;
 }
 function setWorry(key, opt){
   opt = opt || {};

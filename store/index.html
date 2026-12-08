@@ -7240,7 +7240,7 @@ const REL_PREF = {
   'diary-basic': ['diary-saju', 'diary-premium', 'wall-zodiac-watercolor', 'saju1'],
   'diary-saju': ['diary-premium', 'diary-basic', 'saju1', 'wall-zodiac-watercolor'],
   'diary-premium': ['diary-saju', 'diary-basic', 'saju1', 'new2027'],
-  'saju1': ['saju2', 'new2027', 'ziwei1', 'diary-basic'],
+  'saju1': ['wealth1', 'love1', 'love2', 'ziwei1'],
   'saju2': ['saju1', 'new2027', 'ziwei2', 'diary-basic'],
   'new2027': ['wealth1', 'love1', 'love2', 'saju1'],
   'ziwei1': ['ziwei2', 'saju1', 'new2027', 'diary-basic'],
@@ -7269,7 +7269,7 @@ function relatedOf(id){
 function relatedHTML(id){
   const list = relatedOf(id);
   if(!list.length) return '';
-  const relTitle = id === 'new2027' ? '더욱 더 세밀하게 보고 싶다면?' : '다른 상품 둘러보기';
+  const relTitle = id === 'new2027' ? '더욱 더 세밀하게 보고 싶다면?' : (id === 'saju1' ? '정밀하게 보고 싶다면?' : '다른 상품 둘러보기');
   return `<div class="pd__rel">
     <div class="pd__relh"><i></i>${relTitle}</div>
     <div class="pd__relgrid">${list.map(p => `

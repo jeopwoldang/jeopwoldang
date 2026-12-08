@@ -2543,6 +2543,100 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .fslide__media{height:100%}
 }
 
+/* ============================================================
+   대표 약력 · 증명서 (상단 '11년 경력 사주명리사 직접 상담' 배지 → 모달)
+   ============================================================ */
+/* 배지를 버튼으로 — 기존 알약 모양(.credo__in)은 그대로 두고 눌리는 느낌만 더한다 */
+.credo__in[data-cred]{font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;
+  transition:border-color .22s,box-shadow .22s,transform .22s}
+.credo__in[data-cred]:hover{border-color:rgba(242,216,155,.58);
+  box-shadow:0 30px 64px -32px rgba(3,0,14,.95), inset 0 1px 0 rgba(255,255,255,.18), 0 0 30px -16px rgba(242,216,155,.75)}
+.credo__in[data-cred]:active{transform:translateY(1px)}
+.credo__in[data-cred]:focus-visible,.hero__pill[data-cred]:focus-visible{outline:2px solid rgba(242,216,155,.7);outline-offset:3px}
+.credo__more{display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:2px;
+  padding:3px 9px 3px 11px;border-radius:999px;
+  background:rgba(242,216,155,.16);border:1px solid rgba(242,216,155,.4);
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#FBEFD0;white-space:nowrap}
+.credo__more .ar{font-family:var(--sans);font-size:12px;line-height:1;opacity:.9}
+.hero__pill[data-cred]{cursor:pointer;appearance:none;-webkit-appearance:none;text-align:center}
+.hero__pill[data-cred]:active{transform:translateX(-50%) translateY(1px)}
+
+/* 모달 본문 */
+.cred{width:min(860px,100%)}
+.cred__kick{font-family:var(--disp);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-d)}
+.cred__h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:11px 0 0;
+  font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.5vw,27px);letter-spacing:.01em;color:#FAF7FF}
+.cred__h em{font-style:normal;font-size:12.5px;font-weight:500;letter-spacing:.2em;color:var(--gold);opacity:.92}
+.cred__lead{margin:13px 0 0;font-size:14px;line-height:1.92;color:#D9CCF2}
+.cred__lead b{color:#FBEFD0;font-weight:700}
+.cred__tl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.cred__tl li{display:grid;grid-template-columns:80px 1fr;gap:14px;align-items:start;
+  padding:12px 15px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(242,216,155,.065),rgba(242,216,155,.03));
+  border:1px solid rgba(242,216,155,.15)}
+.cred__tl .yr{font-family:var(--disp);font-size:13.5px;letter-spacing:.05em;color:var(--gold);line-height:1.75;white-space:nowrap}
+.cred__tl p{margin:0;font-size:13.8px;line-height:1.72;color:var(--tx)}
+.cred__tl p b{color:#FBEFD0;font-weight:700}
+.cred__tl p em{display:block;margin-top:2px;font-style:normal;font-size:12.2px;color:var(--mut)}
+.cred__sec{display:flex;align-items:center;gap:10px;margin:30px 0 0;
+  font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.04em;color:#FAF7FF}
+.cred__sec:before{content:"";width:20px;height:1px;flex:none;background:linear-gradient(90deg,rgba(242,216,155,.85),rgba(242,216,155,.1))}
+.cred__sec span{font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:-.01em;color:var(--mut)}
+.cred__doc{margin:14px 0 0}
+.cred__frame{position:relative;border-radius:14px;overflow:hidden;background:#0b0716;
+  border:1px solid rgba(242,216,155,.26);box-shadow:0 26px 52px -34px rgba(0,0,0,.92)}
+.cred__frame img{display:block;width:100%;height:auto;
+  pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.cred__shield{position:absolute;inset:0;cursor:zoom-in;-webkit-touch-callout:none;user-select:none}
+.cred__doc figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:9px;font-size:12.6px;line-height:1.7;color:var(--tx2)}
+.cred__zoombtn{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;
+  background:rgba(242,216,155,.12);border:1px solid rgba(242,216,155,.34);
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#FBEFD0;white-space:nowrap;cursor:pointer}
+.cred__zoombtn:hover{background:rgba(242,216,155,.22);border-color:rgba(242,216,155,.55)}
+.cred__doc figcaption b{color:#FBEFD0;font-weight:700}
+.cred__note{margin:20px 0 0;padding:12px 14px;border-radius:12px;background:rgba(11,6,26,.42);
+  border:1px solid rgba(216,192,255,.16);font-size:12.2px;line-height:1.75;color:var(--mut)}
+.cred__cta{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}
+.cred__cta .btn{font-size:13px;padding:12px 18px}
+
+/* 증명서 크게 보기(문서 뷰어) */
+.czoom{position:fixed;inset:0;z-index:220;display:none;flex-direction:column;background:rgba(6,3,14,.975)}   /* 상단 안내띠(210)·헤더(50)보다 위에서 문서를 크게 본다 */
+.czoom.is-open{display:flex}
+.czoom__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
+  padding:13px 16px calc(13px + env(safe-area-inset-top));
+  border-bottom:1px solid rgba(242,216,155,.18);background:rgba(18,12,36,.92)}
+.czoom__cap{font-family:var(--serif);font-size:13.5px;letter-spacing:.02em;color:#F7E8C8}
+.czoom__x{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;
+  border:1px solid rgba(242,216,155,.28);color:#D9CBB4;font-size:14px}
+.czoom__x:hover{background:rgba(242,216,155,.14);color:#FBEFD0}
+.czoom__stage{flex:1 1 auto;min-height:0;overflow:auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.czoom__stage img{display:block;margin:0 auto;width:max(760px,168vw);max-width:none;height:auto;
+  user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.czoom__hint{font-family:var(--sans);font-size:11px;letter-spacing:-.01em;color:var(--mut);margin-left:8px}
+@media (min-width:769px){
+  .czoom__stage img{width:min(1080px,100%)}     /* 데스크톱은 문서가 한눈에 들어오게 */
+  .czoom__hint{display:none}
+}
+
+@media (max-width:768px){
+  .credo__more{font-size:11px;padding:2px 8px 2px 9px}
+  .cred__h{font-size:21px}
+  .cred__lead{font-size:13.6px;line-height:1.88}
+  .cred__tl li{grid-template-columns:68px 1fr;gap:10px;padding:11px 12px}
+  .cred__tl .yr{font-size:12.5px}
+  .cred__tl p{font-size:13.4px;line-height:1.7}
+  .cred__tl p em{font-size:11.8px}
+  .cred__sec{margin-top:26px;font-size:14px}
+  .cred__doc figcaption{font-size:12px}
+  .cred__note{font-size:11.8px}
+}
+@media (max-width:400px){
+  .hero__pill{font-size:11.5px;padding:8px 12px;gap:6px;max-width:calc(100% - 20px)}
+  .hero__pill .credo__more{font-size:10px;padding:2px 7px 2px 8px;margin-left:0}
+}
+
 </style>
 
 <!-- Schema.org 구조화 데이터 (GEO/AEO) — 접월당 · 판매 상품 · FAQ -->
@@ -3809,7 +3903,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <section class="hero">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__veil" aria-hidden="true"></div>
-  <p class="hero__pill"><span class="credo__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16"/></svg></span><span>11년 경력 사주명리사 직접 상담</span></p>
+  <button type="button" class="hero__pill" data-cred aria-haspopup="dialog" aria-label="대표 약력과 증명서 보기"><span class="credo__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16"/></svg></span><span>11년 경력 사주명리사 직접 상담</span><span class="credo__more">약력 보기 <span class="ar" aria-hidden="true">›</span></span></button>
   <div class="wrap hero__in">
     <div class="hero__copy">
       <p class="hero__kicker"><span class="rule"></span><span class="hero__bfly" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bfly"/></svg></span>나비가 머무는 달빛의 상담소<span class="rule"></span></p>
@@ -3832,10 +3926,11 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 <!-- ===== 자격 배지 ===== -->
 <section class="credo" aria-label="사주명리사 상담 안내">
   <div class="wrap">
-    <p class="credo__in">
+    <button type="button" class="credo__in" data-cred aria-haspopup="dialog" aria-label="대표 약력과 증명서 보기">
       <span class="credo__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16"/></svg></span>
       <span class="credo__txt">11년 경력 사주명리사 직접 상담</span>
-    </p>
+      <span class="credo__more">약력 보기 <span class="ar" aria-hidden="true">›</span></span>
+    </button>
   </div>
 </section>
 
@@ -4688,6 +4783,56 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     </div>
     <div class="sheet__body doc" id="termsBody"></div>
   </div>
+</div>
+
+<!-- ===== 대표 약력 · 증명서 (상단 자격 배지) ===== -->
+<div class="ov" id="credOverlay" role="dialog" aria-modal="true" aria-labelledby="credTitle">
+  <div class="sheet sheet--modal cred">
+    <div class="sheet__head">
+      <span class="sheet__title" id="credTitle">Profile · 약력</span>
+      <button class="sheet__close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet__body">
+      <p class="cred__kick">사주명리 상담가 · 접월당</p>
+      <p class="cred__h">접월당 대표 상담가 <em>사주명리 · 11년 차</em></p>
+      <p class="cred__lead">2016년부터 사주명리 한 길로 상담해 왔습니다. 홍대·건대에서 오프라인 상담을 시작해 지금은 온라인으로 분석지와 1:1 상담을 보내드리고 있으며, <b>명식 해석과 검수는 직접 합니다</b>.</p>
+      <ul class="cred__tl">
+        <li><span class="yr">2015.08</span><p><b>최현주 힐링타로 아카데미</b> 사주명리 과정 수료<em>2014.07 ~ 2015.08</em></p></li>
+        <li><span class="yr">2016 ~ 현재</span><p>사주명리 · 관상 · 성명학 · 택일 상담 <b>(11년 차)</b></p></li>
+        <li><span class="yr">2017 ~</span><p>홍대 · 건대 온·오프라인 상담 활동</p></li>
+        <li><span class="yr">2025.08</span><p>글로벌사이버대학교 <b>동양학과 졸업</b><em>동양학사</em></p></li>
+      </ul>
+      <h4 class="cred__sec">증명서 <span>개인정보는 가림 처리</span></h4>
+      <figure class="cred__doc">
+        <div class="cred__frame">
+          <img src="assets/credential/cert_graduation.webp" width="945" height="1338" loading="lazy" draggable="false" alt="글로벌사이버대학교 졸업증명서 — 동양학과 졸업(동양학사), 2025년 8월 22일. 성명·생년월일·문서확인번호·학위등록번호·QR은 가림 처리">
+          <span class="cred__shield" data-credzoom="0" aria-hidden="true"></span>
+        </div>
+        <figcaption><span><b>졸업증명서</b> · 글로벌사이버대학교 동양학과 졸업(동양학사) · 2025.08.22</span><button type="button" class="cred__zoombtn" data-credzoom="0">크게 보기 <span class="ar" aria-hidden="true">›</span></button></figcaption>
+      </figure>
+      <figure class="cred__doc">
+        <div class="cred__frame">
+          <img src="assets/credential/cert_completion.webp" width="1200" height="800" loading="lazy" draggable="false" alt="최현주 힐링타로 아카데미 사주명리 과정 수료증 — 2014년 7월 9일부터 2015년 8월 13일까지 수료, 2015년 8월 13일 발급. 성명·생년월일은 가림 처리">
+          <span class="cred__shield" data-credzoom="1" aria-hidden="true"></span>
+        </div>
+        <figcaption><span><b>수료증</b> · 최현주 힐링타로 아카데미 사주명리 과정 · 2014.07 ~ 2015.08 수료</span><button type="button" class="cred__zoombtn" data-credzoom="1">크게 보기 <span class="ar" aria-hidden="true">›</span></button></figcaption>
+      </figure>
+      <p class="cred__note">증명서의 성명(성 제외)·생년월일·문서확인번호·학위등록번호·QR은 개인정보 보호를 위해 가렸으며, 가린 부분 외의 내용은 원본과 같습니다.</p>
+      <div class="cred__cta">
+        <a class="btn btn--gold" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카톡 1:1 문의</a>
+        <button type="button" class="btn btn--ghost" data-close>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 증명서 크게 보기 ===== -->
+<div class="czoom" id="credZoom" role="dialog" aria-modal="true" aria-label="증명서 크게 보기">
+  <div class="czoom__bar">
+    <span class="czoom__cap" id="czoomCap"></span><span class="czoom__hint">좌우로 밀어서 보기</span>
+    <button type="button" class="czoom__x" data-czoom-close aria-label="닫기">✕</button>
+  </div>
+  <div class="czoom__stage"><img id="czoomImg" alt="" draggable="false"></div>
 </div>
 
 <!-- ===== 주문서 ===== -->
@@ -7238,7 +7383,12 @@ function closeAll(){
   if(pdWasOpen) stripOpenParam();   /* ?open=... 로 들어와 상세를 연 경우, 닫으면서 주소에서 open을 지운다 */
 }
 $$('.ov').forEach(o => o.addEventListener('click', ev => { if(ev.target === o) closeAll(); }));
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  const z = $('#credZoom');
+  if(z && z.classList.contains('is-open')){ closeCredZoom(); return; }   /* 증명서 크게 보기는 그것만 닫는다 */
+  closeAll();
+});
 function openCart(){ renderCart(); openOverlay('#cartOverlay'); }
 
 /* ---------- 공지 (📢 공지) ---------- */
@@ -7328,10 +7478,41 @@ function openNotice(id){
   openOverlay('#noticeOverlay');
 }
 
+/* ---------- 대표 약력 · 증명서 (상단 자격 배지) ---------- */
+const CRED_DOCS = [
+  { file:'cert_graduation', cap:'졸업증명서', alt:'글로벌사이버대학교 졸업증명서 — 성명·생년월일·문서확인번호·학위등록번호·QR 가림' },
+  { file:'cert_completion', cap:'수료증', alt:'최현주 힐링타로 아카데미 사주명리 과정 수료증 — 성명·생년월일 가림' }
+];
+function openCredZoom(i){
+  const d = CRED_DOCS[i]; if(!d) return;
+  const z = $('#credZoom'), im = $('#czoomImg'); if(!z || !im) return;
+  im.src = `assets/credential/${d.file}.webp`;   /* 웹용 경량본 */
+  im.alt = d.alt;
+  $('#czoomCap').textContent = d.cap;
+  const st = $('.czoom__stage');
+  if(st){ st.scrollTop = 0; st.scrollLeft = Math.max(0, (st.scrollWidth - st.clientWidth) / 2); }   /* 문서 가운데부터 */
+  z.classList.add('is-open');
+}
+function closeCredZoom(){ const z = $('#credZoom'); if(z) z.classList.remove('is-open'); }
+/* 증명서 이미지는 길게 눌러 저장·드래그가 되지 않도록 막는다(브라우저 기본 동작 억제) */
+document.addEventListener('contextmenu', e => {
+  if(e.target.closest('#credOverlay img, #credZoom img, .cred__frame')) e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+  if(e.target.closest('#credOverlay img, #credZoom img')) e.preventDefault();
+});
+$('#credZoom').addEventListener('click', e => {
+  if(e.target.classList.contains('czoom__stage') || e.target.id === 'credZoom') closeCredZoom();
+});
+
 /* ---------- 클릭 위임 ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-notice],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#pdBuy,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
+  const t = e.target.closest('[data-open],[data-notice],[data-cred],[data-credzoom],[data-czoom-close],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#pdBuy,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
   if(!t) return;
+
+  if(t.dataset.cred !== undefined){ e.preventDefault(); openOverlay('#credOverlay'); return; }
+  if(t.dataset.credzoom !== undefined){ openCredZoom(Number(t.dataset.credzoom)); return; }
+  if(t.dataset.czoomClose !== undefined){ closeCredZoom(); return; }
 
   if(t.dataset.gifttheme){ setGiftTheme(Number(t.dataset.giftslot) || 0, t.dataset.gifttheme); return; }
   if(t.dataset.giftitem){ setGiftItem(Number(t.dataset.giftslot) || 0, t.dataset.giftitem); return; }

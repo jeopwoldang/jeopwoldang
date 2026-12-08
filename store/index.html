@@ -2582,14 +2582,18 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.04em;color:#FAF7FF}
 .cred__sec:before{content:"";width:20px;height:1px;flex:none;background:linear-gradient(90deg,rgba(242,216,155,.85),rgba(242,216,155,.1))}
 .cred__sec span{font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:-.01em;color:var(--mut)}
-.cred__doc{margin:14px 0 0}
-.cred__frame{position:relative;border-radius:14px;overflow:hidden;background:#0b0716;
-  border:1px solid rgba(242,216,155,.26);box-shadow:0 26px 52px -34px rgba(0,0,0,.92)}
-.cred__frame img{display:block;width:100%;height:auto;
+/* 증명서 2장 — 모달 스크롤을 잡아먹지 않도록 2열 썸네일로 나란히, 자세히는 '크게 보기'에서 */
+.cred__docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 0}
+.cred__doc{margin:0;min-width:0}
+.cred__frame{position:relative;border-radius:12px;overflow:hidden;background:#0b0716;aspect-ratio:4/3;
+  border:1px solid rgba(242,216,155,.26);box-shadow:0 16px 32px -26px rgba(0,0,0,.92)}
+.cred__frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;
   pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .cred__shield{position:absolute;inset:0;cursor:zoom-in;-webkit-touch-callout:none;user-select:none}
-.cred__doc figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  margin-top:9px;font-size:12.6px;line-height:1.7;color:var(--tx2)}
+.cred__doc figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  margin-top:8px;font-size:12.2px;line-height:1.6;color:var(--tx2)}
+.cred__cap b{display:block;font-size:12.6px;line-height:1.5;color:#FBEFD0;font-weight:700}
+.cred__capmeta{display:block;margin-top:2px;font-size:11.2px;line-height:1.55;color:var(--mut)}
 .cred__zoombtn{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;
   background:rgba(242,216,155,.12);border:1px solid rgba(242,216,155,.34);
   font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#FBEFD0;white-space:nowrap;cursor:pointer}
@@ -2629,8 +2633,17 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .cred__tl p{font-size:13.4px;line-height:1.7}
   .cred__tl p em{font-size:11.8px}
   .cred__sec{margin-top:26px;font-size:14px}
-  .cred__doc figcaption{font-size:12px}
+  .cred__docs{gap:10px;margin-top:12px}
+  .cred__frame{aspect-ratio:3/4;border-radius:10px}
+  .cred__doc figcaption{margin-top:7px;gap:5px;font-size:11.6px}
+  .cred__cap b{font-size:11.8px}
+  .cred__capmeta{font-size:10.6px;line-height:1.5}
+  .cred__zoombtn{padding:4px 9px;font-size:11px}
   .cred__note{font-size:11.8px}
+}
+@media (max-width:480px){
+  .cred__capmeta{display:none}      /* 좁은 화면은 이름 + 크게 보기만 (상세는 위 연혁·확대뷰에서) */
+  .cred__doc figcaption{gap:6px}
 }
 @media (max-width:400px){
   .hero__pill{font-size:11.5px;padding:8px 12px;gap:6px;max-width:calc(100% - 20px)}
@@ -4803,20 +4816,28 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <li><span class="yr">2025.08</span><p>글로벌사이버대학교 <b>동양학과 졸업</b><em>동양학사</em></p></li>
       </ul>
       <h4 class="cred__sec">증명서 <span>개인정보는 가림 처리</span></h4>
-      <figure class="cred__doc">
-        <div class="cred__frame">
-          <img src="assets/credential/cert_graduation.webp" width="945" height="1338" loading="lazy" draggable="false" alt="글로벌사이버대학교 졸업증명서 — 동양학과 졸업(동양학사), 2025년 8월 22일. 성명·생년월일·문서확인번호·학위등록번호·QR은 가림 처리">
-          <span class="cred__shield" data-credzoom="0" aria-hidden="true"></span>
-        </div>
-        <figcaption><span><b>졸업증명서</b> · 글로벌사이버대학교 동양학과 졸업(동양학사) · 2025.08.22</span><button type="button" class="cred__zoombtn" data-credzoom="0">크게 보기 <span class="ar" aria-hidden="true">›</span></button></figcaption>
-      </figure>
-      <figure class="cred__doc">
-        <div class="cred__frame">
-          <img src="assets/credential/cert_completion.webp" width="1200" height="800" loading="lazy" draggable="false" alt="최현주 힐링타로 아카데미 사주명리 과정 수료증 — 2014년 7월 9일부터 2015년 8월 13일까지 수료, 2015년 8월 13일 발급. 성명·생년월일은 가림 처리">
-          <span class="cred__shield" data-credzoom="1" aria-hidden="true"></span>
-        </div>
-        <figcaption><span><b>수료증</b> · 최현주 힐링타로 아카데미 사주명리 과정 · 2014.07 ~ 2015.08 수료</span><button type="button" class="cred__zoombtn" data-credzoom="1">크게 보기 <span class="ar" aria-hidden="true">›</span></button></figcaption>
-      </figure>
+      <div class="cred__docs">
+        <figure class="cred__doc">
+          <div class="cred__frame">
+            <img src="assets/credential/cert_graduation.webp" width="945" height="1338" loading="lazy" draggable="false" alt="글로벌사이버대학교 졸업증명서 — 동양학과 졸업(동양학사), 2025년 8월 22일. 성명·생년월일·문서확인번호·학위등록번호·QR은 가림 처리">
+            <span class="cred__shield" data-credzoom="0" aria-hidden="true"></span>
+          </div>
+          <figcaption>
+            <span class="cred__cap"><b>졸업증명서</b><span class="cred__capmeta">글로벌사이버대학교 동양학과 졸업(동양학사) · 2025.08.22</span></span>
+            <button type="button" class="cred__zoombtn" data-credzoom="0">크게 보기 <span class="ar" aria-hidden="true">›</span></button>
+          </figcaption>
+        </figure>
+        <figure class="cred__doc">
+          <div class="cred__frame">
+            <img src="assets/credential/cert_completion.webp" width="1200" height="800" loading="lazy" draggable="false" alt="최현주 힐링타로 아카데미 사주명리 과정 수료증 — 2014년 7월 9일부터 2015년 8월 13일까지 수료, 2015년 8월 13일 발급. 성명·생년월일은 가림 처리">
+            <span class="cred__shield" data-credzoom="1" aria-hidden="true"></span>
+          </div>
+          <figcaption>
+            <span class="cred__cap"><b>수료증</b><span class="cred__capmeta">최현주 힐링타로 아카데미 사주명리 과정 · 2014.07 ~ 2015.08 수료</span></span>
+            <button type="button" class="cred__zoombtn" data-credzoom="1">크게 보기 <span class="ar" aria-hidden="true">›</span></button>
+          </figcaption>
+        </figure>
+      </div>
       <p class="cred__note">증명서의 성명(성 제외)·생년월일·문서확인번호·학위등록번호·QR은 개인정보 보호를 위해 가렸으며, 가린 부분 외의 내용은 원본과 같습니다.</p>
       <div class="cred__cta">
         <a class="btn btn--gold" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카톡 1:1 문의</a>

@@ -456,7 +456,7 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .qbar.is-off{transform:translateY(115%);opacity:0;pointer-events:none;visibility:hidden}
 
 /* ---------- 자격 배지 ---------- */
-.credo{position:relative;z-index:6;margin-top:-72px}
+.credo{position:relative;z-index:6;margin-top:-10px;padding-bottom:8px}
 .credo__in{
   width:fit-content;max-width:min(560px,100%);margin:0 auto;
   display:flex;align-items:center;justify-content:center;gap:12px;
@@ -730,6 +730,7 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .acard__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .acard__badge{position:absolute;top:8px;left:8px;z-index:2;padding:3px 8px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#2A1B44;background:linear-gradient(135deg,#FBEDCB,#E3C48F)}
 .acard__badge--muted{background:rgba(20,13,42,.72);color:#F6EAD2;border:1px solid rgba(242,216,155,.4)}
+.acard__badge--right{left:auto;right:8px;background:rgba(20,13,42,.78);color:#F6EAD2;border:1px solid rgba(242,216,155,.45)}
 .acard__body{display:flex;flex-direction:column;flex:1;gap:3px;padding:10px 11px 12px}
 .acard__cat{font-size:9.5px;letter-spacing:.14em;color:#9C8CC0}
 .acard__name{font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.35;color:#FAF7FF;word-break:keep-all}
@@ -746,6 +747,36 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   .acard__price{font-size:13.5px}
   .acard__cat{font-size:9px;letter-spacing:.1em}
 }
+/* ---------- 고민별 필터 — 전체 목록 위에서 원하는 영역만 남긴다 (2026-12-09) ---------- */
+.worrybar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1180px;margin:0 auto 12px}
+.worrybar__b{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:#CBBDE7;border:1px solid rgba(216,192,255,.22);background:rgba(255,255,255,.045);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.worrybar__b:hover{border-color:rgba(242,216,155,.55);color:#FBF3E2;transform:translateY(-1px)}
+.worrybar__b[aria-selected="true"]{background:linear-gradient(135deg,#FBEDCB,#E3C48F);color:#2A1B44;font-weight:800;border-color:transparent;box-shadow:0 10px 22px -16px rgba(242,216,155,.95)}
+.worrynote{max-width:1180px;margin:0 auto 16px;text-align:center;font-size:12px;line-height:1.5;color:var(--mut)}
+@media (max-width:620px){
+  .worrybar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;margin:0 -18px 10px;padding:2px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .worrybar::-webkit-scrollbar{display:none}
+  .worrybar__b{flex:0 0 auto;padding:8px 13px;font-size:12px}
+  .worrynote{margin-bottom:14px;font-size:11.5px;padding:0 2px}
+}
+/* 카드 안 1인·2인 가격 — 한 카드에서 두 옵션을 함께 보여 준다 */
+.acard__price--tier{display:flex;flex-wrap:wrap;gap:1px 9px;font-size:12.5px;font-weight:700;line-height:1.4}
+.acard__price--tier span{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+.acard__price--tier s{font-size:10.5px;font-weight:500;color:#8E80B2}
+.acard__price--tier em.pcut{font-style:normal;font-size:9.5px;font-weight:800;color:#2A1B44;background:linear-gradient(135deg,#FBEDCB,#E3C48F);border-radius:999px;padding:1px 5px}
+@media (max-width:620px){.acard__price--tier{font-size:11.5px;gap:0 8px}.acard__price--tier s{font-size:9.5px}}
+/* 고가 작명 — 상담 후 신청 버튼을 담기보다 앞에 */
+.acard__main{display:flex;flex-direction:column;flex:1;padding:0;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.acard__main:focus-visible{outline:none}
+.acard__consult{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 10px;font-size:11px;font-weight:800;letter-spacing:.01em;color:#2A1B44;background:linear-gradient(135deg,#FBEDCB,#E3C48F);text-decoration:none}
+.acard__consult .ar{font-size:12px;line-height:1;font-family:var(--sans)}
+.acard__consult:hover{filter:brightness(1.05)}
+.consultmini{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:10px 14px;border-radius:999px;font-size:12px;font-weight:800;color:#2A1B44;background:linear-gradient(135deg,#FBEDCB,#E3C48F);text-decoration:none;white-space:nowrap}
+.consultmini:hover{filter:brightness(1.05)}
+.addbtn--ghost{background:rgba(255,255,255,.05);color:#E9DCC2;border:1px solid rgba(242,216,155,.45);box-shadow:none}
+.addbtn--ghost:hover{filter:none;background:rgba(242,216,155,.16);transform:translateY(-1px);box-shadow:none}
+.fcard__why{margin:2px 0 0;font-size:11.5px;line-height:1.55;color:#EBD9AE}
+.fcard__why b{color:#F7E4B8;font-weight:700}
 /* 사주 카테고리 상단 비교 안내 */
 .catguide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:1080px;margin:0 auto 20px}
 .catguide>div{padding:12px 15px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(216,192,255,.18)}
@@ -1365,6 +1396,22 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 /* 고민 훅과 추천 체크리스트를 한 덩이로 붙여 읽히게 */
 .pd__lead + .pd__forwho{margin-top:10px}
 
+/* 테마 심화(연애운·재물운) — 같은 값을 왜 받는지 한 줄로 (2026-12-09) */
+.pd__focus{margin:14px 0 0;padding:13px 16px;border-radius:13px;
+  background:linear-gradient(135deg,rgba(242,216,155,.14),rgba(216,192,255,.07));
+  border:1px solid rgba(242,216,155,.42)}
+.pd__focus b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;color:#FBEFD2;letter-spacing:.01em;word-break:keep-all}
+.pd__focus span{display:block;margin-top:5px;font-size:13.2px;line-height:1.72;color:#EDE2FA;word-break:keep-all}
+.pd__focus em{font-style:normal;color:#F5DFAE;font-weight:700}
+/* 고가 작명·택일 — 상담 후 신청을 장바구니보다 먼저 (2026-12-09) */
+.pd__consult{margin:14px 0 0;padding:16px 17px;border-radius:14px;
+  background:linear-gradient(155deg,rgba(242,216,155,.16),rgba(88,64,150,.22));
+  border:1px solid rgba(242,216,155,.5);text-align:center}
+.pd__consult b{display:block;font-family:var(--serif);font-size:16.5px;font-weight:700;color:#FBEFD2;letter-spacing:.01em}
+.pd__consult p{margin:7px 0 0;font-size:13.4px;line-height:1.75;color:#EDE2FA;word-break:keep-all;text-align:left}
+.pd__consult .btn{margin-top:12px;width:100%;justify-content:center}
+.pd__consult em{display:block;margin-top:9px;font-style:normal;font-size:11.5px;line-height:1.6;color:#C9B9E6}
+
 @media (max-width:620px){
   .pd__specs{grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0 2px}
   .pdspec{padding:11px 6px;border-radius:11px}
@@ -1869,7 +1916,7 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .cartbtn{margin-left:auto}
   .hero__in{display:block;min-height:0;padding-top:440px;padding-bottom:66px}
   .hero__bg{
-    inset:0 0 auto 0;height:430px;
+    inset:0 0 auto 0;top:36px;height:430px;
     background-image:var(--hero-wide);
     background-position:var(--hero-pos-tab);background-size:cover;
     -webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,rgba(0,0,0,.66) 84%,rgba(0,0,0,.18) 94%,transparent 100%);
@@ -1915,7 +1962,7 @@ body:has(#cartOverlay.is-open) .toast{bottom:calc(180px + env(safe-area-inset-bo
   .brand__sub{font-size:9.5px;letter-spacing:.1em}
   .hero__in{padding-top:344px;padding-bottom:50px}
   .hero__bg{
-    height:338px;
+    top:56px;height:338px;
     background-image:var(--hero-phone);
     background-position:var(--hero-pos-phone);
     -webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,rgba(0,0,0,.66) 84%,rgba(0,0,0,.18) 94%,transparent 100%);
@@ -2322,7 +2369,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 /* 모바일: 자격 뱃지를 히어로 상단(인물 머리 위 중앙)으로 올리고 하단 중복 뱃지는 감춤 */
 @media (max-width:768px){
   .hero__pill{
-    position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;
+    position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;
     display:flex;align-items:center;justify-content:center;gap:8px;
     width:max-content;max-width:calc(100% - 36px);
     padding:9px 17px;border-radius:999px;
@@ -4024,20 +4071,6 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
     <button class="catbar__b" type="button" role="tab" data-cat="consult" aria-selected="false">상담신청</button>
   </div>
 
-<!-- ===== 전체보기 — 유료 상품 18종을 한눈에 (JS가 PRODUCTS에서 그린다) ===== -->
-<section class="sec catsec catsec--all" id="allcat" data-catsec="all" style="padding-top:16px">
-  <div class="wrap">
-    <div class="shead" data-rev>
-      <div>
-        <span class="kicker">All Products</span>
-        <h2 class="h2">전체 상품 <em>한눈에</em></h2>
-      </div>
-      <p class="shead__note">카드를 누르면 상세 설명·실제 리포트 미리보기·후기와 구매 버튼이 열립니다</p>
-    </div>
-    <div class="agrid" id="agrid" data-rev></div>
-  </div>
-</section>
-
 <!-- ===== 인기 상품 ===== -->
 <section class="sec" id="products">
   <div class="wrap">
@@ -4070,14 +4103,14 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <ul>
           <li>반려동물 사주분석지 — 19,800원. 우리 아이 사진으로 만드는 한지 수묵담채풍 표지와 8부 약 40쪽 반려동물 사주(타고난 기운·속마음·보호자 궁합·이해하는 방법·생활 환경·향후 3년·의뢰월 기준 12개월·오래 함께하기), 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 보호자 1인당 3,000원.</li>
           <li><a href="/saju/">종합 사주분석지 · 1인</a> — 39,800원. 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문(본인 질문만 · 궁합 불가).</li>
-          <li><a href="/saju/">종합 사주분석지 · 2인</a> — 70,000원. 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
+          <li><a href="/saju/">종합 사주분석지 · 2인</a> — 정가 78,000원에서 추가할인 70,000원. 두 사람 궁합·동업·동거 분석, 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함).</li>
           <li>연애운 (솔로) — 50,000원. 연애와 인연만 따로 깊게 파고드는 연애 전문 심화서로, 타고난 사랑의 결, 반복되는 연애 패턴, 도화·홍염으로 보는 나만의 매력, 어울리는 상대의 분위기·성격·직업군 경향과 만남 경로, 평생 연애·결혼운, 향후 10년과 의뢰한 달부터 12개월의 인연 흐름과 연애 전략을 담은 프리미엄 8부 약 90쪽 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
           <li>재물운 — 50,000원. 돈과 자산의 흐름만 깊게 파고드는 재물 전문 심화서로, 타고난 재물 그릇(재성·식상)과 돈이 새는 구조, 직장·사업·부업 적합도, 자산관리 성향과 재물 보존 방식, 평생 대운의 재물 곡선, 향후 10년과 의뢰한 달부터 12개월 수입·지출·경제활동 타이밍을 담은 프리미엄 8부 약 90쪽 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
           <li>궁합운 (커플) — 70,000원. 본인과 상대방 두 사람의 원국·오행·연애 기질과 서로 끌리는 이유, 사랑의 온도와 친밀감 성향, 반복되는 갈등의 원인과 화해법, 결혼 후 부부상과 재물 궁합, 향후 10년과 의뢰한 달부터 12개월의 애정운, 오래 사랑하기 위한 대화법까지 담은 프리미엄 8부 약 120쪽 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li>재회운 — 70,000원. 본인과 헤어진 상대방, 두 사람의 사주 원국·대운·세운·월운으로 인연의 시작과 이별 원인, 상대의 현재 운, 재회 가능성과 장애물, 재회 후 관계 지속성, 향후 3년과 의뢰한 달부터 12개월의 재접점 시기, 다시 잇는 법까지 담은 프리미엄 8부 약 120쪽 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li><a href="/#newyear">2027 정미년 신년운세</a> — 28,900원 (정가 34,900원 · 12월 한 달 진짜 마지막 할인, 2027년 1월 1일부터 정가). 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원. 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
-          <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 90,000원. 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
+          <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 정가 100,000원에서 추가할인 90,000원. 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
           <li>2027 사주 개운 굿노트 다이어리 · 기본형 — 19,800원. A4 가로 16페이지 PDF, 굿노트·노타빌리티용, 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내·파일별 최대 10회), 투명 PNG 스티커 24종 포함.</li>
           <li>2027 사주 개운 굿노트 다이어리 · 원국 기입형 — 29,000원. 내 사주 원국을 기입한 A4 가로 16페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
           <li>2027 사주 개운 굿노트 다이어리 · 프리미엄 맞춤 일진형 — 49,000원. 내 사주 기준 365일 맞춤 일진 표기 A4 가로 16페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송.</li>
@@ -4094,6 +4127,31 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <span>입력하신 개인정보와 기록은 발송 완료 후 1개월 이내에 파기합니다.</span>
       </p>
     </div>
+  </div>
+</section>
+
+<!-- ===== 전체 상품 한눈에 — 고민별로 골라 보는 목록 (JS가 ALL_CARDS에서 그린다) =====
+     인기 상품 바로 아래에서 '내 고민'을 고르면 그 영역만 남는다(2026-12-09). -->
+<section class="sec" id="allcat" style="padding-top:16px">
+  <div class="wrap">
+    <div class="shead" data-rev>
+      <div>
+        <span class="kicker">All Products</span>
+        <h2 class="h2">고민별로 <em>골라보기</em></h2>
+      </div>
+      <p class="shead__note">하고 싶은 고민을 먼저 고르면 그 영역 상품만 모아 보여 드립니다</p>
+    </div>
+    <div class="worrybar" id="worrybar" role="tablist" aria-label="고민별 상품 찾기">
+      <button class="worrybar__b" type="button" role="tab" data-worry="all" aria-selected="true">전체</button>
+      <button class="worrybar__b" type="button" role="tab" data-worry="newyear" aria-selected="false">신년·종합</button>
+      <button class="worrybar__b" type="button" role="tab" data-worry="love" aria-selected="false">연애·재회·궁합</button>
+      <button class="worrybar__b" type="button" role="tab" data-worry="wealth" aria-selected="false">재물</button>
+      <button class="worrybar__b" type="button" role="tab" data-worry="pet" aria-selected="false">반려동물</button>
+      <button class="worrybar__b" type="button" role="tab" data-worry="ziwei" aria-selected="false">자미두수</button>
+      <button class="worrybar__b" type="button" role="tab" data-worry="naming" aria-selected="false">작명·택일·다이어리</button>
+    </div>
+    <p class="worrynote" id="worryNote" aria-live="polite">전체 16종 · 카드를 누르면 상세 설명·미리보기·후기와 구매 버튼이 열립니다</p>
+    <div class="agrid" id="agrid" data-rev></div>
   </div>
 </section>
 
@@ -4190,6 +4248,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <span class="fcard__cat">Love Saju · 솔로</span>
           <h3 class="fcard__name" data-open="love1">연애운 (솔로)</h3>
           <p class="fcard__lines">타고난 사랑의 결, 반복되는 연애 패턴,<br>나에게 숨겨진 매력과 어울리는 인연,<br>향후 10년·12개월 연애 전략을 짚는 리포트</p>
+          <p class="fcard__why"><b>한 주제만 깊게 파고드는 심화 분석</b> — 인생 전체를 훑는 종합 사주와 달리, 90쪽을 연애 하나에 씁니다</p>
           <p class="fcard__spec">프리미엄 8부 · 약 90쪽 맞춤 PDF · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>50,000원</b></div>
@@ -4211,6 +4270,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <span class="fcard__cat">Wealth Saju · 1인</span>
           <h3 class="fcard__name" data-open="wealth1">재물운</h3>
           <p class="fcard__lines">돈이 붙는 자리와 새는 구멍,<br>내 사주에 맞는 자산관리·재물 보존,<br>12개월·10년 경제활동 타이밍</p>
+          <p class="fcard__why"><b>한 주제만 깊게 파고드는 심화 분석</b> — 인생 전체를 훑는 종합 사주와 달리, 90쪽을 돈·자산 하나에 씁니다</p>
           <p class="fcard__spec">프리미엄 8부 · 약 90쪽 맞춤 PDF · 결제 후 평균 6시간(최대 12시간) 내 발송</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>50,000원</b></div>
@@ -4451,9 +4511,11 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <h3 class="fcard__name" data-open="name-adult">사주 맞춤 성인 개명 작명</h3>
           <p class="fcard__lines">평생 쓰는 이름, 지금 바꿀까 고민된다면</p>
           <p class="fcard__spec">추천 이름 3안 + 정밀 작명서 PDF · 접수 후 3~7일</p>
+          <p class="fcard__why">상담 후 신청을 권해 드립니다 — 일정·방향을 먼저 맞추고 진행합니다</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>500,000원</b></div>
-            <button class="addbtn" data-add="name-adult">담기</button>
+            <a class="consultmini" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">상담 후 신청</a>
+            <button class="addbtn addbtn--ghost" data-add="name-adult">담기</button>
           </div>
           <div class="ncard__cta">
             <div class="ratewrap" hidden><span class="ratechip" data-rate-for="name-adult" hidden></span></div>
@@ -4470,9 +4532,11 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <h3 class="fcard__name" data-open="name-shop">대표자 사주·업종 맞춤 사업 상호 작명</h3>
           <p class="fcard__lines">손님이 기억하는 상호, 사주와 업종을 함께 보고</p>
           <p class="fcard__spec">추천 상호 3안 + 상호 작명서 PDF · 접수 후 3~7일</p>
+          <p class="fcard__why">상담 후 신청을 권해 드립니다 — 일정·방향을 먼저 맞추고 진행합니다</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>500,000원</b></div>
-            <button class="addbtn" data-add="name-shop">담기</button>
+            <a class="consultmini" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">상담 후 신청</a>
+            <button class="addbtn addbtn--ghost" data-add="name-shop">담기</button>
           </div>
           <div class="ncard__cta">
             <div class="ratewrap" hidden><span class="ratechip" data-rate-for="name-shop" hidden></span></div>
@@ -4489,9 +4553,11 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <h3 class="fcard__name" data-open="name-baby">사주 용신 맞춤 신생아 작명</h3>
           <p class="fcard__lines">아이의 첫 이름, 태어난 시간까지 반영해 3안으로</p>
           <p class="fcard__spec">추천 이름 3안 + 정밀 작명서 PDF · 접수 후 3~7일</p>
+          <p class="fcard__why">상담 후 신청을 권해 드립니다 — 일정·방향을 먼저 맞추고 진행합니다</p>
           <div class="fcard__foot">
             <div class="fcard__price fcard__price--row"><b>1,100,000원</b></div>
-            <button class="addbtn" data-add="name-baby">담기</button>
+            <a class="consultmini" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">상담 후 신청</a>
+            <button class="addbtn addbtn--ghost" data-add="name-baby">담기</button>
           </div>
           <div class="ncard__cta">
             <div class="ratewrap" hidden><span class="ratechip" data-rate-for="name-baby" hidden></span></div>
@@ -5288,6 +5354,8 @@ PRODUCTS.push({
   id:'love1', cat:'love', catTitle:'연애운', type:'saju', persons:1, timeRequired:false, kindLabel:'연애운',
   name:'연애운 (솔로)', price:50000, badge:'PREMIUM',
   photo:'assets/card_love.webp', square:true,
+  focus:{ t:'한 주제만 깊게 파고드는 심화 분석',
+    d:'종합 사주(39,800원 · 약 120쪽)가 인생 전체를 훑는 지도라면, 이 리포트는 <em>연애 하나에 약 90쪽</em>을 씁니다. 분량이 아니라 깊이로 보는 심화서라 50,000원입니다.' },
   short:'열심히 좋아해도 인연이 이어지지 않는 이유를, 내 사주에서 찾는 연애 전문 심화서',
   lead:'<span class="q">“나는 왜 사랑이 잘 되지 않을까?”</span><p>반복되는 연애 패턴의 원인부터 내 매력·맞는 상대·향후 10년·12개월 만남 시기까지. 11년 경력 사주명리사가 연애 한 분야만 약 90페이지로 파고든 소장용 심화서입니다.</p><span class="nm">접월당 프리미엄 연애운 · 연애와 인연만 깊게 보는 심화서</span>',
   desc:'종합사주가 인생 전체를 한 번 훑는다면, 이 분석지는 <b>연애와 인연이라는 한 영역만 따로 깊게 파고드는 연애 전문 심화서</b>입니다.<br><br>원국과 배우자성·배우자궁에서 타고난 사랑의 결, 애정 표현 방식을 세우고, 인연이 이어지지 않고 같은 패턴이 반복되던 이유를 짚습니다. 도화·홍염으로 드러나는 나만의 매력, 나와 결이 맞는 상대의 분위기·성격·직업군 경향과 만남이 열리는 경로까지 명리학적 경향으로 풀어 드립니다.<br><br>평생 대운의 연애·결혼운 변곡점, 향후 10년(가까운 5년 심층 + 이후 5년)과 의뢰하신 달부터 12개월의 월별 만남·썸·고백 기회, 나만의 연애 전략과 개운법까지 <b>프리미엄 8부</b>에 담았습니다.',
@@ -5414,6 +5482,8 @@ PRODUCTS.push({
   id:'wealth1', cat:'saju', catTitle:'재물운', type:'saju', persons:1, timeRequired:false, kindLabel:'재물운',
   name:'재물운', price:50000, badge:'PREMIUM',
   photo:'assets/card_wealth.webp', square:true,
+  focus:{ t:'한 주제만 깊게 파고드는 심화 분석',
+    d:'종합 사주(39,800원 · 약 120쪽)가 인생 전체를 훑는 지도라면, 이 리포트는 <em>재물과 자산 한 영역에 약 90쪽</em>을 씁니다. 분량이 아니라 깊이로 보는 심화서라 50,000원입니다.' },
   cover:{hanja:'財運', en:'WEALTH SAJU READING', top:'WEALTH · 1 PERSON', sub:'1인 사주 재물·금전 분석'},
   short:'열심히 일해도 돈이 모이지 않는 이유를, 내 사주에서 찾는 재물 전문 심화서',
   lead:'<span class="q">“나는 왜 열심히 일해도 돈이 모이지 않을까?”</span><p>타고난 재물 그릇부터 돈이 새는 이유, 앞으로 10년·12개월의 큰 지출·계약·경제활동 타이밍까지. 감으로 결정하기 전에 한 번 확인하는 약 90페이지 소장용 심화서입니다.</p><span class="nm">접월당 프리미엄 재물운 · 돈과 자산의 흐름만 깊게 보는 심화서</span>',
@@ -6000,7 +6070,7 @@ PRODUCTS.push({
 });
 
 PRODUCTS.push({
-  id:'name-adult', cat:'naming', type:'naming', persons:1, birth:true,
+  id:'name-adult', cat:'naming', type:'naming', persons:1, birth:true, consult:true,
   kindLabel:'성인 개명 작명', blockName:'성인 개명 작명', optLabel:'추천 3안 · 정밀 작명서 PDF',
   name:'사주 맞춤 성인 개명 작명 (추천 3안)', price:500000, orig:550000, off:10, badge:'03 · 성인 개명',
   photo:'assets/card_naming_adult.webp', square:true,
@@ -6019,7 +6089,7 @@ PRODUCTS.push({
 });
 
 PRODUCTS.push({
-  id:'name-baby', cat:'naming', type:'naming', persons:1, birth:true,
+  id:'name-baby', cat:'naming', type:'naming', persons:1, birth:true, consult:true,
   kindLabel:'신생아 작명', blockName:'신생아 작명', optLabel:'추천 3안 · 정밀 작명서 PDF',
   name:'사주 용신 맞춤 신생아 작명 (추천 3안)', price:1100000, orig:1220000, off:10, badge:'05 · 신생아',
   photo:'assets/card_naming_baby.webp', square:true,
@@ -6038,7 +6108,7 @@ PRODUCTS.push({
 });
 
 PRODUCTS.push({
-  id:'name-shop', cat:'naming', type:'naming', persons:1, birth:true,
+  id:'name-shop', cat:'naming', type:'naming', persons:1, birth:true, consult:true,
   kindLabel:'상호 작명', blockName:'상호 작명', optLabel:'추천 상호 3안 · 상호 작명서 PDF',
   name:'대표자 사주·업종 맞춤 사업 상호 작명 (추천 3안)', price:500000, orig:550000, off:10, badge:'04 · 상호',
   photo:'assets/card_naming_shop.webp', square:true,
@@ -6760,6 +6830,11 @@ const FEATURED = [
     lines:['내 사주가 어디서 새는지','재물·직업·관계·시기까지','한 번에 짚는 종합 리포트'],
     spec:'맞춤형 PDF 리포트 · 결제 후 1인 평균 6시간(최대 12시간) · 2인 평균 12시간(최대 24시간) 내 발송 · <b>10일 추가 질문 포함</b>',
     img:'assets/card_saju.webp', dual:true, ids:['saju1','saju2'] },
+  { key:'pet', badge:'NEW', name:'반려동물 사주분석지', tab:'반려동물', cat:'Pet Saju',
+    alt:'한지 수묵담채풍으로 그린 고양이와 설화 — 반려동물 사주분석지 표지',
+    lines:['왜 우리 아이가 내게 왔을까','타고난 기질·속마음부터','함께할 3년 돌봄까지'],
+    spec:'8부 · 약 40쪽 맞춤 PDF · 평균 6시간(최대 12시간) 내 발송 · 보호자 궁합 포함',
+    img:'assets/card_pet.webp', ids:['pet1'], catKey:'saju' },
 ];
 
 let sajuPersons = 1, ziweiPersons = 1, diaryPersons = 1;
@@ -6811,6 +6886,7 @@ function fslideHTML(f){
       <p class="fcard__lines">${f.lines.join('<br>')}</p>
       ${f.spec ? `<p class="fcard__spec">${f.spec}</p>` : ''}
       ${f.key === 'saju' ? `<p class="fcard__gift">🎁 구매 사은품: 개운 배경화면 1인 1종 · 2인 2종 무료 증정</p>` : ''}
+      ${f.key === 'pet' ? `<p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함</p>` : ''}
       <div class="fcard__foot">
         ${price}
         <button class="addbtn" ${f.dual ? `data-add-${f.key}` : `data-add="${first.id}"`}>담기</button>
@@ -6833,45 +6909,81 @@ function renderFeatured(){
   goSlide(sIdx, true);
 }
 
-/* ---------- 전체보기 — 유료 상품 18종을 눈에 보는 간결 그리드(모바일 2열 · 데스크톱 3~4열) ----------
-   카드에는 썸네일 · 상품명 · 가격 · 분량·납기 한 줄만 넣고, 누르면 상세 모달을 연다. */
+/* ---------- 전체 상품 — 고민별로 고르는 간결 그리드(모바일 2열 · 데스크톱 3~4열) ----------
+   · 카드에는 썸네일 · 상품명 · 가격 · 분량·납기 한 줄만 넣고, 누르면 상세 모달을 연다.
+   · 2026-12-09 개편: 종합사주·자미두수는 1인/2인을 한 카드로 묶어(같은 표지가 두 번 보이던 중복 제거)
+     카드 안에 두 가격을 함께 적고, 카드를 누르면 상세에서 1인/2인을 고른다.
+   · 연애운·재물운은 '한 주제만 깊게' 문구로 같은 90쪽을 왜 50,000원에 드리는지 한눈에 보이게 했다. */
 const ALL_CARDS = [
-  { id:'new2027', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
-  { id:'love1',   cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'assets/card_love-sm.webp',   badge:'PREMIUM' },
-  { id:'saju1',   cat:'사주 · 1인',      name:'종합 사주분석지 · 1인', spec:'10개 챕터 · 약 120쪽 · 평균 6시간 발송', price:'39,800원',   img:'assets/card_saju-sm.webp',   badge:'BEST' },
-  { id:'saju2',   cat:'사주 · 2인',      name:'종합 사주분석지 · 2인', spec:'약 120쪽 · 평균 12시간 · 두 분께 발송',   price:'70,000원',   img:'assets/card_saju-sm.webp' },
-  { id:'wealth1', cat:'사주 · 1인',      name:'재물운',                spec:'8부 · 약 90쪽 · 평균 6시간 발송',          price:'50,000원',   img:'assets/card_wealth-sm.webp', badge:'PREMIUM' },
-  { id:'love2',   cat:'사주 · 2인',      name:'재회운',                spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_reunion-sm.webp', badge:'PREMIUM' },
-  { id:'gunghap', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_gunghap-sm.webp', badge:'PREMIUM' },
-  { id:'pet1',    cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'8부 · 약 40쪽 · 평균 6시간 발송',          price:'19,800원',   img:'assets/card_pet-sm.webp',    badge:'NEW' },
-  { id:'ziwei1',  cat:'자미두수 · 1인',  name:'자미두수 분석지 · 1인', spec:'약 120쪽 · 평균 6시간 발송',              price:'49,800원',   img:'assets/card_ziwei-sq.webp' },
-  { id:'name-read', cat:'작명 · 감명',   name:'이름 감명',             spec:'감명 진단서 PDF · 접수 후 1~3일',           price:'80,000원',   img:'assets/card_naming_read-sm.webp' },
-  { id:'ziwei2',  cat:'자미두수 · 2인',  name:'자미두수 분석지 · 2인', spec:'약 120쪽 · 평균 12시간 발송',             price:'90,000원',   img:'assets/card_ziwei-sq.webp' },
-  { id:'date-pick', cat:'작명 · 택일',   name:'길일 택일 (2안)',       spec:'최선·차선 2안 PDF · 접수 후 1~3일',         price:'200,000원',  img:'assets/card_naming_date-sm.webp' },
-  { id:'name-adult',cat:'작명 · 개명',   name:'성인 개명 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'assets/card_naming_adult-sm.webp' },
-  { id:'name-shop', cat:'작명 · 상호',   name:'사업 상호 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'assets/card_naming_shop-sm.webp' },
-  { id:'name-baby', cat:'작명 · 신생아', name:'신생아 작명 (3안)',     spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'1,100,000원',img:'assets/card_naming_baby-sm.webp' },
-  { id:'diary-basic',    cat:'디지털 굿즈', name:'2027 개운 다이어리 · 기본형',   spec:'A4 16p · 결제 즉시 다운로드',      price:'19,800원', img:'assets/card_diary-sq.webp' },
-  { id:'diary-saju',     cat:'디지털 굿즈', name:'2027 개운 다이어리 · 원국 기입형', spec:'A4 16p · 평균 6시간 발송',        price:'29,000원', img:'assets/card_diary-sq.webp' },
-  { id:'diary-premium',  cat:'디지털 굿즈', name:'2027 개운 다이어리 · 프리미엄',   spec:'A4 16p · 365일 맞춤 일진',          price:'49,000원', img:'assets/card_diary_red-sq.webp' },
+  { id:'new2027', worry:'newyear', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
+  { id:'love1',   worry:'love', cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'한 주제만 깊게 · 프리미엄 8부 90쪽 · 6시간', price:'50,000원',   img:'assets/card_love-sm.webp',   badge:'PREMIUM' },
+  { id:'saju1',   worry:'newyear', tier:true, cat:'사주 · 1인·2인 선택', name:'종합 사주분석지', spec:'약 120쪽 · 10일 추가 질문 · 1인 6시간 / 2인 12시간',
+    prices:[{l:'1인',v:'39,800원'},{l:'2인',v:'70,000원',was:'78,000원',pcut:'추가할인'}], img:'assets/card_saju-sm.webp', badge:'BEST' },
+  { id:'wealth1', worry:'wealth', cat:'사주 · 1인',      name:'재물운',                spec:'한 주제만 깊게 · 프리미엄 8부 90쪽 · 6시간', price:'50,000원',   img:'assets/card_wealth-sm.webp', badge:'PREMIUM' },
+  { id:'love2',   worry:'love', cat:'사주 · 2인',      name:'재회운',                spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_reunion-sm.webp', badge:'PREMIUM' },
+  { id:'gunghap', worry:'love', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'8부 · 약 120쪽 · 평균 12시간 발송',        price:'70,000원',   img:'assets/card_gunghap-sm.webp', badge:'PREMIUM' },
+  { id:'pet1',    worry:'pet',  cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'8부 · 약 40쪽 · 평균 6시간 발송',          price:'19,800원',   img:'assets/card_pet-sm.webp',    badge:'NEW' },
+  { id:'ziwei1',  worry:'ziwei', tier:true, cat:'자미두수 · 1인·2인 선택', name:'자미두수 분석지', spec:'약 120쪽 · 10일 추가 질문 · 1인 6시간 / 2인 12시간',
+    prices:[{l:'1인',v:'49,800원'},{l:'2인',v:'90,000원',was:'100,000원',pcut:'추가할인'}], img:'assets/card_ziwei-sq.webp', badge:'심화 분석' },
+  { id:'name-read', worry:'naming', cat:'작명 · 감명',   name:'이름 감명',             spec:'감명 진단서 PDF · 접수 후 1~3일',           price:'80,000원',   img:'assets/card_naming_read-sm.webp' },
+  { id:'date-pick', worry:'naming', cat:'작명 · 택일',   name:'길일 택일 (2안)',       spec:'최선·차선 2안 PDF · 접수 후 1~3일',         price:'200,000원',  img:'assets/card_naming_date-sm.webp' },
+  { id:'name-adult', worry:'naming', consult:true, cat:'작명 · 개명 (상담 후 신청)',   name:'성인 개명 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'assets/card_naming_adult-sm.webp' },
+  { id:'name-shop', worry:'naming', consult:true, cat:'작명 · 상호 (상담 후 신청)',   name:'사업 상호 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'assets/card_naming_shop-sm.webp' },
+  { id:'name-baby', worry:'naming', consult:true, cat:'작명 · 신생아 (상담 후 신청)', name:'신생아 작명 (3안)',     spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'1,100,000원',img:'assets/card_naming_baby-sm.webp' },
+  { id:'diary-basic',    worry:'naming', cat:'디지털 굿즈', name:'2027 개운 다이어리 · 기본형',   spec:'A4 16p · 결제 즉시 다운로드',      price:'19,800원', img:'assets/card_diary-sq.webp' },
+  { id:'diary-saju',     worry:'naming', cat:'디지털 굿즈', name:'2027 개운 다이어리 · 원국 기입형', spec:'A4 16p · 평균 6시간 발송',        price:'29,000원', img:'assets/card_diary-sq.webp' },
+  { id:'diary-premium',  worry:'naming', cat:'디지털 굿즈', name:'2027 개운 다이어리 · 프리미엄',   spec:'A4 16p · 365일 맞춤 일진',          price:'49,000원', img:'assets/card_diary_red-sq.webp' },
 ];
+const WORRY_LABEL = { all:'전체', newyear:'신년·종합', love:'연애·재회·궁합', wealth:'재물', pet:'반려동물', ziwei:'자미두수', naming:'작명·택일·다이어리' };
+let worryNow = 'all';
+function cardPriceHTML(c){
+  if(!c.tier) return `<span class="acard__price">${c.price}</span>`;
+  return `<span class="acard__price acard__price--tier">${c.prices.map(pr =>
+    `<span>${pr.l}${pr.was ? ` <s>${pr.was}</s>` : ''} <b>${pr.v}</b>${pr.pcut ? ` <em class="pcut">${pr.pcut}</em>` : ''}</span>`).join('')}</span>`;
+}
 function renderAllGrid(){
   const box = $('#agrid');
   if(!box) return;
-  box.innerHTML = ALL_CARDS.map(c => `
-    <button type="button" class="acard" data-open="${c.id}" aria-label="${c.name} 상세 보기">
+  const list = worryNow === 'all' ? ALL_CARDS : ALL_CARDS.filter(c => c.worry === worryNow);
+  box.innerHTML = list.map(c => {
+    /* 카드 내용(표지·이름·가격) — 고가 작명은 카드 아래 '상담 후 신청' 버튼을 따로 붙인다 */
+    const inner = `
       <span class="acard__media">
         <img src="${c.img}" alt="${c.name} 표지" width="1000" height="1000" loading="lazy" decoding="async">
         ${c.badge ? `<span class="acard__badge">${c.badge}</span>` : ''}
+        ${c.tier ? `<span class="acard__badge acard__badge--right">1인·2인 선택</span>` : ''}
       </span>
       <span class="acard__body">
         <span class="acard__cat">${c.cat}</span>
         <span class="acard__name">${c.name}</span>
         <span class="acard__spec">${c.spec}</span>
-        <span class="acard__foot"><span class="acard__price">${c.price}</span><span class="acard__go">자세히 보기 ›</span></span>
-      </span>
-    </button>`).join('');
+        <span class="acard__foot">${cardPriceHTML(c)}<span class="acard__go">자세히 보기 ›</span></span>
+      </span>`;
+    const label = `${c.name} 상세 보기${c.consult ? ' · 상담 후 신청 가능' : ''}`;
+    if(c.consult){
+      return `<article class="acard acard--consult">
+        <button type="button" class="acard__main" data-open="${c.id}" aria-label="${label}">${inner}</button>
+        <a class="acard__consult" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">상담 후 신청 <span class="ar" aria-hidden="true">›</span></a>
+      </article>`;
+    }
+    return `<button type="button" class="acard" data-open="${c.id}" aria-label="${label}">${inner}</button>`;
+  }).join('');
+  $$('#worrybar .worrybar__b').forEach(b => b.setAttribute('aria-selected', String(b.dataset.worry === worryNow)));
+  const note = $('#worryNote');
+  if(note) note.textContent = `${WORRY_LABEL[worryNow] || '전체'} ${list.length}종 · 카드를 누르면 상세 설명·미리보기·후기와 구매 버튼이 열립니다`;
 }
+function setWorry(key, opt){
+  opt = opt || {};
+  worryNow = WORRY_LABEL[key] ? key : 'all';
+  renderAllGrid();
+  if(opt.scroll !== false){ const a = $('#allcat'); if(a) scrollToNode(a, opt.smooth); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#worrybar [data-worry]');
+  if(!b) return;
+  e.preventDefault();
+  setWorry(b.dataset.worry, {scroll:false});
+});
 
 /* ---------- 대표 상품 자동 회전 (4.5초) ---------- */
 let sIdx = 0, sTimer = null, sHold = false;
@@ -6985,7 +7097,7 @@ function openFromQuery(){
   if(!id || !byId(id)) return false;
   const p = byId(id);
   const k = FEATURED.findIndex(f => f.ids.indexOf(id) >= 0 || (TIER_IDS[f.key] && Object.values(TIER_IDS[f.key]).indexOf(id) >= 0));
-  if(k >= 0) setCat(FEATURED[k].key, {scroll:false});
+  if(k >= 0) setCat(FEATURED[k].catKey || FEATURED[k].key, {scroll:false});
   else if(p.cat) setCat(p.cat, {scroll:false});
   openProduct(id);
   return true;
@@ -7477,6 +7589,21 @@ function tocHTML(p){  const own = (p.toc && p.toc.length) ? p.toc : null;
 }
 
 /* 상세 하단 1:1 상담 안내 — 구매 버튼 바로 위에서 망서이는 방문자를 카톡 상담으로 (2026-12-08) */
+/* 테마 심화 상품(연애운·재물운) — 같은 90쪽을 왜 이 값에 드리는지 상세 상단에서 한 번에 (2026-12-09) */
+function focusHTML(p){
+  const f = p && p.focus; if(!f) return '';
+  return `<section class="pd__focus" aria-label="이 상품의 성격"><b>${f.t}</b><span>${f.d}</span></section>`;
+}
+/* 고가 작명·택일 — 장바구니·결제보다 먼저 '상담 후 신청'을 보여 준다 (2026-12-09) */
+function consultBlockHTML(p){
+  if(!p || !p.consult) return '';
+  return `<section class="pd__consult" aria-label="상담 후 신청 안내">
+    <b>이 상품은 상담 후 신청을 권해 드립니다</b>
+    <p>${won(p.price)} 상품이라, 이름을 짓기 전에 <b>일정과 방향을 먼저 맞추는 편</b>이 좋습니다. 카톡으로 상황과 원하시는 느낌을 알려 주시면 가능한 일정과 진행 순서를 바로 안내해 드립니다.</p>
+    <a class="btn btn--gold" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카톡으로 상담 후 신청 <span class="ar" aria-hidden="true">›</span></a>
+    <em>바로 결제하셔도 됩니다 — 아래 장바구니·바로 결제 버튼은 그대로 열려 있습니다.</em>
+  </section>`;
+}
 function consultNudgeHTML(){
   return `<section class="pdhelp" aria-label="1:1 상담 안내">
     <div class="pdhelp__txt">
@@ -7532,6 +7659,7 @@ function paintProduct(){
         ${specsHTML(p)}
         ${petGuardPicker(p)}
         ${hookBlock}
+        ${focusHTML(p)}
         ${forWhoHTML(p)}
         ${previewHTML(p)}
         ${caseHTML(p)}
@@ -7545,7 +7673,9 @@ function paintProduct(){
         ${reviewBlock}
         ${noticeBlock}
         ${tailBlock}`
-    : `${hookBlock}
+    : `${consultBlockHTML(p)}
+        ${hookBlock}
+        ${focusHTML(p)}
         ${priceBlock}
         ${specsHTML(p)}
         ${petGuardPicker(p)}
@@ -8138,6 +8268,7 @@ function birthBlock(p, n){
           <select data-f="hour"><option value="">시</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
           <select data-f="minute"><option value="">분 모름</option>${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
         </div>
+        <span class="hint">예: 밤 11시 30분 → 23:30 (오후 11시 30분으로 고르시면 됩니다) · 분을 모르면 비워 두세요.</span>
         ${(timeRequired || isPet) ? '' : '<label class="check"><input type="checkbox" data-f="noTime"> 태어난 시간을 모릅니다 (일주 중심으로 해석)</label>'}
         <span class="errtxt" data-time-err>${timeRequired ? '태어난 시간대(시)를 골라 주세요. 분은 몰라도 됩니다.' : '태어난 시간을 골라 주세요.'}</span>
       </div>
@@ -8189,6 +8320,7 @@ function guardianBlock(p, k, qty, owners){
           <select data-f="hour"><option value="">시</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}시</option>`).join('')}</select>
           <select data-f="minute"><option value="">분 모름</option>${Array.from({length:60},(_,i)=>`<option value="${i}">${i}분</option>`).join('')}</select>
         </div>
+        <span class="hint">예: 밤 11시 30분 → 23:30 (오후 11시 30분으로 고르시면 됩니다)</span>
         <span class="errtxt" data-time-err>오전·오후를 골라 주세요.</span>
       </div>
     </div>`;

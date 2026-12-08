@@ -2648,7 +2648,12 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .pcar__foot{margin-top:10px;gap:8px}
   .pcar__track{align-items:stretch}
   .fslide{height:100%}
-  .fslide__media{height:100%}
+  /* 표지가 카드 높이를 채우되 116px 칸을 넘지 않게 — height:100%+aspect-ratio:1/1이면
+     높이에서 너비(≈207px)를 다시 계산해 상품명 위로 표지가 덮였다(2026-12-09). */
+  .fslide__media{height:auto;aspect-ratio:auto;align-self:stretch}
+  /* 종합 사주 표지는 가운데에 상품명이 크게 박혀 있어 좁은 칸에서 가운데 크롭하면 글자가
+     양쪽에서 동강 난다 — 표지 왼쪽부터 보여 한 글자씩 읽히게 한다 */
+  .fslide#saju .fslide__media img{object-position:0% 50%}
 }
 
 /* ============================================================

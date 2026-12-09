@@ -581,8 +581,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .rv:last-child{border-bottom:0}
 .rv__top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rv__prod{font-size:12.5px;font-weight:600;color:var(--ink)}
-.rv__src{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:5px;border:1px solid var(--line);background:#FAFAFC;color:var(--ink-2)}
-.rv__src--verified{color:var(--acc);border-color:var(--acc-bd);background:var(--acc-bg)}
 .rv__date{margin-left:auto;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
 .rv__mid{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .rv__who{font-size:13px;font-weight:700;color:var(--ink)}
@@ -1129,18 +1127,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         </div>
         <div class="rvm__f"><label for="rvmContent">후기 내용</label><textarea id="rvmContent" maxlength="1000" placeholder="받으신 분이 남긴 후기를 그대로 적어 주세요."></textarea></div>
         <div class="rvm__row">
-          <div class="rvm__f"><label for="rvmSource">후기 구분 (관리자 메모용)</label>
-            <select id="rvmSource">
-              <option value="verified">실구매자</option>
-              <option value="experience">체험단</option>
-              <option value="kakao">카톡 후기</option>
-              <option value="none">표시 안 함</option>
-            </select>
-          </div>
           <div class="rvm__f"><label for="rvmDate">작성일 <em>(선택)</em></label><input type="date" id="rvmDate"></div>
         </div>
         <label class="rvm__chk"><input type="checkbox" id="rvmApprove" checked> 바로 노출(승인) 상태로 등록</label>
-        <p class="rvm__hint">관리자가 직접 등록하는 후기입니다. 작성일을 비우면 오늘 날짜로 저장됩니다. 사이트 후기 목록에는 구분 표시 없이 작성자·별점·내용만 보입니다.</p>
+        <p class="rvm__hint">관리자가 직접 등록하는 후기입니다. 작성일을 비우면 오늘 날짜로 저장됩니다. 사이트 후기 목록에는 작성자·별점·내용만 보입니다.</p>
       </div>
       <footer class="rvm__foot">
         <button class="btn btn--ghost btn--sm" type="button" data-rvclose="1">취소</button>
@@ -2228,7 +2218,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     ['wall-zodiac-night', '2027 달빛 아래 나비 12지신 스마트폰 배경화면'],
     ['wall-zodiac-watercolor', '2027 수채화 밤·달빛 12지신 스마트폰 배경화면'],
   ];
-  const RV_SRC = { verified: '실구매자', experience: '체험단', kakao: '카톡 후기', none: '' };
   const RV_ST = { pending: '승인 대기', approved: '노출 중', rejected: '숨김' };
   const RV_ST_CLASS = { pending: 'st--wait', approved: 'st--sent', rejected: 'st--cancel' };
   const rvProdName = id => (RV_PRODUCTS.find(p => p[0] === id) || [id, id])[1];
@@ -2288,26 +2277,22 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       if (rvProd && r.product_id !== rvProd) return false;
       if (!q) return true;
       const v = verifications[r.id] || {};
-      const hay = [r.author_name, r.content, rvProdName(r.product_id), RV_SRC[r.source] || '', v.order_id || '', v.buyer_name || ''].join(' ').toLowerCase();
+      const hay = [r.author_name, r.content, rvProdName(r.product_id), v.order_id || '', v.buyer_name || ''].join(' ').toLowerCase();
       return hay.includes(q);
     });
   }
 
   function rvRowHTML(r) {
     const v = verifications[r.id] || {};
-    const srcLbl = RV_SRC[r.source] || '';
     const ver = v.order_id || v.buyer_name
       ? `<div class="rv__ver">구매 확인 · 주문 <b>${esc(v.order_id || '—')}</b> · ${esc(v.buyer_name || '—')} / ${esc(maskPhone(v.buyer_phone))} <span style="color:var(--mut)">· ${fmtDT(v.verified_at)}</span></div>`
-      : (r.source === 'experience' || r.source === 'kakao'
-        ? `<div class="rv__ver">관리자가 직접 등록한 후기 (체험단·카톡)</div>`
-        : (r.source === 'verified'
-          ? `<div class="rv__ver">관리자가 확인해 ‘✓ 실구매자’로 표시한 후기</div>`
-          : `<div class="rv__ver">고객이 자사몰에서 직접 남긴 후기${r.source === 'none' ? ' (자유 등록 · 즉시 노출)' : ''}${r.status === 'pending' ? ' · 확인 후 승인해 주세요' : ''}</div>`));
+      : `<div class="rv__ver">${r.source === 'none'
+        ? `고객이 자사몰에서 직접 남긴 후기 (자유 등록 · 즉시 노출)${r.status === 'pending' ? ' · 확인 후 승인해 주세요' : ''}`
+        : '관리자가 직접 등록한 후기'}</div>`;
     return `<article class="rv" data-rvid="${esc(r.id)}">
       <div class="rv__top">
         <span class="badge ${RV_ST_CLASS[r.status] || 'st--wait'}">${RV_ST[r.status] || r.status}</span>
         <span class="rv__prod">${esc(rvProdName(r.product_id))}</span>
-        ${srcLbl ? `<span class="rv__src${r.source === 'verified' ? ' rv__src--verified' : ''}">${esc(srcLbl)}</span>` : ''}
         <span class="rv__date">${fmtDT(r.created_at)}</span>
       </div>
       <div class="rv__mid">
@@ -2420,7 +2405,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     $('#rvmAuthor').value = '';
     $('#rvmRating').value = '5';
     $('#rvmContent').value = '';
-    $('#rvmSource').value = 'experience';
     $('#rvmDate').value = '';
     $('#rvmApprove').checked = true;
     $('#rvModal').classList.add('is-open');
@@ -2439,7 +2423,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const author = $('#rvmAuthor').value.trim();
     const rating = Number($('#rvmRating').value) || 5;
     const content = $('#rvmContent').value.trim();
-    const source = $('#rvmSource').value;
     const date = $('#rvmDate').value;
     const approve = $('#rvmApprove').checked;
     if (!author) { toast('작성자 표시명을 입력해 주세요'); $('#rvmAuthor').focus(); return; }
@@ -2448,7 +2431,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const label = btn.textContent;
     btn.disabled = true; btn.textContent = '등록 중…';
     const body = {
-      product_id: product, author_name: author, rating, content, source,
+      product_id: product, author_name: author, rating, content, source: 'experience',
       status: approve ? 'approved' : 'pending',
       approved_at: approve ? new Date().toISOString() : null,
     };

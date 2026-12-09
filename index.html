@@ -3930,6 +3930,23 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   ]
 }
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1820403989189679');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 
 <body>
@@ -6559,6 +6576,12 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const byId = id => PRODUCTS.find(p => p.id === id);
 const dispName = p => (p ? p.name : '');
+/* ---------- Meta 픽셀 표준 이벤트 ----------
+   픽셀이 차단됐거나 아직 초기화되지 않았으면(typeof fbq !== 'function') 조용히 넘어갑니다.
+   이 호출이 실패해도 주문·결제 흐름은 그대로 진행됩니다. */
+function fbtrack(ev, params){
+  try{ if(typeof fbq === 'function') fbq('track', ev, params || {}); }catch(e){}
+}
 const catLabel = c => c === 'saju' ? '종합사주' : c === 'love' ? '사주 분석지' : c === 'ziwei' ? '자미두수' : c === 'diary' ? '2027 다이어리' : c === 'digital' ? '디지털 굿즈' : c === 'naming' ? '작명·택일' : '상품';
 
 /* ---------- 다이어리 표지 선택 (3종 중 택 1) ----------
@@ -7164,6 +7187,8 @@ function addToCart(id, qty=1, cover, elem, dev, tab, gift, owners){
   const gfs = isSajuP(p) && gift ? normalizeGifts(gift, giftCountOf(p)) : [];   /* 종합사주는 개운 배경화면이 사람 수만큼 0원으로 따라간다(1인 1종 · 2인 2종) */
   const own = p.guardianAdd ? Math.max(0, Math.min(p.guardianAdd.max, Math.round(Number(owners) || 0))) : 0;
   const cand = Object.assign({id, qty}, cv ? {cover:cv} : {}, el ? {elem:el} : {}, dv ? {dev:dv} : {}, tb ? {tab:tb} : {}, own ? {owners:own} : {}, gfs.length ? {gifts:gfs} : {});
+  fbtrack('AddToCart', {content_ids:[id], content_name:dispName(p), content_type:'product',
+                        value:priceOf(p, cand) * qty, currency:'KRW', num_items:qty});
   const line = cart.find(l => lineKeyOf(l) === lineKeyOf(cand));
   if(line) line.qty = Math.min(9, line.qty + qty);
   else {
@@ -7378,6 +7403,7 @@ function addWallSelection(pid){
   try{ JWDTRACK.add(pid); }catch(e){}
   const dv = DEV_KEYS.includes(pdDev) ? pdDev : 'mobile';
   const tb = dv !== 'mobile' ? (TAB_KEYS.includes(pdTab) ? pdTab : 'ipad') : '';
+  fbtrack('AddToCart', {content_ids:[pid], content_name:dispName(p), content_type:'product', currency:'KRW', num_items:keys.length});
   counts.forEach((n, k) => {
     const line = cart.find(l => l.id === pid && (l.elem || '') === k && devOf(l) === dv && (!tb || tabOf(l) === tb));
     if(line) line.qty = Math.min(9, line.qty + n);
@@ -7507,6 +7533,7 @@ let wallSlots = [], wallSlot = 0;
 function openProduct(id){
   const p = byId(id); if(!p) return;
   try{ JWDTRACK.view(id); }catch(e){}          /* 방문 통계: 상품 상세 클릭 */
+  fbtrack('ViewContent', {content_ids:[id], content_name:dispName(p), content_type:'product', currency:'KRW'});
   const tk = tierKind(id);
   pdId = id;
   pdQty = tk ? Math.max(1, Object.values(TIER_IDS[tk]).indexOf(id) + 1) : 1;
@@ -8104,6 +8131,9 @@ function startCheckout(){
   /* 방문 통계: 결제 시도 (장바구니 줄마다 상품 기준 1건) */
   const seen = {};
   cart.forEach(l => { if(!seen[l.id]){ seen[l.id] = 1; try{ JWDTRACK.checkout(l.id); }catch(e){} } });
+  fbtrack('InitiateCheckout', {content_ids:Object.keys(seen), content_type:'product',
+                               value:orderTotal(), currency:'KRW',
+                               num_items:cart.reduce((n, l) => n + (Number(l.qty) || 1), 0)});
   closeAll();
   birthStash = {};                                     // 새 주문서는 빈 상태로 시작
   renderOrderForm();
@@ -9112,6 +9142,11 @@ async function startPayApp(o, no){
   try{ localStorage.setItem('jwd_qna_' + no, hasQnA(o) ? '1' : '0'); }catch(e){ /* 저장 실패 시 안내만 생략 */ }
   /* 결제 완료 화면의 '결제 확인 메일' 안내에 실제 받는 주소를 보여 주기 위해 남긴다 */
   try{ localStorage.setItem('jwd_mail_' + no, o.email || ''); }catch(e){}
+  /* 메타 픽셀 Purchase — 결제창에서 돌아온 화면에서 쓸 상품·금액을 주문번호로 남겨 둔다 */
+  try{ localStorage.setItem('jwd_meta_' + no, JSON.stringify({
+        ids: Array.from(new Set((o.items || []).map(i => i.id))),
+        value: o.total,
+        num: (o.items || []).reduce((n, i) => n + (Number(i.qty) || 1), 0) })); }catch(e){}
   const back = location.origin + '/store/?order_download=' + encodeURIComponent(no) + '&amt=' + encodeURIComponent(o.total) + (hasQnA(o) ? '&q=1' : '');
   PayApp.setDefault({
     userid: CFG.PAY.userid,
@@ -9180,6 +9215,18 @@ const qnaNoteHTML = () => `<div class="paydl"><b>10일 추가 질문 안내</b>
       <button class="btn btn--gold btn--block" type="button" data-dl-order="${no}" style="margin-bottom:12px">지금 다운로드하기 · 주문번호 ${no}</button>
       ${legalAllHTML()}`;
   }
+  /* 메타 픽셀 Purchase — 결제창에서 막 돌아온 1회만 센다.
+     같은 주문으로 새로고침·뒤로가기해도 jwd_meta_paid_ 표시 때문에 중복으로 세지 않는다. */
+  try{
+    if(localStorage.getItem('jwd_meta_paid_' + no) !== '1'){
+      let m = {};
+      try{ m = JSON.parse(localStorage.getItem('jwd_meta_' + no) || '{}') || {}; }catch(e){}
+      fbtrack('Purchase', {content_ids: Array.isArray(m.ids) ? m.ids : [], content_type:'product',
+                           value: amt || Number(m.value) || 0, currency:'KRW',
+                           num_items: Number(m.num) || 0, order_id: no});
+      localStorage.setItem('jwd_meta_paid_' + no, '1');
+    }
+  }catch(e){}
   $('#paidView')?.classList.add('is-open');
   document.body.classList.add('lock');
   try{ history.replaceState(null, '', location.pathname); }catch(e){}

@@ -1390,6 +1390,23 @@ input.input::placeholder{color:#b3ab9d}
   ]
 }
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1820403989189679');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -2172,6 +2189,8 @@ input.input::placeholder{color:#b3ab9d}
     if (second.data) people.push(second.data);
 
     try{ JWDTRACK.checkout(key === "2" ? 'ziwei2' : 'ziwei1'); }catch(err){}   /* 방문 통계: 신청(결제) 시도 */
+    /* Meta 픽셀 — 신청서 전송(결제 시도). 픽셀이 없으면 조용히 넘어간다. */
+    try{ if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_ids: [key === "2" ? 'ziwei2' : 'ziwei1'], content_type: 'product', value: plan.amount || 0, currency: 'KRW'}); }catch(err){}
 
     renderSummary(plan, people, mail.value);
     var delayReset = $("sendDelayNote");
@@ -2362,6 +2381,8 @@ input.input::placeholder{color:#b3ab9d}
   /* ---------- 히어로 CTA ---------- */
   $("heroCta").addEventListener("click", function(e){
     try{ JWDTRACK.view(currentPlanKey() === "2" ? 'ziwei2' : 'ziwei1'); }catch(err){}   /* 방문 통계: 상품 상세(신청서) 보기 */
+    /* Meta 픽셀 — 신청서(상품 상세) 열기. 픽셀이 없으면 조용히 넘어간다. */
+    try{ if (typeof fbq === 'function') fbq('track', 'ViewContent', {content_ids: [currentPlanKey() === "2" ? 'ziwei2' : 'ziwei1'], content_type: 'product', currency: 'KRW'}); }catch(err){}
     e.preventDefault();
     $("apply").scrollIntoView({behavior:"smooth", block:"start"});
   });

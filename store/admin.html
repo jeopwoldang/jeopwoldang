@@ -819,7 +819,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       <button type="button" class="view is-on" data-view="orders" role="tab" aria-selected="true">주문 관리</button>
       <button type="button" class="view" data-view="reviews" role="tab" aria-selected="false">후기 관리 <span class="view__n" id="revPendingN" hidden>0</span></button>
       <button type="button" class="view" data-view="stats" role="tab" aria-selected="false">방문·클릭 통계</button>
-      <button type="button" class="view" data-view="coupons" role="tab" aria-selected="false">이용권 쿠폰</button>
+      <button type="button" class="view" data-view="coupons" role="tab" aria-selected="false">이벤트 쿠폰</button>
       <button type="button" class="view" data-view="mail" role="tab" aria-selected="false">📧 분석지 메일 발송</button>
     </div>
 
@@ -948,13 +948,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       </section>
     </div>
 
-    <!-- ================= 이용권 쿠폰 ================= -->
+    <!-- ================= 이벤트 쿠폰 ================= -->
     <div id="viewCoupons" hidden>
-      <section class="kpis" id="cpKpis" aria-label="이용권 요약"></section>
+      <section class="kpis" id="cpKpis" aria-label="이벤트 쿠폰 요약"></section>
 
-      <section class="panel" aria-label="이용권 발급">
+      <section class="panel" aria-label="이벤트 쿠폰 발급">
         <div class="panel__head">
-          <div class="stpanel__title">이용권 발급 <span>2027 신년운세 28,900원 이용권 · 6,000원 할인 · 1인 1회 · 2026.12.31까지</span></div>
+          <div class="stpanel__title">이벤트 쿠폰 발급 <span>2027 신년운세 28,900원 · 6,000원 할인 · 1인 1회 · 2026.12.31까지</span></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:4px 2px 0">
           <label style="flex:1 1 280px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)">
@@ -962,7 +962,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
             <input id="cpLabel" type="text" maxlength="60" placeholder="예) 김*연 님 블로그 후기" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px">
           </label>
           <button class="btn btn--gold btn--sm" type="button" id="cpIssue">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>이용권 만들기
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>이벤트 쿠폰 만들기
           </button>
           <button class="btn btn--ghost btn--sm" type="button" id="cpReload">
             <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>새로고침
@@ -972,9 +972,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         <p class="sthint">2026년 12월은 쿠폰 없이 2027 신년운세를 <b>28,900원(정가 34,900원 · 12월 한정)</b>에 바로 판매하고, <b>2027년 1월 1일부터 정가 34,900원</b>으로 전환합니다. 쿠폰 입력칸은 지금 주문서에 없으며, 이 화면은 나중에 쿠폰 이벤트를 다시 열 때 쓰는 <b>개별 1회용 코드</b> 발급용입니다(사이트에 쿠폰 입력칸을 다시 넣어야 손님이 쓸 수 있습니다).</p>
       </section>
 
-      <section class="panel" aria-label="발급한 이용권 목록">
+      <section class="panel" aria-label="발급한 이벤트 쿠폰 목록">
         <div class="panel__head">
-          <div class="stpanel__title">발급한 이용권 <span>사용 가능 · 사용됨 · 기간 만료</span></div>
+          <div class="stpanel__title">발급한 이벤트 쿠폰 <span>사용 가능 · 사용됨 · 기간 만료</span></div>
           <div class="sttools"><span class="stnote" id="cpUpdated">—</span></div>
         </div>
         <div class="stscroll">
@@ -2915,7 +2915,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   }
 
   /* ============================================================
-     이용권 쿠폰 — 2027 신년운세 6,000원 할인 코드 (현재 주문서 쿠폰 입력칸 없음 · 나중 이벤트용)
+     이벤트 쿠폰 — 2027 신년운세 6,000원 할인 코드 (현재 주문서 쿠폰 입력칸 없음 · 나중 이벤트용)
      public.coupons 테이블은 관리자(authenticated)만 읽고 쓸 수 있고,
      손님 페이지는 RPC(jwd_coupon_check · jwd_coupon_use)로만 사용 여부를 확인한다.
      ============================================================ */
@@ -2960,14 +2960,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const used = coupons.filter(c => cpState(c).k === 'used').length;
     const exp = coupons.filter(c => ['exp', 'stop'].includes(cpState(c).k)).length;
     $('#cpKpis').innerHTML = [
-      `<article class="kpi"><div class="kpi__top">${icoToday || ''}<span class="kpi__lab">발급한 이용권</span></div><div class="kpi__val">${coupons.length}<small>장</small></div><div class="kpi__sub">6,000원 할인 코드 · 나중 이벤트용</div></article>`,
+      `<article class="kpi"><div class="kpi__top">${icoToday || ''}<span class="kpi__lab">발급한 이벤트 쿠폰</span></div><div class="kpi__val">${coupons.length}<small>장</small></div><div class="kpi__sub">6,000원 할인 코드 · 나중 이벤트용</div></article>`,
       `<article class="kpi kpi--gold"><div class="kpi__top">${icoMoney || ''}<span class="kpi__lab">사용 가능</span></div><div class="kpi__val">${avail}<small>장</small></div><div class="kpi__sub">6,000원 할인 · 2026.12.31까지</div></article>`,
       `<article class="kpi"><div class="kpi__top">${icoMake || ''}<span class="kpi__lab">사용됨</span></div><div class="kpi__val">${used}<small>장</small></div><div class="kpi__sub">28,900원 결제에 쓰인 코드</div></article>`,
       `<article class="kpi"><div class="kpi__top">${icoWait || ''}<span class="kpi__lab">만료·중지</span></div><div class="kpi__val">${exp}<small>장</small></div><div class="kpi__sub">기간 지남 또는 중지</div></article>`,
     ].join('');
     const tb = $('#cpTable tbody');
     tb.innerHTML = coupons.length ? coupons.map(cpRow).join('')
-      : '<tr><td colspan="6" class="stempty">아직 발급한 이용권이 없습니다. 위에서 후기를 확인한 뒤 코드를 만들어 손님에게 보내 주세요.</td></tr>';
+      : '<tr><td colspan="6" class="stempty">아직 발급한 이벤트 쿠폰이 없습니다. 위에서 후기를 확인한 뒤 코드를 만들어 손님에게 보내 주세요.</td></tr>';
     const u = $('#cpUpdated');
     if (u) u.textContent = '기준 ' + new Date().toLocaleTimeString('ko-KR');
   }
@@ -2980,8 +2980,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       coupons = Array.isArray(rows) ? rows : [];
       cpPaint();
     }catch(e){
-      console.warn('[접월당] 이용권 목록을 불러오지 못했습니다', e);
-      $('#cpTable tbody').innerHTML = '<tr><td colspan="6" class="stempty">이용권을 불러오지 못했습니다. 로그인 상태와 네트워크를 확인해 주세요.</td></tr>';
+      console.warn('[접월당] 이벤트 쿠폰 목록을 불러오지 못했습니다', e);
+      $('#cpTable tbody').innerHTML = '<tr><td colspan="6" class="stempty">이벤트 쿠폰을 불러오지 못했습니다. 로그인 상태와 네트워크를 확인해 주세요.</td></tr>';
     }finally{ cpBusy = false; }
   }
   async function cpIssue(){
@@ -3006,16 +3006,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const box = $('#cpIssued');
       if (box){
         box.hidden = false;
-        box.innerHTML = `새 이용권 코드 <b style="font-size:15px;letter-spacing:.08em;color:var(--acc-d);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(code)}</b>${label ? ` · ${esc(label)}` : ''}<br>
-          <span style="color:var(--sub)">2027 신년운세 28,900원 이용권 · 6,000원 할인 · 1회용 · 2026.12.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
+        box.innerHTML = `새 이벤트 쿠폰 코드 <b style="font-size:15px;letter-spacing:.08em;color:var(--acc-d);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(code)}</b>${label ? ` · ${esc(label)}` : ''}<br>
+          <span style="color:var(--sub)">2027 신년운세 28,900원 · 6,000원 할인 · 1회용 · 2026.12.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
           <button class="btn btn--ghost btn--sm" type="button" data-cpact="copy" data-cpcode="${esc(code)}" style="margin-left:8px">복사</button>`;
       }
       if ($('#cpLabel')) $('#cpLabel').value = '';
-      toast('이용권 코드를 만들었습니다');
+      toast('이벤트 쿠폰 코드를 만들었습니다');
       cpLoad();
     }catch(e){
       console.warn(e);
-      toast('이용권을 만들지 못했습니다');
+      toast('이벤트 쿠폰을 만들지 못했습니다');
     }finally{ if (btn) btn.disabled = false; }
   }
   async function cpPatch(code, body, msg){
@@ -3038,27 +3038,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       return;
     }
     if (act === 'release'){
-      if (!window.confirm(`${code} 이용권을 ‘사용 안 함’으로 되돌릴까요?
+      if (!window.confirm(`${code} 이벤트 쿠폰을 ‘사용 안 함’으로 되돌릴까요?
 
 · 손님이 쓰지 못한 채 주문이 취소된 경우에만 되돌려 주세요.`)) return;
       return cpPatch(code, { used_at: null, used_order_id: null }, '사용을 취소했습니다');
     }
     if (act === 'revoke'){
       const on = !(c && c.revoked);
-      if (on && !window.confirm(`${code} 이용권을 중지할까요?
+      if (on && !window.confirm(`${code} 이벤트 쿠폰을 중지할까요?
 
 · 중지된 코드는 더 이상 사용할 수 없습니다.`)) return;
-      return cpPatch(code, { revoked: on }, on ? '이용권을 중지했습니다' : '중지를 해제했습니다');
+      return cpPatch(code, { revoked: on }, on ? '이벤트 쿠폰을 중지했습니다' : '중지를 해제했습니다');
     }
     if (act === 'delete'){
-      if (!window.confirm(`${code} 이용권을 목록에서 삭제할까요?
+      if (!window.confirm(`${code} 이벤트 쿠폰을 목록에서 삭제할까요?
 
 · 삭제한 코드는 되돌릴 수 없습니다.`)) return;
       try{
         await JWDOrders.rest('coupons?code=eq.' + encodeURIComponent(code), { method:'DELETE', headers:{ Prefer:'return=minimal' } });
         coupons = coupons.filter(x => x.code !== code);
         cpPaint();
-        toast('이용권을 삭제했습니다');
+        toast('이벤트 쿠폰을 삭제했습니다');
       }catch(e){ console.warn(e); toast('삭제하지 못했습니다'); }
     }
   }

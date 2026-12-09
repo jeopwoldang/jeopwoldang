@@ -174,5 +174,9 @@ begin
   end if;
 end $$;
 
+-- 정책만으로는 부족하다 — 테이블 권한(GRANT DELETE)도 있어야 삭제된다(403 permission denied)
+grant delete on public.coupons to authenticated;
+grant delete on public.coupon_redemptions to authenticated;
+
 grant execute on function public.jwd_coupon_quote(text, jsonb, integer) to anon, authenticated;
 grant execute on function public.jwd_coupon_use(text, text, text, text, jsonb, integer) to anon, authenticated;

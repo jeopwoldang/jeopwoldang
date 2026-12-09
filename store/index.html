@@ -6796,14 +6796,14 @@ async function applyCoupon(quiet){
     if(r && r.ok === true && Number(r.discount) > 0){
       coupon = { code: r.code || code, discount: Number(r.discount) || 0, label: r.label || '' };
       paintCoupon();
-      renderOrderForm();
+      cpSkipRefresh = true; renderOrderForm();
       if(!quiet) toast(`쿠폰이 적용되었습니다 · ${won(couponDiscount())} 할인`);
       return(true);
     }
     const reason = (r && r.reason) || 'invalid';
     coupon = null;
     paintCoupon();
-    renderOrderForm();
+    cpSkipRefresh = true; renderOrderForm();
     msg.className = 'cpn__msg is-err';
     msg.textContent = (reason === 'min_amount' && r && Number(r.min_amount) > 0)
       ? `최소 주문금액 ${won(Number(r.min_amount))} 이상일 때 쓸 수 있는 쿠폰입니다.`
@@ -6818,12 +6818,33 @@ async function applyCoupon(quiet){
     if(btn){ btn.disabled = false; btn.textContent = coupon ? '적용됨' : '적용'; }
   }
 }
+/* 장바구니·인원·수량이 바뀌면 서버에 다시 물어 할인액을 맞춘다(정률 쿠폰의 금액이 어긋나지 않도록) */
+let cpSkipRefresh = false, cpReq = 0;
+async function refreshCoupon(){
+  if(!coupon) return;
+  const seq = ++cpReq;
+  try{
+    const r = await couponRpc('jwd_coupon_quote', { p_code: coupon.code, p_items: couponItems(), p_subtotal: cartTotal() });
+    if(seq !== cpReq) return;
+    if(r && r.ok === true && Number(r.discount) > 0){
+      coupon.discount = Number(r.discount) || 0;
+      coupon.label = r.label || coupon.label;
+    } else {
+      const reason = (r && r.reason) || 'invalid';
+      coupon = null;
+      const msg = $('#couponMsg');
+      if(msg){ msg.className = 'cpn__msg is-err'; msg.textContent = CP_MSG[reason] || CP_MSG.invalid; }
+    }
+    renderOrderSummary();
+    paintCoupon();
+  }catch(e){ /* 네트워크 오류는 다음 적용·제출에서 다시 확인한다 */ }
+}
 function clearCoupon(){
   coupon = null;
   const input = $('#couponCode'); if(input) input.value = '';
   const msg = $('#couponMsg'); if(msg){ msg.className = 'cpn__msg'; msg.textContent = ''; }
   paintCoupon();
-  renderOrderForm();
+  cpSkipRefresh = true; renderOrderForm();
   toast('쿠폰을 해제했습니다');
 }
 $('#couponApply')?.addEventListener('click', () => applyCoupon(false));
@@ -8690,6 +8711,10 @@ function renderOrderForm(){
   $('#orderTotal').textContent = won(orderTotal());
   $('#submitTotal').textContent = won(orderTotal());
   paintCoupon();
+  if(coupon){
+    if(cpSkipRefresh) cpSkipRefresh = false;       /* 방금 적용·해제한 직후에는 다시 묻지 않는다 */
+    else setTimeout(refreshCoupon, 0);              /* 수량·인원 변경 → 서버 기준으로 할인액 다시 맞춤 */
+  }
   renderDigitalPayNotice();
 
   const blocks = [];

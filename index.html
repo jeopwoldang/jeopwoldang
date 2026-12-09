@@ -7485,9 +7485,10 @@ const REL_PREF = {
   'new2027': ['wealth1', 'love1', 'love2', 'saju1'],
   'ziwei1': ['ziwei2', 'saju1', 'new2027', 'diary-basic'],
   'ziwei2': ['ziwei1', 'saju2', 'new2027', 'diary-basic'],
-  'love1': ['love2', 'saju1', 'new2027', 'ziwei1'],
-  'love2': ['love1', 'saju2', 'ziwei2', 'new2027'],
-  'gunghap': ['saju2', 'love1', 'love2', 'ziwei2'],
+  /* 연애운·재회운·궁합운 — 쥔님 요청(2026-12-09): 재회운·궁합운·재물운·2027 정미년 신년운세 4종 */
+  'love1': ['love2', 'gunghap', 'wealth1', 'new2027'],
+  'love2': ['love1', 'gunghap', 'wealth1', 'new2027'],
+  'gunghap': ['love1', 'love2', 'wealth1', 'new2027'],
   'wealth1': ['saju1', 'new2027', 'gunghap', 'love1'],
   'pet1': ['saju1', 'love1', 'new2027', 'diary-basic'],
   'name-read': ['name-adult', 'name-baby', 'date-pick', 'saju1'],

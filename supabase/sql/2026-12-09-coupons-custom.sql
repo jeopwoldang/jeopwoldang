@@ -163,5 +163,16 @@ begin
 end
 $function$;
 
+-- 4) 쿠폰 삭제·사용기록 삭제 권한 — 기존 coupons 정책은 SELECT/INSERT/UPDATE 만 있어 삭제 버튼이 실패했다
+ do $$
+begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'coupons' and policyname = 'coupons_admin_delete') then
+    create policy coupons_admin_delete on public.coupons for delete to authenticated using (true);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'coupon_redemptions' and policyname = 'redemptions_admin_delete') then
+    create policy redemptions_admin_delete on public.coupon_redemptions for delete to authenticated using (true);
+  end if;
+end $$;
+
 grant execute on function public.jwd_coupon_quote(text, jsonb, integer) to anon, authenticated;
 grant execute on function public.jwd_coupon_use(text, text, text, text, jsonb, integer) to anon, authenticated;

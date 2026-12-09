@@ -3269,6 +3269,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     if (act === 'delete'){
       if (!window.confirm(`${code} 이벤트 쿠폰을 목록에서 삭제할까요?\n\n· 삭제한 코드는 되돌릴 수 없습니다.`)) return;
       try{
+        /* 사용 기록을 먼저 지우고 코드를 지운다 — 같은 코드를 다시 만들 때 지난 사용 기록이 막지 않도록 */
+        try{ await JWDOrders.rest('coupon_redemptions?code=eq.' + encodeURIComponent(code), { method:'DELETE', headers:{ Prefer:'return=minimal' } }); }
+        catch(e1){ console.warn('[접월당] 쿠폰 사용 기록을 지우지 못했습니다', e1); }
         await JWDOrders.rest('coupons?code=eq.' + encodeURIComponent(code), { method:'DELETE', headers:{ Prefer:'return=minimal' } });
         coupons = coupons.filter(x => x.code !== code);
         cpPaint();

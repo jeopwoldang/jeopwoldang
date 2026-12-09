@@ -950,26 +950,101 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 
     <!-- ================= 이벤트 쿠폰 ================= -->
     <div id="viewCoupons" hidden>
+      <style>
+        #viewCoupons .cpform{padding:4px 2px 0}
+        #viewCoupons .cpform__row{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px}
+        @media (max-width:1180px){#viewCoupons .cpform__row{grid-template-columns:repeat(3,minmax(150px,1fr))}}
+        @media (max-width:900px){#viewCoupons .cpform__row{grid-template-columns:repeat(2,minmax(130px,1fr))}}
+        @media (max-width:560px){#viewCoupons .cpform__row{grid-template-columns:1fr}}
+        #viewCoupons .cpfld{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut);min-width:0}
+        #viewCoupons .cpfld--wide{grid-column:1/-1}
+        #viewCoupons .cpfld > span{font-weight:600;color:var(--ink-2)}
+        #viewCoupons .cpfld input,#viewCoupons .cpfld select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;min-width:0;font-family:inherit}
+        #viewCoupons .cpfld input:focus,#viewCoupons .cpfld select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,67,151,.12)}
+        #viewCoupons .cpick{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);background:var(--surface)}
+        #viewCoupons .cpick__head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:10px}
+        #viewCoupons .cpick__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px}
+        #viewCoupons .cpick label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);line-height:1.45;cursor:pointer}
+        #viewCoupons .cpick input{accent-color:var(--acc);flex-shrink:0}
+        #viewCoupons .cpform__foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+        #viewCoupons .cpform__prev{flex:1 1 320px;font-size:12px;color:var(--sub);line-height:1.7;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+        #viewCoupons .cpform__prev b{color:var(--ink)}
+        #viewCoupons .cpform__btns{display:flex;gap:8px;flex-wrap:wrap}
+        #viewCoupons #cpIssued{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--acc-bd);background:var(--acc-bg);font-size:12.5px;color:var(--ink-2);line-height:1.8}
+        #viewCoupons .cpcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.08em;color:var(--acc-d);font-weight:700}
+        #viewCoupons .cpsub{display:block;font-size:11.5px;color:var(--mut);line-height:1.65}
+      </style>
       <section class="kpis" id="cpKpis" aria-label="이벤트 쿠폰 요약"></section>
 
       <section class="panel" aria-label="이벤트 쿠폰 발급">
         <div class="panel__head">
-          <div class="stpanel__title">이벤트 쿠폰 발급 <span>2027 신년운세 28,900원 · 6,000원 할인 · 1인 1회 · 2026.12.31까지</span></div>
+          <div class="stpanel__title">이벤트 쿠폰 발급 <span>상품 · 할인 · 조건 · 만료 · 사용 횟수를 원하는 대로</span></div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:4px 2px 0">
-          <label style="flex:1 1 280px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)">
-            발급 메모 (누구 · 어떤 후기인지)
-            <input id="cpLabel" type="text" maxlength="60" placeholder="예) 김*연 님 블로그 후기" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px">
-          </label>
-          <button class="btn btn--gold btn--sm" type="button" id="cpIssue">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>이벤트 쿠폰 만들기
-          </button>
-          <button class="btn btn--ghost btn--sm" type="button" id="cpReload">
-            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>새로고침
-          </button>
+        <div class="cpform">
+          <div class="cpform__row">
+            <label class="cpfld"><span>대상 상품</span>
+              <select id="cpTargetMode">
+                <option value="all">전체 상품 — 모든 상품에 사용</option>
+                <option value="pick">특정 상품만 — 아래에서 고르기</option>
+              </select>
+            </label>
+            <label class="cpfld"><span>할인 방식</span>
+              <select id="cpDiscType">
+                <option value="amount">정액 할인 (원)</option>
+                <option value="percent">정률 할인 (%)</option>
+              </select>
+            </label>
+            <label class="cpfld"><span id="cpDiscLab">할인 금액 (원)</span>
+              <input id="cpDiscVal" type="number" min="1" step="1" inputmode="numeric" placeholder="예) 6000">
+            </label>
+            <label class="cpfld" id="cpCapFld" hidden><span>최대 할인액 (원 · 선택)</span>
+              <input id="cpCapVal" type="number" min="0" step="100" inputmode="numeric" placeholder="비우면 제한 없음">
+            </label>
+            <label class="cpfld"><span>최소 주문금액 (원 · 선택)</span>
+              <input id="cpMin" type="number" min="0" step="100" inputmode="numeric" placeholder="비우면 제한 없음">
+            </label>
+            <label class="cpfld"><span>만료일</span>
+              <input id="cpExpire" type="date">
+            </label>
+            <label class="cpfld"><span>발급 방식</span>
+              <select id="cpUseMode">
+                <option value="single">1회용 코드 — 한 번 쓰면 끝</option>
+                <option value="public">공용 코드 — 여러 손님, 1인 1회</option>
+              </select>
+            </label>
+            <label class="cpfld" id="cpMaxUsesFld" hidden><span>총 사용 횟수 (선택)</span>
+              <input id="cpMaxUses" type="number" min="1" step="1" inputmode="numeric" placeholder="비우면 무제한">
+            </label>
+            <label class="cpfld"><span>쿠폰 코드 (선택)</span>
+              <input id="cpCodeInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="비우면 자동 생성" style="text-transform:uppercase">
+            </label>
+            <label class="cpfld" style="grid-column:span 2"><span>발급 메모 (누구 · 어떤 이벤트인지)</span>
+              <input id="cpLabel" type="text" maxlength="60" autocomplete="off" placeholder="예) 12월 후기 이벤트 · 김*연 님">
+            </label>
+          </div>
+          <div class="cpick" id="cpPick" hidden>
+            <div class="cpick__head">
+              <b style="color:var(--ink)">쿠폰을 쓸 수 있는 상품</b>
+              <span>하나 이상 고르세요 — 고른 상품 금액에만 할인이 붙습니다.</span>
+              <button class="btn btn--ghost btn--sm" type="button" id="cpPickAll" style="margin-left:auto">전체 선택</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="cpPickNone">선택 해제</button>
+            </div>
+            <div class="cpick__grid" id="cpPickGrid"></div>
+          </div>
+          <div class="cpform__foot">
+            <div class="cpform__prev" id="cpPreview">—</div>
+            <div class="cpform__btns">
+              <button class="btn btn--gold btn--sm" type="button" id="cpIssue">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>이벤트 쿠폰 만들기
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" id="cpReload">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>새로고침
+              </button>
+            </div>
+          </div>
+          <div id="cpIssued" hidden></div>
+          <p class="sthint">만든 코드는 손님에게 그대로 보내고, 주문서 <b>「이벤트 쿠폰」</b> 칸에 넣으면 서버가 조건(대상 상품 · 최소 주문금액 · 만료 · 사용 횟수)을 확인한 뒤 할인합니다. <b>1회용 코드</b>는 한 번 쓰면 끝이고, <b>공용 코드</b>는 여러 손님이 각 1회씩(이메일·연락처 기준) 쓸 수 있으며 총 사용 횟수를 정할 수 있습니다.</p>
         </div>
-        <div id="cpIssued" hidden style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--acc-bd);background:var(--acc-bg);font-size:12.5px;color:var(--ink-2);line-height:1.8"></div>
-        <p class="sthint">2026년 12월은 쿠폰 없이 2027 신년운세를 <b>28,900원(정가 34,900원 · 12월 한정)</b>에 바로 판매하고, <b>2027년 1월 1일부터 정가 34,900원</b>으로 전환합니다. 쿠폰 입력칸은 지금 주문서에 없으며, 이 화면은 나중에 쿠폰 이벤트를 다시 열 때 쓰는 <b>개별 1회용 코드</b> 발급용입니다(사이트에 쿠폰 입력칸을 다시 넣어야 손님이 쓸 수 있습니다).</p>
       </section>
 
       <section class="panel" aria-label="발급한 이벤트 쿠폰 목록">
@@ -979,8 +1054,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         </div>
         <div class="stscroll">
           <table class="stbl" id="cpTable">
-            <thead><tr><th>쿠폰 코드</th><th>메모</th><th>발급</th><th>사용</th><th>상태</th><th style="text-align:right">관리</th></tr></thead>
-            <tbody><tr><td colspan="6" class="stempty">불러오는 중…</td></tr></tbody>
+            <thead><tr><th>쿠폰 코드</th><th>대상</th><th>할인</th><th>조건</th><th>만료</th><th>사용</th><th>상태</th><th style="text-align:right">관리</th></tr></thead>
+            <tbody><tr><td colspan="8" class="stempty">불러오는 중…</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -2915,12 +2990,35 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   }
 
   /* ============================================================
-     이벤트 쿠폰 — 2027 신년운세 6,000원 할인 코드 (현재 주문서 쿠폰 입력칸 없음 · 나중 이벤트용)
-     public.coupons 테이블은 관리자(authenticated)만 읽고 쓸 수 있고,
-     손님 페이지는 RPC(jwd_coupon_check · jwd_coupon_use)로만 사용 여부를 확인한다.
+     이벤트 쿠폰 — 대상 상품 · 할인(정액/정률) · 최소 주문금액 · 만료일 · 사용 횟수를 자유롭게
+     public.coupons 는 관리자(authenticated)만 읽고 쓸 수 있고,
+     손님 페이지는 RPC(jwd_coupon_quote · jwd_coupon_use)로만 조건을 확인하고 사용 처리한다.
      ============================================================ */
-  let coupons = [], cpBusy = false;
+  let coupons = [], cpUses = {}, cpBusy = false;
   const CP_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';   /* 0·1·I·O 제외 */
+  /* 쿠폰 대상으로 고를 수 있는 상품 — 주문서(PRODUCTS)에 있는 판매 상품 */
+  const CP_PRODUCTS = [
+    ['new2027', '2027 정미년 신년운세'],
+    ['saju1', '종합 사주분석지 · 1인'],
+    ['saju2', '종합 사주분석지 · 2인'],
+    ['ziwei1', '자미두수 분석지 · 1인'],
+    ['ziwei2', '자미두수 분석지 · 2인'],
+    ['love1', '연애운 (솔로)'],
+    ['love2', '재회운'],
+    ['gunghap', '궁합운 (커플)'],
+    ['wealth1', '재물운'],
+    ['pet1', '반려동물 사주분석지'],
+    ['diary-basic', '개운 다이어리 · 기본형'],
+    ['diary-saju', '개운 다이어리 · 원국 기입형'],
+    ['diary-premium', '개운 다이어리 · 프리미엄'],
+    ['name-read', '이름 감명'],
+    ['name-adult', '성인 개명 작명'],
+    ['name-baby', '신생아 작명'],
+    ['name-shop', '사업 상호 작명'],
+    ['date-pick', '길일 택일'],
+  ];
+  const cpProdName = id => (CP_PRODUCTS.find(p => p[0] === id) || [id, id])[1];
+  const cpNum = (sel, dft) => { const el = $(sel); if(!el) return dft; const v = String(el.value || '').trim(); return v === '' ? dft : Number(v); };
   function cpCode(){
     const pick = n => Array.from({ length: n }, () => CP_ALPHABET[Math.floor(Math.random() * CP_ALPHABET.length)]).join('');
     return 'JWD27-' + pick(4) + '-' + pick(4);
@@ -2931,24 +3029,61 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     if (isNaN(d)) return '—';
     return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
   }
+  function cpTargetText(c){
+    const t = Array.isArray(c.targets) ? c.targets.filter(Boolean) : [];
+    if (!t.length) return '전체 상품';
+    if (t.length === 1) return cpProdName(t[0]);
+    return `${cpProdName(t[0])} 외 ${t.length - 1}개`;
+  }
+  function cpDiscountText(c){
+    const v = Number(c.discount) || 0;
+    if ((c.discount_type || 'amount') === 'percent'){
+      const cap = Number(c.max_discount) > 0 ? ` · 최대 ${won(Number(c.max_discount))}` : '';
+      return `${v}% 할인${cap}`;
+    }
+    return won(v) + ' 할인';
+  }
+  function cpCondText(c){
+    const out = [];
+    if (Number(c.min_amount) > 0) out.push(`최소 ${won(Number(c.min_amount))}`);
+    if (c.is_public) out.push(c.max_uses ? `1인 1회 · 총 ${Number(c.max_uses)}회` : '1인 1회');
+    else out.push('1회용');
+    return out.join(' · ');
+  }
+  function cpUseText(c){
+    const n = cpUses[c.code] || 0;
+    if (c.is_public){
+      const cap = c.max_uses ? ` / ${Number(c.max_uses)}회` : '';
+      return `사용 ${n}명${cap}`;
+    }
+    return c.used_at ? cpDate(c.used_at) + (c.used_order_id ? `<br><span class="cpsub">${esc(c.used_order_id)}</span>` : '') : '—';
+  }
   function cpState(c){
     if (c.revoked) return { k: 'stop', t: '중지' };
+    const expired = c.expires_at && new Date(c.expires_at).getTime() < Date.now();
+    if (c.is_public){
+      if (c.max_uses && (cpUses[c.code] || 0) >= Number(c.max_uses)) return { k: 'used', t: '사용 완료' };
+      if (expired) return { k: 'exp', t: '기간 만료' };
+      return { k: 'ok', t: '사용 가능' };
+    }
     if (c.used_at) return { k: 'used', t: '사용됨' };
-    if (new Date(c.expires_at).getTime() < Date.now()) return { k: 'exp', t: '기간 만료' };
+    if (expired) return { k: 'exp', t: '기간 만료' };
     return { k: 'ok', t: '사용 가능' };
   }
   function cpRow(c){
     const st = cpState(c);
     const color = st.k === 'ok' ? 'var(--ok)' : st.k === 'used' ? 'var(--sub)' : 'var(--err)';
     return `<tr>
-      <td><b style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em">${esc(c.code)}</b>${c.is_public ? '<br><span style="font-size:10.5px;color:var(--acc-d);font-weight:600">공용 코드 · 1인 1회</span>' : ''}</td>
-      <td>${esc(c.label || '—')}</td>
-      <td>${cpDate(c.issued_at)}</td>
-      <td>${c.used_at ? cpDate(c.used_at) + (c.used_order_id ? `<br><span style="font-size:11px;color:var(--mut)">${esc(c.used_order_id)}</span>` : '') : '—'}</td>
+      <td><b style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em">${esc(c.code)}</b>${c.is_public ? '<br><span style="font-size:10.5px;color:var(--acc-d);font-weight:600">공용 코드 · 1인 1회</span>' : ''}${c.label ? `<br><span class="cpsub">${esc(c.label)}</span>` : ''}</td>
+      <td style="font-size:12px">${esc(cpTargetText(c))}</td>
+      <td style="font-size:12px;white-space:nowrap">${esc(cpDiscountText(c))}</td>
+      <td style="font-size:11.5px;color:var(--sub)">${esc(cpCondText(c))}</td>
+      <td style="white-space:nowrap">${cpDate(c.expires_at)}</td>
+      <td style="font-size:11.5px">${cpUseText(c)}</td>
       <td><span style="color:${color};font-weight:600">${st.t}</span></td>
       <td style="text-align:right;white-space:nowrap">
         <button class="btn btn--ghost btn--sm" type="button" data-cpact="copy" data-cpcode="${esc(c.code)}">복사</button>
-        ${c.used_at ? `<button class="btn btn--ghost btn--sm" type="button" data-cpact="release" data-cpcode="${esc(c.code)}">사용 취소</button>` : ''}
+        ${(!c.is_public && c.used_at) ? `<button class="btn btn--ghost btn--sm" type="button" data-cpact="release" data-cpcode="${esc(c.code)}">사용 취소</button>` : ''}
         <button class="btn btn--ghost btn--sm" type="button" data-cpact="revoke" data-cpcode="${esc(c.code)}">${c.revoked ? '중지 해제' : '중지'}</button>
         <button class="btn btn--ghost btn--sm" type="button" data-cpact="delete" data-cpcode="${esc(c.code)}" style="color:var(--err);border-color:#F1C9C9">삭제</button>
       </td>
@@ -2959,15 +3094,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     const avail = coupons.filter(c => cpState(c).k === 'ok').length;
     const used = coupons.filter(c => cpState(c).k === 'used').length;
     const exp = coupons.filter(c => ['exp', 'stop'].includes(cpState(c).k)).length;
+    const pub = coupons.filter(c => c.is_public).length;
     $('#cpKpis').innerHTML = [
-      `<article class="kpi"><div class="kpi__top">${icoToday || ''}<span class="kpi__lab">발급한 이벤트 쿠폰</span></div><div class="kpi__val">${coupons.length}<small>장</small></div><div class="kpi__sub">6,000원 할인 코드 · 나중 이벤트용</div></article>`,
-      `<article class="kpi kpi--gold"><div class="kpi__top">${icoMoney || ''}<span class="kpi__lab">사용 가능</span></div><div class="kpi__val">${avail}<small>장</small></div><div class="kpi__sub">6,000원 할인 · 2026.12.31까지</div></article>`,
-      `<article class="kpi"><div class="kpi__top">${icoMake || ''}<span class="kpi__lab">사용됨</span></div><div class="kpi__val">${used}<small>장</small></div><div class="kpi__sub">28,900원 결제에 쓰인 코드</div></article>`,
+      `<article class="kpi"><div class="kpi__top">${icoToday || ''}<span class="kpi__lab">발급한 이벤트 쿠폰</span></div><div class="kpi__val">${coupons.length}<small>장</small></div><div class="kpi__sub">1회용 ${coupons.length - pub} · 공용 ${pub}</div></article>`,
+      `<article class="kpi kpi--gold"><div class="kpi__top">${icoMoney || ''}<span class="kpi__lab">사용 가능</span></div><div class="kpi__val">${avail}<small>장</small></div><div class="kpi__sub">지금 손님이 쓸 수 있는 코드</div></article>`,
+      `<article class="kpi"><div class="kpi__top">${icoMake || ''}<span class="kpi__lab">사용됨</span></div><div class="kpi__val">${used}<small>장</small></div><div class="kpi__sub">주문에 쓰였거나 횟수를 다 쓴 코드</div></article>`,
       `<article class="kpi"><div class="kpi__top">${icoWait || ''}<span class="kpi__lab">만료·중지</span></div><div class="kpi__val">${exp}<small>장</small></div><div class="kpi__sub">기간 지남 또는 중지</div></article>`,
     ].join('');
     const tb = $('#cpTable tbody');
     tb.innerHTML = coupons.length ? coupons.map(cpRow).join('')
-      : '<tr><td colspan="6" class="stempty">아직 발급한 이벤트 쿠폰이 없습니다. 위에서 후기를 확인한 뒤 코드를 만들어 손님에게 보내 주세요.</td></tr>';
+      : '<tr><td colspan="8" class="stempty">아직 발급한 이벤트 쿠폰이 없습니다. 위에서 상품·할인·조건을 정해 코드를 만들어 손님에게 보내 주세요.</td></tr>';
     const u = $('#cpUpdated');
     if (u) u.textContent = '기준 ' + new Date().toLocaleTimeString('ko-KR');
   }
@@ -2978,27 +3114,110 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     try{
       const rows = await JWDOrders.rest('coupons?select=*&order=issued_at.desc&limit=300');
       coupons = Array.isArray(rows) ? rows : [];
+      /* 공용 코드의 사용 인원 — coupon_redemptions 를 코드별로 센다 */
+      cpUses = {};
+      try{
+        const rd = await JWDOrders.rest('coupon_redemptions?select=code&limit=5000');
+        (Array.isArray(rd) ? rd : []).forEach(r => { cpUses[r.code] = (cpUses[r.code] || 0) + 1; });
+      }catch(e2){ console.warn('[접월당] 쿠폰 사용 기록을 불러오지 못했습니다', e2); }
       cpPaint();
     }catch(e){
       console.warn('[접월당] 이벤트 쿠폰 목록을 불러오지 못했습니다', e);
-      $('#cpTable tbody').innerHTML = '<tr><td colspan="6" class="stempty">이벤트 쿠폰을 불러오지 못했습니다. 로그인 상태와 네트워크를 확인해 주세요.</td></tr>';
+      $('#cpTable tbody').innerHTML = '<tr><td colspan="8" class="stempty">이벤트 쿠폰을 불러오지 못했습니다. 로그인 상태와 네트워크를 확인해 주세요.</td></tr>';
     }finally{ cpBusy = false; }
   }
-  async function cpIssue(){
+  /* ---------- 발급 폼 ---------- */
+  function cpPickList(){
+    const grid = $('#cpPickGrid');
+    if (!grid || grid.dataset.ready) return;
+    grid.innerHTML = CP_PRODUCTS.map(([id, name]) =>
+      `<label><input type="checkbox" value="${esc(id)}"> ${esc(name)}</label>`).join('');
+    grid.dataset.ready = '1';
+  }
+  function cpTargets(){
+    return Array.from(document.querySelectorAll('#cpPickGrid input:checked')).map(x => x.value);
+  }
+  function cpForm(){
+    const mode = $('#cpTargetMode')?.value === 'pick' ? 'pick' : 'all';
+    const dtype = $('#cpDiscType')?.value === 'percent' ? 'percent' : 'amount';
+    const dval = cpNum('#cpDiscVal', 0);
+    const cap = dtype === 'percent' ? cpNum('#cpCapVal', null) : null;
+    const min = cpNum('#cpMin', 0);
+    const expStr = $('#cpExpire')?.value || '';
+    const useMode = $('#cpUseMode')?.value === 'public' ? 'public' : 'single';
+    const maxUses = useMode === 'public' ? cpNum('#cpMaxUses', null) : null;
+    const codeIn = ($('#cpCodeInput')?.value || '').trim().toUpperCase();
     const label = ($('#cpLabel')?.value || '').trim();
+    const targets = mode === 'pick' ? cpTargets() : [];
+    const expAt = expStr ? new Date(expStr + 'T23:59:59+09:00') : new Date(Date.now() + 30 * 864e5);
+    return { mode, dtype, dval, cap, min, expStr, expAt, useMode, maxUses, codeIn, label, targets };
+  }
+  function cpPreview(){
+    const box = $('#cpPreview');
+    if (!box) return;
+    const f = cpForm();
+    const target = f.mode === 'all' ? '전체 상품' : (f.targets.length ? `${f.targets.length}개 상품 (${f.targets.slice(0, 2).map(cpProdName).join(', ')}${f.targets.length > 2 ? ' 외' : ''})` : '상품을 고르지 않음');
+    const disc = f.dtype === 'percent'
+      ? `${f.dval || 0}% 할인${f.cap ? ` · 최대 ${won(f.cap)}` : ''}`
+      : `${won(f.dval || 0)} 할인`;
+    const cond = [];
+    if (f.min > 0) cond.push(`최소 ${won(f.min)}`);
+    cond.push(f.useMode === 'public' ? (f.maxUses ? `공용 · 1인 1회 · 총 ${f.maxUses}회` : '공용 · 1인 1회 · 무제한') : '1회용');
+    box.innerHTML = `<b>${esc(target)}</b> · <b>${esc(disc)}</b> · ${esc(cond.join(' · '))} · ${cpDate(f.expAt)}까지`
+      + (f.codeIn ? ` · 코드 <b>${esc(f.codeIn)}</b>` : ' · 코드 자동 생성');
+  }
+  function cpSyncForm(){
+    const pick = $('#cpTargetMode')?.value === 'pick';
+    if ($('#cpPick')) $('#cpPick').hidden = !pick;
+    if (pick) cpPickList();
+    const pct = $('#cpDiscType')?.value === 'percent';
+    if ($('#cpCapFld')) $('#cpCapFld').hidden = !pct;
+    if ($('#cpDiscLab')) $('#cpDiscLab').textContent = pct ? '할인율 (%)' : '할인 금액 (원)';
+    if ($('#cpDiscVal')) $('#cpDiscVal').max = pct ? '100' : '';
+    const pub = $('#cpUseMode')?.value === 'public';
+    if ($('#cpMaxUsesFld')) $('#cpMaxUsesFld').hidden = !pub;
+    cpPreview();
+  }
+  async function cpIssue(){
+    const f = cpForm();
+    if (f.mode === 'pick' && !f.targets.length){ toast('쿠폰을 쓸 상품을 하나 이상 골라 주세요'); return; }
+    if (!(f.dval > 0)){ toast(f.dtype === 'percent' ? '할인율을 1% 이상으로 적어 주세요' : '할인 금액을 적어 주세요'); return; }
+    if (f.dtype === 'percent' && f.dval > 100){ toast('할인율은 100%까지입니다'); return; }
+    if (f.cap !== null && !(f.cap >= 0)){ toast('최대 할인액을 확인해 주세요'); return; }
+    if (f.min !== null && !(f.min >= 0)){ toast('최소 주문금액을 확인해 주세요'); return; }
+    if (f.maxUses !== null && !(f.maxUses >= 1)){ toast('총 사용 횟수는 1회 이상이어야 합니다'); return; }
+    if (isNaN(f.expAt)){ toast('만료일을 확인해 주세요'); return; }
+    if (f.expAt.getTime() < Date.now()){ toast('만료일이 지났습니다 — 오늘 이후로 정해 주세요'); return; }
+    if (f.codeIn && !/^[A-Z0-9][A-Z0-9-]{2,23}$/.test(f.codeIn)){ toast('쿠폰 코드는 영문·숫자·- 로 3~24자입니다'); return; }
+
     const btn = $('#cpIssue');
     if (btn) btn.disabled = true;
     try{
-      let code = cpCode(), ok = false;
+      let code = f.codeIn || cpCode(), ok = false;
       for (let i = 0; i < 4 && !ok; i++){
         try{
           await JWDOrders.rest('coupons', {
             method: 'POST', headers: { Prefer: 'return=representation' },
-            body: JSON.stringify([{ code, label, discount: 6000 }]),
+            body: JSON.stringify([{
+              code,
+              label: f.label,
+              kind: f.mode === 'pick' ? 'targets' : 'all',
+              discount: Math.round(f.dval),
+              discount_type: f.dtype,
+              min_amount: Math.max(0, Math.round(f.min || 0)),
+              max_discount: f.dtype === 'percent' && f.cap ? Math.round(f.cap) : null,
+              targets: f.targets.length ? f.targets : null,
+              expires_at: f.expAt.toISOString(),
+              is_public: f.useMode === 'public',
+              max_uses: f.useMode === 'public' ? (f.maxUses || null) : null,
+            }]),
           });
           ok = true;
         }catch(e){
-          if (e.status === 409) { code = cpCode(); continue; }
+          if (e.status === 409){
+            if (f.codeIn){ toast('이미 쓰고 있는 코드입니다 — 다른 코드를 적어 주세요'); if (btn) btn.disabled = false; return; }
+            code = cpCode(); continue;
+          }
           throw e;
         }
       }
@@ -3006,11 +3225,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const box = $('#cpIssued');
       if (box){
         box.hidden = false;
-        box.innerHTML = `새 이벤트 쿠폰 코드 <b style="font-size:15px;letter-spacing:.08em;color:var(--acc-d);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(code)}</b>${label ? ` · ${esc(label)}` : ''}<br>
-          <span style="color:var(--sub)">2027 신년운세 28,900원 · 6,000원 할인 · 1회용 · 2026.12.31까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>
-          <button class="btn btn--ghost btn--sm" type="button" data-cpact="copy" data-cpcode="${esc(code)}" style="margin-left:8px">복사</button>`;
+        box.innerHTML = `새 이벤트 쿠폰 코드 <b class="cpcode">${esc(code)}</b>${f.label ? ` · ${esc(f.label)}` : ''}
+          <button class="btn btn--ghost btn--sm" type="button" data-cpact="copy" data-cpcode="${esc(code)}" style="margin-left:8px">복사</button>
+          <br><span style="color:var(--sub)">${esc(f.mode === 'all' ? '전체 상품' : `${f.targets.length}개 상품`)} · ${esc(f.dtype === 'percent' ? `${f.dval}% 할인${f.cap ? ` (최대 ${won(f.cap)})` : ''}` : `${won(f.dval)} 할인`)} · ${esc(f.min > 0 ? `최소 ${won(f.min)} · ` : '')}${f.useMode === 'public' ? `공용(1인 1회${f.maxUses ? ` · 총 ${f.maxUses}회` : ''})` : '1회용'} · ${cpDate(f.expAt)}까지 — 이 코드를 손님에게 그대로 보내 주세요.</span>`;
       }
       if ($('#cpLabel')) $('#cpLabel').value = '';
+      if ($('#cpCodeInput')) $('#cpCodeInput').value = '';
       toast('이벤트 쿠폰 코드를 만들었습니다');
       cpLoad();
     }catch(e){
@@ -3038,22 +3258,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       return;
     }
     if (act === 'release'){
-      if (!window.confirm(`${code} 이벤트 쿠폰을 ‘사용 안 함’으로 되돌릴까요?
-
-· 손님이 쓰지 못한 채 주문이 취소된 경우에만 되돌려 주세요.`)) return;
+      if (!window.confirm(`${code} 이벤트 쿠폰을 ‘사용 안 함’으로 되돌릴까요?\n\n· 손님이 쓰지 못한 채 주문이 취소된 경우에만 되돌려 주세요.`)) return;
       return cpPatch(code, { used_at: null, used_order_id: null }, '사용을 취소했습니다');
     }
     if (act === 'revoke'){
       const on = !(c && c.revoked);
-      if (on && !window.confirm(`${code} 이벤트 쿠폰을 중지할까요?
-
-· 중지된 코드는 더 이상 사용할 수 없습니다.`)) return;
+      if (on && !window.confirm(`${code} 이벤트 쿠폰을 중지할까요?\n\n· 중지된 코드는 더 이상 사용할 수 없습니다.`)) return;
       return cpPatch(code, { revoked: on }, on ? '이벤트 쿠폰을 중지했습니다' : '중지를 해제했습니다');
     }
     if (act === 'delete'){
-      if (!window.confirm(`${code} 이벤트 쿠폰을 목록에서 삭제할까요?
-
-· 삭제한 코드는 되돌릴 수 없습니다.`)) return;
+      if (!window.confirm(`${code} 이벤트 쿠폰을 목록에서 삭제할까요?\n\n· 삭제한 코드는 되돌릴 수 없습니다.`)) return;
       try{
         await JWDOrders.rest('coupons?code=eq.' + encodeURIComponent(code), { method:'DELETE', headers:{ Prefer:'return=minimal' } });
         coupons = coupons.filter(x => x.code !== code);
@@ -3062,6 +3276,31 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       }catch(e){ console.warn(e); toast('삭제하지 못했습니다'); }
     }
   }
+  (function cpInit(){
+    if (!$('#cpIssue')) return;
+    cpPickList();
+    const ex = $('#cpExpire');
+    if (ex && !ex.value){
+      const d = new Date(Date.now() + 30 * 864e5);
+      ex.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    if ($('#cpDiscVal')) $('#cpDiscVal').placeholder = '예) 6000';
+    ['#cpTargetMode','#cpDiscType','#cpDiscVal','#cpCapVal','#cpMin','#cpExpire','#cpUseMode','#cpMaxUses','#cpCodeInput','#cpLabel'].forEach(sel => {
+      const el = $(sel); if (!el) return;
+      el.addEventListener('input', cpSyncForm);
+      el.addEventListener('change', cpSyncForm);
+    });
+    if ($('#cpPickGrid')) $('#cpPickGrid').addEventListener('change', cpPreview);
+    if ($('#cpPickAll')) $('#cpPickAll').addEventListener('click', () => {
+      document.querySelectorAll('#cpPickGrid input').forEach(x => { x.checked = true; });
+      cpPreview();
+    });
+    if ($('#cpPickNone')) $('#cpPickNone').addEventListener('click', () => {
+      document.querySelectorAll('#cpPickGrid input').forEach(x => { x.checked = false; });
+      cpPreview();
+    });
+    cpSyncForm();
+  })();
   if ($('#cpIssue')) $('#cpIssue').addEventListener('click', cpIssue);
   if ($('#cpReload')) $('#cpReload').addEventListener('click', () => cpLoad());
   if ($('#cpTable')) $('#cpTable').addEventListener('click', e => {

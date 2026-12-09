@@ -1573,6 +1573,24 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .sum{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0 12px}
 .sum span{font-family:var(--disp);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
 .sum b{font-family:var(--serif);font-size:22px;color:#FDF8FF}
+/* ---------- 이벤트 쿠폰 (주문서) ---------- */
+.cpn{border-radius:12px;border:1px solid rgba(216,192,255,.18);background:rgba(255,255,255,.03);padding:2px 14px}
+.cpn[open]{padding-bottom:14px}
+.cpn__sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;font-size:13px;color:#E6DCF7;cursor:pointer;list-style:none}
+.cpn__sum::-webkit-details-marker{display:none}
+.cpn__sum b{color:var(--gold);font-weight:600}
+.cpn__sum small{margin-left:auto;font-size:11.5px;color:var(--mut)}
+.cpn__row{display:flex;gap:8px;margin:2px 0 6px}
+.cpn__row input{flex:1 1 auto;min-width:0;padding:11px 13px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(216,192,255,.24);font-size:13.5px;color:#FAF7FF;letter-spacing:.06em;text-transform:uppercase}
+.cpn__row input::placeholder{color:#8B7CAE;letter-spacing:0;text-transform:none}
+.cpn__row input:focus{outline:none;border-color:rgba(242,216,155,.6);box-shadow:0 0 0 3px rgba(242,216,155,.13)}
+.cpn__row button{flex:0 0 auto;padding:0 16px;border-radius:10px;border:1px solid rgba(242,216,155,.55);background:rgba(242,216,155,.14);color:#FBF3E2;font-size:13px;font-weight:600;min-height:42px}
+.cpn__row button:disabled{opacity:.6}
+.cpn__ok{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(242,216,155,.35);background:rgba(242,216,155,.1);font-size:12.5px;color:#F6ECDA}
+.cpn__ok button{margin-left:auto;border:1px solid rgba(216,192,255,.3);background:transparent;color:#C6B8E3;border-radius:8px;padding:5px 10px;font-size:11.5px}
+.cpn__msg{margin:6px 0 0;font-size:11.5px;line-height:1.65;color:var(--mut)}
+.cpn__msg.is-err{color:#FF9E97}
+.cpn-row .oitem__price{color:var(--gold)}
 .empty{text-align:center;padding:60px 10px}
 .empty p{font-family:var(--serif);font-size:17px;color:#FBF7FF}
 .empty span{display:block;margin-top:8px;font-size:12.5px;color:var(--mut)}
@@ -5045,6 +5063,19 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <div class="sum" style="margin-top:14px"><span>Total</span><b id="orderTotal">0원</b></div>
     </div>
 
+    <div class="fgroup" id="couponGroup">
+      <div class="fgroup__title"><i></i>이벤트 쿠폰 <span style="font-family:var(--sans);font-size:11.5px;color:var(--mut);font-weight:400;letter-spacing:0">— 코드가 있으신 분만</span></div>
+      <details class="cpn" id="couponBox">
+        <summary class="cpn__sum">🎟️ 쿠폰 코드가 있으신가요? <b>여기서 적용</b><small>접월당 이벤트로 받은 코드</small></summary>
+        <div class="cpn__row">
+          <input type="text" id="couponCode" name="couponCode" placeholder="예) JWD27-7F3K-92QA" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="couponMsg" aria-label="이벤트 쿠폰 코드">
+          <button type="button" id="couponApply">적용</button>
+        </div>
+        <div class="cpn__ok" id="couponOk" hidden></div>
+        <p class="cpn__msg" id="couponMsg"></p>
+      </details>
+    </div>
+
     <div class="fgroup">
       <div class="fgroup__title"><i></i>주문자 정보</div>
       <p class="fgroup__hint">분석지·작명서 파일을 받으실 이메일을 정확히 적어주세요.</p>
@@ -6709,7 +6740,99 @@ function saveCart(){ try{ localStorage.setItem('jwd_cart', JSON.stringify(cart))
 const cartCount = () => cart.reduce((n,l) => n + l.qty, 0);
 const cartTotal = () => cart.reduce((n,l) => n + lineTotal(l), 0);
 
-const orderTotal = () => Math.max(0, cartTotal());
+/* ---------- 이벤트 쿠폰 ----------
+   관리자센터에서 발급한 코드를 주문서에서 적용한다. 대상 상품·최소 주문금액·만료·사용 한도는
+   서버 RPC(jwd_coupon_quote · jwd_coupon_use)가 판정하므로, 화면 조작으로 조건을 우회할 수 없다. */
+let coupon = null;                                   /* { code, discount, label } */
+const cpEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const couponItems = () => cart.map(l => ({ id: l.id, amount: lineTotal(l) }));
+const couponDiscount = () => Math.min(coupon ? Math.max(0, Number(coupon.discount) || 0) : 0, cartTotal());
+const orderTotal = () => Math.max(0, cartTotal() - couponDiscount());
+const CP_MSG = {
+  invalid: '사용할 수 없는 쿠폰 코드입니다. 코드를 다시 확인해 주세요.',
+  used: '이미 사용된 쿠폰입니다. 사용 횟수를 모두 쓴 코드는 다시 쓸 수 없습니다.',
+  expired: '유효기간이 지난 쿠폰입니다.',
+  revoked: '사용이 중지된 쿠폰입니다. 카카오채널 ‘접월당’으로 문의해 주세요.',
+  target: '이 쿠폰은 장바구니에 담긴 상품에는 쓸 수 없습니다.',
+  min_amount: '최소 주문금액을 채워야 쓸 수 있는 쿠폰입니다.',
+  identity: '쿠폰 사용자 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.',
+};
+async function couponRpc(fn, body){
+  if(!window.JWDOrders || !window.JWDOrders.rest) throw new Error('no-backend');
+  return window.JWDOrders.rest('rpc/' + fn, { method:'POST', body: JSON.stringify(body || {}) });
+}
+function couponRowHTML(){
+  if(!couponDiscount()) return '';
+  return `<div class="oitem cpn-row"><div class="oitem__top">
+      <span class="oitem__name">🎟️ 이벤트 쿠폰 · ${cpEsc(coupon.code)}${coupon.label ? ` <span class="oitem__qty">${cpEsc(coupon.label)}</span>` : ''}</span>
+      <b class="oitem__price">-${won(couponDiscount())}</b>
+    </div></div>`;
+}
+function paintCoupon(){
+  const msg = $('#couponMsg'), ok = $('#couponOk'), input = $('#couponCode'), btn = $('#couponApply');
+  if(!msg || !ok) return;
+  if(coupon && couponDiscount() > 0){
+    msg.className = 'cpn__msg';
+    msg.textContent = '';
+    ok.hidden = false;
+    ok.innerHTML = `<span>🎟️ <b>${cpEsc(coupon.code)}</b>${coupon.label ? ' · ' + cpEsc(coupon.label) : ''} · ${won(couponDiscount())} 할인</span><span>결제 금액 ${won(orderTotal())}</span><button type="button" data-coupon-clear>해제</button>`;
+    if(input) input.value = coupon.code;
+    if(btn){ btn.textContent = '적용됨'; btn.disabled = true; }
+  } else {
+    ok.hidden = true; ok.innerHTML = '';
+    if(btn){ btn.textContent = '적용'; btn.disabled = false; }
+  }
+}
+async function applyCoupon(quiet){
+  const input = $('#couponCode'), msg = $('#couponMsg');
+  if(!input || !msg) return(false);
+  const code = input.value.trim().toUpperCase();
+  if(!code){
+    if(!quiet){ msg.className = 'cpn__msg is-err'; msg.textContent = '쿠폰 코드를 입력해 주세요.'; }
+    return(false);
+  }
+  const btn = $('#couponApply');
+  if(btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+  try{
+    const r = await couponRpc('jwd_coupon_quote', { p_code: code, p_items: couponItems(), p_subtotal: cartTotal() });
+    if(r && r.ok === true && Number(r.discount) > 0){
+      coupon = { code: r.code || code, discount: Number(r.discount) || 0, label: r.label || '' };
+      paintCoupon();
+      renderOrderForm();
+      if(!quiet) toast(`쿠폰이 적용되었습니다 · ${won(couponDiscount())} 할인`);
+      return(true);
+    }
+    const reason = (r && r.reason) || 'invalid';
+    coupon = null;
+    paintCoupon();
+    renderOrderForm();
+    msg.className = 'cpn__msg is-err';
+    msg.textContent = (reason === 'min_amount' && r && Number(r.min_amount) > 0)
+      ? `최소 주문금액 ${won(Number(r.min_amount))} 이상일 때 쓸 수 있는 쿠폰입니다.`
+      : (CP_MSG[reason] || CP_MSG.invalid);
+    return(false);
+  }catch(e){
+    console.warn('[접월당] 쿠폰 확인 실패', e);
+    msg.className = 'cpn__msg is-err';
+    msg.textContent = '지금은 쿠폰을 확인할 수 없습니다. 잠시 후 다시 시도하시거나 카카오채널 ‘접월당’으로 문의해 주세요.';
+    return(false);
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = coupon ? '적용됨' : '적용'; }
+  }
+}
+function clearCoupon(){
+  coupon = null;
+  const input = $('#couponCode'); if(input) input.value = '';
+  const msg = $('#couponMsg'); if(msg){ msg.className = 'cpn__msg'; msg.textContent = ''; }
+  paintCoupon();
+  renderOrderForm();
+  toast('쿠폰을 해제했습니다');
+}
+$('#couponApply')?.addEventListener('click', () => applyCoupon(false));
+$('#couponCode')?.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applyCoupon(false); } });
+document.addEventListener('click', e => {
+  if(e.target.closest && e.target.closest('[data-coupon-clear]')) clearCoupon();
+});
 
 /* ---------- 렌더 조각 ---------- */
 function coverHTML(p, extra=''){
@@ -8136,6 +8259,7 @@ function startCheckout(){
                                num_items:cart.reduce((n, l) => n + (Number(l.qty) || 1), 0)});
   closeAll();
   birthStash = {};                                     // 새 주문서는 빈 상태로 시작
+  coupon = null;                                       // 쿠폰도 새 주문서에서는 다시 적용한다
   renderOrderForm();
   $('#checkout').classList.add('is-open');
   document.body.classList.add('lock');
@@ -8489,6 +8613,11 @@ function renderOrderSummary(){
   const t = won(orderTotal());
   if($('#orderTotal')) $('#orderTotal').textContent = t;
   if($('#submitTotal')) $('#submitTotal').textContent = t;
+  const box = $('#orderItems');
+  if(box){
+    box.querySelectorAll('.cpn-row').forEach(el => el.remove());
+    if(couponDiscount()) box.insertAdjacentHTML('beforeend', couponRowHTML());
+  }
 }
 /* 주문서 사은품 줄 — 2인은 두 칸을 주문서 안에서 각각 바꾸고, 두 칸이 같은 그림이면 한 번 더 짚어 준다 */
 function orderGiftHTML(l){
@@ -8559,9 +8688,10 @@ function renderOrderForm(){
       </div>` : ''}
     </div>`;
   }).join('') + (hasOne ? `
-    <p class="fgroup__hint" style="margin:12px 0 0">※ 1인 상품(종합 사주분석지·자미두수 1인)은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 불가합니다. 궁합·2인 비교는 위에서 2인으로 바로 변경해 주세요.</p>` : '');
+    <p class="fgroup__hint" style="margin:12px 0 0">※ 1인 상품(종합 사주분석지·자미두수 1인)은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 불가합니다. 궁합·2인 비교는 위에서 2인으로 바로 변경해 주세요.</p>` : '') + couponRowHTML();
   $('#orderTotal').textContent = won(orderTotal());
   $('#submitTotal').textContent = won(orderTotal());
+  paintCoupon();
   renderDigitalPayNotice();
 
   const blocks = [];
@@ -8821,6 +8951,7 @@ function buildMessage(o, no){
     }
   });
   lines.push(`합계: ${o.total.toLocaleString('ko-KR')}원`);
+  if(o.coupon) lines.push(`🎟️ 이벤트 쿠폰: ${o.coupon.code} (-${Number(o.coupon.discount || 0).toLocaleString('ko-KR')}원${o.coupon.label ? ' · ' + o.coupon.label : ''})`);
   if(o.births.length){
     lines.push('');
     lines.push('■ 출생 정보');
@@ -8880,7 +9011,7 @@ function buildOrderRecord(o, no){
     customer:{ name:o.buyer, phone:o.phone, email:o.email, payer:o.payer, ...(inflow ? { inflow } : {}) },
     births, hasBirth:births.length > 0,
     persons:births.reduce((m, b) => Math.max(m, b.persons), 0),
-    memo: '',
+    memo: o.coupon ? `이벤트 쿠폰 ${o.coupon.code} · ${Number(o.coupon.discount || 0).toLocaleString('ko-KR')}원 할인${o.coupon.label ? ' (' + o.coupon.label + ')' : ''}` : '',
     source:'shop', agree:o.agree,
   };
 }
@@ -9263,6 +9394,41 @@ $('#orderForm').addEventListener('submit', async e => {
 
   const o = collectOrder();
   const no = orderNo();
+
+  /* 이 쿠폰을 실제로 쓸 수 있는지 서버에 다시 물어보고(상품·최소금액·만료·사용한도),
+     통과한 할인액으로 주문 금액을 확정한다. 그 뒤 1회 사용 처리까지 성공해야 결제로 넘어간다. */
+  let cpInfo = null;
+  if(coupon){
+    try{
+      const q = await couponRpc('jwd_coupon_quote', { p_code: coupon.code, p_items: couponItems(), p_subtotal: cartTotal() });
+      if(!q || q.ok !== true || !(Number(q.discount) > 0)){
+        const reason = (q && q.reason) || 'invalid';
+        coupon = null;
+        paintCoupon(); renderOrderSummary();
+        toast((reason === 'min_amount' && q && Number(q.min_amount) > 0)
+          ? `최소 주문금액 ${won(Number(q.min_amount))} 이상일 때 쓸 수 있는 쿠폰입니다.`
+          : (CP_MSG[reason] || CP_MSG.invalid));
+        return;
+      }
+      cpInfo = { code: q.code || coupon.code, discount: Number(q.discount) || 0, label: coupon.label || q.label || '' };
+      o.total = Math.max(0, cartTotal() - cpInfo.discount);
+      o.coupon = cpInfo;
+      if($('#orderTotal')) $('#orderTotal').textContent = won(o.total);
+      if($('#submitTotal')) $('#submitTotal').textContent = won(o.total);
+      const u = await couponRpc('jwd_coupon_use', { p_code: cpInfo.code, p_order_id: no, p_email: o.email, p_phone: o.phone, p_items: couponItems(), p_amount: o.total });
+      if(!u || u.ok !== true){
+        const reason = (u && u.reason) || 'invalid';
+        coupon = null;
+        paintCoupon(); renderOrderSummary();
+        toast(CP_MSG[reason] || CP_MSG.invalid);
+        return;
+      }
+    }catch(err){
+      console.warn('[접월당] 쿠폰 처리 실패', err);
+      toast('쿠폰을 확인하지 못했습니다. 잠시 후 다시 시도하시거나 카카오채널 ‘접월당’으로 문의해 주세요.');
+      return;
+    }
+  }
 
   const message = buildMessage(o, no);
   const isCard = o.payMethod === 'card';

@@ -1574,6 +1574,8 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .sum span{font-family:var(--disp);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
 .sum b{font-family:var(--serif);font-size:22px;color:#FDF8FF}
 /* ---------- 이벤트 쿠폰 (주문서) ---------- */
+/* 발급된 쿠폰이 없으면 입력칸 자체를 감춘다(서버 RPC 판정 → 아래 script 에서 hidden 토글) */
+#couponGroup[hidden]{display:none!important}
 .cpn{border-radius:12px;border:1px solid rgba(216,192,255,.18);background:rgba(255,255,255,.03);padding:2px 14px}
 .cpn[open]{padding-bottom:14px}
 .cpn__sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;font-size:13px;color:#E6DCF7;cursor:pointer;list-style:none}
@@ -5063,7 +5065,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <div class="sum" style="margin-top:14px"><span>Total</span><b id="orderTotal">0원</b></div>
     </div>
 
-    <div class="fgroup" id="couponGroup">
+    <div class="fgroup" id="couponGroup" hidden>
       <div class="fgroup__title"><i></i>이벤트 쿠폰 <span style="font-family:var(--sans);font-size:11.5px;color:var(--mut);font-weight:400;letter-spacing:0">— 코드가 있으신 분만</span></div>
       <details class="cpn" id="couponBox">
         <summary class="cpn__sum">🎟️ 쿠폰 코드가 있으신가요? <b>여기서 적용</b><small>접월당 이벤트로 받은 코드</small></summary>
@@ -6849,11 +6851,39 @@ function clearCoupon(){
   cpSkipRefresh = true; renderOrderForm();
   toast('쿠폰을 해제했습니다');
 }
+/* 쿠폰 입력칸은 실제로 쓸 수 있는 쿠폰이 1건 이상 있을 때만 보여 준다.
+   관리자센터에서 발급하면 나타나고, 만료·중지·소진되면 사라진다.
+   판정은 서버 RPC(jwd_has_active_coupon)만 하고 쿠폰 코드 목록은 브라우저로 내려오지 않는다. */
+let cpVisVal = null, cpVisAt = 0, cpVisReq = 0;
+function paintCouponVisibility(has){
+  const group = $('#couponGroup');
+  if(!group) return;
+  group.hidden = !(has === true || !!couponDiscount());   /* 이미 적용한 쿠폰이 있으면 해제할 수 있게 둔다 */
+}
+async function checkCouponAvailability(force){
+  if(!$('#couponGroup')) return;
+  if(!force && cpVisVal !== null && Date.now() - cpVisAt < 60000){ paintCouponVisibility(cpVisVal); return; }
+  const seq = ++cpVisReq;
+  try{
+    const r = await couponRpc('jwd_has_active_coupon', { p_items: couponItems() });
+    const has = r === true || (Array.isArray(r) && r[0] === true);
+    if(seq !== cpVisReq) return;                          /* 더 새로운 확인이 있으면 그 결과를 쓴다 */
+    cpVisVal = has; cpVisAt = Date.now();
+    paintCouponVisibility(has);
+  }catch(e){
+    /* 확인에 실패하면 숨긴 채 두고, 다음 주문서 열림에서 다시 물어본다 */
+    if(seq !== cpVisReq) return;
+    cpVisVal = null;
+    paintCouponVisibility(false);
+  }
+}
 $('#couponApply')?.addEventListener('click', () => applyCoupon(false));
 $('#couponCode')?.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applyCoupon(false); } });
 document.addEventListener('click', e => {
   if(e.target.closest && e.target.closest('[data-coupon-clear]')) clearCoupon();
 });
+/* 페이지가 뜰 때 한 번 미리 물어 두고(입력칸이 바로 나타나도록), 주문서를 열 때마다 새로 확인한다 */
+setTimeout(() => { checkCouponAvailability(false); }, 0);
 
 /* ---------- 렌더 조각 ---------- */
 function coverHTML(p, extra=''){
@@ -8281,6 +8311,7 @@ function startCheckout(){
   closeAll();
   birthStash = {};                                     // 새 주문서는 빈 상태로 시작
   coupon = null;                                       // 쿠폰도 새 주문서에서는 다시 적용한다
+  checkCouponAvailability(true);                        // 발급된 쿠폰이 있을 때만 입력칸을 보여 준다
   renderOrderForm();
   $('#checkout').classList.add('is-open');
   document.body.classList.add('lock');
@@ -8712,6 +8743,7 @@ function renderOrderForm(){
     <p class="fgroup__hint" style="margin:12px 0 0">※ 1인 상품(종합 사주분석지·자미두수 1인)은 본인 개인 질문만 가능하며, 타인 사주·궁합 질문은 불가합니다. 궁합·2인 비교는 위에서 2인으로 바로 변경해 주세요.</p>` : '') + couponRowHTML();
   $('#orderTotal').textContent = won(orderTotal());
   $('#submitTotal').textContent = won(orderTotal());
+  checkCouponAvailability(false);                     /* 장바구니 상품이 바뀌면 대상 상품 쿠폰 유무도 다시 본다(60초 캐시) */
   paintCoupon();
   if(coupon){
     if(cpSkipRefresh) cpSkipRefresh = false;       /* 방금 적용·해제한 직후에는 다시 묻지 않는다 */

@@ -7288,13 +7288,26 @@ function catFromHash(){
   if(h === 'digital' || h === 'ziwei' || h === 'naming' || h === 'notice' || h === 'saju' || h === 'newyear' || h === 'love'){ setCat(h, {smooth:false}); return true; }
   return false;
 }
+/* 메타 광고 링크 — utm_campaign 이 new2027 로 시작하면(대소문자 무시) 신년운세 상세를 바로 연다
+   예) https://jeopwoldang.com/?utm_source=meta&utm_medium=paid&utm_campaign=new2027_test_b */
+function campaignAutoOpenId(){
+  let c = '';
+  try{ c = new URLSearchParams(location.search).get('utm_campaign') || ''; }catch(e){ c = ''; }
+  c = c.trim().toLowerCase();
+  return c.indexOf('new2027') === 0 ? 'new2027' : '';
+}
 /* ---------- ?open=<상품id> — 링크 하나로 그 상품 상세를 바로 연다 ----------
    예) https://jeopwoldang.com/?open=new2027#newyear  (2027 신년운세 링크 · /2027/ 도 이 주소로 보낸다)
    · 상품이 들어 있는 카테고리를 함께 세워 두어, 모달을 닫았을 때 엉뚱한 화면이 남지 않게 한다.
    · 모달을 닫으면 주소에서 open만 지운다(replaceState) — 새로고침·뒤로가기로 다시 열리지 않게. */
 function openFromQuery(){
-  let id = '';
-  try{ id = new URLSearchParams(location.search).get('open') || ''; }catch(e){ id = ''; }
+  let id = '', hasOpen = false;
+  try{
+    const q = new URLSearchParams(location.search);
+    hasOpen = q.has('open');
+    id = q.get('open') || '';
+  }catch(e){ id = ''; }
+  if(!id && !hasOpen) id = campaignAutoOpenId();   /* ?open=... 이 명시된 링크는 그 값이 우선한다 */
   if(!id || !byId(id)) return false;
   const p = byId(id);
   const k = FEATURED.findIndex(f => f.ids.indexOf(id) >= 0 || (TIER_IDS[f.key] && Object.values(TIER_IDS[f.key]).indexOf(id) >= 0));

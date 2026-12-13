@@ -1301,6 +1301,16 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .ncard__media .cover--card .cover__top{top:14px}
 .pd__cat{font-family:var(--disp);font-size:11.5px;letter-spacing:.22em;color:#E7C98D;text-transform:uppercase}
 .pd__name{font-family:var(--serif);font-weight:600;font-size:28px;color:#FDFAFF;margin:8px 0 10px;letter-spacing:-.01em}
+/* 상단 후기 뱃지 — 제목 바로 아래 '★ 5.0 · 후기 69개', 누르면 후기 영역으로 내려간다 (2026-12-13) */
+.pd__rate{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:5px 12px 5px 10px;border-radius:999px;
+  background:rgba(242,216,155,.13);border:1px solid rgba(242,216,155,.4);color:#FBEFD2;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.pd__rate[hidden]{display:none}
+.pd__rate i{font-style:normal;color:#F6DFA8;font-size:13px;line-height:1}
+.pd__rate b{font-size:12.5px;font-weight:800;color:#FFF4D9}
+.pd__rate span{font-size:11.5px;font-weight:600;color:#CBBDE7}
+.pd__rate:hover{background:rgba(242,216,155,.22);border-color:rgba(242,216,155,.72);transform:translateY(-1px)}
+#pdReviewBox{scroll-margin-top:14px}
 .pd__short{font-size:15px;color:#F0E8FD;line-height:1.85;word-break:keep-all}
 /* 재물운 모달 상단 메인 카피 — 90쪽·납기보다 앞세우는 문장(2026-12-05 쥔님 지시) */
 .pd__lead{margin:10px 0 2px;padding:16px 17px;border-radius:13px;background:rgba(242,216,155,.085);border:1px solid rgba(242,216,155,.28)}
@@ -1432,8 +1442,8 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .pd__consult em{display:block;margin-top:9px;font-style:normal;font-size:11.5px;line-height:1.6;color:#C9B9E6}
 
 @media (max-width:620px){
-  .pd__specs{grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0 2px}
-  .pdspec{padding:11px 6px;border-radius:11px}
+  .pd__specs{grid-template-columns:repeat(2,1fr);gap:7px;margin:12px 0 2px}
+  .pdspec{padding:10px 6px;border-radius:11px}
   .pdspec b{font-size:14px}
   .pdspec__l{font-size:11px}
   .pdsteps li b{font-size:14.2px}
@@ -1529,27 +1539,26 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .mini-qty button:disabled{opacity:.3;cursor:default}
 .mini-qty button:disabled:hover{background:transparent}
 .mini-qty span{min-width:22px;text-align:center;font-size:12px;color:#F2ECFD}
-/* 상품 모달 하단 푸터 — 스테퍼는 절대 줄어들지 않고 담기 버튼이 남는 폭을 쓴다 */
+/* 상품 모달 하단 푸터 — 스테퍼는 절대 줄어들지 않고, '바로 결제'가 노란 주 버튼으로 남는 폭을 다 쓰고 '장바구니'가 그 오른쪽에 작게 붙는다.
+   두 버튼은 .pd__ctas 로 묶어 좁은 화면에서도 한 줄에 나란히 선다(2026-12-13) */
 .pd__foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pd__foot .pd__step{flex:0 0 auto;height:44px}
 .pd__foot .pd__step button{width:34px;height:42px;font-size:15px}
 .pd__foot .pd__step span{min-width:0;padding:0 9px;font-size:12.5px;white-space:nowrap;letter-spacing:-.01em}
-.pd__foot .pd__add{flex:1 1 0;min-width:0;height:44px;padding:0 10px;font-size:13px;letter-spacing:0}
-/* 바로 결제 — 장바구니를 거치지 않고 주문서로 가는 버튼(담기와 나란히) */
-.pd__foot .pd__buy{flex:0 0 auto;height:44px;padding:0 18px;font-size:13.5px;font-weight:700;letter-spacing:0;border-radius:12px;
-  color:#F7E3B6;border:1px solid rgba(242,216,155,.66);background:rgba(52,36,92,.8);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 12px 24px -18px rgba(0,0,0,.9)}
-.pd__foot .pd__buy:hover{transform:translateY(-1px);border-color:rgba(242,216,155,.95);background:rgba(76,53,130,.9)}
-@media (max-width:560px){.pd__foot .pd__buy{flex:1 1 100%;padding:0 12px}}
-@media (max-width:360px){
+.pd__ctas{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:max-content}
+/* 주 버튼 — 바로 결제 · 가격: 장바구니를 거치지 않고 주문서로 간다 */
+.pd__foot .pd__now{flex:1 1 0;min-width:0;height:44px;padding:0 12px;font-size:13.5px;font-weight:800;letter-spacing:0;white-space:nowrap}
+/* 보조 버튼 — 장바구니: 담아서 장바구니를 연다 */
+.pd__foot .pd__cart{flex:0 0 auto;height:44px;padding:0 15px;font-size:13px;font-weight:700;letter-spacing:0;white-space:nowrap;border-radius:12px;
+  color:#E7DCFB;border:1px solid rgba(216,192,255,.42);background:rgba(255,255,255,.06)}
+.pd__foot .pd__cart:hover{transform:translateY(-1px);border-color:rgba(216,192,255,.82);background:rgba(216,192,255,.16)}
+@media (max-width:380px){
   .pd__foot{gap:8px}
   .pd__foot .pd__step button{width:30px}
   .pd__foot .pd__step span{padding:0 6px;font-size:12px}
-  .pd__foot .pd__add{font-size:12.5px;padding:0 8px}
-}
-@media (max-width:310px){
-  .pd__foot{flex-wrap:wrap;justify-content:space-between}
-  .pd__foot .pd__add{flex:1 0 100%}
+  .pd__ctas{gap:6px}
+  .pd__foot .pd__now{font-size:12.5px;padding:0 9px}
+  .pd__foot .pd__cart{font-size:12px;padding:0 11px}
 }
 /* 상세 하단 1:1 상담 안내 박스 — 망설이는 방문자를 상담으로 (2026-12-08) */
 .pdhelp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(242,216,155,.09),rgba(216,192,255,.05));border:1px solid rgba(242,216,155,.24)}
@@ -5373,10 +5382,11 @@ const PRODUCTS = [
     meta:[['분량','약 60페이지 내외 PDF'],['발송','평균 6시간 · 최대 12시간 내 이메일'],['추가 질문','미포함']],
     /* 실제 리포트 미리보기 4장 — 이름은 가린 편집 예시(2026-12-05) */
     preview:[
-      { src:'/store/assets/new2027_pv1.webp', label:'차례 · 제1부~제10부 구성', alt:'2027 정미년 신년운세 리포트 차례 — 제1부 나의 사주팔자부터 제10부 열두 달 운세까지' },
+      /* 1번은 목차가 아니라 가장 눈에 띄는 결과물(2027년 한 장) — 광고로 들어온 분이 첫눈에 퀄리티를 보게. 차례는 4번으로 내렸다(2026-12-13) */
       { src:'/store/assets/new2027_pv2.webp', label:'2027년 한 장 · 흐름 그래프·신호표', alt:'2027년 한 장 — 한 해 바람 흐름 그래프와 재물·일·인연·몸·사람 신호표' },
-      { src:'/store/assets/new2027_pv3.webp', label:'여덟 글자 한눈에 · 명식표·오행 막대', alt:'여덟 글자 한눈에 — 사주 명식표와 오행 기운 막대, 용신 자리' },
       { src:'/store/assets/new2027_pv4.webp', label:'열두 달 한눈에 · 월별 요약표', alt:'열두 달 한눈에 — 2027년 1월부터 12월까지 달별 흐름과 분야 신호 요약표' },
+      { src:'/store/assets/new2027_pv3.webp', label:'여덟 글자 한눈에 · 명식표·오행 막대', alt:'여덟 글자 한눈에 — 사주 명식표와 오행 기운 막대, 용신 자리' },
+      { src:'/store/assets/new2027_pv1.webp', label:'차례 · 제1부~제10부 구성', alt:'2027 정미년 신년운세 리포트 차례 — 제1부 나의 사주팔자부터 제10부 열두 달 운세까지' },
     ] },
 
   { id:'ziwei1', cat:'ziwei', type:'ziwei', persons:1, timeRequired:true,
@@ -6676,10 +6686,10 @@ function setCover(cover){
   applyCoverImg();
   const now = $('#pdCoverNow');
   if(now) now.innerHTML = `선택 · <b>${cover} 표지</b> — 속지 바탕은 그대로, 테두리·장식 포인트만 이 색에 맞춥니다`;
-  const add = $('#pdAdd');
+  const add = $('#pdBuyNow');
   const cp = pdId ? byId(pdId) : null;
   if(add && cp && cp.type === 'diary'){
-    add.textContent = `장바구니 담기 · ${won(tierKind(pdId) ? cp.price : cp.price * pdQty)}`;
+    add.textContent = `바로 결제 · ${won(tierKind(pdId) ? cp.price : cp.price * pdQty)}`;
   }
 }
 /* 배경화면(오행 5종 · 12지신 민화·달빛·수채화 12종) — 장마다 그림을 고르고 여러 장 담을 수 있다. 카드·상세 모달의 미리보기를 함께 바꾼다 */
@@ -7766,8 +7776,8 @@ function paintGuard(){
     const d = Number(b.dataset.guard);
     b.disabled = d < 0 ? n <= 0 : n >= g.max;
   });
-  const add = $('#pdAdd');
-  if(add && !tierKind(pdId)) add.textContent = `장바구니 담기 · ${won(total * pdQty)}`;
+  const add = $('#pdBuyNow');
+  if(add && !tierKind(pdId)) add.textContent = `바로 결제 · ${won(total * pdQty)}`;
 }
 /* ---------- 상세 모달 리뉴얼 — 스펙 배지 · 추천 대상 · 진행 순서 ----------
    데이터는 PD_EXTRA, 그리기는 여기서 한다. 상품 카드(목록)는 건드리지 않는다. */
@@ -7856,6 +7866,8 @@ function paintProduct(){
         </div>
         ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}`;
   const hookBlock = p.lead ? `<div class="pd__lead">${p.lead}</div>` : `<p class="pd__short">${p.short}</p>`;
+  /* 상단 후기 뱃지 — 제목 바로 아래 '★ 5.0 · 후기 69개'. 후기가 있는 상품에만 fillPdTopRate()가 채운다. 누르면 후기 영역으로 */
+  const rateBadge = `<button type="button" class="pd__rate" id="pdTopRate" data-rate-jump="1" hidden aria-label="구매 후기로 이동"></button>`;
   const reviewBlock = `<div id="pdReviewBox">${reviewSectionHTML(reviewFamilyIds(pdId), pdId, {compact:true})}</div>`;
   const diaryBlock = p.type === 'diary' ? `<div class="pd__cover">
           <span>표지 선택 · 3종 중 택 1</span>
@@ -7874,18 +7886,22 @@ function paintProduct(){
         ${p.photos ? `<div class="pd__gal${p.type === 'diary' ? ' pd__gal--wide' : ''}">${p.photos.map((src, i) => `<button class="pd__thumb" data-gal="${src}" aria-label="미리보기 ${i + 1}"><img src="${src}" alt=""></button>`).join('')}</div>` : ''}
         ${isSajuP(p) ? giftFoldHTML(p) : ''}
         ${p.giftOnly ? '' : consultNudgeHTML()}`;
+  /* 상세 모달 공통 섹션 순서 (2026-12-13 쥔님 지시로 통일 — 구매 전환 순서):
+     제목·가격·후기 뱃지 → 핵심 요약 4칸 → 한 줄 훅 → 실제 리포트 미리보기(첫 스크롤에서 바로 보이게) →
+     구매 옵션(추가 보호자·표지·그림) → 이 상품의 성격 → 이런 분께 추천 → 고민 사례 → 핵심 포인트 →
+     구성(차례) → 주문부터 발송까지 → 상품 정보 → 구매 후기 → 이용 안내. */
   const saleLayout = !!pdX(p).caseBox;
   const info = saleLayout
     ? `${priceBlock}
         ${specsHTML(p)}
-        ${petGuardPicker(p)}
         ${hookBlock}
-        ${focusHTML(p)}
-        ${forWhoHTML(p)}
         ${previewHTML(p)}
-        ${caseHTML(p)}
+        ${petGuardPicker(p)}
         ${diaryBlock}
         ${wallBlock}
+        ${focusHTML(p)}
+        ${forWhoHTML(p)}
+        ${caseHTML(p)}
         ${pointsBlock}
         ${descBlock}
         ${tocHTML(p)}
@@ -7895,21 +7911,21 @@ function paintProduct(){
         ${noticeBlock}
         ${tailBlock}`
     : `${consultBlockHTML(p)}
-        ${hookBlock}
-        ${focusHTML(p)}
         ${priceBlock}
         ${specsHTML(p)}
-        ${petGuardPicker(p)}
-        ${reviewBlock}
+        ${hookBlock}
         ${previewHTML(p)}
+        ${petGuardPicker(p)}
         ${diaryBlock}
         ${wallBlock}
-        ${pointsBlock}
+        ${focusHTML(p)}
         ${forWhoHTML(p)}
+        ${pointsBlock}
         ${tocHTML(p)}
         ${stepsHTML(p)}
         ${metaBlock}
         ${descBlock}
+        ${reviewBlock}
         ${noticeBlock}
         ${tailBlock}`;
   $('#pdBody').innerHTML = `
@@ -7918,6 +7934,7 @@ function paintProduct(){
       <div class="pd__info">
         <span class="pd__cat">${cat}</span>
         <h3 class="pd__name">${tk ? tierName : dispName(p)}</h3>
+        ${rateBadge}
         ${info}
       </div>
     </div>
@@ -7933,11 +7950,14 @@ function paintProduct(){
         <span id="pdQty">${tierLabel(pdId, pdQty)}</span>
         <button data-pdq="1" aria-label="수량 늘리기"${pdQty >= (tierKind(pdId) ? (TIER_COUNT[tierKind(pdId)] || 2) : 9) ? ' disabled' : ''}>+</button>
       </span>
-      <button class="btn btn--gold pd__add" id="pdAdd">장바구니 담기 · ${won(p.type === 'wall' ? DEV[pdDev].price * pdQty : (tierKind(pdId) ? p.price : (p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners})) * pdQty))}</button>
-      <button class="btn pd__buy" id="pdBuy">바로 결제</button>
+      <div class="pd__ctas">
+        <button class="btn btn--gold pd__now" id="pdBuyNow">바로 결제 · ${won(p.type === 'wall' ? DEV[pdDev].price * pdQty : (tierKind(pdId) ? p.price : (p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners})) * pdQty))}</button>
+        <button class="btn pd__cart" id="pdCart">장바구니</button>
+      </div>
     </div>`;
   if(p.type === 'diary') applyCoverImg();   /* 고른 표지를 모달 상단 이미지에 유지 */
   initPv(p);                                 /* 리포트 미리보기 4장 — 좌우 넘기기 상태 다시 연결 */
+  fillPdTopRate();                           /* 이미 불러온 후기가 있으면 제목 아래 뱃지를 바로 채운다 */
 }
 
 /* ---------- 오버레이 ---------- */
@@ -8134,7 +8154,7 @@ $('#credZoom').addEventListener('click', e => {
 
 /* ---------- 클릭 위임 ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-notice],[data-cred],[data-credzoom],[data-czoom-close],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdAdd,#pdBuy,#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
+  const t = e.target.closest('[data-open],[data-notice],[data-cred],[data-credzoom],[data-czoom-close],[data-add],[data-add-saju],[data-add-ziwei],[data-add-diary],[data-add-wall],[data-wall],[data-wall-pick],[data-slot],[data-dev],[data-tabtype],[data-dev-line],[data-tab-line],[data-elem-line],[data-qty],[data-del],[data-close],[data-slide],[data-goto],[data-gal],[data-open-terms],[data-tab],[data-pdq],#pdBuyNow,#pdCart,[data-rate-jump],#goCheckout,[data-scroll],[data-persons],[data-person],[data-cover],[data-cover-line],[data-gifttheme],[data-giftitem],[data-open-saju-gift],[data-guard],[data-owner-line]');
   if(!t) return;
 
   if(t.dataset.cred !== undefined){ e.preventDefault(); openOverlay('#credOverlay'); return; }
@@ -8250,7 +8270,7 @@ document.addEventListener('click', e => {
     addToCart(pid, 1, null, pickOf(pid), 'mobile', 'ipad');
     return;
   }
-  if(t.id === 'pdAdd'){
+  if(t.id === 'pdCart'){                             /* 보조 버튼 — 장바구니에 담고 장바구니를 연다 */
     const tk = tierKind(pdId);
     const cur = byId(pdId);
     if(cur && cur.type === 'wall') addWallSelection(pdId);   // 장마다 고른 그림을 그대로 담는다
@@ -8259,7 +8279,12 @@ document.addEventListener('click', e => {
     else addToCart(pdId, tk ? 1 : pdQty);   // 1·2인은 각각 별도 상품(39,800/70,000)으로 담김
     closeAll(); openCart(); return;
   }
-  if(t.id === 'pdBuy'){ buyNow(); return; }
+  if(t.id === 'pdBuyNow'){ buyNow(); return; }       /* 주 버튼 — 담고 바로 주문서로 */
+  if(t.dataset.rateJump !== undefined){             /* 상단 후기 뱃지 — 후기 영역으로 */
+    const rv = $('#pdReviewBox');
+    if(rv) rv.scrollIntoView({ behavior:'smooth', block:'start' });
+    return;
+  }
   if(t.id === 'goCheckout'){ startCheckout(); return; }
   if(t.dataset.notice){ e.preventDefault(); openNotice(t.dataset.notice); return; }
   if(t.dataset.open){ e.preventDefault(); openProduct(t.dataset.open); return; }   /* 배너 등 링크도 페이지 이동 없이 상세 모달만 */
@@ -8297,7 +8322,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- 주문서 ---------- */
-/* 바로 결제 — 지금 보고 있는 상품을 담고(이미 담겨 있으면 수량을 늘리지 않고) 주문서로 직행 */
+/* 바로 결제(모달 주 버튼) — 지금 보고 있는 상품을 담고(이미 담겨 있으면 수량을 늘리지 않고) 주문서로 직행 */
 function buyNow(){
   const cur = byId(pdId); if(!cur) return;
   if(!cart.some(l => l.id === pdId)){
@@ -9808,6 +9833,16 @@ function fillRateChips(){
     if(wrap) wrap.hidden = false;
     el.innerHTML = `<i aria-hidden="true">${rvStars(s.avg)}</i><b>${s.avg.toFixed(1)}</b><span>후기 ${s.count}</span>`;
   });
+  fillPdTopRate();
+}
+/* 상세 모달 상단 후기 뱃지 — 후기가 있는 상품에만 '★ 5.0 · 후기 69개'를 띄운다 */
+function fillPdTopRate(){
+  const el = $('#pdTopRate'); if(!el) return;
+  const s = pdId ? rvSummary(reviewFamilyIds(pdId)) : null;
+  if(!s){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `<i aria-hidden="true">★</i><b>${s.avg.toFixed(1)}</b><span>후기 ${s.count}개</span>`;
+  el.setAttribute('aria-label', `평균 별점 ${s.avg.toFixed(1)}점 · 후기 ${s.count}개 — 구매 후기로 이동`);
 }
 function refreshReviewSection(){
   const box = $('#pdReviewBox');

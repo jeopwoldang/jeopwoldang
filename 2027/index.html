@@ -210,6 +210,22 @@ section{padding:58px 0}
 @media (min-width:720px){.revs{grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1060px){.revs{grid-template-columns:repeat(3,1fr)}}
 
+/* ---------- 원칙 · 필터링 ---------- */
+.filter-grid{display:grid;gap:14px}
+@media (min-width:760px){.filter-grid{grid-template-columns:1fr 1fr;gap:18px}}
+.fbox{border:1px solid var(--line2);border-radius:18px;padding:22px 20px;background:var(--card)}
+.fbox--yes{border-color:var(--line);background:linear-gradient(180deg,rgba(242,216,155,.07),rgba(255,255,255,.02))}
+.fbox__tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.fbox--no .fbox__tag{background:rgba(255,255,255,.07);color:var(--ink3)}
+.fbox--yes .fbox__tag{background:rgba(242,216,155,.16);color:var(--gold)}
+.fbox h3{margin:0 0 14px;font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink);line-height:1.45}
+.fbox ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fbox li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.72;color:var(--ink2)}
+.fbox li::before{position:absolute;left:0;top:1px;font-weight:700}
+.fbox--no li::before{content:"×";color:var(--ink3)}
+.fbox--yes li::before{content:"✓";color:var(--gold)}
+.fbox li b{color:var(--ink);font-weight:600}
+
 /* ---------- 구성 ---------- */
 .contents{display:grid;gap:22px}
 .toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
@@ -582,6 +598,37 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
           <div class="rev__top"><span class="rev__who">수콩</span><span class="rev__meta"><span class="rev__st" aria-hidden="true">★★★★★</span><time datetime="2026-12-12">2026.12.12</time></span></div>
           <p>요약을 한눈에 보고 나서 궁금한 건 뒤에 자세히 읽을 수 있는 구성이라 보기 쉽고 좋았어요! ‘2027년 한 장’ 그래프로 힘이 붙는 달과 쉬어가는 달을 한눈에 볼 수 있고, 용어 설명도 앞에 나와 있어 이해하기 쉬웠습니다. 비대면으로 편하게 받아두고 필요할 때마다 다시 펼쳐볼 수 있어 가성비까지 만족스러워요!</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 원칙 · 필터링 ===== -->
+  <section id="principle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head fx">
+        <span class="sec-label">1:1 Principle</span>
+        <h2>좋은 말만 듣고 싶은 분은<br>정중히 사양합니다</h2>
+        <p>11년 동안 직접 명식을 세우고 풀어 왔습니다. AI가 1초 만에 찍어내는 덕담 대신, 실제로 결정에 쓰실 수 있는 기준만 적습니다.</p>
+      </div>
+      <div class="filter-grid fx">
+        <div class="fbox fbox--no">
+          <span class="fbox__tag">신청 전 확인</span>
+          <h3>이런 분께는 맞지 않습니다</h3>
+          <ul>
+            <li><b>듣기 좋은 위로만 기대하시는 분</b> — 조심해야 할 달과 흔들리는 흐름도 가감 없이 그대로 적습니다.</li>
+            <li><b>1초 만에 자동 생성 결과를 원하시는 분</b> — 상담가가 직접 읽고 검수해 평균 6시간, 최대 12시간 내 보내드립니다.</li>
+            <li><b>부적·굿·추가 결제를 예상하신 분</b> — 리포트 한 권으로 끝납니다. 어떤 추가 상품도 권유하지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="fbox fbox--yes">
+          <span class="fbox__tag">접월당의 기준</span>
+          <h3>이런 분께 분명한 답이 됩니다</h3>
+          <ul>
+            <li><b>2027년 큰 결정을 앞두신 분</b> — 이직·창업·계약처럼 시기가 중요한 선택의 기준을 잡습니다.</li>
+            <li><b>왜 막히는지 이유를 알고 싶은 분</b> — 모호한 말 대신 언제 움직이고 언제 멈출지 짚어드립니다.</li>
+            <li><b>이해될 때까지 묻고 싶은 분</b> — 리포트를 받으신 뒤 궁금한 점은 추가 비용 없이 편하게 물어보세요.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

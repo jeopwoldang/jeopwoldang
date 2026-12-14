@@ -1156,6 +1156,8 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
     if (bNameAuto || !els.bName.value.trim()) {
       els.bName.value = els.buyerName.value.trim();
       bNameAuto = !els.bName.value.trim();
+      var f = qs('#f-bName');
+      if (f && els.bName.value.trim()) f.classList.remove('has-err');
     }
   });
 
@@ -1187,6 +1189,16 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
     if (els.samePayer.checked) els.payerName.value = els.buyerName.value.trim();
   });
   syncPayUI();
+
+  /* 고쳐 넣기 시작하면 그 칸의 빨간 안내는 바로 지운다 */
+  qsa('.field input, .field select').forEach(function (el) {
+    var clear = function () {
+      var f = el.closest('.field');
+      if (f) f.classList.remove('has-err');
+    };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  });
 
   /* 전체 동의 */
   var req = [els.agreePrivacy, els.agreeRefund, els.agreeAge];

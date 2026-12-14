@@ -381,8 +381,9 @@ footer{border-top:1px solid var(--line2);background:rgba(10,7,20,.45);padding:38
 .lb__stage{position:relative;display:grid;place-items:center;min-height:0;overflow:auto}
 .lb__stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;box-shadow:0 30px 80px -30px #000}
 .lb__nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px}
-.lb__nav button{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--ink);
+.lb__nav button{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(28,21,56,.92);color:var(--ink);
   min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:13px}
+body.lb-open .mbar{display:none!important}
 .lb__nav button[disabled]{opacity:.3;cursor:default}
 @media (min-width:700px){
   .lb{padding:22px}
@@ -1055,11 +1056,13 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
       idx = i; lastFocus = document.activeElement;
       paint();
       lb.classList.add('is-open');
+      document.body.classList.add('lb-open');
       document.body.style.overflow = 'hidden';
       close.focus();
     }
     function shut() {
       lb.classList.remove('is-open');
+      document.body.classList.remove('lb-open');
       document.body.style.overflow = '';
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }

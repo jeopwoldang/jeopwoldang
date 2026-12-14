@@ -1483,6 +1483,29 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .pd__pvthumb{padding:0;border-radius:8px;overflow:hidden;border:1px solid rgba(242,216,155,.2);background:#F4EBD8;opacity:.6;transition:opacity .18s,border-color .18s,box-shadow .18s}
 .pd__pvthumb img{display:block;width:100%;height:auto;aspect-ratio:875/1240;object-fit:contain;background:#F4EBD8;pointer-events:none;-webkit-user-drag:none}
 .pd__pvthumb[aria-current="true"]{opacity:1;border-color:rgba(242,216,155,.85);box-shadow:0 0 0 1px rgba(242,216,155,.5)}
+/* 2027 신년운세 — 표지 일러스트 자리에 '실제 리포트 미리보기'를 모달 맨 위로 (2026-12-14 쥔님 확정 1번안).
+   광고에서 결과지 미리보기를 보고 들어온 분이 스크롤 없이 결과물과 제목·가격을 함께 보게 한다.
+   .pd__media 의 테두리·배경·4:3 이미지 규칙을 벗겨 미리보기 트랙이 그대로 드러나게 하고,
+   첫 화면(390×844)에 미리보기 + 상품명 + 가격 + 하단 '바로 결제'가 들어오도록 높이를 잡았다. */
+.pd__media--pv{border:0;background:transparent;box-shadow:none;border-radius:0;overflow:visible;align-self:start}
+.pd__media--pv .pd__pv{margin:0 0 18px;--pv-h:300px}
+.pd__media--pv .pd__pvtrack{border-color:rgba(242,216,155,.26);background:radial-gradient(120% 90% at 50% 0%,rgba(242,216,155,.1),rgba(8,4,18,.5))}
+.pd__media--pv .pd__pvh{margin-bottom:8px}
+.pd__media--pv .pd__pvslide{padding:9px}
+.pd__media--pv .pd__pvslide img{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:875/1240;object-fit:contain}
+/* 썸네일은 한 줄 띠로 — 네 칸 격자(높이 100px+)로 첫 화면을 잡아먹지 않게 */
+.pd__media--pv .pd__pvthumbs{display:flex;gap:7px;margin-top:8px}
+.pd__media--pv .pd__pvthumb{flex:0 0 auto;width:auto;height:50px}
+.pd__media--pv .pd__pvthumb img{width:auto;height:50px;aspect-ratio:875/1240}
+@media (min-width:981px){.pd__media--pv .pd__pv{--pv-h:386px}}
+@media (max-width:620px){
+  .pd__media--pv .pd__pv{--pv-h:242px;margin-bottom:10px}
+  .pd--toppv{gap:14px}
+  .pd__media--pv .pd__pvh b{font-size:12.5px}
+  .pd__media--pv .pd__pvh span{font-size:10.5px}
+  .pd__media--pv .pd__pvthumbs{margin-top:7px}
+  .pd__media--pv .pd__pvthumb,.pd__media--pv .pd__pvthumb img{height:44px}
+}
 /* 미리보기 크게 보기 — 헤더(50)·상단 띠(210) 아래에서 열려 상품 모달(45) 위에 겹친다 */
 .pvl{position:fixed;left:0;right:0;bottom:0;top:var(--ovtop, var(--hnav));z-index:46;display:none;flex-direction:column;background:rgba(8,4,18,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pvl.is-open{display:flex}
@@ -6657,7 +6680,7 @@ function applyCoverImg(){
   const cm = $('[data-card="diary"] .dcard__media');
   if(cm) cm.classList.toggle('media--light', DIARY_COVERS.indexOf(diaryCover) > 0);   /* 밝은 표지는 오른쪽 그라데이션을 옅게 */
   const p = pdId ? byId(pdId) : null;
-  const mi = $('#pdOverlay .pd__media img');
+  const mi = $('#pdOverlay .pd__media .photo img');
   if(mi && p && p.type === 'diary'){
     if(mi.getAttribute('src') !== src) mi.src = src;
     mi.alt = `${diaryCover} 표지`;
@@ -6929,11 +6952,11 @@ function mediaHTML(p, mini=false){
    상세 모달에서 4장을 좌우로 넘겨 보고, 썸네일로 바로 가고, 누르면 크게 본다.
    이름·생년월일은 가린 편집 예시(p.preview)만 쓴다. */
 const PV = { list:[], idx:0 };
-function previewHTML(p){
+function previewHTML(p, top=false){
   if(!p || !p.preview || !p.preview.length) return '';
   const n = p.preview.length;
-  return `<section class="pd__pv" aria-label="실제 리포트 미리보기">
-    <div class="pd__pvh"><b>실제 리포트 미리보기</b><span>이름 비공개 예시 ${n}장 · 좌우로 넘기고 눌러서 크게 보세요</span></div>
+  return `<section class="pd__pv${top ? ' pd__pv--top' : ''}" aria-label="실제 리포트 미리보기">
+    <div class="pd__pvh"><b>실제 리포트 미리보기</b><span>${top ? `이름 가린 예시 ${n}장 · 눌러 크게` : `이름 비공개 예시 ${n}장 · 좌우로 넘기고 눌러서 크게 보세요`}</span></div>
     <div class="pd__pvtrack" id="pvTrack" aria-label="리포트 미리보기 ${n}장 — 좌우로 넘겨 보세요">
       ${p.preview.map((v, i) => `<button type="button" class="pd__pvslide" data-pv="${i}" aria-label="${i+1}번째 미리보기 크게 보기 — ${v.label}">
         <img src="${v.src}" alt="${v.alt || v.label}" width="875" height="1240"${i ? ' loading="lazy"' : ''}></button>`).join('')}
@@ -7864,7 +7887,11 @@ function paintProduct(){
   const catName = p.id === 'new2027' ? '신년운세' : (p.catTitle || catLabel(p.cat));   /* 상단 메뉴와 같은 이름으로 표기 */
   const cat = catName + (p.no ? ` · NO. ${p.no}` : '');
   $('#pdTitle').textContent = cat;
-  const mediaClass = p.photo ? (' pd__media--photo' + (p.square ? ' pd__media--square' : '')) : '';
+  /* 2027 신년운세는 표지 일러스트(card_newyear) 대신 '실제 리포트 미리보기 4장'을 모달 맨 위에 세운다
+     (2026-12-14 쥔님 확정 1번안 — 메타 광고로 들어온 분이 스크롤 없이 결과물부터 보게).
+     아래 정보 영역에서는 같은 미리보기를 다시 그리지 않아 한 화면이 겹치지 않는다. */
+  const topPv = p.id === 'new2027' && !!(p.preview && p.preview.length);
+  const mediaClass = topPv ? ' pd__media--pv' : (p.photo ? (' pd__media--photo' + (p.square ? ' pd__media--square' : '')) : '');
   /* 판매형 상세 순서 (2026-12-08): 가격·스펙 → 고민 훅 → 미리보기 → 분석 사례 → 핵심·목차 → 후기 → 이용 안내.
      caseBox가 있는 주력 8종만 이 순서를 쓰고, 나머지 상품은 기존 순서 그대로 그린다. */
   const priceBlock = `
@@ -7907,7 +7934,7 @@ function paintProduct(){
     ? `${priceBlock}
         ${specsHTML(p)}
         ${hookBlock}
-        ${previewHTML(p)}
+        ${topPv ? '' : previewHTML(p)}
         ${petGuardPicker(p)}
         ${diaryBlock}
         ${wallBlock}
@@ -7926,7 +7953,7 @@ function paintProduct(){
         ${priceBlock}
         ${specsHTML(p)}
         ${hookBlock}
-        ${previewHTML(p)}
+        ${topPv ? '' : previewHTML(p)}
         ${petGuardPicker(p)}
         ${diaryBlock}
         ${wallBlock}
@@ -7941,8 +7968,8 @@ function paintProduct(){
         ${noticeBlock}
         ${tailBlock}`;
   $('#pdBody').innerHTML = `
-    <div class="pd">
-      <div class="pd__media${mediaClass}">${mediaHTML(p)}</div>
+    <div class="pd${topPv ? ' pd--toppv' : ''}">
+      <div class="pd__media${mediaClass}">${topPv ? previewHTML(p, true) : mediaHTML(p)}</div>
       <div class="pd__info">
         <span class="pd__cat">${cat}</span>
         <h3 class="pd__name">${tk ? tierName : dispName(p)}</h3>
@@ -8216,7 +8243,7 @@ document.addEventListener('click', e => {
   if(t.dataset.wall){ setWall(t.dataset.wall, pdId || 'wall-ohaeng'); return; }
   if(t.dataset.elemLine){ switchElem(t.dataset.elemLine, t.dataset.elem); return; }
   if(t.dataset.gal){
-    const img = $('#pdOverlay .pd__media img');
+    const img = $('#pdOverlay .pd__media .photo img');
     if(img){
       img.src = t.dataset.gal;
       img.alt = t.getAttribute('aria-label') || img.alt;   /* 지금 보이는 이미지와 alt를 맞춤 */

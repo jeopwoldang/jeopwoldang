@@ -96,17 +96,24 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,8.2vw,
   animation:drift 2.1s ease-in-out infinite}
 @keyframes drift{0%,100%{opacity:.35;transform:translateY(-2px)}50%{opacity:1;transform:translateY(5px)}}
 /* ---------- 남은 인원 ---------- */
-.remain{display:flex;align-items:center;gap:10px;margin:22px 0 0}
-.remain b{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1;color:var(--gold);
-  padding:8px 13px;border-radius:999px;border:1px solid rgba(230,200,143,.5);
-  background:rgba(230,200,143,.1);letter-spacing:-.01em;white-space:nowrap}
-.remain span{font-size:12.5px;line-height:1.4;color:rgba(246,239,225,.8);letter-spacing:.03em;white-space:nowrap}
-.remain--card{margin:18px 0 14px}
-.remain--card b{font-size:14px;padding:7px 12px}
+.remain{display:flex;align-items:center;gap:9px;margin:20px 0 0}
+.remain b{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1;color:#f0d6a2;
+  padding:9px 16px;border-radius:999px;border:1px solid rgba(230,200,143,.6);
+  background:rgba(230,200,143,.13);letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 0 20px -6px rgba(230,200,143,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.remain span{font-size:11.5px;line-height:1.4;color:rgba(246,239,225,.62);letter-spacing:.03em;white-space:nowrap}
+.remain--card{margin:16px 0 14px}
+.remain--card b{font-size:17px;padding:8px 14px}
+.remain--card span{font-size:11.5px}
 
-.cta-hint{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 20px;border-radius:999px;
-  border:1px solid rgba(230,200,143,.45);background:rgba(230,200,143,.1);font-size:14px;color:#f3e4c6;letter-spacing:.01em}
-.cta-hint .ar{transition:transform .3s ease}
+.cta-hint{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;
+  margin-top:24px;padding:17px 22px;border-radius:999px;
+  border:1px solid rgba(240,214,162,.78);
+  background:linear-gradient(180deg,rgba(18,14,10,.66),rgba(10,8,6,.7)),linear-gradient(180deg,rgba(230,200,143,.16),rgba(201,162,94,.06));
+  box-shadow:0 18px 36px -18px rgba(0,0,0,.95),0 0 34px -12px rgba(230,200,143,.5),inset 0 1px 0 rgba(255,248,232,.16);
+  font-size:17px;font-weight:600;color:#fff6e6;letter-spacing:.02em;text-align:center;
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.cta-hint .ar{transition:transform .3s ease;font-size:20px;line-height:1;color:#f3ddb0}
 .view.on .cta-hint .ar{animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 
@@ -1391,6 +1398,7 @@ function show(name){
   cur = name;
   try { to.scrollTop = 0; } catch(e){}
   document.body.dataset.view = name;
+  if(name === "letter") markSeenSeats();   /* 금액 카드가 뜨면 선착순 카운터 차감 시작 */
   if(name !== "letter") el("stickyCta").classList.remove("on");
 }
 
@@ -1526,7 +1534,7 @@ window.JWD_DEAL = {
   __setDeadline: ms => { dealUntil = Date.now() + ms; try { localStorage.setItem(DEAL_KEY, String(dealUntil)); } catch(e){} paintDeal(); }
 };
 
-/* ---------- 선착순 남은 인원 — 날짜가 바뀌면 5명부터, 다시 들어올 때마다 5→4→3→2→1→0 ---------- */
+/* ---------- 선착순 남은 인원 — 날짜가 바뀌면 5명부터, 금액(감정서) 화면을 본 뒤 다시 들어올 때마다 5→4→3→2→1→0 ---------- */
 const SEAT_KEY = "jwd_story_seats";
 const SEAT_MAX = 5;
 let seatNow = SEAT_MAX;
@@ -1539,14 +1547,13 @@ function readSeats(){
   const today = todayKey();
   let rec = null;
   try { rec = JSON.parse(localStorage.getItem(SEAT_KEY) || "null"); } catch(e){ rec = null; }
-  let n;
   if(!rec || rec.d !== today || typeof rec.n !== "number" || rec.n < 0 || rec.n > SEAT_MAX){
-    n = SEAT_MAX;                          /* 오늘 첫 방문 — 5명에서 시작 */
-  } else {
-    n = Math.max(0, rec.n - 1);            /* 다시 들어오면 한 명씩 — 0명이면 오늘은 마감 */
+    return { n: SEAT_MAX, seen: false };   /* 오늘 첫 방문 — 5명에서 시작, 아직 금액 화면은 못 봄 */
   }
-  try { localStorage.setItem(SEAT_KEY, JSON.stringify({ d: today, n })); } catch(e){}
-  return n;
+  return { n: rec.n, seen: rec.seen === true };
+}
+function saveSeats(n, seen){
+  try { localStorage.setItem(SEAT_KEY, JSON.stringify({ d: todayKey(), n: n, seen: !!seen })); } catch(e){}
 }
 function soldOut(){ return document.body.dataset.soldout === "1"; }
 function paintSeats(){
@@ -1560,8 +1567,19 @@ function paintSeats(){
   if(out && cta){ cta.classList.remove("on"); cta.setAttribute("aria-hidden", "true"); }
 }
 function startSeats(){
-  seatNow = readSeats();
+  const rec = readSeats();
+  if(rec.seen){
+    seatNow = Math.max(0, rec.n - 1);      /* 금액 화면을 본 뒤 다시 들어오면 한 명씩 — 0명이면 오늘은 마감 */
+    saveSeats(seatNow, true);
+  } else {
+    seatNow = rec.n;                       /* 아직 금액 화면 전 — 새로고침·재방문해도 5명 그대로 */
+    saveSeats(seatNow, false);
+  }
   paintSeats();
+}
+function markSeenSeats(){
+  /* 금액이 드러나는 감정서(#letter) 카드가 뜬 시점 — 이때부터 다음 방문은 한 명씩 준다 */
+  saveSeats(seatNow, true);
 }
 window.JWD_SEATS = { left: () => seatNow, soldOut: () => seatNow <= 0 };
 

@@ -255,6 +255,10 @@ section{padding:58px 0}
 .order{scroll-margin-top:70px}
 .order .sec-head{margin-bottom:20px}
 .order-grid{display:grid;gap:18px}
+/* 1단계(사주 입력) — 가격 요약 박스를 숨기고 폼만 가운데 */
+.order.is-solo .order-grid{grid-template-columns:minmax(0,720px);justify-content:center}
+.order.is-solo .summary{display:none}
+.order.is-solo .sec-head{max-width:720px;margin-left:auto;margin-right:auto}
 .summary{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(242,216,155,.09),rgba(255,255,255,.02));display:grid;gap:14px;align-self:start}
 .summary__top{display:grid;grid-template-columns:78px 1fr;gap:13px;align-items:center}
 .summary__top img{width:78px;height:59px;object-fit:cover;border-radius:9px;border:1px solid rgba(255,255,255,.12);display:block}
@@ -496,10 +500,7 @@ body.lb-open .mbar{display:none!important}
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,14,38,.94);backdrop-filter:blur(14px);
   border-top:1px solid rgba(255,255,255,.09)}
 .mbar.is-on{display:flex}
-.mbar div{display:grid;line-height:1.3}
-.mbar small{font-size:11px;color:var(--gold3);letter-spacing:0}
-.mbar b{font-family:var(--disp);font-size:19px;color:var(--gold);font-weight:600}
-.mbar .btn{min-height:44px;padding:0 18px;font-size:13.5px}
+.mbar .btn{flex:1 1 auto;width:100%;min-height:50px;padding:0 18px;font-size:15px;font-weight:600}
 @media (min-width:920px){.mbar{display:none!important}}
 @media (max-width:919px){body{padding-bottom:0}}
 
@@ -1080,8 +1081,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
 
 <!-- 모바일 하단 고정 바 -->
 <div class="mbar" id="mbar" aria-hidden="true">
-  <div><small>12월 한정</small><b>28,900원</b></div>
-  <a class="btn btn--gold" href="#orderBox">내 사주명식 먼저 보기</a>
+  <a class="btn btn--gold btn--block" href="#orderBox">내 사주명식 먼저 보기</a>
 </div>
 
 <script src="../store/jwd-orders.js"></script>
@@ -1684,6 +1684,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   /* ---------------- 단계 이동 ---------------- */
   var step1 = qs('#step1'), manseView = qs('#manseView'), step2 = qs('#step2');
+  var orderSec = qs('#orderBox'), orderSum = qs('#orderBox .summary');
   function scrollToEl(el) {
     if (!el) return;
     var y = el.getBoundingClientRect().top + window.pageYOffset - 68;
@@ -1693,6 +1694,8 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     step1.hidden = n !== 1;
     manseView.hidden = n === 1;
     step2.hidden = n === 1;
+    if (orderSec) orderSec.classList.toggle('is-solo', n === 1);
+    if (n === 2 && orderSum) orderSum.classList.add('is-in');
     if (n === 2 && scroll) scrollToEl(manseView);
   }
   function calNote(msg) {

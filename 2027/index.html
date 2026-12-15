@@ -913,10 +913,6 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
             <div><dt>정가</dt><dd><s style="color:var(--ink3)">34,900원</s></dd></div>
           </dl>
           <div class="tot"><span>결제 금액</span><b>28,900<small>원</small></b></div>
-          <div id="sumPay" hidden>
-            <p class="payinfo">카드·간편결제는 <b>페이앱</b>으로 바로 결제되고, 무통장 입금은 <b>케이뱅크 100-301-474580</b>(예금주 접월당)로 보내 주시면 됩니다.</p>
-            <p class="kakao">결제 전 궁금한 점은 <a href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 접월당</a>으로 문의해 주세요.</p>
-          </div>
         </aside>
       </div>
 
@@ -1711,8 +1707,6 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     step1.hidden = n !== 1;
     manseView.hidden = n === 1;
     step2.hidden = n === 1;
-    var sumPay = qs('#sumPay');
-    if (sumPay) sumPay.hidden = n === 1;
     stepTabs.forEach(function (li, i) {
       li.classList.remove('on', 'done');
       if (n === 1) { if (i === 0) li.classList.add('on'); }

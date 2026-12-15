@@ -1478,6 +1478,7 @@ function buildManseHTML(sol, o) {
 
   var who = [o.name, o.gender, o.whenText || (sol.y + '.' + pad2(sol.m) + '.' + pad2(sol.d) + ' (' + o.calLabel + ')')];
   if (o.timeText) who.push(o.timeText);
+  who = who.filter(Boolean);
 
   return '' +
     '<div class="manse__in">' +

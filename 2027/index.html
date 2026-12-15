@@ -821,12 +821,15 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
 
           <!-- ---- 무료 만세력 미리보기 ---- -->
           <div class="manse" id="manseView" aria-live="polite" hidden></div>
+          <div id="manseActions" style="margin-top:16px;display:grid;gap:10px" hidden>
+            <button type="button" class="btn btn--gold btn--lg" id="goStep3Btn" style="width:100%">더 자세히 보기 →</button>
+            <div style="text-align:center"><button type="button" class="step-edit" id="editBtn0">사주 정보 수정하기</button></div>
+          </div>
 
           <!-- ---- 2단계: 연락처 · 결제 ---- -->
           <div id="step2" hidden>
             <div class="fgroup">
-              <div class="step-head">
-                <span class="step-badge"><i>2</i>연락처만 넣고 마무리</span>
+              <div class="step-head" style="justify-content:flex-end">
                 <button type="button" class="step-edit" id="editBtn">사주 정보 수정하기</button>
               </div>
               <div class="recap" id="recap"></div>
@@ -846,7 +849,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
             </div>
 
             <div class="fgroup">
-              <div class="step-head"><span class="step-badge"><i>3</i>결제 방법</span></div>
+              <div class="step-head"><span class="step-badge">결제하기</span></div>
               <div class="pay">
                 <label>
                   <input type="radio" name="payMethod" value="card" checked>
@@ -899,6 +902,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
           </div>
           <dl>
             <div><dt>정가</dt><dd><s style="color:var(--ink3)">34,900원</s></dd></div>
+            <div><dt style="color:var(--gold);font-weight:700">12월 한정 마지막 할인</dt><dd style="color:var(--gold);font-size:12px">적용 중</dd></div>
           </dl>
           <div class="tot"><span>결제 금액</span><b>28,900<small>원</small></b></div>
         </aside>
@@ -1690,13 +1694,16 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     var y = el.getBoundingClientRect().top + window.pageYOffset - 68;
     try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
   }
+  var manseActions = qs('#manseActions');
   function setStep(n, scroll) {
     step1.hidden = n !== 1;
     manseView.hidden = n === 1;
-    step2.hidden = n === 1;
-    if (orderSec) orderSec.classList.toggle('is-solo', n === 1);
-    if (n === 2 && orderSum) orderSum.classList.add('is-in');
+    if (manseActions) manseActions.hidden = n !== 2;
+    step2.hidden = n !== 3;
+    if (orderSec) orderSec.classList.toggle('is-solo', n !== 3);
+    if (n === 3 && orderSum) orderSum.classList.add('is-in');
     if (n === 2 && scroll) scrollToEl(manseView);
+    if (n === 3 && scroll) scrollToEl(step2);
   }
   function calNote(msg) {
     var el = qs('#calNote');
@@ -1734,7 +1741,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     var r = resolveBirth();
     if (r.err) { calNote(r.err); return; }
     calNote('');
-    if (step2.hidden) return;
+    if (manseView.hidden) return;
     drawManse(r.solar, {
       name: els.buyerName.value.trim(), gender: gender(), calLabel: calendarMode(),
       timeText: timeText() === '모름' ? '' : timeText(), topic: topicSel()
@@ -1873,6 +1880,9 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     setStep(2, true);
     if (window.fbq) fbq('trackCustom', 'ViewManse', { content_ids: [PID] });
   });
+  var goStep3Btn = qs('#goStep3Btn'), editBtn0 = qs('#editBtn0');
+  if (goStep3Btn) goStep3Btn.addEventListener('click', function () { setStep(3, true); });
+  if (editBtn0) editBtn0.addEventListener('click', function () { setStep(1); scrollToEl(step1); });
   qs('#editBtn').addEventListener('click', function () { setStep(1); scrollToEl(step1); });
   /* 1단계에서 Enter — 결제가 아니라 무료 미리보기로 간다 */
   step1.addEventListener('keydown', function (e) {

@@ -15,7 +15,8 @@
 <meta property="og:image" content="https://jeopwoldang.com/og-image.jpg">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0c11">
-<!-- 방문·유입 통계(자사몰 admin.html 과 같은 집계) — /story/ 로 들어온 UTM 도 함께 기록됩니다 -->
+<!-- 주문 저장 — 자사몰과 같은 Supabase orders 테이블(/store/jwd-orders.js) · 방문·유입 통계(admin.html 과 같은 집계, /story/ 로 들어온 UTM 도 함께 기록) -->
+<script src="/store/jwd-orders.js"></script>
 <script src="/store/jwd-track.js" defer></script>
 <style>
 @font-face{font-family:"JWD Serif";src:url("assets/fonts/NotoSerifKR-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -220,6 +221,63 @@ select#hour option{background:#171319;color:#f6efe1}
 .again{display:flex;justify-content:center;gap:18px;margin:22px 0 4px;font-size:12.5px;color:var(--ink-3)}
 .again button{color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(246,239,225,.24)}
 
+/* ---------- 주문서 (자사몰로 나가지 않고 이 화면에서) ---------- */
+.backbtn{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-3);
+  padding:7px 11px;border:1px solid rgba(246,239,225,.16);border-radius:999px;letter-spacing:.02em}
+.backbtn:active{background:rgba(246,239,225,.08)}
+.grp{display:flex;align-items:center;gap:10px;margin:2px 0 13px;font-family:var(--serif);font-size:14.5px;
+  font-weight:700;color:var(--gold);letter-spacing:.04em}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(230,200,143,.42),transparent)}
+.pblock{border-top:1px solid rgba(230,200,143,.16);margin-top:16px;padding-top:17px}
+.pblock:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.txt{width:100%;padding:14px 15px;border-radius:12px;border:1px solid rgba(246,239,225,.2);
+  background:rgba(255,255,255,.05);color:#fdf8ee;font-size:16px;font-family:var(--sans);letter-spacing:.01em}
+.txt::placeholder{color:rgba(246,239,225,.3);font-size:14px;letter-spacing:0}
+.txt:focus{outline:none;border-color:rgba(230,200,143,.8);background:rgba(255,255,255,.08)}
+textarea.txt{min-height:74px;line-height:1.6;resize:vertical}
+.field.bad .txt{border-color:rgba(232,151,139,.9);background:rgba(232,151,139,.09)}
+.errtxt{display:none;margin-top:6px;font-size:12px;line-height:1.5;color:#e8978b}
+.field.bad .errtxt{display:block}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.payopt{display:flex;flex-direction:column;gap:9px}
+.payopt label{display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border-radius:12px;
+  border:1px solid rgba(246,239,225,.16);background:rgba(255,255,255,.03);cursor:pointer;transition:.2s}
+.payopt input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:#c9a25e}
+.payopt b{display:block;font-size:14.5px;font-weight:600;color:#f6ecda}
+.payopt i{display:block;margin-top:3px;font-style:normal;font-size:12.2px;line-height:1.5;color:rgba(246,239,225,.55)}
+.payopt label.on{border-color:rgba(230,200,143,.8);background:rgba(230,200,143,.13)}
+.chkrow{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.62;color:rgba(246,239,225,.82);cursor:pointer}
+.chkrow input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:#c9a25e}
+.chkrow b{color:#ffe9bd;font-weight:600}
+.field.bad .chkrow{color:#e8978b}
+details.termsbox{margin-top:10px;border:1px solid rgba(246,239,225,.12);border-radius:12px;padding:0 13px;
+  background:rgba(255,255,255,.025)}
+details.termsbox summary{padding:11px 0;font-size:12.3px;color:rgba(246,239,225,.6);cursor:pointer;list-style:none}
+details.termsbox summary::-webkit-details-marker{display:none}
+details.termsbox summary::after{content:" + ";color:var(--gold-2)}
+details.termsbox[open] summary::after{content:" – "}
+details.termsbox p{margin:0 0 12px;font-size:12.2px;line-height:1.72;color:rgba(246,239,225,.58);word-break:keep-all}
+details.termsbox p b{color:#f0e2c6;font-weight:600}
+.kvrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;
+  border-bottom:1px solid rgba(246,239,225,.08)}
+.kvrow:last-of-type{border-bottom:0}
+.kvrow span{font-size:13px;color:rgba(246,239,225,.55);white-space:nowrap}
+.kvrow b{font-size:14.5px;font-weight:600;color:#fdf3df;text-align:right;word-break:break-all}
+.kvrow b.big{font-family:var(--serif);font-size:23px;letter-spacing:-.01em;color:#fff6e4}
+.acct{margin:16px 0 0;padding:16px;border-radius:14px;border:1px dashed rgba(230,200,143,.5);
+  background:rgba(230,200,143,.09);text-align:center}
+.acct span{display:block;font-size:11.5px;letter-spacing:.14em;color:rgba(230,200,143,.85)}
+.acct b{display:block;margin:9px 0 5px;font-family:var(--serif);font-size:18px;color:#fdf3df;word-break:break-all}
+.acct i{font-style:normal;font-size:12px;color:rgba(246,239,225,.5)}
+.ghostbtn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:13px;
+  border:1px solid rgba(246,239,225,.22);background:rgba(255,255,255,.04);font-size:14px;color:#f1e6d2}
+.ghostbtn:active{background:rgba(255,255,255,.09)}
+.note{margin:16px 0 0;font-size:13px;line-height:1.8;color:rgba(246,239,225,.66);word-break:keep-all}
+.note b{color:#fbeecd;font-weight:600}
+.sent{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--gold)}
+.sent[hidden]{display:none}
+#order .inner,#done .inner,#paid .inner{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+
 @media (max-height:780px){
   .inner{padding-top:calc(66px + env(safe-area-inset-top))}
   #form h1{font-size:clamp(23px,6.6vw,28px);margin-bottom:8px!important}
@@ -405,7 +463,7 @@ select#hour option{background:#171319;color:#f6efe1}
             <li>개운 배경화면 1종 무료</li>
           </ul>
           <div class="remain remain--card"><b>5명</b><span>선착순 오늘 남은 인원</span></div>
-          <a class="buy" href="https://jeopwoldang.com/?open=saju1&amp;utm_source=story_landing&amp;utm_medium=landing&amp;utm_campaign=saju1" rel="noopener">종합 사주분석지 신청하기 <span class="ar">›</span></a>
+          <button class="buy" type="button" id="buyBtn">종합 사주분석지 신청하기 <span class="ar">›</span></button>
           <p class="trust">해석과 검수는 11년 경력 사주명리사가 직접 합니다. AI는 표와 조판만 돕습니다.</p>
         </div>
       </div>
@@ -417,8 +475,201 @@ select#hour option{background:#171319;color:#f6efe1}
     </div>
   </section>
 
+  <!-- ===== 주문서 — 자사몰로 보내지 않고 이 화면에서 바로 ===== -->
+  <section class="view sheet" id="order" data-view="order" aria-label="주문서">
+    <div class="bg" style="background-image:url('assets/scene4_study.webp')"></div>
+    <div class="top">
+      <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
+      <button class="backbtn" type="button" id="orderBack">‹ 돌아가기</button>
+    </div>
+    <div class="inner">
+      <p class="eyebrow" style="margin-bottom:12px">주문서 · 종합 사주분석지</p>
+      <h1 style="font-size:clamp(23px,6.8vw,28px);margin-bottom:10px">받으실 곳과 결제만
+남았습니다</h1>
+      <p class="form-lead">조금 전에 적으신 생년월일로 채워 두었습니다. 다른 분 것이면 고쳐 주세요.</p>
+
+      <form class="panel" id="orderForm" novalidate>
+        <div class="pblock">
+          <div class="grp">상품</div>
+          <div class="field">
+            <div class="lbl">인원 <em>2인은 궁합·관계까지</em></div>
+            <div class="seg" id="segPersons">
+              <button type="button" data-persons="1" aria-pressed="true">1인 · 39,800원</button>
+              <button type="button" data-persons="2" aria-pressed="false">2인 · 70,000원</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pblock">
+          <div class="grp">나의 정보</div>
+          <div class="field" id="fName1">
+            <label class="lbl" for="oName1">이름</label>
+            <input class="txt" id="oName1" type="text" autocomplete="name" placeholder="분석지에 적을 이름">
+            <span class="errtxt">이름을 입력해 주세요.</span>
+          </div>
+          <div class="field" id="fGender1">
+            <div class="lbl">성별</div>
+            <div class="seg" id="segGender1">
+              <button type="button" data-g="f" aria-pressed="true">여성</button>
+              <button type="button" data-g="m" aria-pressed="false">남성</button>
+            </div>
+            <span class="errtxt">성별을 골라 주세요.</span>
+          </div>
+          <div class="field" id="fBirth1">
+            <label class="lbl" for="oBirth1">생년월일</label>
+            <input class="txt" id="oBirth1" type="text" inputmode="numeric" maxlength="8" placeholder="예) 19900204">
+            <span class="errtxt">생년월일 여덟 자리를 확인해 주세요.</span>
+          </div>
+          <div class="field" id="fCal1">
+            <div class="lbl">양력 / 음력</div>
+            <div class="seg" id="segCal1">
+              <button type="button" data-cal="solar" aria-pressed="true">양력</button>
+              <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
+            </div>
+            <label class="leap" id="oLeapRow1"><input type="checkbox" id="oLeap1"> 윤달입니다</label>
+          </div>
+          <div class="field" id="fTime1">
+            <label class="lbl" for="oTime1">태어난 시간 <em>모르면 비워 두세요</em></label>
+            <input class="txt" id="oTime1" type="text" inputmode="numeric" maxlength="5" placeholder="예) 1330 (13시 30분)">
+            <span class="errtxt">시간은 숫자 네 자리로 적어 주세요. 예) 오후 1시 → 1300</span>
+          </div>
+        </div>
+
+        <div class="pblock" id="partnerBlock" hidden>
+          <div class="grp">상대방 정보</div>
+          <div class="field" id="fName2">
+            <label class="lbl" for="oName2">이름</label>
+            <input class="txt" id="oName2" type="text" placeholder="상대방 이름">
+            <span class="errtxt">상대방 이름을 입력해 주세요.</span>
+          </div>
+          <div class="field" id="fGender2">
+            <div class="lbl">성별</div>
+            <div class="seg" id="segGender2">
+              <button type="button" data-g="f" aria-pressed="false">여성</button>
+              <button type="button" data-g="m" aria-pressed="false">남성</button>
+            </div>
+            <span class="errtxt">상대방 성별을 골라 주세요.</span>
+          </div>
+          <div class="field" id="fBirth2">
+            <label class="lbl" for="oBirth2">생년월일</label>
+            <input class="txt" id="oBirth2" type="text" inputmode="numeric" maxlength="8" placeholder="예) 19910517">
+            <span class="errtxt">생년월일 여덟 자리를 확인해 주세요.</span>
+          </div>
+          <div class="field" id="fCal2">
+            <div class="lbl">양력 / 음력</div>
+            <div class="seg" id="segCal2">
+              <button type="button" data-cal="solar" aria-pressed="true">양력</button>
+              <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
+            </div>
+            <label class="leap" id="oLeapRow2"><input type="checkbox" id="oLeap2"> 윤달입니다</label>
+          </div>
+          <div class="field" id="fTime2">
+            <label class="lbl" for="oTime2">태어난 시간 <em>모르면 비워 두세요</em></label>
+            <input class="txt" id="oTime2" type="text" inputmode="numeric" maxlength="5" placeholder="예) 2140 (21시 40분)">
+            <span class="errtxt">시간은 숫자 네 자리로 적어 주세요. 예) 밤 9시 → 2100</span>
+          </div>
+        </div>
+
+        <div class="pblock">
+          <div class="grp">받으실 곳</div>
+          <div class="field" id="fBuyer">
+            <label class="lbl" for="oBuyer">주문하시는 분 성함</label>
+            <input class="txt" id="oBuyer" type="text" autocomplete="name" placeholder="이름">
+            <span class="errtxt">성함을 입력해 주세요.</span>
+          </div>
+          <div class="field" id="fPhone">
+            <label class="lbl" for="oPhone">휴대폰 번호</label>
+            <input class="txt" id="oPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+            <span class="errtxt">연락이 닿는 번호를 확인해 주세요.</span>
+          </div>
+          <div class="field" id="fEmail">
+            <label class="lbl" for="oEmail">이메일 <em>분석지 받으실 곳</em></label>
+            <input class="txt" id="oEmail" type="email" autocomplete="email" placeholder="example@email.com">
+            <span class="errtxt">이메일 주소를 확인해 주세요. 분석지는 이 주소로 보냅니다.</span>
+          </div>
+          <div class="field" id="fQuestion">
+            <label class="lbl" for="oQuestion">미리 남기실 질문 <em>선택</em></label>
+            <textarea class="txt" id="oQuestion" rows="3" placeholder="지금 제일 궁금한 것 하나 (예: 이직 시기, 돈이 새는 이유)"></textarea>
+          </div>
+        </div>
+
+        <div class="pblock">
+          <div class="grp">결제 방법</div>
+          <div class="payopt" id="payOpt">
+            <label class="on"><input type="radio" name="payMethod" value="card" checked><span><b>카드 · 간편결제</b><i>신용카드 · 네이버페이 · 토스페이</i></span></label>
+            <label><input type="radio" name="payMethod" value="bank"><span><b>무통장 입금</b><i>케이뱅크 100-301-474580 · 예금주 접월당</i></span></label>
+          </div>
+        </div>
+
+        <div class="pblock">
+          <div class="grp">동의</div>
+          <div class="field" id="fAgree">
+            <label class="chkrow"><input type="checkbox" id="oAgree">
+              <span>개인정보 수집·이용과 <b>환불규정</b>, 만 14세 이상임을 확인했고 이에 동의합니다. (필수)</span></label>
+            <details class="termsbox">
+              <summary>개인정보 · 환불규정 보기</summary>
+              <p><b>개인정보</b> — 이름·연락처·이메일·출생 정보를 분석지 제작과 파일 발송 목적으로만 씁니다. 발송 후 1개월 뒤 파기합니다.</p>
+              <p><b>환불</b> — 분석지는 입금·결제가 확인되는 순간부터 제작이 시작됩니다. 발송 전에 취소하시면 진행 작업비 50%를 빼고 50%만 환불되고, 발송이 끝난 뒤에는 환불되지 않습니다. 늦어지거나 잘못 보내진 경우에는 100% 환불하거나 다시 써서 보내드립니다.</p>
+            </details>
+          </div>
+        </div>
+
+        <p class="err" id="orderErr" role="alert"></p>
+        <button class="submit" id="orderSubmit" type="submit">39,800원 결제하기</button>
+        <p class="smallprint">카드·간편결제는 페이앱 결제창에서 끝나고, 주문 내역은 접월당 자사몰 주문 관리로 접수됩니다.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 주문 접수(무통장 입금) ===== -->
+  <section class="view sheet" id="done" data-view="done" aria-label="주문 접수 완료">
+    <div class="bg" style="background-image:url('assets/scene3_door.webp')"></div>
+    <div class="top">
+      <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
+      <button class="backbtn" type="button" data-home>처음으로</button>
+    </div>
+    <div class="inner">
+      <p class="eyebrow" style="margin-bottom:12px">주문 접수</p>
+      <h1 style="font-size:clamp(23px,6.8vw,28px);margin-bottom:14px">잘 받았습니다.
+이제 입금만 남았어요</h1>
+      <div class="panel">
+        <div class="kvrow"><span>입금하실 금액</span><b class="big" id="doneAmount">—</b></div>
+        <div class="kvrow"><span>주문번호</span><b id="doneNo">—</b></div>
+        <div class="kvrow"><span>입금자명</span><b id="donePayer">—</b></div>
+        <div class="kvrow"><span>받으실 이메일</span><b id="doneEmail">—</b></div>
+        <div class="acct"><span>입금 계좌</span><b>케이뱅크 100-301-474580</b><i>예금주 접월당</i></div>
+        <button class="ghostbtn" type="button" id="copyAcct">계좌번호 복사</button>
+        <p class="sent" id="copyOk" hidden>계좌번호를 복사했습니다</p>
+        <p class="note">입금자명이 주문하신 분과 다르면 확인이 조금 늦어질 수 있습니다. 입금이 확인되면 <b>결제 확인 메일</b>을 보내드리고, 그때부터 분석이 시작됩니다. 평균 6시간, 늦어도 12시간 안에 이 메일로 분석지를 보내드립니다.</p>
+      </div>
+      <button class="ghostbtn" type="button" data-home>처음으로 돌아가기</button>
+    </div>
+  </section>
+
+  <!-- ===== 카드·간편결제 완료(페이앱 결제창에서 돌아온 화면) ===== -->
+  <section class="view sheet" id="paid" data-view="paid" aria-label="결제 완료">
+    <div class="bg" style="background-image:url('assets/scene3_door.webp')"></div>
+    <div class="top">
+      <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
+      <button class="backbtn" type="button" data-home>처음으로</button>
+    </div>
+    <div class="inner">
+      <p class="eyebrow" style="margin-bottom:12px">카드 · 간편결제</p>
+      <h1 style="font-size:clamp(23px,6.8vw,28px);margin-bottom:14px">결제가 끝났습니다</h1>
+      <div class="panel">
+        <div class="kvrow"><span>결제 금액</span><b class="big" id="paidAmount">—</b></div>
+        <div class="kvrow"><span>주문번호</span><b id="paidNo">—</b></div>
+        <div class="kvrow"><span>받으실 이메일</span><b id="paidEmail">주문서에 적으신 이메일</b></div>
+        <p class="note">결제가 확인되면 <b>[접월당] 결제가 확인되었습니다</b> 메일을 보내드립니다. 그때부터 분석이 시작되고, 평균 6시간, 늦어도 12시간 안에 분석지를 보내드립니다.</p>
+        <p class="note">분석지를 받으신 날부터 10일간 카카오채널 <b>접월당</b>으로 추가 질문을 받습니다. 실시간 상담은 아니니 궁금한 점은 한 번에 모아 남겨 주세요.</p>
+        <p class="note" style="color:rgba(246,239,225,.45);font-size:12.2px">결제를 취소하셨거나 창을 닫으셨다면 주문이 끝나지 않았을 수 있습니다. 그때는 처음부터 다시 신청해 주세요.</p>
+      </div>
+      <button class="ghostbtn" type="button" data-home>처음으로 돌아가기</button>
+    </div>
+  </section>
+
   <div class="stickycta" id="stickyCta" aria-hidden="true">
-    <a href="https://jeopwoldang.com/?open=saju1&amp;utm_source=story_landing&amp;utm_medium=landing&amp;utm_campaign=saju1" class="btn" id="stickyBtn" rel="noopener">종합 사주분석지 신청하기 · 39,800원 <span class="ar">›</span></a>
+    <button type="button" class="btn" id="stickyBtn">종합 사주분석지 신청하기 · 39,800원 <span class="ar">›</span></button>
   </div>
 
 </div>
@@ -788,8 +1039,452 @@ document.addEventListener("DOMContentLoaded", () => {
     es.forEach(e=>{ buySeen = e.intersectionRatio >= .12; });
     upd();
   }, {root:res, threshold:[0, .12, .3, .6]});
-  io.observe(document.querySelector(".offer"));
+  io.observe(document.querySelector(".buy"));   /* 가격 카드의 신청 버튼이 화면에 들어오면 하단 바는 사라진다 */
 });
+</script>
+<script>
+/* =========================================================
+   주문서 — /story/ 안에서 바로 주문 → Supabase(orders) → 페이앱 결제창
+   · 주문 저장 규격은 자사몰(/store/)과 같습니다 → /store/jwd-orders.js 의 JWDOrders.create()
+   · 결제도 자사몰과 같은 페이앱(PayApp) JS API, 결제 통보는 같은 Edge Function(payapp-feedback)
+   · 무료 맛보기에서 적은 양/음력·생년월일·시간·성별은 주문서에 그대로 채워 둡니다(고칠 수 있음)
+   ========================================================= */
+(function(){
+  'use strict';
+
+  const ORDER = {
+    price:{ 1:39800, 2:70000 },
+    pid:  { 1:'saju1', 2:'saju2' },
+    pname:{ 1:'종합 사주분석지 · 1인', 2:'종합 사주분석지 · 2인' },
+    pay:{ userid:'jeopwoldang', shopname:'접월당',
+          script:'https://lite.payapp.kr/public/api/v2/payapp-lite.js',
+          paytypes:'card,naverpay,tosspay' },
+    feedback:'https://oxolhemvfmjabcxmxeuh.supabase.co/functions/v1/payapp-feedback',
+    web3forms:'e864e123-edd1-4ad4-90e3-c1260b73844e',
+    back:'https://jeopwoldang.com/story/',
+    account:'100-301-474580'
+  };
+  const S = { persons:1, busy:false };
+
+  const $ = id => document.getElementById(id);
+  const num = v => String(v == null ? '' : v).replace(/\D/g, '');
+  const fmtWon = n => Number(n || 0).toLocaleString('ko-KR') + '원';
+
+  /* ---------- 작은 도우미 ---------- */
+  function pressed(box){ return box ? box.querySelector('[aria-pressed="true"]') : null; }
+  function setPressed(box, attr, val){
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
+  }
+  function groupVal(box, attr){ const b = pressed(box); return b ? b.dataset[attr] : ''; }
+  function bad(fieldId, on){
+    const f = $(fieldId);
+    if (f) f.classList.toggle('bad', !!on);
+    return !on;
+  }
+  /* 자동으로 채운 칸 — 손님이 직접 고친 칸은 다시 건드리지 않는다 */
+  function autoFill(inp, val){
+    if (!inp || !val) return;
+    if (!inp.value || inp.dataset.auto === inp.value){ inp.value = val; inp.dataset.auto = val; }
+  }
+  function autoGroup(box, attr, val){
+    if (!box || !val) return;
+    if (!box.dataset.auto || groupVal(box, attr) === box.dataset.auto){ setPressed(box, attr, val); box.dataset.auto = val; }
+  }
+
+  const payMethod = () => (document.querySelector('#payOpt input:checked') || {}).value || 'card';
+
+  function paintPay(){
+    document.querySelectorAll('#payOpt label').forEach(l => l.classList.toggle('on', !!l.querySelector('input').checked));
+  }
+  function paintSubmit(){
+    const card = payMethod() === 'card';
+    $('orderSubmit').textContent = fmtWon(ORDER.price[S.persons]) + (card ? ' 결제하기' : ' 주문서 보내기');
+  }
+
+  /* ---------- 무료 맛보기 → 주문서 ---------- */
+  function openOrder(){
+    prefill();
+    $('orderErr').textContent = '';
+    try { if (window.JWDTRACK) window.JWDTRACK.checkout(ORDER.pid[S.persons]); } catch(e){}
+    show('order');
+  }
+
+  function prefill(){
+    const birth = num($('birth').value);
+    const cal = groupVal($('segCal'), 'cal') || 'solar';
+    const gender = groupVal($('segGender'), 'g') || 'f';
+    const hour = $('hour').value;
+    autoFill($('oBirth1'), birth);
+    autoFill($('oTime1'), hour === '' ? '' : String(hour).padStart(2,'0') + ':00');
+    autoGroup($('segGender1'), 'g', gender);
+    autoGroup($('segCal1'), 'cal', cal);
+    const l1 = $('oLeap1');
+    if (!l1.dataset.auto || l1.dataset.auto === String(l1.checked)){
+      l1.checked = $('leapChk').checked;
+      l1.dataset.auto = String(l1.checked);
+    }
+    $('oLeapRow1').classList.toggle('show', groupVal($('segCal1'), 'cal') === 'lunar');
+  }
+
+  /* ---------- 읽기 · 검사 ---------- */
+  function readPerson(n){
+    return {
+      name: $('oName' + n).value.trim(),
+      gender: groupVal($('segGender' + n), 'g'),
+      birth: num($('oBirth' + n).value),
+      cal: groupVal($('segCal' + n), 'cal') || 'solar',
+      leap: $('oLeap' + n).checked,
+      time: num($('oTime' + n).value)
+    };
+  }
+
+  function checkPerson(n){
+    const p = readPerson(n);
+    const errB = $('fBirth' + n).querySelector('.errtxt');
+    let ok = true;
+    ok = bad('fName' + n, !p.name) && ok;
+    ok = bad('fGender' + n, !p.gender) && ok;
+
+    let birthOk = p.birth.length === 8;
+    let msg = '생년월일 여덟 자리를 확인해 주세요.';
+    if (birthOk){
+      const y = +p.birth.slice(0,4), m = +p.birth.slice(4,6), d = +p.birth.slice(6,8);
+      if (y < 1900 || y > 2027 || m < 1 || m > 12){
+        birthOk = false; msg = '1900년부터 2027년 사이 생년월일로 확인해 주세요.';
+      } else if (p.cal === 'solar'){
+        if (d < 1 || d > mdays(y, m)){ birthOk = false; msg = '달력에 없는 날짜입니다. 다시 확인해 주세요.'; }
+      } else {
+        if (p.leap && lunarLeapMonth(y) !== m){ birthOk = false; msg = y + '년 음력 ' + m + '월에는 윤달이 없습니다.'; }
+        else if (d < 1 || d > (p.leap ? lunarLeapDays(y) : lunarMonthDays(y, m))){ birthOk = false; msg = '음력 날짜를 다시 확인해 주세요.'; }
+      }
+    }
+    errB.textContent = msg;
+    ok = bad('fBirth' + n, !birthOk) && ok;
+
+    /* 시간은 비워 두면 '모름', 적었다면 24시간 네 자리 */
+    const tOk = p.time.length === 0
+      || (p.time.length === 4 && +p.time.slice(0,2) <= 23 && +p.time.slice(2,4) <= 59);
+    ok = bad('fTime' + n, !tOk) && ok;
+    return ok;
+  }
+
+  function validate(){
+    let ok = true;
+    ok = checkPerson(1) && ok;
+    if (S.persons === 2) ok = checkPerson(2) && ok;
+    ok = bad('fBuyer', !$('oBuyer').value.trim()) && ok;
+    ok = bad('fPhone', num($('oPhone').value).length < 10) && ok;
+    ok = bad('fEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('oEmail').value.trim())) && ok;
+    ok = bad('fAgree', !$('oAgree').checked) && ok;
+    if (!ok){
+      $('orderErr').textContent = '빨간색으로 표시된 칸을 확인해 주세요.';
+      const f = document.querySelector('#orderForm .field.bad');
+      if (f) f.scrollIntoView({behavior:'smooth', block:'center'});
+    } else {
+      $('orderErr').textContent = '';
+    }
+    return ok;
+  }
+
+  /* ---------- 주문서 → 주문 기록(자사몰과 같은 규격) ---------- */
+  function birthRec(pid, persons, n, p){
+    const full = ORDER.pname[persons];
+    const title = persons === 2 ? full.replace(/\s*·\s*2인$/, '') : full;
+    const who = persons === 2 ? (n === 1 ? '나의 정보' : '상대방 정보') : '나의 정보';
+    return {
+      productId:pid, productName:full, kind:'사주', person:n, persons:persons,
+      label:title + ' · ' + who,
+      name:p.name,
+      gender:p.gender === 'm' ? '남성' : '여성',
+      calendar:p.cal === 'solar' ? '양력' : (p.leap ? '음력 윤달' : '음력'),
+      birth:p.birth,
+      time:p.time.length === 4 ? p.time.slice(0,2) + ':' + p.time.slice(2,4) : '모름',
+      question:'', extras:[]
+    };
+  }
+
+  function collect(){
+    const persons = S.persons, pid = ORDER.pid[persons], full = ORDER.pname[persons];
+    const p1 = readPerson(1), p2 = persons === 2 ? readPerson(2) : null;
+    const question = $('oQuestion').value.trim();
+    const births = [birthRec(pid, persons, 1, p1)];
+    if (p2) births.push(birthRec(pid, persons, 2, p2));
+    if (question) births[0].question = question;   /* 남기신 질문은 '나의 정보' 칸에 붙여 관리자 화면에 바로 보이게 */
+    const buyer = $('oBuyer').value.trim();
+    return {
+      persons, pid, births,
+      items:[{ id:pid, name:full, option:persons + '인', cover:'', elem:'', qty:1,
+               price:ORDER.price[persons], amount:ORDER.price[persons],
+               owners:0, ownerFee:0, type:'saju', cat:'saju', gift:null, gifts:[], giftText:'' }],
+      buyer, phone:$('oPhone').value.trim(), email:$('oEmail').value.trim(), payer:buyer,
+      total:ORDER.price[persons], payMethod:payMethod()
+    };
+  }
+
+  function orderNo(){
+    const d = new Date();
+    const ymd = String(d.getFullYear()) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    return 'JWD-' + ymd + '-' + String(Math.floor(Math.random()*9000) + 1000);
+  }
+
+  /* 유입 기록 — 자사몰 admin.html 이 읽는 customer.inflow 규격에 맞춥니다.
+     UTM·외부 referrer 가 없으면 스토리 랜딩 유입으로 남깁니다. */
+  function inflow(pid){
+    let inf = {};
+    try { if (window.JWDTRACK && typeof window.JWDTRACK.inflow === 'function') inf = window.JWDTRACK.inflow() || {}; }
+    catch(e){ inf = {}; }
+    if (!inf.utm_source && !inf.referrer){
+      inf = { utm_source:'story_landing', utm_medium:'landing', utm_campaign:pid };
+    }
+    return inf;
+  }
+
+  function buildRecord(o, no){
+    const at = new Date().toISOString();
+    return {
+      id:no, no:no, orderedAt:at, status:'입금대기',
+      history:[{ status:'입금대기', at:at }],
+      test:false,
+      items:o.items, births:o.births, hasBirth:true, persons:o.persons,
+      total:o.total, payMethod:o.payMethod,
+      customer:{ name:o.buyer, phone:o.phone, email:o.email, payer:o.payer, inflow:inflow(o.pid) },
+      memo:'스토리 랜딩(/story/) 직접 주문 · ' + o.persons + '인',
+      source:'story',
+      agree:{ privacy:true, refund:true, age:true }
+    };
+  }
+
+  async function saveOrder(o, no){
+    try {
+      if (!window.JWDOrders) throw new Error('jwd-orders.js 없음');
+      await window.JWDOrders.create(buildRecord(o, no));
+      return true;
+    } catch(e){
+      console.warn('[접월당] 주문을 저장하지 못했습니다.', e);
+      return false;
+    }
+  }
+
+  /* 주문 접수 알림 — 자사몰과 같은 web3forms. 실패해도 주문·결제는 그대로 진행합니다. */
+  function notify(o, no){
+    try {
+      const L = [];
+      L.push('[접월당 주문] ' + no);
+      L.push('주문자: ' + o.buyer + ' / 입금자: ' + o.payer);
+      L.push('연락처: ' + o.phone);
+      L.push('이메일: ' + o.email);
+      L.push('결제방법: ' + (o.payMethod === 'bank' ? '무통장 입금(케이뱅크)' : '카드·간편결제(페이앱)'));
+      L.push('유입: ' + JSON.stringify(inflow(o.pid)));
+      L.push('');
+      L.push('■ 주문 상품');
+      o.items.forEach(i => L.push('- ' + i.name + ' (' + i.option + ') × ' + i.qty + ' = ' + fmtWon(i.amount)));
+      L.push('합계: ' + fmtWon(o.total));
+      L.push('');
+      L.push('■ 출생 정보');
+      o.births.forEach(b => L.push('- ' + b.label + ': ' + b.name + ' / ' + b.gender + ' / ' + b.birth + '(' + b.calendar + ') / ' + b.time + (b.question ? ' / 질문: ' + b.question : '')));
+      fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', Accept:'application/json' },
+        body:JSON.stringify({
+          access_key: ORDER.web3forms,
+          subject:'[접월당 주문] ' + no + ' · ' + o.buyer + ' · ' + fmtWon(o.total),
+          from_name:'접월당 · 스토리 주문',
+          email:o.email,
+          '주문번호':no, '주문자':o.buyer, '연락처':o.phone, '결제금액':fmtWon(o.total),
+          message:L.join('\n')
+        })
+      })['catch'](e => console.warn('[접월당] 주문 알림 메일을 보내지 못했습니다.', e));
+    } catch(e){ console.warn('[접월당] 주문 알림 실패', e); }
+  }
+
+  /* ---------- 페이앱 결제창 (자사몰과 같은 방식) ---------- */
+  function loadPayApp(){
+    return new Promise((resolve, reject) => {
+      const ready = () => {
+        if (window.PayApp && !window.PayApp.$ && window.jQuery) window.PayApp.$ = window.PayApp.jQuery = window.jQuery;
+        if (window.PayApp && window.PayApp.$) return resolve(window.PayApp);
+        reject(new Error('PayApp 초기화 실패'));
+      };
+      if (window.PayApp) return ready();
+      const s = document.createElement('script');
+      s.src = ORDER.pay.script;
+      s.async = true;
+      s.onload = ready;
+      s.onerror = () => reject(new Error('페이앱 스크립트를 불러오지 못했습니다'));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function payStart(o, no){
+    await loadPayApp();
+    try { localStorage.setItem('jwd_mail_' + no, o.email || ''); } catch(e){}
+    const back = ORDER.back + '?order_download=' + encodeURIComponent(no) + '&amt=' + encodeURIComponent(o.total);
+    window.PayApp.setDefault({
+      userid:ORDER.pay.userid, shopname:ORDER.pay.shopname,
+      charset:'utf-8', smsuse:'n', openpaytype:ORDER.pay.paytypes
+    });
+    window.PayApp.setTarget('_self');           /* 모바일 팝업 차단을 피해 현재 창에서 결제창으로 */
+    window.PayApp.call({
+      goodname: no + ' · 종합 사주분석지 · ' + o.persons + '인',
+      price: String(o.total),
+      recvphone: num(o.phone),
+      memo: '주문번호 ' + no + ' · ' + o.persons + '인',
+      var1: no,
+      var2: 'story',
+      redirectpay:'1',
+      redirect:'self',
+      redirecturl: back,
+      returnurl: back,
+      feedbackurl: ORDER.feedback
+    });
+  }
+
+  async function submitOrder(e){
+    e.preventDefault();
+    if (S.busy) return;
+    if (!validate()) return;
+
+    const o = collect();
+    const no = orderNo();
+    const btn = $('orderSubmit');
+    const label = btn.textContent;
+    S.busy = true;
+    btn.disabled = true;
+    btn.textContent = o.payMethod === 'card' ? '결제창 여는 중…' : '주문 접수 중…';
+
+    try {
+      const saved = await saveOrder(o, no);
+      if (!saved) throw new Error('save-failed');
+      notify(o, no);
+      if (o.payMethod === 'card'){ await payStart(o, no); return; }   /* 결제창으로 넘어갑니다 */
+      showDone(o, no);
+    } catch(err){
+      console.warn('[접월당] 주문 처리 실패', err);
+      const e2 = $('orderErr');
+      e2.textContent = (err && err.message === 'save-failed')
+        ? '주문을 접수하지 못했습니다. 잠시 뒤 다시 시도하시거나 카카오채널 ‘접월당’으로 알려 주세요.'
+        : '결제창을 열지 못했습니다. 잠시 뒤 다시 시도하시거나 결제 방법을 무통장 입금으로 바꿔 주세요.';
+      e2.scrollIntoView({behavior:'smooth', block:'center'});
+    } finally {
+      S.busy = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
+  function showDone(o, no){
+    $('doneAmount').textContent = fmtWon(o.total);
+    $('doneNo').textContent = no;
+    $('donePayer').textContent = o.payer;
+    $('doneEmail').textContent = o.email;
+    $('copyOk').hidden = true;
+    show('done');
+  }
+
+  /* ---------- 페이앱 결제창에서 돌아온 화면 ---------- */
+  function paidReturn(){
+    let q;
+    try { q = new URLSearchParams(location.search); } catch(e){ return; }
+    const no = q.get('order_download') || q.get('paid');
+    if (!no) return;
+    const amt = Number(q.get('amt')) || 0;
+    $('paidNo').textContent = no;
+    $('paidAmount').textContent = amt ? fmtWon(amt) : '결제 금액 확인';
+    try {
+      const addr = localStorage.getItem('jwd_mail_' + no) || '';
+      if (addr) $('paidEmail').textContent = addr;
+    } catch(e){}
+    show('paid');
+    try { history.replaceState(null, '', location.pathname); } catch(e){}
+  }
+
+  /* ---------- 준비 ---------- */
+  function init(){
+    ['segGender1','segCal1','segGender2','segCal2'].forEach(id => {
+      const box = $(id);
+      if (box) box.dataset.auto = groupVal(box, id.indexOf('Gender') > -1 ? 'g' : 'cal');
+    });
+
+    $('buyBtn').addEventListener('click', openOrder);
+    $('stickyBtn').addEventListener('click', openOrder);
+    $('orderBack').addEventListener('click', () => show('result'));
+
+    /* 인원 */
+    $('segPersons').addEventListener('click', e => {
+      const b = e.target.closest('button[data-persons]');
+      if (!b) return;
+      S.persons = Number(b.dataset.persons);
+      setPressed($('segPersons'), 'persons', b.dataset.persons);
+      $('partnerBlock').hidden = S.persons !== 2;
+      paintSubmit();
+    });
+
+    /* 양력/음력 · 성별 */
+    [1,2].forEach(n => {
+      const sc = $('segCal' + n), sg = $('segGender' + n);
+      sc.addEventListener('click', e => {
+        const b = e.target.closest('button[data-cal]');
+        if (!b) return;
+        setPressed(sc, 'cal', b.dataset.cal);
+        $('oLeapRow' + n).classList.toggle('show', b.dataset.cal === 'lunar');
+        if (b.dataset.cal !== 'lunar') $('oLeap' + n).checked = false;
+        bad('fCal' + n, false);
+      });
+      sg.addEventListener('click', e => {
+        const b = e.target.closest('button[data-g]');
+        if (!b) return;
+        setPressed(sg, 'g', b.dataset.g);
+        bad('fGender' + n, false);
+      });
+    });
+
+    /* 숫자 칸 정리 */
+    [1,2].forEach(n => {
+      const b = $('oBirth' + n), t = $('oTime' + n);
+      b.addEventListener('input', () => { b.value = num(b.value).slice(0, 8); bad('fBirth' + n, false); });
+      t.addEventListener('input', () => {
+        const d = num(t.value).slice(0, 4);
+        t.value = d.length === 4 ? d.slice(0,2) + ':' + d.slice(2,4) : d;
+        bad('fTime' + n, false);
+      });
+    });
+
+    /* 주문자 이름은 '나의 정보' 이름을 따라갑니다(직접 고치면 그대로 둠) */
+    $('oBuyer').addEventListener('input', () => {
+      const n1 = $('oName1'), v = $('oBuyer').value.trim();
+      if (!n1.value.trim() || n1.dataset.auto === n1.value){ n1.value = v; n1.dataset.auto = v; }
+      bad('fBuyer', false);
+    });
+    $('oName1').addEventListener('input', () => bad('fName1', false));
+    $('oName2').addEventListener('input', () => bad('fName2', false));
+    $('oPhone').addEventListener('input', () => bad('fPhone', false));
+    $('oEmail').addEventListener('input', () => bad('fEmail', false));
+    $('oAgree').addEventListener('change', () => bad('fAgree', false));
+
+    /* 결제 방법 */
+    $('payOpt').addEventListener('change', () => { paintPay(); paintSubmit(); });
+
+    /* 계좌번호 복사 */
+    $('copyAcct').addEventListener('click', async () => {
+      const ok = $('copyOk');
+      try { await navigator.clipboard.writeText(ORDER.account); ok.textContent = '계좌번호를 복사했습니다'; }
+      catch(e){ ok.textContent = '복사가 안 되면 케이뱅크 100-301-474580 으로 보내 주세요'; }
+      ok.hidden = false;
+    });
+
+    /* 처음으로 */
+    document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => show('p0')));
+
+    $('orderForm').addEventListener('submit', submitOrder);
+
+    paintPay();
+    paintSubmit();
+    paidReturn();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 </body>
 </html>

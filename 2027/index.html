@@ -498,6 +498,7 @@ body.lb-open .mbar{display:none!important}
 
 /* ---------- 무료 맛보기 · 가격 공개 ---------- */
 .hero-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink3)}
+#step1{scroll-margin-top:76px}
 .btn--lg{min-height:56px;font-size:16px;font-weight:700;padding:0 26px}
 .try{padding-top:40px}
 .try .sec-head h2 em{font-style:normal;color:var(--gold)}
@@ -612,7 +613,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
         <p class="lead">1월부터 12월까지, 돈이 붙는 달과 조심할 달. 이직·이사처럼 크게 움직여야 할 시기까지 — 내 사주로 미리 짚어 드립니다.</p>
 
         <div class="cta-row">
-          <a class="btn btn--gold" href="#freeBox">내 사주명식 무료로 보기</a>
+          <a class="btn btn--gold" href="#freeBox" data-go-free>내 사주명식 무료로 보기</a>
           <a class="btn btn--ghost" href="#preview">리포트 먼저 보기</a>
         </div>
         <p class="hero-note">가입도 결제도 없이 1분 — 생년월일만 적으면 내 사주명식과 2027년 핵심 세 줄을 바로 보여 드립니다.</p>
@@ -1144,7 +1145,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
 
 <!-- 모바일 하단 고정 바 -->
 <div class="mbar" id="mbar" aria-hidden="true">
-  <a class="btn btn--gold btn--block" href="#freeBox">내 사주명식 먼저 보기</a>
+  <a class="btn btn--gold btn--block" href="#freeBox" data-go-free>내 사주명식 먼저 보기</a>
 </div>
 
 <script src="../store/jwd-orders.js"></script>
@@ -1948,6 +1949,13 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
   var finalCta = qs('#finalCta');
   if (finalCta) finalCta.addEventListener('click', function (e) {
     if (!manseView.hidden) { e.preventDefault(); setStep(3, true); }
+  });
+  /* 무료 맛보기로 바로 — 결과를 이미 본 사람은 결과 자리로 */
+  qsa('a[data-go-free]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      scrollToEl(manseView.hidden ? step1 : manseView);
+    });
   });
   if (editBtn0) editBtn0.addEventListener('click', function () { setStep(1); scrollToEl(step1); });
   qs('#editBtn').addEventListener('click', function () { setStep(1); scrollToEl(step1); });

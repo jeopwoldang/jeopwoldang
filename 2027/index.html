@@ -107,26 +107,30 @@ button{font:inherit}
 .head-link span{color:var(--gold2)}
 
 /* ---------- 히어로 ---------- */
-.hero{padding:30px 0 8px}
-.hero .in{display:grid;gap:30px}
+.hero{padding:22px 0 8px}
+.hero .in{display:grid;gap:22px}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
 .kicker::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(27px,6.6vw,44px);line-height:1.36;letter-spacing:-.025em;margin:14px 0 0}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(27px,6.6vw,44px);line-height:1.36;letter-spacing:-.025em;margin:12px 0 0}
 h1 em{font-style:normal;color:var(--gold)}
-.lead{margin:16px 0 0;font-size:14.5px;line-height:1.9;color:var(--ink2);max-width:33em}
+.lead{margin:13px 0 0;font-size:14.5px;line-height:1.85;color:var(--ink2);max-width:33em}
 .price{margin-top:24px;display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
 .price s{font-size:14px;color:var(--ink3);text-decoration-thickness:1px;text-underline-offset:3px}
 .price b{font-family:var(--disp);font-weight:600;font-size:clamp(32px,9vw,42px);line-height:1;color:var(--gold);letter-spacing:.01em}
 .price b small{font-family:var(--sans);font-size:15px;font-weight:600;margin-left:-1px;letter-spacing:0}
 .price .tag{font-size:11px;font-weight:800;color:#2A1C07;background:linear-gradient(180deg,#F9EBC7,#E4C07E);padding:4px 10px;border-radius:999px;letter-spacing:-.01em}
 .price-note{margin:9px 0 0;font-size:12px;color:var(--ink3)}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .cta-row .btn{flex:1 1 auto}
+.btn--hero{min-height:57px;font-size:16px;letter-spacing:-.02em}
 @media (min-width:520px){.cta-row .btn{flex:0 0 auto}}
-.trust{display:flex;flex-wrap:wrap;gap:6px 15px;margin:22px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink3)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 15px;margin:18px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink3)}
 .trust li{position:relative;padding-left:12px}
 .trust li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--gold3)}
 .trust b{color:var(--ink2);font-weight:600}
+@media (max-width:519px){
+  .trust{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:16px;font-size:12px}
+}
 
 .hero-art{position:relative;justify-self:center;width:min(100%,300px);padding:0 0 6px}
 .hero-art .back{position:absolute;inset:18px -14px auto auto;width:82%;border-radius:12px;overflow:hidden;opacity:.55;transform:rotate(4.5deg);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px -24px #000}
@@ -497,7 +501,7 @@ body.lb-open .mbar{display:none!important}
 
 
 /* ---------- 무료 맛보기 · 가격 공개 ---------- */
-.hero-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink3)}
+.hero-note{margin:9px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink3)}
 #step1{scroll-margin-top:76px}
 .btn--lg{min-height:56px;font-size:16px;font-weight:700;padding:0 26px}
 .try{padding-top:40px}
@@ -613,8 +617,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
         <p class="lead">1월부터 12월까지, 돈이 붙는 달과 조심할 달. 이직·이사처럼 크게 움직여야 할 시기까지 — 내 사주로 미리 짚어 드립니다.</p>
 
         <div class="cta-row">
-          <a class="btn btn--gold" href="#freeBox" data-go-free>내 사주명식 무료로 보기</a>
-          <a class="btn btn--ghost" href="#preview">리포트 먼저 보기</a>
+          <a class="btn btn--gold btn--hero" href="#freeBox" data-go-free>돈 들어오는 시기 보러가기</a>
         </div>
         <p class="hero-note">가입도 결제도 없이 1분 — 생년월일만 적으면 내 사주명식과 2027년 핵심 세 줄을 바로 보여 드립니다.</p>
 
@@ -1145,7 +1148,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
 
 <!-- 모바일 하단 고정 바 -->
 <div class="mbar" id="mbar" aria-hidden="true">
-  <a class="btn btn--gold btn--block" href="#freeBox" data-go-free>내 사주명식 먼저 보기</a>
+  <a class="btn btn--gold btn--block" href="#freeBox" data-go-free>돈 들어오는 시기 보러가기</a>
 </div>
 
 <script src="../store/jwd-orders.js"></script>

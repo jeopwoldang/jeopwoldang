@@ -754,7 +754,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
           <b>지금은 12월 한정 28,900원</b>
           <span>2027년 1월 1일부터 정가 34,900원 · 평균 6시간, 최대 12시간 내 이메일 발송</span>
         </div>
-        <a class="btn btn--gold" href="#orderBox">무료로 내 사주 먼저 보기</a>
+        <a class="btn btn--gold" href="#orderBox">내 사주명식 먼저 보기</a>
       </div>
     </div>
   </section>
@@ -764,15 +764,15 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
     <div class="wrap">
       <div class="sec-head fx">
         <span class="sec-label">Order</span>
-        <h2>내 사주팔자 먼저 보고,<br>결제는 그다음</h2>
-        <p>이름과 생년월일, 태어난 시간만 적으면 내 일주와 2027년 기운을 바로 보여 드립니다. 마음에 드시면 그때 연락처만 넣고 결제하세요.</p>
+        <h2>내 사주명식<br>먼저 보기</h2>
+        <p>생년월일만 적으면 내 사주팔자와 2027년 기운을 바로 확인해 보실 수 있어요.</p>
       </div>
 
       <div class="order-grid">
         <form class="form fx" id="orderForm" novalidate autocomplete="on">
           <ol class="steps" id="steps" aria-label="주문 단계">
             <li class="on"><i>1</i>사주 입력</li>
-            <li><i>2</i>무료 확인</li>
+            <li><i>2</i>사주명식 보기</li>
             <li><i>3</i>결제</li>
           </ol>
 
@@ -796,7 +796,6 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
               <div class="field" id="f-bBirth" style="margin-top:9px">
                 <label for="bBirth">생년월일 <span class="req">*</span></label>
                 <input type="text" id="bBirth" name="bBirth" inputmode="numeric" placeholder="예) 19900204" maxlength="10">
-                <span class="fh">숫자 8자리로 입력하면 자동으로 정리됩니다.</span>
                 <span class="errtxt">생년월일 8자리를 확인해 주세요.</span>
               </div>
               <div class="field" style="margin-top:9px">
@@ -809,16 +808,16 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
                 <span class="fh" id="calNote" hidden></span>
               </div>
               <div class="field" id="f-bTime" style="margin-top:9px">
-                <label for="bTime">태어난 시간 <span style="color:var(--ink3);font-size:11px;font-weight:400">(선택 · 모르면 비워 두세요)</span></label>
-                <input type="text" id="bTime" name="bTime" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 1430 (오후 2시 30분 · 모르면 비움)">
-                <span class="fh">24시간 기준 숫자 4자리로 적어 주세요 — 오후 2시 30분 → 1430, 밤 11시 30분 → 2330. 비워 두시면 일주 중심으로 봅니다.</span>
+                <label for="bTime">태어난 시간 <span style="color:var(--ink3);font-size:11px;font-weight:400">(선택)</span></label>
+                <input type="text" id="bTime" name="bTime" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 1430">
+                <span class="fh">24시간 숫자 4자리 (예: 1430) · 모르면 비워 두세요</span>
                 <span class="errtxt">태어난 시간을 4자리로 적어 주세요(예: 1430). 모르시면 비워 두세요.</span>
               </div>
             </div>
 
             <div class="fgroup">
               <div class="step-head"><span class="step-badge"><i>+</i>2027년 가장 궁금한 주제 <em>선택</em></span></div>
-              <p class="hint">하나만 골라 주세요. 리포트에서 그 자리를 가장 두껍게 다룹니다.</p>
+              <p class="hint">하나만 골라 주세요.</p>
               <div class="chips" role="radiogroup" aria-label="2027년 가장 궁금한 주제">
                 <label class="chip"><input type="radio" name="topic" value="재물·돈"><span>재물·돈</span></label>
                 <label class="chip"><input type="radio" name="topic" value="이직·직업"><span>이직·직업</span></label>
@@ -829,8 +828,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
               </div>
             </div>
 
-            <button class="btn btn--gold btn--block btn-submit" id="previewBtn" type="button">내 사주팔자·2027년 기운 먼저 보기 →</button>
-            <p class="foot-note">여기까지 <b>무료</b>입니다. 명식과 2027년 기운을 먼저 보시고, 결제는 그다음에 하세요.</p>
+            <button class="btn btn--gold btn--block btn-submit" id="previewBtn" type="button">내 사주명식 먼저 보기 →</button>
           </div>
 
           <!-- ---- 무료 만세력 미리보기 ---- -->
@@ -916,8 +914,10 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
             <div><dt>12월 한정 할인</dt><dd style="color:var(--gold2)">-6,000원</dd></div>
           </dl>
           <div class="tot"><span>결제 금액</span><b>28,900<small>원</small></b></div>
-          <p class="payinfo">카드·간편결제는 <b>페이앱</b>으로 바로 결제되고, 무통장 입금은 <b>케이뱅크 100-301-474580</b>(예금주 접월당)로 보내 주시면 됩니다.</p>
-          <p class="kakao">결제 전 궁금한 점은 <a href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 접월당</a>으로 문의해 주세요.</p>
+          <div id="sumPay" hidden>
+            <p class="payinfo">카드·간편결제는 <b>페이앱</b>으로 바로 결제되고, 무통장 입금은 <b>케이뱅크 100-301-474580</b>(예금주 접월당)로 보내 주시면 됩니다.</p>
+            <p class="kakao">결제 전 궁금한 점은 <a href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 접월당</a>으로 문의해 주세요.</p>
+          </div>
         </aside>
       </div>
 
@@ -1099,14 +1099,14 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
 <!-- 모바일 하단 고정 바 -->
 <div class="mbar" id="mbar" aria-hidden="true">
   <div><small>12월 한정</small><b>28,900원</b></div>
-  <a class="btn btn--gold" href="#orderBox">무료로 내 사주 보기</a>
+  <a class="btn btn--gold" href="#orderBox">내 사주명식 먼저 보기</a>
 </div>
 
 <script src="../store/jwd-orders.js"></script>
 <script src="../store/jwd-track.js"></script>
 <script>
 /* ===== 만세력 엔진 (브라우저에서 바로 계산 · 외부 API 호출 없음) =====
-   연주: 입춘 · 월주: 12절입 시각(한국표준시) · 일주: 자정 기준 · 시주: 五鼠遁
+   연주: 입춘 · 월주: 12절입 시각(한국표준시) · 일주: 조자시(23:00~23:59는 다음 날 일주) · 시주: 五鼠遁
    절입 시각 1928~2032 · 음력 표(KASI) 1929~2027 ===== */
 var MANSE = (function () {
   'use strict';
@@ -1184,8 +1184,10 @@ var MANSE = (function () {
     var yStem = ((yy2 - 4) % 10 + 10) % 10;
     var yBranch = ((yy2 - 4) % 12 + 12) % 12;
 
-    /* --- 일주: 1970-01-01 = 辛巳(17) 기준 --- */
+    /* --- 일주: 1970-01-01 = 辛巳(17) 기준 · 조자시(야자시 미적용) ---
+       23:00~23:59는 자시가 다음 날에 속하므로 일주를 다음 날로 넘긴다. */
     var dn = Math.floor(civilSec(y, mo, d, 0, 0) / 86400);
+    if (hh === 23) dn += 1;
     var dIdx = ((dn - 0 + 17) % 60 + 60) % 60;
     var dStem = dIdx % 10, dBranch = dIdx % 12;
 
@@ -1433,7 +1435,7 @@ function buildManseHTML(sol, o) {
 
   return '' +
     '<div class="manse__in">' +
-      '<div class="manse__top"><span class="manse__tag">무료 미리보기</span>' +
+      '<div class="manse__top"><span class="manse__tag">내 사주명식</span>' +
         '<span class="manse__who">' + who.join(' · ') + '</span></div>' +
 
       '<div class="ilju">' +
@@ -1710,6 +1712,8 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     step1.hidden = n !== 1;
     manseView.hidden = n === 1;
     step2.hidden = n === 1;
+    var sumPay = qs('#sumPay');
+    if (sumPay) sumPay.hidden = n === 1;
     stepTabs.forEach(function (li, i) {
       li.classList.remove('on', 'done');
       if (n === 1) { if (i === 0) li.classList.add('on'); }

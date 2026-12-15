@@ -754,20 +754,10 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
               </div>
             </div>
             <div class="field" id="f-bTime" style="margin-top:9px">
-              <label>태어난 시간 <span style="color:var(--ink3);font-size:11px;font-weight:400">(선택 · 모르면 비워 두세요)</span></label>
-              <div class="row3">
-                <select id="bAmpm" aria-label="오전 오후" class="is-empty">
-                  <option value="">오전/오후</option><option value="오전">오전</option><option value="오후">오후</option>
-                </select>
-                <select id="bHour" aria-label="시" class="is-empty">
-                  <option value="">시</option>
-                </select>
-                <select id="bMinute" aria-label="분" class="is-empty">
-                  <option value="">분 모름</option>
-                </select>
-              </div>
-              <span class="fh">예: 밤 11시 30분 → 오후 11시 30분. 모르시면 비워 두시면 일주 중심으로 해석합니다.</span>
-              <span class="errtxt">오전·오후와 시를 함께 골라 주세요.</span>
+              <label for="bTime">태어난 시간 <span style="color:var(--ink3);font-size:11px;font-weight:400">(선택 · 모르면 비워 두세요)</span></label>
+              <input type="text" id="bTime" name="bTime" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 1430 (오후 2시 30분 · 모르면 비움)">
+              <span class="fh">24시간 기준 숫자 4자리로 적어 주세요 — 오후 2시 30분 → 1430, 밤 11시 30분 → 2330. 비워 두시면 일주 중심으로 해석합니다.</span>
+              <span class="errtxt">태어난 시간을 4자리로 적어 주세요(예: 1430). 모르시면 비워 두세요.</span>
             </div>
           </div>
 
@@ -1174,34 +1164,17 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
   var els = {
     buyerName: qs('#buyerName'), buyerPhone: qs('#buyerPhone'), buyerEmail: qs('#buyerEmail'),
     payerName: qs('#payerName'), samePayer: qs('#samePayer'),
-    bName: qs('#bName'), bBirth: qs('#bBirth'), bAmpm: qs('#bAmpm'), bHour: qs('#bHour'), bMinute: qs('#bMinute'),
+    bName: qs('#bName'), bBirth: qs('#bBirth'), bTime: qs('#bTime'),
     sameAsBuyer: qs('#sameAsBuyer'),
     agreeAll: qs('#agreeAll'), agreePrivacy: qs('#agreePrivacy'), agreeRefund: qs('#agreeRefund'), agreeAge: qs('#agreeAge')
   };
 
-  /* 시 옵션 */
-  (function fillHours() {
-    var frag = document.createDocumentFragment();
-    for (var i = 1; i <= 12; i++) {
-      var o = document.createElement('option');
-      o.value = String(i); o.textContent = i + '시';
-      frag.appendChild(o);
-    }
-    els.bHour.appendChild(frag);
-    var f2 = document.createDocumentFragment();
-    for (var m = 0; m < 60; m++) {
-      var o2 = document.createElement('option');
-      o2.value = String(m); o2.textContent = m + '분';
-      f2.appendChild(o2);
-    }
-    els.bMinute.appendChild(f2);
-  })();
-
-  /* 셀렉트 흐린 글씨 */
-  [els.bAmpm, els.bHour, els.bMinute].forEach(function (s) {
-    var sync = function () { s.classList.toggle('is-empty', !s.value); };
-    s.addEventListener('change', sync); sync();
-  });
+  /* 태어난 시간 — 생년월일처럼 숫자로 받아 24시간 표기로 정리한다(예: 1430 → 14:30) */
+  function fmtTime() {
+    var d = digits(els.bTime.value).slice(0, 4);
+    els.bTime.value = d.length === 4 ? d.slice(0, 2) + ':' + d.slice(2, 4) : d;
+  }
+  els.bTime.addEventListener('input', fmtTime);
 
   /* 생년월일 자동 정리 */
   els.bBirth.addEventListener('input', function () {
@@ -1316,11 +1289,10 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
   }
   function timeText() {
-    var ampm = els.bAmpm.value, h = els.bHour.value, m = els.bMinute.value;
-    if (!ampm && !h && m === '') return '모름';
-    if (!ampm || !h) return null;
-    var hm = ampm + ' ' + h + '시';
-    return m === '' ? hm + ' 무렵 (분 미상)' : hm + ' ' + m + '분';
+    var d = digits(els.bTime.value);
+    if (!d) return '모름';                                  /* 비어 있으면 시간 모름 — 정상 통과 */
+    if (d.length !== 4 || +d.slice(0, 2) > 23 || +d.slice(2, 4) > 59) return null;   /* 형식·범위가 틀리면 짚는다 */
+    return d.slice(0, 2) + ':' + d.slice(2, 4);
   }
   function validate() {
     clearErrs();
@@ -1338,7 +1310,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
       bad.push(qs('#f-bGender'));
     }
     if (!validBirth(els.bBirth.value.trim())) { setErr('bBirth', true); bad.push(els.bBirth); }
-    if (timeText() === null) { setErr('bTime', true); bad.push(els.bAmpm); }
+    if (timeText() === null) { setErr('bTime', true); bad.push(els.bTime); }
     if (payMethod() === 'bank' && !els.payerName.value.trim()) { setErr('payer', true); bad.push(els.payerName); }
     var agreesOk = req.every(function (c) { return c.checked; });
     if (!agreesOk) { qs('#agreeErr').classList.add('show'); setTerms(true); }
@@ -1626,10 +1598,13 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
       if (d.bName && d.bName !== (d.buyerName || '').trim()) els.sameAsBuyer.checked = false;
       syncSameName();
       if (d.bBirth) els.bBirth.value = d.bBirth;
-      if (d.bAmpm) els.bAmpm.value = d.bAmpm;
-      if (d.bHour) els.bHour.value = d.bHour;
-      if (d.bMinute) els.bMinute.value = d.bMinute;
-      [els.bAmpm, els.bHour, els.bMinute].forEach(function (s) { s.classList.toggle('is-empty', !s.value); });
+      if (d.bTime) els.bTime.value = d.bTime;
+      else if (d.bHour) {
+        /* 이전 초안(오전·오후/시·분)은 24시간 표기로 변환해 살린다 */
+        var hh = (parseInt(d.bHour, 10) % 12) + (d.bAmpm === '오후' ? 12 : 0);
+        var mm = parseInt(d.bMinute || '0', 10) || 0;
+        els.bTime.value = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+      }
       if (d.gender) { var g = qs('input[name="bGender"][value="' + d.gender + '"]'); if (g) g.checked = true; }
       if (d.cal) { var c = qs('input[name="bCal"][value="' + d.cal + '"]'); if (c) c.checked = true; }
     } catch (e) {}
@@ -1640,8 +1615,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
     try {
       sessionStorage.setItem('jwd_2027_draft', JSON.stringify({
         buyerName: els.buyerName.value, buyerPhone: els.buyerPhone.value, buyerEmail: els.buyerEmail.value,
-        bName: els.bName.value, bBirth: els.bBirth.value,
-        bAmpm: els.bAmpm.value, bHour: els.bHour.value, bMinute: els.bMinute.value,
+        bName: els.bName.value, bBirth: els.bBirth.value, bTime: els.bTime.value,
         gender: (qs('input[name="bGender"]:checked') || {}).value || '',
         cal: (qs('input[name="bCal"]:checked') || {}).value || ''
       }));

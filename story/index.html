@@ -93,6 +93,15 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,8.2vw,
 .tap b{display:block;margin:9px auto 0;width:1px;height:26px;background:linear-gradient(180deg,rgba(230,200,143,.9),transparent);
   animation:drift 2.1s ease-in-out infinite}
 @keyframes drift{0%,100%{opacity:.35;transform:translateY(-2px)}50%{opacity:1;transform:translateY(5px)}}
+/* ---------- 남은 인원 ---------- */
+.remain{display:flex;align-items:center;gap:10px;margin:22px 0 0}
+.remain b{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1;color:var(--gold);
+  padding:8px 13px;border-radius:999px;border:1px solid rgba(230,200,143,.5);
+  background:rgba(230,200,143,.1);letter-spacing:-.01em;white-space:nowrap}
+.remain span{font-size:12.5px;line-height:1.4;color:rgba(246,239,225,.8);letter-spacing:.03em;white-space:nowrap}
+.remain--card{margin:18px 0 14px}
+.remain--card b{font-size:14px;padding:7px 12px}
+
 .cta-hint{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 20px;border-radius:999px;
   border:1px solid rgba(230,200,143,.45);background:rgba(230,200,143,.1);font-size:14px;color:#f3e4c6;letter-spacing:.01em}
 .cta-hint .ar{transition:transform .3s ease}
@@ -294,11 +303,12 @@ select#hour option{background:#171319;color:#f6efe1}
     </div>
     <div class="bars"><i style="width:100%"></i></div>
     <div class="copy">
-      <p class="eyebrow">문이 열리니</p>
+      <p class="eyebrow">나비를 따라 들어선 곳은</p>
       <h1>어서 오세요,
 접월당에</h1>
-      <p>오늘 밤, 당신의 여덟 글자를 먼저 읽어드릴게요.</p>
-      <span class="cta-hint">문을 열고 들어가기 <span class="ar">›</span></span>
+      <p>비도 오고 나비가 이끈 인연, 모시겠습니다.</p>
+      <div class="remain"><b>3명</b><span>선착순 오늘 남은 인원</span></div>
+      <span class="cta-hint">분위기에 이끌려 따라가기 <span class="ar">›</span></span>
     </div>
     <div class="tap">화면을 눌러 계속<b></b></div>
   </section>
@@ -394,6 +404,7 @@ select#hour option{background:#171319;color:#f6efe1}
             <li>받은 날부터 <b>10일간 1:1 추가 질문</b></li>
             <li>개운 배경화면 1종 무료</li>
           </ul>
+          <div class="remain remain--card"><b>3명</b><span>선착순 오늘 남은 인원</span></div>
           <a class="buy" href="https://jeopwoldang.com/?open=saju1&amp;utm_source=story_landing&amp;utm_medium=landing&amp;utm_campaign=saju1" rel="noopener">종합 사주분석지 신청하기 <span class="ar">›</span></a>
           <p class="trust">해석과 검수는 11년 경력 사주명리사가 직접 합니다. AI는 표와 조판만 돕습니다.</p>
         </div>

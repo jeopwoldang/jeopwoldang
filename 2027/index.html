@@ -495,6 +495,63 @@ body.lb-open .mbar{display:none!important}
 .bridge{margin:0;font-size:11px;line-height:1.8;color:var(--ink3);border-left:2px solid var(--gold3);padding-left:10px}
 .bridge b{color:var(--ink2);font-weight:600}
 
+
+/* ---------- 무료 맛보기 · 가격 공개 ---------- */
+.hero-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink3)}
+.btn--lg{min-height:56px;font-size:16px;font-weight:700;padding:0 26px}
+.try{padding-top:40px}
+.try .sec-head h2 em{font-style:normal;color:var(--gold)}
+.try .sec-head p{font-size:14px;line-height:1.95;color:var(--ink2)}
+.try .sec-head p b{color:var(--gold2);font-weight:600}
+.try .fgroup{border-color:var(--line);background:rgba(255,255,255,.045);padding:15px 14px}
+.try .step-badge{font-size:12.5px;padding:6px 12px}
+.try .field>label{font-size:13.5px;color:var(--ink)}
+.try .field .fh{font-size:12px;line-height:1.7}
+.try .field input[type=text],.try .field input[type=tel],.try .field input[type=email]{height:50px;font-size:15px}
+.try .seg label{min-height:48px;font-size:14px}
+.try .chip span{min-height:42px;font-size:13.5px;padding:0 14px}
+.try .hint{font-size:12px}
+.try .manse__tag{font-size:11px;padding:5px 11px}
+.try .manse__who{font-size:12px}
+.try .ilju p{font-size:12.5px}
+.try .pillars .hz{font-size:21px}
+.try .five__row{font-size:12.5px}
+.try .y2027 h4{font-size:14.5px}
+.try .y2027 p{font-size:13px;line-height:1.85}
+.try .y2027 .topic{font-size:13.5px}
+.try .bridge{font-size:12px}
+.try .btn-submit{min-height:56px;font-size:16px}
+#manseActions{margin-top:18px;display:grid;gap:10px}
+.reveal{border:1px solid rgba(242,216,155,.42);border-radius:18px;padding:20px 17px;display:grid;gap:12px;
+  background:linear-gradient(160deg,rgba(242,216,155,.17),rgba(110,78,200,.16));
+  box-shadow:0 26px 60px -36px rgba(242,216,155,.55)}
+.reveal__lead{margin:0;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--ink);letter-spacing:-.01em}
+.reveal__lead b{color:var(--gold);font-weight:600}
+.reveal__price{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.reveal__now{font-size:14.5px;color:var(--ink2);font-weight:600}
+.reveal__now b{font-family:var(--disp);font-size:36px;font-weight:600;color:var(--gold);letter-spacing:.01em;line-height:1}
+.reveal__price s{font-size:13px;color:var(--ink3);text-decoration-thickness:1px;text-underline-offset:3px}
+.reveal__note{margin:0;font-size:12.5px;color:var(--ink3)}
+.reveal .btn{margin-top:4px}
+.reveal__edit{text-align:center;margin-top:2px}
+@media (min-width:540px){
+  .reveal{padding:24px}
+  .reveal__lead{font-size:16.5px}
+  .reveal__now b{font-size:40px}
+}
+/* ---------- 하단 신청 영역 ---------- */
+.final{display:grid;gap:12px;padding:22px 18px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(120deg,rgba(242,216,155,.13),rgba(110,78,200,.15));max-width:720px;margin:0 auto}
+.final__price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.final__tag{font-size:11px;font-weight:800;color:#2A1C07;background:linear-gradient(180deg,#F9EBC7,#E4C07E);padding:4px 10px;border-radius:999px;letter-spacing:-.01em}
+.final__price b{font-family:var(--disp);font-size:34px;font-weight:600;color:var(--gold);line-height:1;letter-spacing:.01em}
+.final__price b small{font-family:var(--sans);font-size:14px;font-weight:600;margin-left:-1px;letter-spacing:0}
+.final__price s{font-size:13.5px;color:var(--ink3);text-decoration-thickness:1px;text-underline-offset:3px}
+.final__note{margin:0;font-size:13px;line-height:1.8;color:var(--ink2)}
+.final__sub{margin:0;font-size:11.5px;color:var(--ink3)}
+.final .btn{min-height:54px;font-size:15.5px}
+@media (min-width:700px){.final{padding:26px 28px}.final__note{font-size:13.5px}}
+
 /* ---------- 모바일 하단 바 ---------- */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:none;align-items:center;justify-content:space-between;gap:12px;
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(18,14,38,.94);backdrop-filter:blur(14px);
@@ -554,17 +611,11 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
         <h1>2027 정미년,<br>언제 움직이고<br>언제 <em>멈춰야</em> 후회 없을까</h1>
         <p class="lead">1월부터 12월까지, 돈이 붙는 달과 조심할 달. 이직·이사처럼 크게 움직여야 할 시기까지 — 내 사주로 미리 짚어 드립니다.</p>
 
-        <div class="price">
-          <s>34,900원</s>
-          <b>28,900<small>원</small></b>
-          <span class="tag">12월 마지막 할인</span>
-        </div>
-        <p class="price-note">2027년 1월 1일 00:00부터는 정가 34,900원으로 돌아갑니다.</p>
-
         <div class="cta-row">
-          <a class="btn btn--gold" href="#orderBox">내 2027년 리포트 받기</a>
+          <a class="btn btn--gold" href="#freeBox">내 사주명식 무료로 보기</a>
           <a class="btn btn--ghost" href="#preview">리포트 먼저 보기</a>
         </div>
+        <p class="hero-note">가입도 결제도 없이 1분 — 생년월일만 적으면 내 사주명식과 2027년 핵심 세 줄을 바로 보여 드립니다.</p>
 
         <ul class="trust">
           <li><b>11년</b> 사주명리 상담</li>
@@ -583,6 +634,210 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
       </div>
     </div>
   </div>
+
+  <!-- ===== 주문 ===== -->
+  <section class="order try" id="freeBox">
+    <div class="wrap">
+      <div class="sec-head fx">
+        <span class="sec-label">Free · 무료</span>
+        <h2>내 사주명식부터<br><em>무료로</em> 보세요</h2>
+        <p>생년월일과 태어난 시간만 적으면 지금 바로 <b>내 사주명식과 2027년 핵심 세 줄</b>을 보여 드립니다. 가입도, 결제도 없습니다.</p>
+      </div>
+
+      <div class="order-grid">
+        <form class="form fx" id="orderForm" novalidate autocomplete="on">
+          <!-- ---- 1단계: 사주 입력 ---- -->
+          <div id="step1">
+            <div class="fgroup">
+              <div class="step-head"><span class="step-badge"><i>1</i>명식 세우는 데 필요한 것만</span></div>
+              <div class="field" id="f-bGender">
+                <label>성별 <span class="req">*</span></label>
+                <div class="seg" role="radiogroup" aria-label="성별">
+                  <label><input type="radio" name="bGender" value="여성">여성</label>
+                  <label><input type="radio" name="bGender" value="남성">남성</label>
+                </div>
+                <span class="errtxt">성별을 선택해 주세요.</span>
+              </div>
+              <div class="field" id="f-bBirth" style="margin-top:9px">
+                <label for="bBirth">생년월일 <span class="req">*</span></label>
+                <input type="text" id="bBirth" name="bBirth" inputmode="numeric" placeholder="예) 19900204" maxlength="10">
+                <span class="errtxt">생년월일 8자리를 확인해 주세요.</span>
+              </div>
+              <div class="field" style="margin-top:9px">
+                <label>달력 기준 <span class="req">*</span></label>
+                <div class="seg" role="radiogroup" aria-label="달력 기준">
+                  <label><input type="radio" name="bCal" value="양력" checked>양력</label>
+                  <label><input type="radio" name="bCal" value="음력">음력</label>
+                  <label><input type="radio" name="bCal" value="음력 윤달">음력 윤달</label>
+                </div>
+                <span class="fh" id="calNote" hidden></span>
+              </div>
+              <div class="field" id="f-bTime" style="margin-top:9px">
+                <label for="bTime">태어난 시간 <span style="color:var(--ink3);font-size:11px;font-weight:400">(선택)</span></label>
+                <input type="text" id="bTime" name="bTime" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 1430">
+                <span class="fh">24시간 숫자 4자리 (예: 1430) · 모르면 비워 두세요</span>
+                <span class="errtxt">태어난 시간을 4자리로 적어 주세요(예: 1430). 모르시면 비워 두세요.</span>
+              </div>
+            </div>
+
+            <div class="fgroup">
+              <div class="step-head"><span class="step-badge"><i>+</i>2027년 가장 궁금한 주제 <em>선택</em></span></div>
+              <p class="hint">하나만 골라 주세요.</p>
+              <div class="chips" role="radiogroup" aria-label="2027년 가장 궁금한 주제">
+                <label class="chip"><input type="radio" name="topic" value="재물·돈"><span>재물·돈</span></label>
+                <label class="chip"><input type="radio" name="topic" value="이직·직업"><span>이직·직업</span></label>
+                <label class="chip"><input type="radio" name="topic" value="연애·결혼"><span>연애·결혼</span></label>
+                <label class="chip"><input type="radio" name="topic" value="건강"><span>건강</span></label>
+                <label class="chip"><input type="radio" name="topic" value="인간관계"><span>인간관계</span></label>
+                <label class="chip"><input type="radio" name="topic" value="전체 흐름"><span>전체 흐름</span></label>
+              </div>
+            </div>
+
+            <button class="btn btn--gold btn--block btn-submit" id="previewBtn" type="button">무료로 내 사주명식 보기 →</button>
+          </div>
+
+          <!-- ---- 무료 만세력 미리보기 ---- -->
+          <div class="manse" id="manseView" aria-live="polite" hidden></div>
+          <div id="manseActions" hidden>
+            <div class="reveal" id="priceReveal">
+              <p class="reveal__lead">이 흐름으로 1월~12월 상세 시기·재물·이직까지,<br><b>11년 경력 상담가가 1:1 직접 읽은 60쪽 분석지</b>로 받아보세요.</p>
+              <p class="reveal__price"><span class="reveal__now">12월 한정 <b>28,900</b>원</span><s>정가 34,900원</s></p>
+              <p class="reveal__note">평균 6시간, 최대 12시간 내 이메일 발송</p>
+              <button type="button" class="btn btn--gold btn--block btn--lg" id="goStep3Btn">2027 신년운세 신청하기</button>
+              <div class="reveal__edit"><button type="button" class="step-edit" id="editBtn0">사주 정보 다시 적기</button></div>
+            </div>
+          </div>
+
+          <!-- ---- 2단계: 연락처 · 결제 ---- -->
+          <div id="step2" hidden>
+            <div class="fgroup">
+              <div class="step-head">
+                <span class="step-badge"><i>2</i>신청서 작성</span>
+                <button type="button" class="step-edit" id="editBtn">사주 정보 수정하기</button>
+              </div>
+              <div class="recap" id="recap"></div>
+              <div class="field" id="f-buyerName" style="margin-top:10px">
+                <label for="buyerName">이름 <span class="req">*</span></label>
+                <input type="text" id="buyerName" name="buyerName" autocomplete="name" placeholder="리포트에 적힐 이름" maxlength="30">
+                <span class="errtxt">이름을 입력해 주세요.</span>
+              </div>
+              <div class="row2" style="margin-top:9px">
+                <div class="field" id="f-buyerPhone">
+                  <label for="buyerPhone">연락처 <span class="req">*</span></label>
+                  <input type="tel" id="buyerPhone" name="buyerPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+                  <span class="errtxt">연락처를 확인해 주세요.</span>
+                </div>
+                <div class="field" id="f-buyerEmail">
+                  <label for="buyerEmail">이메일 <span class="req">*</span></label>
+                  <input type="email" id="buyerEmail" name="buyerEmail" autocomplete="email" placeholder="example@email.com" maxlength="80">
+                  <span class="errtxt">이메일 주소를 확인해 주세요.</span>
+                </div>
+              </div>
+              <span class="fh" style="display:block;margin-top:5px">리포트 PDF를 받으실 이메일입니다. 오타가 없는지 꼭 확인해 주세요.</span>
+            </div>
+
+            <div class="fgroup">
+              <div class="step-head"><span class="step-badge">결제하기</span></div>
+              <div class="pay">
+                <label>
+                  <input type="radio" name="payMethod" value="card" checked>
+                  <div><b>카드 · 간편결제</b><small>신용카드 · 네이버페이 · 토스페이</small></div>
+                  <span class="tag">바로 결제</span>
+                </label>
+                <label>
+                  <input type="radio" name="payMethod" value="bank">
+                  <div><b>무통장 입금</b><small>케이뱅크 100-301-474580 (예금주 접월당)</small></div>
+                  <span class="tag">입금 후 시작</span>
+                </label>
+              </div>
+              <div class="field" id="f-payer" style="margin-top:9px" hidden>
+                <label for="payerName">입금자명 <span class="req">*</span></label>
+                <input type="text" id="payerName" name="payerName" placeholder="입금하실 때 쓰는 이름" maxlength="30">
+                <label class="check" style="margin-top:4px"><input type="checkbox" id="samePayer" checked> 주문자와 동일합니다</label>
+                <span class="errtxt">입금자명을 입력해 주세요.</span>
+              </div>
+            </div>
+
+            <div class="fgroup">
+              <div class="step-head"><span class="step-badge"><i>✓</i>동의 <em>필수</em></span></div>
+              <div class="agree-row">
+                <label class="check check--all"><input type="checkbox" id="agreeAll">
+                  <span><b>전체 동의</b> — 필수 3항목(개인정보·환불규정·만 14세)에 모두 동의합니다.</span></label>
+                <button type="button" class="terms-toggle" id="termsToggle" aria-expanded="false" aria-controls="agrees">약관 보기</button>
+              </div>
+              <div class="agrees" id="agrees" hidden>
+                <label class="check"><input type="checkbox" id="agreePrivacy">
+                  <span>[필수] 개인정보 수집·이용에 동의합니다. (이름·연락처·이메일·출생정보 / 분석 및 파일 발송 목적 / 발송 후 1개월 보관)</span></label>
+                <label class="check"><input type="checkbox" id="agreeRefund">
+                  <span>[필수] 디지털 콘텐츠의 청약철회 제한 및 환불 규정을 확인했습니다. (발송 전 취소 시 작업비 50% 공제 · 발송 후 환불 불가)</span></label>
+                <label class="check"><input type="checkbox" id="agreeAge">
+                  <span>[필수] 만 14세 이상이며, 주문 내용과 가격을 확인했습니다.</span></label>
+              </div>
+              <p class="agree-err" id="agreeErr">필수 동의 항목을 모두 체크해 주세요.</p>
+            </div>
+
+            <p style="margin:12px 0 10px;padding:11px 13px;border-radius:11px;border:1px solid rgba(242,216,155,.32);background:rgba(242,216,155,.08);font-size:12.5px;line-height:1.65;color:var(--ink)">오프라인 상담보다 훨씬 더 깊고 자세하게 풀었습니다.<br><b style="color:var(--gold)">12월 마지막 할인 중이라, 1월 1일부터는 정가 34,900원으로 돌아갑니다.</b></p>
+            <p class="pay-note" id="payNote">결제하기를 누르면 <b>페이앱 결제창</b>이 열립니다. 결제가 끝나면 이 페이지로 돌아옵니다. 무통장 입금은 주문서를 보내면 <b>입금 계좌</b>가 바로 표시됩니다.</p>
+
+            <button class="btn btn--gold btn--block btn-submit" id="submitOrder" type="submit" style="flex-direction:column;gap:3px;padding:12px 18px;line-height:1.25;height:auto"><span style="font-size:11.5px;font-weight:700;opacity:.75;letter-spacing:.02em">12월 마지막 할인가</span><span style="display:inline-flex;align-items:baseline;gap:7px;font-size:16.5px;font-weight:800"><s style="opacity:.52;font-weight:600;font-size:14px">34,900원</s><span><b style="font-size:19px">28,900</b>원으로 받기</span></span></button>
+            <p class="foot-note">결제 확인 후 평균 6시간 · 최대 12시간 내 이메일로 보내드립니다. 문의는 카카오채널 <b>접월당</b> 또는 <b>jeopwoldang@naver.com</b>.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- 무통장 입금 접수 완료 -->
+      <div class="done" id="doneView" role="region" aria-label="주문 완료">
+        <div class="done__in">
+          <div class="done__seal" aria-hidden="true">蝶</div>
+          <h2>주문서가 접수되었습니다</h2>
+          <p>아래 계좌로 <b>입금자명</b>과 같은 이름으로 입금해 주세요. 입금이 확인되는 순간부터 제작이 시작됩니다.</p>
+          <div class="bank">
+            <div class="k">입금 계좌</div>
+            <div class="n">케이뱅크 100-301-474580</div>
+            <div class="o">예금주 접월당</div>
+            <div class="amt"><span>입금하실 금액</span><b id="bankAmount">28,900원</b></div>
+            <button class="btn btn--ghost btn--block" id="copyAccount" type="button" style="margin-top:14px;min-height:44px">계좌번호 복사</button>
+          </div>
+          <div class="done__meta">
+            <div><span>주문번호</span><b id="orderNo">—</b></div>
+            <div><span>입금자명</span><b id="doneName">—</b></div>
+            <div><span>받으실 이메일</span><b id="doneEmail">—</b></div>
+            <div><span>처리 예정</span><b>평균 6시간 · 최대 12시간</b></div>
+          </div>
+          <p style="margin-top:16px;font-size:12px;color:var(--ink3)">입금자명이 주문자와 다르면 확인이 늦어질 수 있습니다.<br>입금 확인 메일과 리포트는 같은 이메일로 보내드립니다.</p>
+          <div class="done__act">
+            <a class="btn btn--ghost" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 열기</a>
+            <a class="btn btn--ghost" href="https://jeopwoldang.com/" data-keep-utm>접월당 자사몰</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 카드·간편결제 완료(페이앱 결제창에서 돌아온 화면) -->
+      <div class="done" id="paidView" role="region" aria-label="결제 완료">
+        <div class="done__in">
+          <div class="done__seal" aria-hidden="true">蝶</div>
+          <h2>결제가 완료되었습니다</h2>
+          <p>카드·간편결제로 주문하신 내역입니다. 결제 확인 후 <b>평균 6시간 · 최대 12시간</b> 내에 주문서에 적은 이메일로 리포트를 보내드립니다.</p>
+          <div class="bank">
+            <div class="k">결제 금액</div>
+            <div class="n" id="paidAmount">28,900원</div>
+            <div class="o">신용카드 · 네이버페이 · 토스페이</div>
+            <div class="amt"><span>주문번호</span><b id="paidOrderNo">—</b></div>
+          </div>
+          <div class="done__meta">
+            <div><span>결제 수단</span><b>카드 · 간편결제</b></div>
+            <div><span>영수증</span><b>페이앱 결제창에서 발급</b></div>
+            <div><span>받으실 이메일</span><b id="paidMailAddr">입력하신 이메일</b></div>
+          </div>
+          <p style="margin-top:16px;font-size:12px;color:var(--ink3)">결제 확인 안내를 같은 이메일로 보내드립니다. 메일이 안 보이면 스팸함도 확인해 주세요.<br>결제를 취소하셨거나 완료되지 않았다면 아래 주문서로 다시 진행해 주세요.</p>
+          <div class="done__act">
+            <a class="btn btn--gold" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 열기</a>
+            <a class="btn btn--ghost" href="https://jeopwoldang.com/" data-keep-utm>접월당 자사몰</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== 차별점 ===== -->
   <div class="band">
@@ -742,211 +997,26 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
           <p class="line">리포트 한 권으로 완결됩니다. 한 번 받으면 필요할 때마다 다시 꺼내 보실 수 있습니다.</p>
         </aside>
       </div>
-
-      <div class="cta-band fx">
-        <div>
-          <b>지금은 12월 한정 28,900원</b>
-          <span>2027년 1월 1일부터 정가 34,900원 · 평균 6시간, 최대 12시간 내 이메일 발송</span>
-        </div>
-        <a class="btn btn--gold" href="#orderBox">내 사주명식 먼저 보기</a>
-      </div>
     </div>
   </section>
 
-  <!-- ===== 주문 ===== -->
+  <!-- ===== 신청 (하단 정식 신청 영역) ===== -->
   <section class="order" id="orderBox">
     <div class="wrap">
       <div class="sec-head fx">
         <span class="sec-label">Order</span>
-        <h2>내 사주명식<br>먼저 보기</h2>
-        <p>생년월일 적고 내 사주명식과 2027년 기운 일부를 확인해보세요.</p>
+        <h2>2027 신년운세<br>신청하기</h2>
+        <p>내 사주명식을 먼저 보셨다면, 이제 1월부터 12월까지 담은 60쪽 분석지로 받아보세요.</p>
       </div>
-
-      <div class="order-grid">
-        <form class="form fx" id="orderForm" novalidate autocomplete="on">
-          <!-- ---- 1단계: 사주 입력 ---- -->
-          <div id="step1">
-            <div class="fgroup">
-              <div class="step-head"><span class="step-badge"><i>1</i>명식 세우는 데 필요한 것만</span></div>
-              <div class="field" id="f-buyerName">
-                <label for="buyerName">이름 <span class="req">*</span></label>
-                <input type="text" id="buyerName" name="buyerName" autocomplete="name" placeholder="사주를 볼 분의 이름" maxlength="30">
-                <span class="errtxt">이름을 입력해 주세요.</span>
-              </div>
-              <div class="field" id="f-bGender" style="margin-top:9px">
-                <label>성별 <span class="req">*</span></label>
-                <div class="seg" role="radiogroup" aria-label="성별">
-                  <label><input type="radio" name="bGender" value="여성">여성</label>
-                  <label><input type="radio" name="bGender" value="남성">남성</label>
-                </div>
-                <span class="errtxt">성별을 선택해 주세요.</span>
-              </div>
-              <div class="field" id="f-bBirth" style="margin-top:9px">
-                <label for="bBirth">생년월일 <span class="req">*</span></label>
-                <input type="text" id="bBirth" name="bBirth" inputmode="numeric" placeholder="예) 19900204" maxlength="10">
-                <span class="errtxt">생년월일 8자리를 확인해 주세요.</span>
-              </div>
-              <div class="field" style="margin-top:9px">
-                <label>달력 기준 <span class="req">*</span></label>
-                <div class="seg" role="radiogroup" aria-label="달력 기준">
-                  <label><input type="radio" name="bCal" value="양력" checked>양력</label>
-                  <label><input type="radio" name="bCal" value="음력">음력</label>
-                  <label><input type="radio" name="bCal" value="음력 윤달">음력 윤달</label>
-                </div>
-                <span class="fh" id="calNote" hidden></span>
-              </div>
-              <div class="field" id="f-bTime" style="margin-top:9px">
-                <label for="bTime">태어난 시간 <span style="color:var(--ink3);font-size:11px;font-weight:400">(선택)</span></label>
-                <input type="text" id="bTime" name="bTime" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 1430">
-                <span class="fh">24시간 숫자 4자리 (예: 1430) · 모르면 비워 두세요</span>
-                <span class="errtxt">태어난 시간을 4자리로 적어 주세요(예: 1430). 모르시면 비워 두세요.</span>
-              </div>
-            </div>
-
-            <div class="fgroup">
-              <div class="step-head"><span class="step-badge"><i>+</i>2027년 가장 궁금한 주제 <em>선택</em></span></div>
-              <p class="hint">하나만 골라 주세요.</p>
-              <div class="chips" role="radiogroup" aria-label="2027년 가장 궁금한 주제">
-                <label class="chip"><input type="radio" name="topic" value="재물·돈"><span>재물·돈</span></label>
-                <label class="chip"><input type="radio" name="topic" value="이직·직업"><span>이직·직업</span></label>
-                <label class="chip"><input type="radio" name="topic" value="연애·결혼"><span>연애·결혼</span></label>
-                <label class="chip"><input type="radio" name="topic" value="건강"><span>건강</span></label>
-                <label class="chip"><input type="radio" name="topic" value="인간관계"><span>인간관계</span></label>
-                <label class="chip"><input type="radio" name="topic" value="전체 흐름"><span>전체 흐름</span></label>
-              </div>
-            </div>
-
-            <button class="btn btn--gold btn--block btn-submit" id="previewBtn" type="button">내 사주명식 먼저 보기 →</button>
-          </div>
-
-          <!-- ---- 무료 만세력 미리보기 ---- -->
-          <div class="manse" id="manseView" aria-live="polite" hidden></div>
-          <div id="manseActions" style="margin-top:16px;display:grid;gap:10px" hidden>
-            <button type="button" class="btn btn--gold btn--lg" id="goStep3Btn" style="width:100%">더 자세히 보기 →</button>
-            <div style="text-align:center"><button type="button" class="step-edit" id="editBtn0">사주 정보 수정하기</button></div>
-          </div>
-
-          <!-- ---- 2단계: 연락처 · 결제 ---- -->
-          <div id="step2" hidden>
-            <div class="fgroup">
-              <div class="step-head" style="justify-content:flex-end">
-                <button type="button" class="step-edit" id="editBtn">사주 정보 수정하기</button>
-              </div>
-              <div class="recap" id="recap"></div>
-              <div class="row2" style="margin-top:10px">
-                <div class="field" id="f-buyerPhone">
-                  <label for="buyerPhone">연락처 <span class="req">*</span></label>
-                  <input type="tel" id="buyerPhone" name="buyerPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
-                  <span class="errtxt">연락처를 확인해 주세요.</span>
-                </div>
-                <div class="field" id="f-buyerEmail">
-                  <label for="buyerEmail">이메일 <span class="req">*</span></label>
-                  <input type="email" id="buyerEmail" name="buyerEmail" autocomplete="email" placeholder="example@email.com" maxlength="80">
-                  <span class="errtxt">이메일 주소를 확인해 주세요.</span>
-                </div>
-              </div>
-              <span class="fh" style="display:block;margin-top:5px">리포트 PDF를 받으실 이메일입니다. 오타가 없는지 꼭 확인해 주세요.</span>
-            </div>
-
-            <div class="fgroup">
-              <div class="step-head"><span class="step-badge">결제하기</span></div>
-              <div class="pay">
-                <label>
-                  <input type="radio" name="payMethod" value="card" checked>
-                  <div><b>카드 · 간편결제</b><small>신용카드 · 네이버페이 · 토스페이</small></div>
-                  <span class="tag">바로 결제</span>
-                </label>
-                <label>
-                  <input type="radio" name="payMethod" value="bank">
-                  <div><b>무통장 입금</b><small>케이뱅크 100-301-474580 (예금주 접월당)</small></div>
-                  <span class="tag">입금 후 시작</span>
-                </label>
-              </div>
-              <div class="field" id="f-payer" style="margin-top:9px" hidden>
-                <label for="payerName">입금자명 <span class="req">*</span></label>
-                <input type="text" id="payerName" name="payerName" placeholder="입금하실 때 쓰는 이름" maxlength="30">
-                <label class="check" style="margin-top:4px"><input type="checkbox" id="samePayer" checked> 주문자와 동일합니다</label>
-                <span class="errtxt">입금자명을 입력해 주세요.</span>
-              </div>
-            </div>
-
-            <div class="fgroup">
-              <div class="step-head"><span class="step-badge"><i>✓</i>동의 <em>필수</em></span></div>
-              <div class="agree-row">
-                <label class="check check--all"><input type="checkbox" id="agreeAll">
-                  <span><b>전체 동의</b> — 필수 3항목(개인정보·환불규정·만 14세)에 모두 동의합니다.</span></label>
-                <button type="button" class="terms-toggle" id="termsToggle" aria-expanded="false" aria-controls="agrees">약관 보기</button>
-              </div>
-              <div class="agrees" id="agrees" hidden>
-                <label class="check"><input type="checkbox" id="agreePrivacy">
-                  <span>[필수] 개인정보 수집·이용에 동의합니다. (이름·연락처·이메일·출생정보 / 분석 및 파일 발송 목적 / 발송 후 1개월 보관)</span></label>
-                <label class="check"><input type="checkbox" id="agreeRefund">
-                  <span>[필수] 디지털 콘텐츠의 청약철회 제한 및 환불 규정을 확인했습니다. (발송 전 취소 시 작업비 50% 공제 · 발송 후 환불 불가)</span></label>
-                <label class="check"><input type="checkbox" id="agreeAge">
-                  <span>[필수] 만 14세 이상이며, 주문 내용과 가격을 확인했습니다.</span></label>
-              </div>
-              <p class="agree-err" id="agreeErr">필수 동의 항목을 모두 체크해 주세요.</p>
-            </div>
-
-            <p style="margin:12px 0 10px;padding:11px 13px;border-radius:11px;border:1px solid rgba(242,216,155,.32);background:rgba(242,216,155,.08);font-size:12.5px;line-height:1.65;color:var(--ink)">오프라인 상담보다 훨씬 더 깊고 자세하게 풀었습니다.<br><b style="color:var(--gold)">12월 마지막 할인 중이라, 1월 1일부터는 정가 34,900원으로 돌아갑니다.</b></p>
-            <p class="pay-note" id="payNote">결제하기를 누르면 <b>페이앱 결제창</b>이 열립니다. 결제가 끝나면 이 페이지로 돌아옵니다. 무통장 입금은 주문서를 보내면 <b>입금 계좌</b>가 바로 표시됩니다.</p>
-
-            <button class="btn btn--gold btn--block btn-submit" id="submitOrder" type="submit" style="flex-direction:column;gap:3px;padding:12px 18px;line-height:1.25;height:auto"><span style="font-size:11.5px;font-weight:700;opacity:.75;letter-spacing:.02em">12월 마지막 할인가</span><span style="display:inline-flex;align-items:baseline;gap:7px;font-size:16.5px;font-weight:800"><s style="opacity:.52;font-weight:600;font-size:14px">34,900원</s><span><b style="font-size:19px">28,900</b>원으로 받기</span></span></button>
-            <p class="foot-note">결제 확인 후 평균 6시간 · 최대 12시간 내 이메일로 보내드립니다. 문의는 카카오채널 <b>접월당</b> 또는 <b>jeopwoldang@naver.com</b>.</p>
-          </div>
-        </form>
-      </div>
-
-      <!-- 무통장 입금 접수 완료 -->
-      <div class="done" id="doneView" role="region" aria-label="주문 완료">
-        <div class="done__in">
-          <div class="done__seal" aria-hidden="true">蝶</div>
-          <h2>주문서가 접수되었습니다</h2>
-          <p>아래 계좌로 <b>입금자명</b>과 같은 이름으로 입금해 주세요. 입금이 확인되는 순간부터 제작이 시작됩니다.</p>
-          <div class="bank">
-            <div class="k">입금 계좌</div>
-            <div class="n">케이뱅크 100-301-474580</div>
-            <div class="o">예금주 접월당</div>
-            <div class="amt"><span>입금하실 금액</span><b id="bankAmount">28,900원</b></div>
-            <button class="btn btn--ghost btn--block" id="copyAccount" type="button" style="margin-top:14px;min-height:44px">계좌번호 복사</button>
-          </div>
-          <div class="done__meta">
-            <div><span>주문번호</span><b id="orderNo">—</b></div>
-            <div><span>입금자명</span><b id="doneName">—</b></div>
-            <div><span>받으실 이메일</span><b id="doneEmail">—</b></div>
-            <div><span>처리 예정</span><b>평균 6시간 · 최대 12시간</b></div>
-          </div>
-          <p style="margin-top:16px;font-size:12px;color:var(--ink3)">입금자명이 주문자와 다르면 확인이 늦어질 수 있습니다.<br>입금 확인 메일과 리포트는 같은 이메일로 보내드립니다.</p>
-          <div class="done__act">
-            <a class="btn btn--ghost" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 열기</a>
-            <a class="btn btn--ghost" href="https://jeopwoldang.com/" data-keep-utm>접월당 자사몰</a>
-          </div>
+      <div class="final">
+        <div class="final__price">
+          <span class="final__tag">12월 한정</span>
+          <b>28,900<small>원</small></b>
+          <s>정가 34,900원</s>
         </div>
-      </div>
-
-      <!-- 카드·간편결제 완료(페이앱 결제창에서 돌아온 화면) -->
-      <div class="done" id="paidView" role="region" aria-label="결제 완료">
-        <div class="done__in">
-          <div class="done__seal" aria-hidden="true">蝶</div>
-          <h2>결제가 완료되었습니다</h2>
-          <p>카드·간편결제로 주문하신 내역입니다. 결제 확인 후 <b>평균 6시간 · 최대 12시간</b> 내에 주문서에 적은 이메일로 리포트를 보내드립니다.</p>
-          <div class="bank">
-            <div class="k">결제 금액</div>
-            <div class="n" id="paidAmount">28,900원</div>
-            <div class="o">신용카드 · 네이버페이 · 토스페이</div>
-            <div class="amt"><span>주문번호</span><b id="paidOrderNo">—</b></div>
-          </div>
-          <div class="done__meta">
-            <div><span>결제 수단</span><b>카드 · 간편결제</b></div>
-            <div><span>영수증</span><b>페이앱 결제창에서 발급</b></div>
-            <div><span>받으실 이메일</span><b id="paidMailAddr">입력하신 이메일</b></div>
-          </div>
-          <p style="margin-top:16px;font-size:12px;color:var(--ink3)">결제 확인 안내를 같은 이메일로 보내드립니다. 메일이 안 보이면 스팸함도 확인해 주세요.<br>결제를 취소하셨거나 완료되지 않았다면 아래 주문서로 다시 진행해 주세요.</p>
-          <div class="done__act">
-            <a class="btn btn--gold" href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널 열기</a>
-            <a class="btn btn--ghost" href="https://jeopwoldang.com/" data-keep-utm>접월당 자사몰</a>
-          </div>
-        </div>
+        <p class="final__note">11년 경력 사주명리 상담가가 1:1로 직접 읽고 검수한 60쪽 PDF · 평균 6시간, 최대 12시간 내 이메일 발송</p>
+        <a class="btn btn--gold btn--block" href="#freeBox" id="finalCta">내 사주 적고 신청하기</a>
+        <p class="final__sub">2027년 1월 1일 00:00부터는 정가 34,900원으로 돌아갑니다.</p>
       </div>
     </div>
   </section>
@@ -1046,7 +1116,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
       <a href="https://jeopwoldang.com/" data-keep-utm>접월당 자사몰</a>
       <a href="https://pf.kakao.com/_ubiBX" target="_blank" rel="noopener">카카오채널</a>
       <a href="mailto:jeopwoldang@naver.com">이메일 문의</a>
-      <a href="#orderBox">주문서 작성</a>
+      <a href="#freeBox">주문서 작성</a>
     </div>
 
     <div class="copy">
@@ -1074,7 +1144,7 @@ src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscrip
 
 <!-- 모바일 하단 고정 바 -->
 <div class="mbar" id="mbar" aria-hidden="true">
-  <a class="btn btn--gold btn--block" href="#orderBox">내 사주명식 먼저 보기</a>
+  <a class="btn btn--gold btn--block" href="#freeBox">내 사주명식 먼저 보기</a>
 </div>
 
 <script src="../store/jwd-orders.js"></script>
@@ -1410,7 +1480,7 @@ function buildManseHTML(sol, o) {
 
   return '' +
     '<div class="manse__in">' +
-      '<div class="manse__top"><span class="manse__tag">내 사주명식</span>' +
+      '<div class="manse__top"><span class="manse__tag">무료 맛보기</span>' +
         '<span class="manse__who">' + who.join(' · ') + '</span></div>' +
 
       '<div class="ilju">' +
@@ -1576,7 +1646,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   /* ---------------- 모바일 하단 바 ---------------- */
   (function bottomBar() {
-    var bar = qs('#mbar'), order = qs('#orderBox');
+    var bar = qs('#mbar'), order = qs('#freeBox');
     if (!bar || !order || !('IntersectionObserver' in window)) return;
     var seenHero = false, orderIn = false;
     function sync() {
@@ -1677,7 +1747,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   /* ---------------- 단계 이동 ---------------- */
   var step1 = qs('#step1'), manseView = qs('#manseView'), step2 = qs('#step2');
-  var orderSec = qs('#orderBox'), orderSum = qs('#orderBox .summary');
+  var orderSec = qs('#freeBox'), orderSum = qs('#freeBox .summary');
   function scrollToEl(el) {
     if (!el) return;
     var y = el.getBoundingClientRect().top + window.pageYOffset - 68;
@@ -1713,7 +1783,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
   }
   function recapOf(sol, o) {
     var bits = [];
-    bits.push('<span>' + (o.name || '이름') + ' · ' + (o.gender || '성별') + '</span>');
+    bits.push('<span>' + (o.name ? o.name + ' · ' : '') + (o.gender || '성별') + '</span>');
     bits.push('<b>' + (o.whenText || (sol.y + '.' + pad2(sol.m) + '.' + pad2(sol.d))) +
       (o.timeText ? ' ' + o.timeText : ' · 시간 미상') + '</b>');
     if (o.topic) bits.push('<span>· 주제</span><b>' + o.topic + '</b>');
@@ -1824,7 +1894,6 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
   }
   function validateStep1() {
     var bad = [];
-    if (!els.buyerName.value.trim()) { setErr('buyerName', true); bad.push(els.buyerName); }
     if (!gender()) {
       var g = qs('#f-bGender'); if (g) g.classList.add('has-err');
       bad.push(qs('#f-bGender'));
@@ -1844,6 +1913,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     calNote('');
     var bad1 = validateStep1();
     var bad2 = [];
+    if (!els.buyerName.value.trim()) { setErr('buyerName', true); bad2.push(els.buyerName); }
     var ph = digits(els.buyerPhone.value);
     if (ph.length < 9 || ph.length > 11) { setErr('buyerPhone', true); bad2.push(els.buyerPhone); }
     if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(els.buyerEmail.value.trim())) { setErr('buyerEmail', true); bad2.push(els.buyerEmail); }
@@ -1870,7 +1940,15 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
     if (window.fbq) fbq('trackCustom', 'ViewManse', { content_ids: [PID] });
   });
   var goStep3Btn = qs('#goStep3Btn'), editBtn0 = qs('#editBtn0');
-  if (goStep3Btn) goStep3Btn.addEventListener('click', function () { setStep(3, true); });
+  if (goStep3Btn) goStep3Btn.addEventListener('click', function () {
+    setStep(3, true);
+    if (window.fbq) fbq('trackCustom', 'OpenOrder', { content_ids: [PID] });
+  });
+  /* 하단 신청 영역 — 이미 명식을 본 사람은 결제 단계로 바로 */
+  var finalCta = qs('#finalCta');
+  if (finalCta) finalCta.addEventListener('click', function (e) {
+    if (!manseView.hidden) { e.preventDefault(); setStep(3, true); }
+  });
   if (editBtn0) editBtn0.addEventListener('click', function () { setStep(1); scrollToEl(step1); });
   qs('#editBtn').addEventListener('click', function () { setStep(1); scrollToEl(step1); });
   /* 1단계에서 Enter — 결제가 아니라 무료 미리보기로 간다 */
@@ -2101,7 +2179,7 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
         : '주문 접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.');
     } finally {
       busy = false;
-      btn.textContent = '내 2027년 리포트 받기 · ' + won(PRICE);
+      btn.textContent = '2027 신년운세 신청하기 · ' + won(PRICE);
       if (!completed) btn.disabled = false;
       syncPayUI();
     }

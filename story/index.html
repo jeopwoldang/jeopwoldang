@@ -419,6 +419,16 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 .urge .timer.closing{color:#ffc9b4;letter-spacing:.01em;font-family:var(--sans);font-size:11.8px;font-weight:600}
 @keyframes urgepulse{0%,100%{box-shadow:0 0 0 0 rgba(185,71,60,0)}50%{box-shadow:0 0 0 4px rgba(185,71,60,.15)}}
 
+/* ---------- 마감(0명) 안내 ---------- */
+.pro-note{margin:16px 0 0;padding:13px 15px;border-radius:12px;border:1px solid rgba(246,239,225,.2);
+  background:rgba(255,255,255,.05);font-size:13.5px;line-height:1.7;font-weight:600;color:#f2e4cd;word-break:keep-all}
+.soldout{margin-top:16px;padding:15px 14px;border-radius:12px;border:1px solid rgba(246,239,225,.2);
+  background:rgba(255,255,255,.05);text-align:center;font-size:13.6px;line-height:1.75;color:#f2e6d2;word-break:keep-all}
+.soldout b{display:block;margin-bottom:5px;font-family:var(--serif);font-size:15.5px;color:var(--gold)}
+body[data-soldout="1"] #buyBtn,
+body[data-soldout="1"] #stickyCta,
+body[data-soldout="1"] .cta-hint{display:none!important}
+
 /* 서재 배경은 확대 연출 없이 고정 — 스크롤 컨테이너 안에서 fixed+scale 전환이 배경 이음새를 만든다 */
 .sheet .bg{transform:none!important;transition:none!important}
 
@@ -499,7 +509,8 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 접월당에</h1>
       <p>비도 오고 나비가 이끈 인연, 모시겠습니다.</p>
       <div class="remain"><b>5명</b><span>선착순 오늘 남은 인원</span></div>
-      <span class="cta-hint">분위기에 이끌려 따라가기 <span class="ar">›</span></span>
+      <span class="cta-hint" id="proCta">분위기에 이끌려 따라가기 <span class="ar">›</span></span>
+      <p class="pro-note" id="proNote" hidden>오늘 선착순이 마감되었습니다.<br>내일 다시 찾아와 주세요.</p>
     </div>
     <div class="tap">화면을 눌러 계속<b></b></div>
   </section>
@@ -676,6 +687,7 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
         </ul>
         <div class="remain remain--card"><b>5명</b><span>선착순 오늘 남은 인원</span></div>
         <button class="buy" type="button" id="buyBtn">이어서 내 패 확인하기 <span class="ar">›</span></button>
+        <p class="soldout" id="soldoutNote" hidden><b>오늘 선착순이 마감되었습니다.</b>내일 다시 찾아와 주세요.</p>
         <p class="trust">해석과 검수는 11년 경력 사주명리사가 직접 합니다. AI는 표와 조판만 돕습니다.</p>
       </div>
 
@@ -1479,8 +1491,48 @@ window.JWD_DEAL = {
   __setDeadline: ms => { dealUntil = Date.now() + ms; try { localStorage.setItem(DEAL_KEY, String(dealUntil)); } catch(e){} paintDeal(); }
 };
 
+/* ---------- 선착순 남은 인원 — 날짜가 바뀌면 5명부터, 다시 들어올 때마다 5→4→3→2→1→0 ---------- */
+const SEAT_KEY = "jwd_story_seats";
+const SEAT_MAX = 5;
+let seatNow = SEAT_MAX;
+
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function readSeats(){
+  const today = todayKey();
+  let rec = null;
+  try { rec = JSON.parse(localStorage.getItem(SEAT_KEY) || "null"); } catch(e){ rec = null; }
+  let n;
+  if(!rec || rec.d !== today || typeof rec.n !== "number" || rec.n < 0 || rec.n > SEAT_MAX){
+    n = SEAT_MAX;                          /* 오늘 첫 방문 — 5명에서 시작 */
+  } else {
+    n = Math.max(0, rec.n - 1);            /* 다시 들어오면 한 명씩 — 0명이면 오늘은 마감 */
+  }
+  try { localStorage.setItem(SEAT_KEY, JSON.stringify({ d: today, n })); } catch(e){}
+  return n;
+}
+function soldOut(){ return document.body.dataset.soldout === "1"; }
+function paintSeats(){
+  const out = seatNow <= 0;
+  document.querySelectorAll(".remain b").forEach(b => { b.textContent = seatNow + "명"; });
+  document.body.dataset.soldout = out ? "1" : "";
+  const note = el("soldoutNote"), pro = el("proNote"), hint = el("proCta"), cta = el("stickyCta");
+  if(note) note.hidden = !out;
+  if(pro) pro.hidden = !out;
+  if(hint) hint.hidden = out;
+  if(out && cta){ cta.classList.remove("on"); cta.setAttribute("aria-hidden", "true"); }
+}
+function startSeats(){
+  seatNow = readSeats();
+  paintSeats();
+}
+window.JWD_SEATS = { left: () => seatNow, soldOut: () => seatNow <= 0 };
+
 document.addEventListener("DOMContentLoaded", () => {
   el("p0").classList.add("on");
+  startSeats();
   startDeal();
 
   /* 프롤로그 탭 */
@@ -1591,7 +1643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const letV = el("letter"), cta = el("stickyCta");
   let buySeen = false;
   const upd = () => {
-    const on = cur === "letter" && letV.scrollTop > 300 && !buySeen;
+    const on = cur === "letter" && letV.scrollTop > 300 && !buySeen && !soldOut();
     cta.classList.toggle("on", on);
     cta.setAttribute("aria-hidden", String(!on));
   };
@@ -1664,6 +1716,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- 무료 맛보기 → 주문서 ---------- */
   function openOrder(){
+    if (document.body.dataset.soldout === '1') return;   /* 오늘 선착순 마감 */
     prefill();
     $('orderErr').textContent = '';
     try { if (window.JWDTRACK) window.JWDTRACK.checkout(ORDER.pid[S.persons]); } catch(e){}

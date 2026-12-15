@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>접월당 · 종합 사주분석지 — 오늘 밤, 당신의 여덟 글자</title>
+<title>접월당 · 종합 사주분석지 — 오늘 밤, 손님의 여덟 글자</title>
 <meta name="description" content="같은 날 태어나도 흐름은 다릅니다. 여덟 글자를 먼저 짚어 드리고, 11년 경력 사주명리사가 직접 쓴 종합 사주분석지(약 120쪽)로 이어집니다. 1인 39,800원 · 2인 70,000원.">
 <link rel="canonical" href="https://jeopwoldang.com/story/">
-<meta property="og:title" content="접월당 · 오늘 밤, 당신의 여덟 글자">
+<meta property="og:title" content="접월당 · 오늘 밤, 손님의 여덟 글자">
 <meta property="og:description" content="비를 피해 들어선 처마 끝에서 시작된 이야기. 여덟 글자를 먼저 읽어드립니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -340,6 +340,25 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   box-shadow:none;font-size:15px;padding:15px 16px;font-weight:500;font-family:var(--sans)}
 .prevq{display:block;margin:22px auto 0;font-size:12.8px;color:rgba(246,239,225,.5);letter-spacing:.02em}
 
+/* ---------- 첫 물음 — 주인장이 눈을 마주치며 마른 수건을 건네는 히어로 ---------- */
+#ask .askwrap{display:flex;flex-direction:column;min-height:100dvh}
+#ask .qstep.on{flex:1}
+#ask .askbg{transition:opacity 1.15s ease}
+#ask .askbg-towel{opacity:0}
+#ask .askbg-towel::after{background:
+  linear-gradient(180deg,rgba(8,7,10,.92) 0%,rgba(8,7,10,.78) 14%,rgba(8,7,10,.42) 30%,rgba(8,7,10,.1) 44%,rgba(8,7,10,.06) 60%,rgba(8,7,10,.5) 80%,rgba(8,7,10,.94) 100%),
+  radial-gradient(120% 60% at 50% 100%,rgba(201,162,94,.14),transparent 70%)}
+#ask[data-step="1"] .askbg-study{opacity:0}
+#ask[data-step="1"] .askbg-towel{opacity:1;animation:heroin 1.7s cubic-bezier(.2,.7,.3,1) both}
+@keyframes heroin{from{opacity:0;transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+#ask[data-step="1"] .qstep.on{display:flex;flex-direction:column}
+#ask[data-step="1"] .q{margin-top:2px}
+#ask[data-step="1"] .qsub{text-shadow:0 1px 16px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.7)}
+#ask[data-step="1"] .bigseg{margin-top:auto}
+#ask[data-step="1"] .bigseg button{background:linear-gradient(180deg,rgba(20,17,15,.72),rgba(12,10,9,.8));
+  border-color:rgba(246,239,225,.26);backdrop-filter:blur(3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}
+#ask[data-step="1"] .qfoot{margin-top:12px;margin-bottom:0}
+
 /* ---------- 여덟 글자 공개 ---------- */
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
 .pillar{border:1px solid rgba(230,200,143,.26);border-radius:16px;padding:14px 3px 13px;text-align:center;
@@ -516,8 +535,9 @@ body[data-soldout="1"] .cta-hint{display:none!important}
   </section>
 
   <!-- ===== 한 문항씩 묻는 입력 (ask) ===== -->
-  <section class="view sheet" id="ask" data-view="ask" aria-label="사주 입력">
-    <div class="bg" style="background-image:url('assets/scene4_study.webp')"></div>
+  <section class="view sheet" id="ask" data-view="ask" data-step="1" aria-label="사주 입력">
+    <div class="bg askbg askbg-study" style="background-image:url('assets/scene4_study.webp')"></div>
+    <div class="bg askbg askbg-towel" style="background-image:url('assets/scene5_towel.webp')" aria-hidden="true"></div>
     <div class="top">
       <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
       <button class="restart" type="button" aria-label="처음부터">↻ 처음부터</button>
@@ -527,23 +547,23 @@ body[data-soldout="1"] .cta-hint{display:none!important}
         <i class="done"></i><i></i><i></i><i></i><b>1 / 4</b>
       </div>
 
-      <!-- ① 성별 -->
+      <!-- ① 성별 — 주인장이 마른 수건을 건네며 직접 묻는다 -->
       <div class="qstep on" data-step="1">
         <p class="qeyebrow">첫 번째 물음</p>
-        <h1 class="q">어느 쪽 사주를<br>볼까요?</h1>
-        <p class="qsub">같은 날 태어나도 성별에 따라 흐르는 방향이 다릅니다.</p>
+        <h1 class="q">손님의 성별이<br>어떻게 되세요?</h1>
+        <p class="qsub">비에 젖으셨네요, 여기 마른 수건부터 받으세요.<br>같은 날 태어나도 성별에 따라 흐르는 방향이 다릅니다.</p>
         <div class="bigseg" id="askGender">
           <button type="button" data-g="f">여성</button>
           <button type="button" data-g="m">남성</button>
         </div>
-        <p class="qfoot">누르면 바로 다음 물음으로 넘어갑니다.</p>
+        <p class="qfoot">누르시면 바로 다음 물음으로 넘어갑니다.</p>
       </div>
 
       <!-- ② 생년월일 -->
       <div class="qstep" data-step="2">
         <p class="qeyebrow">두 번째 물음</p>
-        <h1 class="q">태어난 날을<br>알려 주세요</h1>
-        <p class="qsub">달력에 있는 그대로, 여덟 자리로 적으시면 됩니다.</p>
+        <h1 class="q">손님께서 태어나신<br>날을 알려 주세요</h1>
+        <p class="qsub">달력에 있는 그대로, 여덟 자리로 적어 주시면 제가 펼쳐 보겠습니다.</p>
         <div class="seg" id="askCal" style="margin-top:20px">
           <button type="button" data-cal="solar" aria-pressed="true">양력</button>
           <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
@@ -559,7 +579,7 @@ body[data-soldout="1"] .cta-hint{display:none!important}
       <!-- ③ 태어난 시 -->
       <div class="qstep" data-step="3">
         <p class="qeyebrow">세 번째 물음</p>
-        <h1 class="q">태어난 시간을<br>아시나요?</h1>
+        <h1 class="q">태어나신 시간도<br>아시나요?</h1>
         <p class="qsub">두 시간씩 묶은 시진으로 골라 주세요.</p>
         <div class="sijin" id="askHour"></div>
         <button class="nextbtn ghostnext" type="button" id="askNoHour">시간은 모릅니다</button>
@@ -569,8 +589,8 @@ body[data-soldout="1"] .cta-hint{display:none!important}
       <!-- ④ 이름 -->
       <div class="qstep" data-step="4">
         <p class="qeyebrow">마지막 물음</p>
-        <h1 class="q">분석지에 적을<br>성함을 알려 주세요</h1>
-        <p class="qsub">감정서 첫 줄에 이 이름으로 적어 드립니다.</p>
+        <h1 class="q">감정서에 적을 손님의<br>성함을 알려 주세요</h1>
+        <p class="qsub">감정서 첫 줄에 이 이름으로 적어 드리겠습니다.</p>
         <input class="askinput" id="askName" type="text" autocomplete="name" maxlength="12" placeholder="성함" aria-label="성함">
         <p class="err" id="askNameErr" role="alert"></p>
         <button class="nextbtn" type="button" id="askGo">명첩에 올리기 <span class="ar">›</span></button>
@@ -727,7 +747,7 @@ body[data-soldout="1"] .cta-hint{display:none!important}
           <div class="grp">나의 정보</div>
           <div class="field" id="fName1">
             <label class="lbl" for="oName1">이름</label>
-            <input class="txt" id="oName1" type="text" autocomplete="name" placeholder="분석지에 적을 이름">
+            <input class="txt" id="oName1" type="text" autocomplete="name" placeholder="감정서에 적을 성함">
             <span class="errtxt">이름을 입력해 주세요.</span>
           </div>
           <div class="field" id="fGender1">
@@ -1362,6 +1382,7 @@ function show(name){
 
 function askStep(n){
   PROFILE.step = Math.max(1, Math.min(4, n));
+  el("ask").dataset.step = String(PROFILE.step);
   document.querySelectorAll("#ask .qstep").forEach(s => s.classList.toggle("on", +s.dataset.step === PROFILE.step));
   const bars = el("askMeter").querySelectorAll("i");
   bars.forEach((b, i) => b.classList.toggle("done", i < PROFILE.step));

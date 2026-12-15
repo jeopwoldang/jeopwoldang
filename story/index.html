@@ -351,6 +351,18 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 #ask[data-step="1"] .askbg-study{opacity:0}
 #ask[data-step="1"] .askbg-towel{opacity:1;animation:heroin 1.7s cubic-bezier(.2,.7,.3,1) both}
 @keyframes heroin{from{opacity:0;transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- 두 번째 물음 — 성별을 고르면 따뜻한 전통차가 놓인 찻상으로 ---------- */
+#ask .askbg-tea{opacity:0}
+#ask .askbg-tea::after{background:
+  linear-gradient(180deg,rgba(8,7,10,.94) 0%,rgba(8,7,10,.8) 15%,rgba(8,7,10,.5) 30%,rgba(8,7,10,.2) 44%,rgba(8,7,10,.1) 58%,rgba(8,7,10,.16) 70%,rgba(8,7,10,.34) 84%,rgba(8,7,10,.58) 100%),
+  radial-gradient(110% 46% at 54% 88%,rgba(214,168,96,.12),transparent 72%)}
+#ask[data-step="2"] .askbg-study{opacity:0}
+#ask[data-step="2"] .askbg-towel{opacity:0}
+#ask[data-step="2"] .askbg-tea{opacity:1;animation:teain 1.5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes teain{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+#ask[data-step="2"] .qsub{text-shadow:0 1px 16px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.7)}
+#ask[data-step="2"] .prevq{text-shadow:0 1px 12px rgba(0,0,0,.9)}
 #ask[data-step="1"] .qstep.on{display:flex;flex-direction:column}
 #ask[data-step="1"] .q{margin-top:2px}
 #ask[data-step="1"] .qsub{text-shadow:0 1px 16px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.7)}
@@ -538,6 +550,7 @@ body[data-soldout="1"] .cta-hint{display:none!important}
   <section class="view sheet" id="ask" data-view="ask" data-step="1" aria-label="사주 입력">
     <div class="bg askbg askbg-study" style="background-image:url('assets/scene4_study.webp')"></div>
     <div class="bg askbg askbg-towel" style="background-image:url('assets/scene5_towel.webp')" aria-hidden="true"></div>
+    <div class="bg askbg askbg-tea" style="background-image:url('assets/scene6_tea.webp')" aria-hidden="true"></div>
     <div class="top">
       <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
       <button class="restart" type="button" aria-label="처음부터">↻ 처음부터</button>
@@ -563,7 +576,7 @@ body[data-soldout="1"] .cta-hint{display:none!important}
       <div class="qstep" data-step="2">
         <p class="qeyebrow">두 번째 물음</p>
         <h1 class="q">손님께서 태어나신<br>날을 알려 주세요</h1>
-        <p class="qsub">달력에 있는 그대로, 여덟 자리로 적어 주시면 제가 펼쳐 보겠습니다.</p>
+        <p class="qsub">손님, 따뜻한 차부터 한 모금 드세요. 생년월일을 적어 주시면 제가 펼쳐 보겠습니다.</p>
         <div class="seg" id="askCal" style="margin-top:20px">
           <button type="button" data-cal="solar" aria-pressed="true">양력</button>
           <button type="button" data-cal="lunar" aria-pressed="false">음력</button>

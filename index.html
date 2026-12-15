@@ -454,6 +454,27 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .hero__note{margin-top:13px;font-size:12.5px;line-height:1.6;color:#B4A5D4;letter-spacing:.01em;text-shadow:0 2px 12px rgba(8,3,24,.9)}
 .hero__note b{color:#EBD9AE;font-weight:600}
 
+/* ---------- 히어로 무료 만세력 미리보기 — 결제 전에 내 사주부터 (한 줄 링크) ---------- */
+.hero__free{
+  display:inline-flex;align-items:center;gap:9px;margin-top:15px;
+  padding:9px 16px 9px 14px;border-radius:999px;
+  font-size:13px;font-weight:600;line-height:1;letter-spacing:.005em;white-space:nowrap;
+  color:#EFE1C2;text-decoration:none;
+  background:linear-gradient(100deg,rgba(64,48,120,.46),rgba(32,22,68,.34));
+  border:1px solid rgba(242,216,155,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 14px 30px -24px rgba(3,0,14,.9);
+  backdrop-filter:blur(10px) saturate(135%);-webkit-backdrop-filter:blur(10px) saturate(135%);
+  transition:border-color .24s ease,background .24s ease,color .24s ease,box-shadow .24s ease;
+}
+.hero__free .sp{width:15px;height:15px;flex:none;fill:var(--gold);filter:drop-shadow(0 0 8px rgba(242,216,155,.5))}
+.hero__free b{font-weight:700;color:#F8E7BE}
+.hero__free .ar{font-family:var(--sans);font-size:12px;line-height:1;margin-left:-1px;opacity:.75;transition:transform .24s ease,opacity .24s ease}
+.hero__free:hover{color:#FFF3D8;border-color:rgba(242,216,155,.55);
+  background:linear-gradient(100deg,rgba(84,64,152,.58),rgba(44,30,88,.44));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 18px 34px -22px rgba(224,178,100,.5)}
+.hero__free:hover .ar{transform:translateX(2px);opacity:1}
+.hero__free:focus-visible{outline:2px solid rgba(242,216,155,.7);outline-offset:3px}
+
 /* ---------- 모바일 하단 빠른 주문·문의 바 ---------- */
 .qbar{
   display:none;position:fixed;left:0;right:0;bottom:0;z-index:42;
@@ -2485,6 +2506,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .hero__cta .btn{width:100%;padding:14px 10px;font-size:13.5px;gap:6px;letter-spacing:-.01em}
   .hero__cta .btn--ghost svg{width:16px;height:16px}
   .hero__note{margin-top:10px;font-size:11.5px;line-height:1.5}
+  .hero__free{margin-top:14px;padding:9px 14px 9px 12px;font-size:12.5px;gap:8px}
   /* 카드 폭이 좌우로 좁은 모바일에서 강조 문구가 카드 밖으로 삐져나가지 않게 줄바꿈 허용 */
   .fslide .fcard__spec b{white-space:normal}
   /* 하단 빠른 주문·문의 바 — 본문이 가려지지 않게 아래 여백을 둔다 */
@@ -2498,6 +2520,11 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
   .hero__cta .btn--ghost svg{width:17px;height:17px}
   .hero__cta-more{display:inline}
   .hero__note{margin-top:12px}
+  .hero__free{display:flex;width:fit-content;max-width:100%;margin-top:13px;padding:9px 13px 9px 12px;font-size:12px;gap:7px}
+  .hero__free .sp{width:13px;height:13px}
+}
+@media (max-width:360px){
+  .hero__free{font-size:11.5px;padding:9px 12px 9px 11px;gap:6px}
 }
 @media (max-width:380px){
   .qbar a{font-size:14.5px;gap:7px;height:48px;padding:0 12px}
@@ -4142,6 +4169,11 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           카톡 1:1 문의
         </a>
       </div>
+      <a class="hero__free" href="/2027/#orderBox">
+        <svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l1.85 5.75 5.75 1.85-5.75 1.85L12 17.6l-1.85-5.75L4.4 10l5.75-1.85Z"/><path d="M18.9 15.4l.75 2.2 2.2.75-2.2.75-.75 2.2-.75-2.2-2.2-.75 2.2-.75Z" opacity=".85"/></svg>
+        <span>내 사주 <b>일주·오행</b> 3초 무료로 먼저 보기</span>
+        <span class="ar" aria-hidden="true">›</span>
+      </a>
       <p class="hero__note">결제가 어렵거나 고민되면 <b>카톡으로 물어보세요</b></p>
     </div>
   </div>

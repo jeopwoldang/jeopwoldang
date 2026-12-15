@@ -70,6 +70,10 @@ a{color:inherit;text-decoration:none}
 .bars i{display:block;height:100%;width:33.33%;border-radius:2px;
   background:linear-gradient(90deg,rgba(230,200,143,.55),#e6c88f);transition:width .7s cubic-bezier(.3,.7,.3,1)}
 
+#p0 h1{font-size:clamp(23px,6.7vw,27px);line-height:1.54}
+#p0 h1 em{font-style:normal;color:var(--gold)}
+#p0 .copy p{margin-top:14px}
+
 /* ---------- scene text ---------- */
 .copy{position:absolute;left:0;right:0;bottom:0;padding:0 26px calc(104px + env(safe-area-inset-bottom));z-index:3}
 .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:12.5px;letter-spacing:.06em;color:var(--gold);opacity:.95}
@@ -229,6 +233,23 @@ select#hour option{background:#171319;color:#f6efe1}
 <body>
 <div id="app">
 
+  <!-- ===== 제목 페이지 (0장) ===== -->
+  <section class="view scene" id="p0" data-view="p0" aria-label="표지">
+    <div class="bg" style="background-image:url('assets/scene4_study.webp')"></div>
+    <div class="top">
+      <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
+      <button class="restart" type="button" aria-label="처음부터">↻ 처음부터</button>
+    </div>
+    <div class="bars"><i style="width:25%"></i></div>
+    <div class="copy">
+      <h1>당신의 사주,
+<em>아직 절반도 못 읽었어요</em></h1>
+      <p>11년 경력 사주명리 상담가가
+직접 읽는 나의 여덟 글자</p>
+    </div>
+    <div class="tap">화면을 눌러 계속<b></b></div>
+  </section>
+
   <!-- ===== 프롤로그 1 ===== -->
   <section class="view scene" id="p1" data-view="p1" aria-label="프롤로그 1">
     <div class="bg" style="background-image:url('assets/scene1_rain.webp')"></div>
@@ -236,7 +257,7 @@ select#hour option{background:#171319;color:#f6efe1}
       <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
       <button class="restart" type="button" aria-label="처음부터">↻ 처음부터</button>
     </div>
-    <div class="bars"><i style="width:33.3%"></i></div>
+    <div class="bars"><i style="width:50%"></i></div>
     <div class="copy">
       <p class="eyebrow">밤 열한 시 · 비</p>
       <h1>갑자기 비가 쏟아졌다</h1>
@@ -252,11 +273,11 @@ select#hour option{background:#171319;color:#f6efe1}
       <div class="brand"><span class="hanja">蝶月堂</span><span class="name">접월당</span></div>
       <button class="restart" type="button" aria-label="처음부터">↻ 처음부터</button>
     </div>
-    <div class="bars"><i style="width:66.6%"></i></div>
+    <div class="bars"><i style="width:75%"></i></div>
     <div class="copy">
       <p class="eyebrow">빗속에서</p>
-      <h1>나비 한 마리가
-앞서 날았다</h1>
+      <h1>갑자기,
+나비 한 마리에 홀렸다</h1>
       <p>쫓겠다는 생각도 없이 발이 먼저 움직였다.
 어둠 속에서 그 날개만 빛났다.</p>
     </div>
@@ -631,9 +652,9 @@ function analyse(input){
 }
 
 /* ---------- 화면 ---------- */
-const views = ["p1","p2","p3","form","result"];
+const views = ["p0","p1","p2","p3","form","result"];
 const el = id => document.getElementById(id);
-let cur = "p1";
+let cur = "p0";
 
 function show(name){
   const from = el(cur), to = el(name);
@@ -656,10 +677,10 @@ document.addEventListener("DOMContentLoaded", () => {
     o.textContent = String(h).padStart(2,"0")+"시";
     hs.appendChild(o);
   }
-  el("p1").classList.add("on");
+  el("p0").classList.add("on");
 
   // 프롤로그 탭
-  ["p1","p2","p3"].forEach((id,i)=>{
+  ["p0","p1","p2","p3"].forEach((id,i)=>{
     el(id).addEventListener("click", e=>{
       if(e.target.closest(".restart")) return;
       if(id === "p3") show("form");
@@ -669,7 +690,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 키보드(Enter·Space·→)로도 다음 장
   document.addEventListener("keydown", e=>{
-    if(!["p1","p2","p3"].includes(cur)) return;
+    if(!["p0","p1","p2","p3"].includes(cur)) return;
     if(e.key === "Enter" || e.key === " " || e.key === "ArrowRight"){
       e.preventDefault();
       show(cur === "p3" ? "form" : views[views.indexOf(cur)+1]);
@@ -680,7 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".restart, .restart-inline").forEach(b=>{
     b.addEventListener("click", e=>{
       e.stopPropagation();
-      show("p1");
+      show("p0");
       el("chips").innerHTML = "";
     });
   });

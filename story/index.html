@@ -478,6 +478,62 @@ body[data-soldout="1"] .cta-hint{display:none!important}
 .stickycta .sticky-timer b{font-family:var(--serif);font-size:13.5px;font-weight:700;letter-spacing:.05em;color:#ffd9c0;font-variant-numeric:tabular-nums}
 .stickycta .sticky-timer.closing b{font-family:var(--sans);font-size:12.3px;letter-spacing:.01em;color:#ffc9b4}
 </style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1820403989189679');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1820403989189679&amp;ev=PageView&amp;noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script>
+/* 스토리 랜딩 Meta Pixel 이벤트 — 감정서(ViewContent) · 주문/결제 버튼(InitiateCheckout) · 페이앱 결제 완료(Purchase) */
+window.STORY_FB = (function(){
+  var PRODUCTS = {
+    1: { id: 'saju1', name: '종합 사주분석지 · 1인', value: 39800 },
+    2: { id: 'saju2', name: '종합 사주분석지 · 2인', value: 70000 }
+  };
+  var viewed = false;
+  function product(persons){
+    return Number(persons) === 2 ? PRODUCTS[2] : PRODUCTS[1];
+  }
+  function track(name, params){
+    try { if (window.fbq) window.fbq('track', name, params); } catch(e){}
+  }
+  return {
+    product: product,
+    viewContent: function(persons){
+      if (viewed) return;
+      viewed = true;
+      var p = product(persons);
+      track('ViewContent', { content_type:'product', content_ids:[p.id], content_name:p.name,
+        value: p.value, currency:'KRW' });
+    },
+    initiateCheckout: function(persons){
+      var p = product(persons);
+      track('InitiateCheckout', { content_type:'product', content_ids:[p.id], content_name:p.name,
+        value: p.value, currency:'KRW', num_items: 1 });
+    },
+    purchase: function(persons, value, orderId){
+      var p = product(persons);
+      var params = { content_type:'product', content_ids:[p.id], content_name:p.name,
+        value: Number(value) || p.value, currency:'KRW', num_items: 1 };
+      if (orderId) params.order_id = String(orderId);
+      track('Purchase', params);
+    }
+  };
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -1399,6 +1455,7 @@ function show(name){
   try { to.scrollTop = 0; } catch(e){}
   document.body.dataset.view = name;
   if(name === "letter") markSeenSeats();   /* 금액 카드가 뜨면 선착순 카운터 차감 시작 */
+  if(name === "letter" && window.STORY_FB) window.STORY_FB.viewContent(1);   /* Meta Pixel · 감정서(금액 카드) 열림 */
   if(name !== "letter") el("stickyCta").classList.remove("on");
 }
 
@@ -2015,6 +2072,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const o = collect();
     const no = orderNo();
+    if (window.STORY_FB) window.STORY_FB.initiateCheckout(o.persons);   /* Meta Pixel · 결제 버튼 클릭 */
     const btn = $('orderSubmit');
     const label = btn.textContent;
     S.busy = true;
@@ -2064,6 +2122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (addr) $('paidEmail').textContent = addr;
     } catch(e){}
     show('paid');
+    if (window.STORY_FB) window.STORY_FB.purchase(amt === ORDER.price[2] ? 2 : 1, amt || undefined, no);   /* Meta Pixel · 페이앱 결제 완료 */
     try { history.replaceState(null, '', location.pathname); } catch(e){}
   }
 

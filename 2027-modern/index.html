@@ -106,17 +106,25 @@ a{color:inherit;text-decoration:none}
     radial-gradient(3px 3px at 33% 18%,rgba(255,255,255,.35),transparent 60%)}
 .bg--2 .bokeh{opacity:.5}
 
-/* ---------- 4장 — 주인장과 찻잔이 가려 지지 않게, 사진은 위쪽 띠에 두고 물음은 아래 패널로 ---------- */
+/* ---------- 4장 — 주인장 사진이 화면 전체에 녹아들고, 네 번의 물음이 그 위에 겹친다 ---------- */
 .askview{display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:#08080d}
-.hero4{position:relative;flex:0 0 auto;height:min(56svh,472px);min-height:300px;overflow:hidden;z-index:1;
-  transition:height .55s cubic-bezier(.3,.7,.3,1)}
-.hero4 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.hero4::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(6,6,11,.62) 0%,rgba(6,6,11,.1) 14%,rgba(6,6,11,0) 34%)}
-/* 물음이 깊어질수록 사진은 조금씩 줄고, 입력 카드는 그만큼 자리를 비운다 */
-#ask[data-step="2"] .hero4{height:min(46svh,388px)}
-#ask[data-step="3"] .hero4{height:min(40svh,338px)}
-#ask[data-step="4"] .hero4{height:min(43svh,360px)}
+.askview::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 70% at 50% 22%,#221913 0%,#110e11 52%,#08080d 100%)}
+.askbg{position:absolute;top:0;left:0;right:0;z-index:0;pointer-events:none}
+.askbg img{display:block;width:100%;height:auto;object-position:center top}
+/* 사진 아래쪽은 물음이 시작되는 자리(--scrim)에서부터 위로(--fade) 부드럽게 어둠에 잠긴다 — JS가 실측해 넣고, 없으면 360/80px 기준 */
+.askgrad{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(6,6,11,.78) 0%,rgba(6,6,11,.48) 4%,rgba(6,6,11,.14) 10%,rgba(6,6,11,0) 18%),
+    radial-gradient(130% 46% at 50% 104%,rgba(242,206,151,.1),transparent 72%),
+    linear-gradient(0deg,
+      #08080d 0px,
+      #08080d calc(var(--scrim,360px) - 36px),
+      rgba(8,8,13,.95) var(--scrim,360px),
+      rgba(8,8,13,.8) calc(var(--scrim,360px) + var(--fade,80px) * .34),
+      rgba(8,8,13,.46) calc(var(--scrim,360px) + var(--fade,80px) * .68),
+      rgba(8,8,13,.12) calc(var(--scrim,360px) + var(--fade,80px) * .92),
+      rgba(8,8,13,0) calc(var(--scrim,360px) + var(--fade,80px)))}
 
 /* ---------- 상단 ---------- */
 .top{position:absolute;top:0;left:0;right:0;padding:calc(16px + env(safe-area-inset-top)) 20px 0;
@@ -200,71 +208,100 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
 
 /* ---------- 차 한 잔 · 네 번의 물음 ---------- */
 .askwrap{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
-.askmeter{display:flex;align-items:center;gap:6px;margin-bottom:26px}
-.askmeter i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.16);transition:background .4s}
+  overscroll-behavior:contain;display:flex;flex-direction:column;
+  padding:64px 20px calc(10px + env(safe-area-inset-bottom))}
+.askmeter{position:absolute;top:calc(60px + env(safe-area-inset-top));left:24px;right:24px;z-index:6;
+  display:flex;align-items:center;gap:6px;margin:0}
+.askmeter i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.22);transition:background .4s}
 .askmeter i.done{background:linear-gradient(90deg,rgba(242,206,151,.5),var(--gold))}
-.askmeter b{margin-left:6px;font-family:var(--disp);font-size:12.5px;font-weight:500;letter-spacing:.14em;
-  color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
-.qstep{display:none}
-.qstep.on{display:block;animation:rise .6s cubic-bezier(.2,.7,.3,1) both;
-  padding:22px 17px 18px;border-radius:24px;border:1px solid rgba(255,255,255,.11);
-  background:linear-gradient(180deg,rgba(19,18,25,.94),rgba(10,10,15,.96));
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 34px 70px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.09)}
-.qeyebrow{margin:0 0 12px;font-size:11.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.95}
-.q{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(23px,6.6vw,27px);line-height:1.46;
-  letter-spacing:-.02em;word-break:keep-all;text-shadow:0 2px 20px rgba(0,0,0,.5)}
-.qsub{margin:13px 0 0;font-size:14px;line-height:1.8;color:var(--ink2);word-break:keep-all}
-.qfoot{margin:16px 0 0;font-size:11.8px;color:var(--ink3);letter-spacing:.01em}
+.askmeter b{margin-left:6px;font-family:var(--disp);font-size:12px;font-weight:500;letter-spacing:.14em;
+  color:rgba(247,242,234,.72);white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#ask .qstep{display:none;position:relative}
+#ask .qstep.on{display:block;margin-top:auto;animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+#ask .qeyebrow{margin:0 0 5px;font-size:11.5px;line-height:1.2;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);opacity:.96;
+  text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#ask .q{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.8vw,24px);line-height:1.3;
+  letter-spacing:-.02em;word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 36px rgba(0,0,0,.55)}
+#ask .qsub{margin:7px 0 0;font-size:12.4px;line-height:1.56;color:rgba(247,242,234,.84);word-break:keep-all;
+  text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.6)}
+#ask .qfoot{margin:6px 0 0;font-size:11px;line-height:1.35;color:rgba(247,242,234,.58);letter-spacing:.01em;
+  text-shadow:0 1px 10px rgba(0,0,0,.9)}
 
-.bigseg{display:flex;gap:10px;margin-top:22px}
-.bigseg button{flex:1;padding:17px 0;border-radius:15px;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.045);font-size:16px;font-weight:600;color:rgba(247,242,234,.8);
+#ask .bigseg{display:flex;gap:9px;margin-top:13px}
+#ask .bigseg button{flex:1;padding:14px 0;border-radius:14px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(16,14,18,.62);font-size:15.5px;font-weight:600;color:rgba(247,242,234,.86);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.2s}
-.bigseg button:active{transform:scale(.985)}
-.bigseg button[aria-pressed="true"]{border-color:rgba(242,206,151,.85);background:rgba(242,206,151,.16);color:#FFF6E7}
+#ask .bigseg button:active{transform:scale(.985)}
+#ask .bigseg button[aria-pressed="true"]{border-color:rgba(242,206,151,.85);background:rgba(242,206,151,.16);color:#FFF6E7}
 
-.seg{display:flex;gap:8px;margin-top:16px}
-.seg button{flex:1;padding:13px 0;border-radius:13px;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.045);font-size:14.5px;color:rgba(247,242,234,.7);transition:.2s}
-.seg button[aria-pressed="true"]{border-color:rgba(242,206,151,.85);background:rgba(242,206,151,.16);color:#FFF6E7;font-weight:600}
-.leap{display:none;margin-top:11px;font-size:13px;color:var(--ink2);align-items:center;gap:8px}
-.leap.show{display:flex}
-.leap input{width:17px;height:17px;accent-color:var(--gold2)}
+#ask .seg{display:flex;gap:8px;margin-top:10px}
+#ask .seg button{flex:1;padding:10px 0;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.055);font-size:13.5px;color:rgba(247,242,234,.76);transition:.2s}
+#ask .seg button[aria-pressed="true"]{border-color:rgba(242,206,151,.85);background:rgba(242,206,151,.16);color:#FFF6E7;font-weight:600}
+#ask .leap{display:none;margin-top:8px;font-size:12px;color:var(--ink2);align-items:center;gap:7px}
+#ask .leap.show{display:flex}
+#ask .leap input{width:16px;height:16px;accent-color:var(--gold2)}
 
-.askinput{width:100%;margin-top:16px;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
-  background:rgba(255,255,255,.06);color:#FFF8EE;font-size:19px;font-family:var(--serif);letter-spacing:.12em;
+#ask .askinput{width:100%;margin-top:9px;padding:11px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(20,18,22,.6);color:#FFF8EE;font-size:18px;font-family:var(--serif);letter-spacing:.12em;
   backface-visibility:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.askinput::placeholder{color:rgba(247,242,234,.34);font-size:14.5px;font-family:var(--sans);letter-spacing:.02em}
-.askinput:focus{outline:none;border-color:rgba(242,206,151,.8);background:rgba(255,255,255,.1)}
-.askinput--name{font-family:var(--sans);font-size:17px;letter-spacing:.01em}
+#ask .askinput::placeholder{color:rgba(247,242,234,.4);font-size:13.5px;font-family:var(--sans);letter-spacing:.02em}
+#ask .askinput:focus{outline:none;border-color:rgba(242,206,151,.8);background:rgba(255,255,255,.1)}
+#ask .askinput--name{font-family:var(--sans);font-size:15.5px;letter-spacing:.01em}
 
-.nextbtn{width:100%;margin-top:18px;padding:16px;border-radius:14px;font-size:16px;font-weight:700;
+#ask .nextbtn{width:100%;margin-top:8px;padding:12px;border-radius:13px;font-size:15px;font-weight:700;line-height:1.25;
   color:#1E1408;background:linear-gradient(135deg,#FFEECF,#F0CB94 56%,#DDAF6F);
   box-shadow:0 16px 34px -18px rgba(242,206,151,.5)}
-.nextbtn[disabled]{opacity:.42;box-shadow:none}
-.ghostnext{color:var(--ink);background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.18);box-shadow:none;font-weight:600}
-.prevq{display:block;margin:14px auto 0;font-size:12.5px;color:var(--ink3);padding:8px 12px}
-.err{margin:10px 0 0;min-height:16px;font-size:12.5px;line-height:1.5;color:#FFB4A2}
+#ask .nextbtn[disabled]{opacity:.42;box-shadow:none}
+#ask .ghostnext{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);box-shadow:none;font-weight:600}
+#ask .prevq{position:absolute;top:-3px;right:-6px;margin:0;padding:4px 6px;font-size:11.5px;line-height:1.3;
+  color:rgba(247,242,234,.55);text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#ask .err{margin:0;min-height:0;font-size:11.5px;line-height:1.45;color:#FFB4A2}
+#ask .err:not(:empty){margin-top:5px}
 
-/* 시진 12개 */
-.sijin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.sijin button{padding:12px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
-  background:rgba(255,255,255,.04);transition:.18s}
-.sijin button b{display:block;font-size:14px;font-weight:600}
-.sijin button span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
-.sijin button:active,.sijin button[aria-pressed="true"]{border-color:rgba(242,206,151,.8);background:rgba(242,206,151,.15)}
-.timenote{margin:14px 0 0;padding:12px 13px;border-radius:12px;font-size:12.3px;line-height:1.7;
-  color:rgba(247,242,234,.72);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035)}
-.timenote b{color:var(--gold);font-weight:600}
+/* 시진 12개 — 한 화면에 들어가도록 4열 3행 */
+#ask .sijin{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
+#ask .sijin button{padding:5px 2px 5px;border-radius:10px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.055);transition:.18s}
+#ask .sijin button b{display:block;font-size:12.5px;font-weight:600;line-height:1.15}
+#ask .sijin button span{display:block;margin-top:1px;font-size:9px;line-height:1.1;color:rgba(247,242,234,.55);font-variant-numeric:tabular-nums}
+#ask .sijin button:active,#ask .sijin button[aria-pressed="true"]{border-color:rgba(242,206,151,.8);background:rgba(242,206,151,.15)}
+#ask .timenote{margin:7px 0 0;padding:6px 9px;border-radius:10px;font-size:10.4px;line-height:1.45;
+  color:rgba(247,242,234,.72);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);word-break:keep-all}
+#ask .timenote b{color:var(--gold);font-weight:600}
 
 /* 고민 칩 */
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .chips button{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
   background:rgba(255,255,255,.04);font-size:13px;color:rgba(247,242,234,.76);transition:.18s}
 .chips button[aria-pressed="true"]{border-color:rgba(242,206,151,.9);background:rgba(242,206,151,.17);color:#FFF6E7;font-weight:600}
-.smallprint{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink3)}
+#ask .chips{gap:5px;margin-top:8px}
+#ask .chips button{padding:6px 11px;font-size:12px;background:rgba(255,255,255,.055)}
+#ask .smallprint{margin:6px 0 0;font-size:10px;line-height:1.45;color:rgba(247,242,234,.46);word-break:keep-all}
+
+/* 조금 더 긴 화면(390×844 등)에서는 여백·글자를 조금씩 키워 여유 있게 */
+@media (min-height:740px){
+  #ask .qeyebrow{margin-bottom:7px;font-size:12.5px}
+  #ask .q{font-size:clamp(24px,6.4vw,28px);line-height:1.36}
+  #ask .qsub{margin-top:11px;font-size:13.6px;line-height:1.68}
+  #ask .qfoot{margin-top:9px;font-size:11.8px}
+  #ask .bigseg{margin-top:20px;gap:10px}
+  #ask .bigseg button{padding:18px 0;border-radius:16px;font-size:16.5px}
+  #ask .seg{margin-top:15px}
+  #ask .seg button{padding:13px 0;font-size:14.5px}
+  #ask .askinput{margin-top:14px;padding:14px 15px;font-size:20px}
+  #ask .askinput--name{font-size:17px}
+  #ask .nextbtn{margin-top:13px;padding:15px;border-radius:14px;font-size:16px}
+  #ask .prevq{font-size:12.5px}
+  #ask .sijin{gap:7px;margin-top:12px}
+  #ask .sijin button{padding:8px 2px;border-radius:12px}
+  #ask .sijin button b{font-size:14px}
+  #ask .sijin button span{margin-top:2px;font-size:10px}
+  #ask .timenote{margin-top:11px;padding:9px 11px;font-size:11.6px;line-height:1.55;border-radius:12px}
+  #ask .chips{gap:7px;margin-top:12px}
+  #ask .chips button{padding:8px 14px;font-size:13px}
+  #ask .smallprint{margin-top:10px;font-size:11px}
+}
 
 /* ---------- 여덟 글자 ---------- */
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
@@ -470,12 +507,44 @@ select.txt option{background:#171319;color:#F7F2EA}
   .scene .copy p,.scene .bigline{max-width:33em}
   .cta{margin-left:0;margin-right:0;max-width:360px}
   .tap{left:50%;transform:translateX(-50%);width:220px}
-  .askwrap,.inner--narrow{max-width:600px;margin-left:auto;margin-right:auto}
-  .askwrap{margin-top:-40px;padding-left:0;padding-right:0}
-  .hero4{height:min(64vh,620px)}
-  #ask[data-step="2"] .hero4{height:min(50vh,470px)}
-  #ask[data-step="3"] .hero4{height:min(46vh,430px)}
-  #ask[data-step="4"] .hero4{height:min(48vh,450px)}
+  .inner--narrow{max-width:600px;margin-left:auto;margin-right:auto}
+  .askwrap{width:100%;max-width:1120px;margin:0 auto;padding-left:6vw;padding-right:6vw}
+  #ask .qstep{max-width:560px}
+  .askbg{left:auto;right:0;top:0;bottom:0;width:auto;height:100%}
+  .askbg img{width:auto;height:100%;max-width:none;object-fit:cover;object-position:center top;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+  .askgrad{background:
+    linear-gradient(90deg,#08080d 0%,rgba(8,8,13,.96) 22%,rgba(8,8,13,.72) 36%,rgba(8,8,13,.3) 50%,rgba(8,8,13,.06) 60%,rgba(8,8,13,0) 68%),
+    linear-gradient(180deg,rgba(6,6,11,.78) 0%,rgba(6,6,11,.48) 4%,rgba(6,6,11,.14) 10%,rgba(6,6,11,0) 18%),
+    radial-gradient(130% 46% at 50% 104%,rgba(242,206,151,.1),transparent 72%),
+    linear-gradient(0deg,#08080d 0%,rgba(8,8,13,.92) 10%,rgba(8,8,13,.55) 26%,rgba(8,8,13,.12) 40%,rgba(8,8,13,0) 50%)}
+  #ask .askmeter{left:max(24px,calc(50% - 560px + 6vw));transform:none;width:min(560px,calc(100% - 48px))}
+}
+/* 자그마한 화면(주소창이 펼쳐진 인앱 브라우저 390×580 등)에서도 얼굴을 가리지 않도록 더 조인다 */
+@media (max-height:630px) and (max-width:899px){
+  #ask .qeyebrow{margin-bottom:4px;font-size:10.5px}
+  #ask .q{font-size:19.5px;line-height:1.26}
+  #ask .qsub{margin-top:5px;font-size:11.4px;line-height:1.46}
+  #ask .qfoot{margin-top:5px;font-size:10.4px}
+  #ask .bigseg{margin-top:10px}
+  #ask .bigseg button{padding:11px 0;font-size:14.5px}
+  #ask .seg{margin-top:8px}
+  #ask .seg button{padding:8px 0;font-size:12.5px}
+  #ask .leap{margin-top:6px;font-size:11px}
+  #ask .leap input{width:15px;height:15px}
+  #ask .askinput{margin-top:7px;padding:9px 12px;font-size:17px}
+  #ask .askinput--name{font-size:14.5px}
+  #ask .nextbtn{margin-top:6px;padding:10px;font-size:14px}
+  #ask .prevq{top:-2px;font-size:11px}
+  #ask .sijin{gap:4px;margin-top:5px}
+  #ask .sijin button{padding:4px 2px;border-radius:9px}
+  #ask .sijin button b{font-size:12px}
+  #ask .sijin button span{font-size:8.5px}
+  #ask .timenote{margin-top:5px;padding:5px 8px;font-size:9.8px;line-height:1.4;border-radius:9px}
+  #ask .chips{gap:4px;margin-top:6px}
+  #ask .chips button{padding:5px 10px;font-size:11.5px}
+  #ask .smallprint{margin-top:5px;font-size:9.4px;line-height:1.4}
+  .askwrap{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){
   .bg,.view.on .bg{transform:none;transition:none}
@@ -643,17 +712,18 @@ select.txt option{background:#171319;color:#F7F2EA}
 
   <!-- ============ 4장 · 차 한 잔, 네 번의 물음 ============ -->
   <section class="view askview" id="ask" data-view="ask" data-step="1" aria-label="사주 입력">
-    <div class="hero4" aria-hidden="true">
-      <img src="assets/scene4_tea.webp" alt="" width="941" height="1170" fetchpriority="high" decoding="async">
+    <div class="askbg" aria-hidden="true">
+      <img src="assets/scene4_tea.webp" alt="" width="941" height="1672" fetchpriority="high" decoding="async">
     </div>
+    <div class="askgrad" aria-hidden="true"></div>
     <div class="top">
       <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 5a18 18 0 1 0 13 30.5A20.5 20.5 0 0 1 30 5Z" fill="url(#bg0)"/></svg><b>접월당</b><i>蝶月堂</i></div>
       <button class="restart" type="button" aria-label="처음부터">↻ 처음부터</button>
     </div>
+    <div class="askmeter" id="askMeter" aria-hidden="true">
+      <i class="done"></i><i></i><i></i><i></i><b>1 / 4</b>
+    </div>
     <div class="askwrap">
-      <div class="askmeter" id="askMeter" aria-hidden="true">
-        <i class="done"></i><i></i><i></i><i></i><b>1 / 4</b>
-      </div>
 
       <!-- 1/4 -->
       <div class="qstep on" data-step="1">
@@ -1015,9 +1085,29 @@ select.txt option{background:#171319;color:#F7F2EA}
       window.JWD_FB.viewContent();
     }
     if (name !== 'letter') $('stickyCta').classList.remove('on');
-    if (name === 'ask') { try { document.querySelector('#ask .askwrap').scrollTop = 0; } catch (e) {} }
+    if (name === 'ask') { try { document.querySelector('#ask .askwrap').scrollTop = 0; } catch (e) {} askScrim(); requestAnimationFrame(askScrim); }
   }
   window.JWD_SHOW = show;
+
+  /* ---------- 4장 — 물음 높이에 맞춰 사진이 어둠에 잠기는 그라데이션 자리를 잡는다 ---------- */
+  function askScrim() {
+    var a = $('ask');
+    if (!a) return;
+    var st = a.querySelector('.qstep.on');
+    if (!st || !st.offsetHeight) return;
+    var h = a.clientHeight;
+    var top = st.offsetTop;                       /* askwrap 기준 — 물음이 시작하는 y */
+    var scrim = Math.max(120, Math.round(h - top));
+    var img = a.querySelector('.askbg img');
+    var faceBottom = img && img.offsetHeight ? Math.round(img.offsetHeight * 0.39) : Math.round(h * 0.38);
+    /* 얼굴 아래부터 물음이 시작되는 자리까지의 여백만큼만 부드럽게 번지게 한다 */
+    var fade = Math.max(26, Math.min(240, Math.round(h - scrim - faceBottom)));
+    a.style.setProperty('--scrim', scrim + 'px');
+    a.style.setProperty('--fade', fade + 'px');
+  }
+  window.addEventListener('resize', askScrim);
+  window.addEventListener('orientationchange', function () { setTimeout(askScrim, 120); });
+  if (document.fonts && document.fonts.ready) { try { document.fonts.ready.then(askScrim); } catch (e) {} }
 
   /* ---------- 선착순 오늘 남은 자리 (5 → 1, 결제는 막지 않음) ---------- */
   var SEAT_KEY = 'jwd_2027m_seats';
@@ -1063,6 +1153,8 @@ select.txt option{background:#171319;color:#F7F2EA}
     $('askMeter').querySelector('b').textContent = P.step + ' / 4';
     var wrap = document.querySelector('#ask .askwrap');
     if (wrap) wrap.scrollTop = 0;
+    askScrim();
+    requestAnimationFrame(askScrim);
     if (P.step === 2) setTimeout(function () { try { $('askBirth').focus({ preventScroll: true }); } catch (e) {} }, 260);
     if (P.step === 4) setTimeout(function () { try { $('askName').focus({ preventScroll: true }); } catch (e) {} }, 260);
   }
@@ -1375,6 +1467,7 @@ function sipGroup(name) {
       var all = this.querySelectorAll('button');
       for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', String(all[i] === b));
       $('askLeapRow').classList.toggle('show', P.cal === 'lunar');
+      askScrim();
       if (P.cal !== 'lunar') { $('askLeap').checked = false; P.leap = false; }
       var r = birthCheck();
       $('askErr').textContent = r.msg || '';

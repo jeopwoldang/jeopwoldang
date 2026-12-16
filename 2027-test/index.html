@@ -146,9 +146,13 @@ h1 .hl::after{
 .demo__lab em{font-style:normal;font-weight:600;font-size:10.5px;color:var(--ink-3);border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;letter-spacing:.04em;}
 .minicard{background:var(--paper-2);border:1px solid var(--line);border-radius:20px;padding:16px 16px 6px;box-shadow:var(--shadow);}
 .minicard__top{display:flex;align-items:center;gap:11px;padding-bottom:13px;}
-.minicard__stamp{width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:15px;letter-spacing:.02em;}
+.minicard__stamp{
+  width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:16px;line-height:1;letter-spacing:0;padding:0;
+}
 .minicard__top b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.3;}
-.minicard__top span{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em;}
+.minicard__top div > span{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em;}
 .minicard__badge{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--clay);background:var(--accent-soft);border-radius:999px;padding:5px 10px;white-space:nowrap;}
 .minicard__rows{display:grid;}
 .minicard__rows div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;border-top:1px solid var(--line);padding:11px 0;}
@@ -257,6 +261,16 @@ h1 .hl::after{
 .mchip{font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;background:var(--clay-soft);color:var(--clay);letter-spacing:-.01em;}
 .mchip--soft{background:#F1ECDF;color:var(--ink-2);}
 .when-note{margin:10px 0 0;font-size:13px;color:var(--ink-3);letter-spacing:-.01em;}
+
+/* 무료 미리보기 — 몇 월인지와 설명은 가리고, 개수 힌트만 남긴다 */
+.mblind{position:relative;}
+.mblind__inner{user-select:none;-webkit-user-select:none;pointer-events:none;}
+.mblind__inner .mchip__t{display:inline-block;font-style:normal;filter:blur(5px);}
+.mblind__inner .when-note{filter:blur(5px);opacity:.9;}
+.mblind__cap{margin:11px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);letter-spacing:-.01em;}
+.mblind__cap b{display:block;font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em;}
+.mblind__cap span{display:block;}
+.mblind__cap i{font-style:normal;margin-right:3px;}
 
 .ohaeng{display:grid;gap:7px;margin-top:2px;}
 .ohrow{display:grid;grid-template-columns:26px 1fr 18px;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--ink-2);}
@@ -559,8 +573,16 @@ h1 .hl::after{
       <div class="divider"></div>
 
       <div class="sechead"><b>주의가 필요한 시기</b><em>내 일지 기준</em></div>
-      <div class="months" id="rMonths"></div>
-      <p class="when-note" id="rWhenNote"></p>
+      <div class="mblind">
+        <div class="mblind__inner" aria-hidden="true">
+          <div class="months" id="rMonths"></div>
+          <p class="when-note" id="rWhenNote"></p>
+        </div>
+        <p class="mblind__cap">
+          <b id="rMonthsHint">주의해야 할 달 2개</b>
+          <span><i aria-hidden="true">🔒</i>몇 월인지는 전체 리포트에서 확인</span>
+        </p>
+      </div>
 
       <div class="divider"></div>
 
@@ -1444,22 +1466,24 @@ function sipGroup(name) {
         .concat(R.soft.map(function (m) { return { m: m, hard: false }; }))
         .sort(function (a, b) { return a.m - b.m; });
       chips = all.map(function (x) {
-        return '<span class="mchip' + (x.hard ? '' : ' mchip--soft') + '">' + x.m + '월</span>';
+        return '<span class="mchip' + (x.hard ? '' : ' mchip--soft') + '"><i class="mchip__t">' + x.m + '월</i></span>';
       }).join('');
       note = R.soft.length
         ? '진한 달은 일이 부딪히고, 연한 달은 결정을 미루는 게 좋아요.'
         : '한 달을 두고 일이 꼬이기 쉬운 달이에요. 크게 벌이기보다 정리하고 다지는 쪽이 편해요.';
     } else if (R.soft.length) {
       chips = R.soft.slice().sort(function (a, b) { return a - b; }).map(function (m) {
-        return '<span class="mchip mchip--soft">' + m + '월</span>';
+        return '<span class="mchip mchip--soft"><i class="mchip__t">' + m + '월</i></span>';
       }).join('');
       note = '결정을 미루는 게 나은 달이에요. 서두르면 한 번 더 고치게 돼요.';
     } else {
-      chips = '<span class="mchip mchip--soft">부딪히는 달 없음</span>';
+      chips = '<span class="mchip mchip--soft"><i class="mchip__t">부딪히는 달 없음</i></span>';
       note = '2027년은 유난히 부딪히는 달이 없어요. 흐름을 타는 쪽이 편한 해예요.';
     }
     $('rMonths').innerHTML = chips;
     $('rWhenNote').textContent = note;
+    var mCount = R.hard.length + R.soft.length;
+    $('rMonthsHint').textContent = mCount ? '주의해야 할 달 ' + mCount + '개' : '부딪히는 달 없음';
 
     /* 오행 */
     var order = ['목', '화', '토', '금', '수'];

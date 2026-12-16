@@ -305,8 +305,8 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 }
 
 /* ---------- 한 문항씩 묻는 입력 (ask) ---------- */
-.askwrap{position:relative;z-index:2;padding:calc(58px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom))}
-.askmeter{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.askwrap{position:relative;z-index:2;padding:calc(74px + env(safe-area-inset-top)) 22px calc(34px + env(safe-area-inset-bottom))}
+.askmeter{display:flex;align-items:center;gap:8px;margin-bottom:30px}
 .askmeter i{display:block;flex:1;height:3px;border-radius:3px;background:rgba(246,239,225,.14);position:relative;overflow:hidden}
 .askmeter i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,162,94,.9),var(--gold));
   transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
@@ -315,10 +315,10 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 .qstep{display:none}
 .qstep.on{display:block;animation:qin .55s cubic-bezier(.2,.7,.3,1) both}
 @keyframes qin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.qeyebrow{margin:0 0 10px;font-size:12.5px;letter-spacing:.1em;color:var(--gold);opacity:.95}
+.qeyebrow{margin:0 0 13px;font-size:12.5px;letter-spacing:.1em;color:var(--gold);opacity:.95}
 .q{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,7.6vw,32px);line-height:1.46;letter-spacing:-.015em;
   text-shadow:0 2px 22px rgba(0,0,0,.5);word-break:keep-all}
-.qsub{margin:12px 0 0;font-size:14.5px;line-height:1.82;color:var(--ink-2);word-break:keep-all}
+.qsub{margin:15px 0 0;font-size:14.5px;line-height:1.82;color:var(--ink-2);word-break:keep-all}
 .qfoot{margin:18px 2px 0;font-size:12.2px;line-height:1.6;color:rgba(246,239,225,.42)}
 .bigseg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:26px}
 .bigseg button{padding:28px 0;border-radius:18px;border:1px solid rgba(246,239,225,.18);
@@ -352,53 +352,13 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 #ask .askwrap{display:flex;flex-direction:column;min-height:100dvh}
 #ask .qstep.on{flex:1}
 #ask .askbg{transition:opacity 1.15s ease}
-#ask .askbg-towel{opacity:0;background-size:auto 100%;background-position:50% 0}
-/* 좁은 화면에서 사진 좌우에 생기는 빈 자리를 같은 장면의 흐린 판으로 채운다 */
-#ask .askbg-towelwrap{opacity:0;background-size:cover;background-position:50% 40%;
-  filter:blur(30px) brightness(.95) saturate(.9);transform:scale(1.14)}
-#ask .askbg-towelwrap::after{display:none}
-#ask[data-step="1"] .askbg-towelwrap{opacity:1;transition:opacity 1.15s ease}
+#ask .askbg-towel{opacity:0}
 #ask .askbg-towel::after{background:
-  linear-gradient(90deg,rgba(8,7,10,.58) 0%,rgba(8,7,10,0) 10%,rgba(8,7,10,0) 90%,rgba(8,7,10,.58) 100%),
-  linear-gradient(180deg,rgba(8,7,10,.92) 0%,rgba(8,7,10,.78) 14%,rgba(8,7,10,.42) 30%,rgba(8,7,10,.1) 44%,rgba(8,7,10,.06) 58%,rgba(8,7,10,.36) 80%,rgba(8,7,10,.9) 100%),
+  linear-gradient(180deg,rgba(8,7,10,.92) 0%,rgba(8,7,10,.78) 14%,rgba(8,7,10,.42) 30%,rgba(8,7,10,.1) 44%,rgba(8,7,10,.06) 60%,rgba(8,7,10,.5) 80%,rgba(8,7,10,.94) 100%),
   radial-gradient(120% 60% at 50% 100%,rgba(201,162,94,.14),transparent 70%)}
 #ask[data-step="1"] .askbg-study{opacity:0}
 #ask[data-step="1"] .askbg-towel{opacity:1;animation:heroin 1.7s cubic-bezier(.2,.7,.3,1) both}
 @keyframes heroin{from{opacity:0;transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
-
-/* ---------- 화면이 낮은 기기(주소창이 남는 폰) — 글자·버튼을 줄여 얼굴·수건 자리를 비운다 ---------- */
-@media (max-height:800px){
-  .askwrap{padding-top:calc(52px + env(safe-area-inset-top));padding-bottom:calc(26px + env(safe-area-inset-bottom))}
-  .askmeter{margin-bottom:14px}
-  .askmeter b{font-size:11px}
-  .qeyebrow{margin:0 0 8px;font-size:11.5px}
-  .q{font-size:clamp(22px,6.6vw,26px);line-height:1.4}
-  .qsub{margin-top:10px;font-size:13.4px;line-height:1.7}
-  #ask[data-step="1"] .bigseg{margin-top:18px}
-  .bigseg{gap:10px}
-  .bigseg button{padding:19px 0;font-size:19px;border-radius:16px}
-  .qfoot{margin-top:9px;font-size:11.4px}
-}
-@media (max-height:700px){
-  .askwrap{padding-top:calc(42px + env(safe-area-inset-top))}
-  .askmeter{margin-bottom:10px}
-  .q{font-size:20.5px;line-height:1.36}
-  .qsub{margin-top:8px;font-size:12.6px;line-height:1.62}
-  #ask[data-step="1"] .bigseg{margin-top:14px}
-  .bigseg button{padding:15px 0;font-size:17.5px}
-  .qfoot{margin-top:7px;font-size:11px}
-}
-/* 폰 폭에서만 — 사진 좌우 여백을 흐린 배경과 부드럽게 잇는다 */
-@media (max-width:519px) and (max-height:800px){
-  #ask .askbg-towel{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
-}
-
-/* 넓은 화면(데스크톱·태블릿)은 사진이 화면을 채우는 기존 방식 그대로 */
-@media (min-width:520px){
-  #ask .askbg-towel{background-size:cover;background-position:50% 50%}
-  #ask .askbg-towelwrap{display:none}
-}
 
 /* ---------- 두 번째 물음 — 성별을 고르면 따뜻한 전통차가 놓인 찻상으로 ---------- */
 #ask .askbg-tea{opacity:0}
@@ -597,7 +557,6 @@ body[data-soldout="1"] .cta-hint{display:none!important}
   <!-- ===== 한 문항씩 묻는 입력 (ask) ===== -->
   <section class="view sheet" id="ask" data-view="ask" data-step="1" aria-label="사주 입력">
     <div class="bg askbg askbg-study" style="background-image:url('assets/scene4_study.webp')"></div>
-    <div class="bg askbg askbg-towelwrap" style="background-image:url('assets/scene5_towel.webp')" aria-hidden="true"></div>
     <div class="bg askbg askbg-towel" style="background-image:url('assets/scene5_towel.webp')" aria-hidden="true"></div>
     <div class="bg askbg askbg-tea" style="background-image:url('assets/scene6_tea.webp')" aria-hidden="true"></div>
     <div class="top">

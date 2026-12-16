@@ -1446,7 +1446,9 @@ function sipGroup(name) {
       chips = all.map(function (x) {
         return '<span class="mchip' + (x.hard ? '' : ' mchip--soft') + '">' + x.m + '월</span>';
       }).join('');
-      note = '한 달을 두고 일이 꼬이기 쉬운 달이에요. 크게 벌이기보다 정리하고 다지는 쪽이 편해요.';
+      note = R.soft.length
+        ? '진한 달은 일이 부딪히고, 연한 달은 결정을 미루는 게 좋아요.'
+        : '한 달을 두고 일이 꼬이기 쉬운 달이에요. 크게 벌이기보다 정리하고 다지는 쪽이 편해요.';
     } else if (R.soft.length) {
       chips = R.soft.slice().sort(function (a, b) { return a - b; }).map(function (m) {
         return '<span class="mchip mchip--soft">' + m + '월</span>';
@@ -1547,7 +1549,25 @@ function sipGroup(name) {
   });
 
   $('retryBtn').addEventListener('click', function () {
+    /* 처음부터 다시 — 고른 답·생년월일을 비우고 1단계로 */
     S.viewFired = false;
+    S.gender = ''; S.topic = ''; S.cal = 'solar'; S.leap = false;
+    S.y = 0; S.m = 0; S.d = 0; S.hh = null; S.mi = 0;
+    pressIn($('segGender'), 'g', '');
+    pressIn($('segTopic'), 'topic', '');
+    pressIn($('segCal'), 'cal', 'solar');
+    $('qBirth').value = '';
+    $('qTime').value = '';
+    $('qTime').disabled = false;
+    $('timeUnknown').setAttribute('aria-pressed', 'false');
+    $('qLeap').checked = false;
+    $('qLeapRow').hidden = true;
+    $('fBirth').classList.remove('bad');
+    $('fTime').classList.remove('bad');
+    $('order').hidden = true;
+    $('doneBox').hidden = true;
+    step = 1;
+    paintStep();
     screen('start');
   });
 

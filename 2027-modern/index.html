@@ -181,9 +181,6 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
 
 .tap{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:5;text-align:center;
   font-size:12px;letter-spacing:.14em;color:rgba(247,242,234,.56)}
-.tap b{display:block;margin:9px auto 0;width:1px;height:24px;
-  background:linear-gradient(180deg,rgba(242,206,151,.9),transparent);animation:drift 2.1s ease-in-out infinite}
-@keyframes drift{0%,100%{opacity:.3;transform:translateY(-2px)}50%{opacity:1;transform:translateY(5px)}}
 
 /* ---------- 오늘 남은 자리 ---------- */
 .remain{display:flex;align-items:center;gap:9px;margin:20px 0 0}
@@ -552,7 +549,7 @@ select.txt option{background:#171319;color:#F7F2EA}
 @media (prefers-reduced-motion:reduce){
   .bg,.view.on .bg{transform:none;transition:none}
   .view.on h1,.view.on .eyebrow,.view.on .copy p,.view.on .bigline,.view.on .cta,.view.on .remain,.view.reveal-anim .tap{animation:none}
-  .tap b,.view.on .cta .ar,.loadmask .ring,.flit,.flit .wingL,.flit .wingR,.spark{animation:none}
+  .view.on .cta .ar,.loadmask .ring,.flit,.flit .wingL,.flit .wingR,.spark{animation:none}
 }
 </style>
 </head>
@@ -602,7 +599,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p class="sub">비 오는 퇴근길에서 시작되는 당신의 이야기,<br>시작해 볼까요.</p>
       <button class="cta" type="button" data-next="v1">이야기 시작하기 <span class="ar">›</span></button>
     </div>
-    <div class="tap">화면을 눌러도 넘어갑니다<b></b></div>
+    <div class="tap">화면을 눌러도 넘어갑니다</div>
   </section>
 
   <!-- ============ 1장 · 퇴근길 ============ -->
@@ -621,7 +618,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p>한 해를 마무리하기엔 아직 시간이 남았는데, 마음은 벌써 잔뜩 지쳐 있다.
 유독 발목을 붙잡고 질질 끌던 2026년.<br>대체 언제쯤 이 답답함이 풀릴까...</p>
     </div>
-    <div class="tap">화면을 눌러 계속<b></b></div>
+    <div class="tap">화면을 눌러 계속</div>
   </section>
 
   <!-- ============ 2장 · 나비 ============ -->
@@ -665,7 +662,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p>비 오는 밤에 웬 나비지. 홀린 듯 고개를 들었더니,
 골목 안쪽을 향해 천천히 날아가기 시작했다.</p>
     </div>
-    <div class="tap">따라가 보기<b></b></div>
+    <div class="tap">따라가 보기</div>
   </section>
 
   <!-- ============ 3장 · 접월당 입구 ============ -->
@@ -710,7 +707,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <div class="remain"><b>5명</b><span>선착순 오늘 남은 인원</span></div>
       <button class="cta" type="button" data-go="ask">불빛 따라 들어가 보기 <span class="ar">›</span></button>
     </div>
-    <div class="tap">화면을 눌러도 들어갑니다<b></b></div>
+    <div class="tap">화면을 눌러도 들어갑니다</div>
   </section>
 
   <!-- ============ 4장 · 차 한 잔, 네 번의 물음 ============ -->

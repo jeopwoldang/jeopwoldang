@@ -847,14 +847,6 @@ select.txt option{background:#171319;color:#F7F2EA}
         <p class="sig">— 접월당</p>
       </article>
 
-      <div class="lockzone">
-        <div class="months" id="months" aria-hidden="true"></div>
-        <div class="lockveil">
-          <span class="lk" aria-hidden="true">🔒</span>
-          <p>열두 달의 흐름과 <b>조심할 달 <span id="warnCount">2</span>곳</b><br>60쪽 리포트에 달마다 적어 두었습니다</p>
-        </div>
-      </div>
-
       <div class="offer">
         <span class="tag">12월 한정</span>
         <h3>2027 정미년 신년운세</h3>
@@ -1335,13 +1327,6 @@ function sipGroup(name) {
       ta.hidden = true;
     }
     $('cutLead').innerHTML = CUT_BY_TOPIC[topic] || CUT_BY_TOPIC['전체 흐름'];
-
-    /* 열두 달 잠금 */
-    var w = warnMonths(out);
-    $('months').innerHTML = w.months.map(function (m) {
-      return '<div class="m"><b>' + m.month + '월</b><i>' + m.hanja + '</i></div>';
-    }).join('');
-    $('warnCount').textContent = w.list.length;
   }
 
   /* 2026 병오 → 2027 정미로 넘어오는 기운과 내 일간의 관계 (스토리 랜딩과 같은 계산) */

@@ -1937,27 +1937,20 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.stopPropagation(); e.preventDefault(); pvStep(e.key === 'ArrowLeft' ? -1 : 1); }
 }, true);
 
-/* ---------- 인기 상품 (2027 신년운세 · 종합 사주 2종) ---------- */
+/* ---------- 인기 상품 (2027 신년운세 · 종합 사주 2종) ----------
+   2026-12-17 쥔님 지시 — 반려동물(pet1)·2027 신년운세 mini(new2027mini)는 인기 상품에서 뺀다.
+   상품 자체는 그대로 팔고(전체 상품 목록·사주 카테고리·개별 상세페이지에 남아 있음) 이 슬라이드에서만 빠진다. */
 const FEATURED = [
   { key:'newyear', badge:'🔥 12월 마지막 할인', name:'2027 신년운세', tab:'2027 신년운세', cat:'New Year 2027',
     lines:['내년 이직·재물·인간관계','언제 밀고 언제 멈출지','12달로 미리 짚는 60p'],
     spec:'맞춤형 PDF 60p · 결제 후 평균 6시간(최대 12시간) 내 발송',
     sale:'12월 한 달만 · 1월 1일부터 정가 34,900원',
     img:'/store/assets/card_newyear.webp', ids:['new2027'] },
-  { key:'newmin', badge:'NEW', name:'2027 신년운세 mini', tab:'신년운세 mini', cat:'New Year 2027 · MINI',
-    lines:['내년 열두 달만 한 쪽씩','낯선 용어는 그 쪽 아래에','15~20쪽 핵심본'],
-    spec:'맞춤형 PDF 15~20쪽 · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 질문 미포함',
-    img:'/store/assets/card_new2027mini-wide.webp', ids:['new2027mini'], catKey:'newyear' },
   { key:'saju', badge:'인기 상품', name:'종합 사주 분석지', tab:'종합 사주', cat:'Saju Reading',
     alt:'금빛 선으로 그린 사주 명리 원반과 사계절 꽃',
     lines:['내 사주가 어디서 새는지','재물·직업·관계·시기까지','한 번에 짚는 종합 리포트'],
     spec:'맞춤형 PDF 리포트 · 결제 후 1인 평균 6시간(최대 12시간) · 2인 평균 12시간(최대 24시간) 내 발송 · <b>10일 추가 질문 포함</b>',
     img:'/store/assets/card_saju.webp', dual:true, ids:['saju1','saju2'] },
-  { key:'pet', badge:'NEW', name:'반려동물 사주분석지', tab:'반려동물', cat:'Pet Saju',
-    alt:'한지 수묵담채풍으로 그린 고양이와 설화 — 반려동물 사주분석지 표지',
-    lines:['왜 우리 아이가 내게 왔을까','타고난 기질·속마음부터','함께할 3년 돌봄까지'],
-    spec:'8부 · 약 40쪽 맞춤 PDF · 평균 6시간(최대 12시간) 내 발송 · 보호자 궁합 포함',
-    img:'/store/assets/card_pet.webp', ids:['pet1'], catKey:'saju' },
 ];
 
 let sajuPersons = 1, ziweiPersons = 1, diaryPersons = 1;
@@ -2009,7 +2002,6 @@ function fslideHTML(f){
       <p class="fcard__lines">${f.lines.join('<br>')}</p>
       ${f.spec ? `<p class="fcard__spec">${f.spec}</p>` : ''}
       ${f.key === 'saju' ? `<p class="fcard__gift">🎁 구매 사은품: 개운 배경화면 1인 1종 · 2인 2종 무료 증정</p>` : ''}
-      ${f.key === 'pet' ? `<p class="fcard__gift">✨ 우리 아이 사진으로 만드는 한지 수묵담채풍 표지 · 보호자 궁합 포함</p>` : ''}
       <div class="fcard__foot">
         ${price}
         <button class="addbtn" ${f.dual ? `data-add-${f.key}` : `data-add="${first.id}"`}>담기</button>
@@ -2066,10 +2058,20 @@ function cardPriceHTML(c){
   return `<span class="acard__price acard__price--tier">${c.prices.map(pr =>
     `<span>${pr.l}${pr.was ? ` <s>${pr.was}</s>` : ''} <b>${pr.v}</b>${pr.pcut ? ` <em class="pcut">${pr.pcut}</em>` : ''}</span>`).join('')}</span>`;
 }
+/* 값이 낮은 것부터 — 자사몰 기본 원칙(낮은 가격순 · 2026-11-25·12-02 쥔님 확정).
+   1인·2인 카드는 1인 값을 기준으로 줄을 세우고, 같은 값이면 위 배열 순서를 그대로 지킨다.
+   '전체' 목록에도 이 순서를 쓴다 — 2026-12-17 쥔님 지시(“신년운세 미니가 가격 적은데 첫번째가 아니던데”). */
+function cardWon(c){
+  if(c.price) return Number(String(c.price).replace(/[^\d]/g, '')) || 0;
+  if(c.prices && c.prices.length) return Math.min(...c.prices.map(pr => Number(String(pr.v).replace(/[^\d]/g, '')) || 0));
+  return 0;
+}
 function renderAllGrid(){
   const box = $('#agrid');
   if(!box) return;
-  const list = worryNow === 'all' ? ALL_CARDS : ALL_CARDS.filter(c => c.worry === worryNow);
+  const list = worryNow === 'all'
+    ? ALL_CARDS.slice().sort((a, b) => cardWon(a) - cardWon(b))   /* 낮은 가격순(같은 값은 원래 순서) */
+    : ALL_CARDS.filter(c => c.worry === worryNow);
   box.innerHTML = list.map(c => {
     /* 카드 내용(표지·이름·가격) — 고가 작명은 카드 아래 '상담 후 신청' 버튼을 따로 붙인다 */
     const inner = `

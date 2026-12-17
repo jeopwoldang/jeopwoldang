@@ -2252,7 +2252,8 @@ function openFromQuery(){
   /* 상품마다 개별 상세페이지가 있으면 그 페이지로 넘긴다 — utm·hero 같은 나머지 파라미터는 그대로 들고 간다.
      (이미 상품 페이지에 서 있으면 넘기지 않는다 — 광고 링크가 자기 페이지에서 한 번 더 도는 일이 없게.) */
   const pdp = pdpUrl(id);
-  if(pdp && !window.JWD_PDP){
+  /* 이미 상품 페이지에 서 있어도, 주소에 다른 상품의 ?open= 이 찍혀 오면 그 상품 페이지로 넘긴다 */
+  if(pdp && (!window.JWD_PDP || (hasOpen && window.JWD_PDP.id !== id))){
     try{
       const u = new URL(location.href);
       u.searchParams.delete('open');

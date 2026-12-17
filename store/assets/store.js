@@ -159,19 +159,19 @@ const PRODUCTS = [
     notice:'※ 추가 질문은 실시간 상담이 아니므로, 분석지를 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아 카카오채널로 남겨 주세요.<br>두 사람 명반 관계·궁합 질문도 함께 받습니다.' },
 ];
 
-/* ---------- 2027 신년운세 mini (19,800원 · 15~20쪽) — 2026-12-17 쥔님 확정 ----------
+/* ---------- 2027 신년운세 mini (14,900원 · 15~20쪽) — 2026-12-17 쥔님 확정(19,800 → 14,900) ----------
    본편(2027 정미년 신년운세 · 약 60쪽 · 28,900원)과 별도 상품으로, 카드도 바로 옆에 나란히 둔다.
    · 2027년 열두 달 월별 흐름만 담은 압축 핵심본(15~20쪽)
    · 본문 사주 용어는 그 문단이 놓인 쪽 맨 아래 각주로 풀이 — 앞장을 다시 찾지 않게
-   · 할인 배지·취소선 없이 19,800원 단일가 · 개운 배경화면 사은품 없음 · 추가 질문 없음 */
+   · 할인 배지·취소선 없이 14,900원 단일가 · 개운 배경화면 사은품 없음 · 추가 질문 없음 */
 PRODUCTS.push({
   id:'new2027mini', cat:'saju', catTitle:'신년운세', type:'saju', persons:1, timeRequired:false, kindLabel:'신년운세 mini',
-  name:'2027 신년운세 mini', price:19800,
+  name:'2027 신년운세 mini', price:14900,
   optLabel:'15~20쪽 PDF',
   photo:'/store/assets/card_new2027mini-sq.webp', square:true,
   cover:{hanja:'丁未', en:'2027 NEW YEAR · MINI', top:'NEW YEAR · MINI', sub:'열두 달 핵심본'},
   focus:{ t:'본편 60쪽과 무엇이 다른가',
-    d:'본편 2027 신년운세(28,900원)는 평생 사주와 10년 대운까지 담은 약 60쪽 풀버전, <em>mini</em>(19,800원)는 2027년 열두 달만 한 쪽씩 담은 15~20쪽 핵심본입니다. 낯선 사주 용어는 그 쪽 맨 아래에 바로 풀이를 달아, 앞장을 다시 펴지 않아도 읽힙니다.' },
+    d:'본편 2027 신년운세(28,900원)는 평생 사주와 10년 대운까지 담은 약 60쪽 풀버전, <em>mini</em>(14,900원)는 2027년 열두 달만 한 쪽씩 담은 15~20쪽 핵심본입니다. 낯선 사주 용어는 그 쪽 맨 아래에 바로 풀이를 달아, 앞장을 다시 펴지 않아도 읽힙니다.' },
   short:'2027년 열두 달만 한 쪽씩 — 낯선 사주 용어는 그 쪽 맨 아래에 바로 풀어 주는 15~20쪽 핵심본',
   lead:'<span class="q">“60쪽은 부담스럽고, 내년 달별 흐름만 알고 싶어요.”</span><p>2027년 1월부터 12월까지 달마다 한 쪽. 그 달의 기운과 돈·일·할 일을 짚고, 본문에 나온 사주 용어는 그 쪽 맨 아래에 쉬운 말로 풀어 두었습니다.</p><span class="nm">접월당 2027 신년운세 mini · 15~20쪽</span>',
   desc:'내년에 뭘 해야 할지 모르겠다면, 달력보다 먼저 볼 것은 내 사주입니다. 2027년 정미년의 열두 달을 달마다 한 쪽으로 정리했습니다.<br><br>1월부터 12월까지 그 달에 들어오는 글자(월건)와 기운을 짚고, 돈이 붙는 달과 조심할 달, 그 달에 실제로 해 둘 일을 목록으로 적었습니다. 앞쪽에는 내 여덟 글자와 2027년의 자리를 나란히 놓은 명식 쪽, 열두 달을 한 장에 모은 한눈에 쪽이 있습니다.<br><br>이 mini의 가장 큰 특징은 <b>각주</b>입니다. 정관·편재·상관처럼 낯선 사주 용어가 나오면 그 문단이 놓인 <b>바로 그 쪽 맨 아래</b>에, 처음 듣는 분도 알아듣는 말로 풀이를 달았습니다. 앞장을 다시 펴서 찾아볼 필요가 없습니다.',
@@ -1111,7 +1111,7 @@ const PD_EXTRA = {
       ['📖','15~20쪽','열두 달 핵심본'],
       ['📝','각주형','용어는 그 쪽 아래에'],
       ['⏱','6~12시간','평균 6시간 내 발송'],
-      ['🏷','19,800원','1인 전용 · 단일가'],
+      ['🏷','14,900원','1인 전용 · 단일가'],
     ],
     forWho:[
       '2027년 달별 흐름만 빠르게 알고 싶은 분',
@@ -2031,7 +2031,7 @@ function renderFeatured(){
    · 연애운·재물운은 '한 주제만 깊게' 문구로 같은 90쪽을 왜 50,000원에 드리는지 한눈에 보이게 했다. */
 const ALL_CARDS = [
   { id:'new2027', worry:'newyear', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'/store/assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
-  { id:'new2027mini', worry:'newyear', cat:'신년운세 · 1인', name:'2027 신년운세 mini', spec:'15~20쪽 · 열두 달 상세 · 쪽마다 용어 풀이', price:'19,800원', img:'/store/assets/card_new2027mini-sm.webp', badge:'NEW' },
+  { id:'new2027mini', worry:'newyear', cat:'신년운세 · 1인', name:'2027 신년운세 mini', spec:'15~20쪽 · 열두 달 상세 · 쪽마다 용어 풀이', price:'14,900원', img:'/store/assets/card_new2027mini-sm.webp', badge:'NEW' },
   { id:'love1',   worry:'love', cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'한 주제만 깊게 · 프리미엄 8부 90쪽 · 6시간', price:'50,000원',   img:'/store/assets/card_love-sm.webp',   badge:'PREMIUM' },
   { id:'spouse',  worry:'love', cat:'사주 · 1인',      name:'미래 배우자의 얼굴과 인연', spec:'초상화 1장 · 프리미엄 8부 약 60쪽 · 12시간', price:'50,000원', img:'/store/assets/card_spouse-sm.webp', badge:'PREMIUM' },
   { id:'saju1',   worry:'newyear', tier:true, cat:'사주 · 1인·2인 선택', name:'종합 사주분석지', spec:'약 120쪽 · 10일 추가 질문 · 1인 6시간 / 2인 12시간',
@@ -2066,11 +2066,21 @@ function cardWon(c){
   if(c.prices && c.prices.length) return Math.min(...c.prices.map(pr => Number(String(pr.v).replace(/[^\d]/g, '')) || 0));
   return 0;
 }
+/* '전체' 목록 정렬 — 2026-12-17 쥔님 지시
+   · 사주·운세·작명/택일 분석지·상담은 낮은 가격순 그대로
+   · 사주 다이어리(디지털 굿즈 3종)만 가격과 상관없이 목록 맨 마지막으로 모은다
+   · 고민별 탭(신년·종합, 작명·택일·다이어리 등)은 이 정렬을 쓰지 않는다 — 원래 배열 순서 그대로 */
+const isDiaryCard = c => !!c && /^diary-/.test(c.id);
+function compareAllCards(a, b){
+  const da = isDiaryCard(a), db = isDiaryCard(b);
+  if(da !== db) return da ? 1 : -1;          /* 다이어리는 항상 뒤로 */
+  return cardWon(a) - cardWon(b);            /* 같은 묶음 안에서는 낮은 가격순(같은 값은 원래 순서) */
+}
 function renderAllGrid(){
   const box = $('#agrid');
   if(!box) return;
   const list = worryNow === 'all'
-    ? ALL_CARDS.slice().sort((a, b) => cardWon(a) - cardWon(b))   /* 낮은 가격순(같은 값은 원래 순서) */
+    ? ALL_CARDS.slice().sort(compareAllCards)   /* 낮은 가격순 — 사주 다이어리(디지털 굿즈)만 맨 뒤 */
     : ALL_CARDS.filter(c => c.worry === worryNow);
   box.innerHTML = list.map(c => {
     /* 카드 내용(표지·이름·가격) — 고가 작명은 카드 아래 '상담 후 신청' 버튼을 따로 붙인다 */

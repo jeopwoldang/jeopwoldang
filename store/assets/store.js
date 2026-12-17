@@ -1509,9 +1509,10 @@ const won = n => n.toLocaleString('ko-KR') + '원';
 /* 정가 대비 할인율(%) — 1원도 가격을 바꾸지 않고 표기만 계산한다 */
 const pct = p => (p && p.orig && p.orig > p.price) ? (p.off || Math.round((1 - p.price / p.orig) * 100)) : 0;
 /* 2026-12-07 쥔님 지시: '10%' 할인 배지와 그에 묶인 취소선 정가는 없앴다.
-   남기는 것은 ① 2027 신년운세의 '12월 마지막 할인'(34,900→28,900) ② 2인 상품의 '추가할인' 둘뿐이다. */
-const pctLabel = p => (p && (p.id === 'saju2' || p.id === 'ziwei2')) ? '추가할인' : '';
-const showOrig = p => !!p && !!p.orig && (p.id === 'new2027' || pctLabel(p) === '추가할인');
+   2026-12-17 쥔님 지시: 종합 사주·자미두수 2인의 '추가할인' 배지도 없애고 판매가만 적는다.
+   남기는 것은 2027 신년운세의 '12월 마지막 할인'(34,900→28,900) 하나뿐이다. */
+const pctLabel = () => '';
+const showOrig = p => !!p && !!p.orig && p.id === 'new2027';
 /* 받침에 맞는 목적격 조사 */
 function eul(word){
   const ch = String(word).trim().slice(-1);
@@ -2035,13 +2036,13 @@ const ALL_CARDS = [
   { id:'love1',   worry:'love', cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'끌리는 이유·연애 패턴·결혼운 · 6시간', price:'50,000원',   img:'/store/assets/card_love-sm.webp',   badge:'PREMIUM' },
   { id:'spouse',  worry:'love', cat:'사주 · 1인',      name:'미래 배우자의 얼굴과 인연', spec:'얼굴·내면·직업·만나는 시기 · 초상화 1장 · 12시간', price:'50,000원', img:'/store/assets/card_spouse-sm.webp', badge:'PREMIUM' },
   { id:'saju1',   worry:'newyear', tier:true, cat:'사주 · 1인·2인 선택', name:'종합 사주분석지', spec:'재물·직업·관계·시기 총정리 · 10일 추가 질문 · 1인 6시간 / 2인 12시간',
-    prices:[{l:'1인',v:'39,800원'},{l:'2인',v:'70,000원',was:'78,000원',pcut:'추가할인'}], img:'/store/assets/card_saju-sm.webp', badge:'BEST' },
+    prices:[{l:'1인',v:'39,800원'},{l:'2인',v:'70,000원'}], img:'/store/assets/card_saju-sm.webp', badge:'BEST' },
   { id:'wealth1', worry:'wealth', cat:'사주 · 1인',      name:'재물운',                spec:'돈이 붙는 자리·새는 곳·시기 · 6시간', price:'50,000원',   img:'/store/assets/card_wealth-sm.webp', badge:'PREMIUM' },
   { id:'love2',   worry:'love', cat:'사주 · 2인',      name:'재회운',                spec:'재회 가능성·이별 원인·이어질 시기 · 12시간', price:'70,000원',   img:'/store/assets/card_reunion-sm.webp', badge:'PREMIUM' },
   { id:'gunghap', worry:'love', cat:'사주 · 2인',      name:'궁합운 (커플)',         spec:'끌림·다툼·결혼 후 10년·재물 궁합 · 12시간',  price:'70,000원',   img:'/store/assets/card_gunghap-sm.webp', badge:'PREMIUM' },
   { id:'pet1',    worry:'pet',  cat:'반려동물 · 1인',  name:'반려동물 사주분석지',   spec:'타고난 기질 · 행동 성향 · 보호자와의 관계 · 8부 심층 분석',          price:'19,800원',   img:'/store/assets/card_pet-sm.webp',    badge:'NEW' },
   { id:'ziwei1',  worry:'ziwei', tier:true, cat:'자미두수 · 1인·2인 선택', name:'자미두수 분석지', spec:'명궁·열두 궁위·열네 주성 · 10일 추가 질문 · 1인 6시간 / 2인 12시간',
-    prices:[{l:'1인',v:'49,800원'},{l:'2인',v:'90,000원',was:'100,000원',pcut:'추가할인'}], img:'/store/assets/card_ziwei-sq.webp', badge:'심화 분석' },
+    prices:[{l:'1인',v:'49,800원'},{l:'2인',v:'90,000원'}], img:'/store/assets/card_ziwei-sq.webp', badge:'심화 분석' },
   { id:'name-read', worry:'naming', cat:'작명 · 감명',   name:'이름 감명',             spec:'감명 진단서 PDF · 접수 후 1~3일',           price:'80,000원',   img:'/store/assets/card_naming_read-sm.webp' },
   { id:'date-pick', worry:'naming', cat:'작명 · 택일',   name:'길일 택일 (2안)',       spec:'최선·차선 2안 PDF · 접수 후 1~3일',         price:'200,000원',  img:'/store/assets/card_naming_date-sm.webp' },
   { id:'name-adult', worry:'naming', consult:true, cat:'작명 · 개명 (상담 후 신청)',   name:'성인 개명 작명 (3안)',  spec:'추천 3안 작명서 PDF · 접수 후 3~7일',       price:'500,000원',  img:'/store/assets/card_naming_adult-sm.webp' },
@@ -2067,28 +2068,32 @@ function cardWon(c){
   return 0;
 }
 /* '전체' 목록 정렬 — 2026-12-17 쥔님 최종 지시
-   · 맨 앞자리 고정: 2027 신년운세 mini → 2027 정미년 신년운세 → 종합 사주분석지 → 반려동물 사주분석지
-     (모바일 2열에서 1줄 '신년운세 mini | 신년운세', 2줄 '사주 | 반려동물' — 반려동물은 mini 옆이 아니라 사주와 자미두수 사이)
-   · 나머지는 낮은 가격순 그대로
-   · 사주 다이어리(디지털 굿즈 3종)만 가격과 상관없이 목록 맨 마지막으로 모은다
+   · 1줄 앞자리: 2027 신년운세 mini → 2027 정미년 신년운세 → 종합 사주분석지
+   · 그다음 PREMIUM 사주 분석지 5종(연애운 · 재물운 · 미래 배우자 · 재회운 · 궁합운)
+   · 프리미엄 다음: 자미두수 분석지 → 반려동물 사주분석지
+   · 그 뒤 작명·택일(낮은 가격순), 맨 마지막에 2027 개운 다이어리 3종
    · 고민별 탭(신년·종합, 작명·택일·다이어리 등)은 이 정렬을 쓰지 않는다 — 원래 배열 순서 그대로 */
-const FRONT_IDS = ['new2027mini', 'new2027', 'saju1', 'pet1'];
+const FRONT_IDS = ['new2027mini', 'new2027', 'saju1'];
+const PREMIUM_IDS = ['love1', 'wealth1', 'spouse', 'love2', 'gunghap'];    /* PREMIUM 배지 사주 분석지 — 지시하신 순서대로 */
+const AFTER_PREMIUM_IDS = ['ziwei1', 'pet1'];                              /* 프리미엄 다음: 자미두수 · 반려동물 */
 const isDiaryCard = c => !!c && /^diary-/.test(c.id);
+function allRank(c){
+  let i = FRONT_IDS.indexOf(c.id);          if(i >= 0) return i;             /* 0~  앞자리 고정 */
+  i = PREMIUM_IDS.indexOf(c.id);            if(i >= 0) return 10 + i;        /* 10~ 프리미엄 사주 */
+  i = AFTER_PREMIUM_IDS.indexOf(c.id);      if(i >= 0) return 20 + i;        /* 20~ 자미두수 · 반려동물 */
+  if(isDiaryCard(c)) return 100;                                             /* 맨 마지막: 다이어리 3종 */
+  return 30;                                                                 /* 작명·택일 */
+}
 function compareAllCards(a, b){
-  const da = isDiaryCard(a), db = isDiaryCard(b);
-  if(da !== db) return da ? 1 : -1;          /* 다이어리는 항상 뒤로 */
-  const ra = FRONT_IDS.indexOf(a.id), rb = FRONT_IDS.indexOf(b.id);
-  if(ra >= 0 || rb >= 0){
-    if(ra >= 0 && rb >= 0) return ra - rb;   /* 앞자리끼리는 정한 순서대로 */
-    return ra >= 0 ? -1 : 1;                 /* 앞자리 상품이 나머지보다 먼저 */
-  }
+  const ra = allRank(a), rb = allRank(b);
+  if(ra !== rb) return ra - rb;
   return cardWon(a) - cardWon(b);            /* 같은 묶음 안에서는 낮은 가격순(같은 값은 원래 순서) */
 }
 function renderAllGrid(){
   const box = $('#agrid');
   if(!box) return;
   const list = worryNow === 'all'
-    ? ALL_CARDS.slice().sort(compareAllCards)   /* 낮은 가격순 — 사주 다이어리(디지털 굿즈)만 맨 뒤 */
+    ? ALL_CARDS.slice().sort(compareAllCards)   /* 쥔님 지시 순서 — 앞자리 3종 · 프리미엄 · 자미두수·반려동물 · 작명·택일 · 다이어리 */
     : ALL_CARDS.filter(c => c.worry === worryNow);
   box.innerHTML = list.map(c => {
     /* 카드 내용(표지·이름·가격) — 고가 작명은 카드 아래 '상담 후 신청' 버튼을 따로 붙인다 */

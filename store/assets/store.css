@@ -636,13 +636,17 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .acard__cat{font-size:9.5px;letter-spacing:.14em;color:#9C8CC0}
 .acard__name{font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.35;color:#FAF7FF;word-break:keep-all}
 .acard__spec{font-size:10.5px;line-height:1.45;color:#A99BC8}
-.acard__foot{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:7px}
+/* 카드 하단 가격 + '자세히 보기 ›' — 가격이 1인/2인으로 두 줄이 되는 카드(종합 사주·자미두수)에서도
+   '자세히 보기 ›'가 아래 줄과 나란히 놓이도록 아래 기준으로 맞춘다(2026-12-18 쥔님 지시).
+   align-items:baseline 이면 두 줄 가격의 첫 줄에 붙어 가운데 뜬 것처럼 보였다. */
+.acard__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:7px}
 .acard__price{font-family:var(--serif);font-size:14.5px;font-weight:800;color:#F2D89B;letter-spacing:0}
-.acard__go{font-size:10.5px;font-weight:700;color:#CBBDE7;white-space:nowrap}
+.acard__go{font-size:10.5px;font-weight:700;line-height:1;color:#CBBDE7;white-space:nowrap}
 .acard:hover .acard__go{color:#FBF3E2}
 @media (max-width:980px){.agrid{grid-template-columns:repeat(3,1fr);gap:12px}}
 @media (max-width:620px){
   .agrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .acard__foot{gap:4px}   /* 좁은 폭에서 '1,100,000원 + 자세히 보기 ›' 한 줄이 딱 맞도록 — 화살표가 1px 잘리던 것 방지 */
   .acard__name{font-size:12.8px}
   .acard__spec{font-size:10px}
   .acard__price{font-size:13.5px}

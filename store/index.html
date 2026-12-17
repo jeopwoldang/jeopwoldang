@@ -919,6 +919,7 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 #sajucat{background:radial-gradient(820px 360px at 50% 0%, rgba(214,132,164,.10), transparent 72%)}
 /* 사주 분석지 6종 — 3열 그리드(두 줄) */
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:0 auto}
+.sgrid.sgrid--duo{grid-template-columns:repeat(2,1fr);max-width:880px;gap:20px}
 .sgrid .ncard{grid-column:auto}
 .sgrid .fcard__gift{font-size:10.5px;padding:3px 9px}
 @media (max-width:980px){
@@ -926,6 +927,7 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 }
 @media (max-width:620px){
   .sgrid{grid-template-columns:1fr;gap:14px}
+  .sgrid.sgrid--duo{grid-template-columns:1fr;gap:14px}
 }
 
 .h2__emo{display:inline-block;margin-right:9px;font-size:.84em;vertical-align:.04em;line-height:1}
@@ -3134,7 +3136,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       "@id": "https://jeopwoldang.com/store/#webpage",
       "url": "https://jeopwoldang.com/store/",
       "name": "접월당 蝶月堂 — 종합사주·자미두수·2027 신년운세·작명·택일·굿노트 다이어리",
-      "description": "접월당 공식 스토어. 11년 경력 사주명리 상담가가 1:1로 해석·검수한 종합 사주분석지(1인 39,800원·2인 70,000원), 자미두수 명반 분석지(1인 49,800원·2인 90,000원), 2027 정미년 신년운세(12월 한 달 마지막 할인 28,900원 · 정가 34,900원), 2027 사주 개운 굿노트 다이어리(19,800·29,000·49,000원), 작명·택일 5종(80,000~1,100,000원)을 PDF로 이메일 발송합니다. 카카오채널 ‘접월당’에서 실시간 1:1 채팅 사주 상담(10분 10,000원·20분 18,000원·30분 25,000원)과 실시간 1:1 전화 사주 상담(10분 15,000원·20분 25,000원·30분 30,000원)도 진행합니다. 1인 분석은 평균 6시간 · 최대 12시간 내, 2인 분석은 평균 12시간 · 최대 24시간 내 발송.",
+      "description": "접월당 공식 스토어. 11년 경력 사주명리 상담가가 1:1로 해석·검수한 종합 사주분석지(1인 39,800원·2인 70,000원), 자미두수 명반 분석지(1인 49,800원·2인 90,000원), 2027 정미년 신년운세(12월 한 달 마지막 할인 28,900원 · 정가 34,900원), 2027 신년운세 mini(19,800원 · 열두 달 15~20쪽 핵심본), 2027 사주 개운 굿노트 다이어리(19,800·29,000·49,000원), 작명·택일 5종(80,000~1,100,000원)을 PDF로 이메일 발송합니다. 카카오채널 ‘접월당’에서 실시간 1:1 채팅 사주 상담(10분 10,000원·20분 18,000원·30분 25,000원)과 실시간 1:1 전화 사주 상담(10분 15,000원·20분 25,000원·30분 30,000원)도 진행합니다. 1인 분석은 평균 6시간 · 최대 12시간 내, 2인 분석은 평균 12시간 · 최대 24시간 내 발송.",
       "inLanguage": "ko-KR",
       "isPartOf": {
         "@id": "https://jeopwoldang.com/#website"
@@ -3148,7 +3150,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       "@type": "ItemList",
       "@id": "https://jeopwoldang.com/store/#products",
       "name": "접월당 판매 상품",
-      "numberOfItems": 17,
+      "numberOfItems": 18,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
@@ -4025,6 +4027,59 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
               }
             ]
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Product",
+            "@id": "https://jeopwoldang.com/store/#new2027mini",
+            "name": "2027 신년운세 mini",
+            "description": "2027년 정미년 1월부터 12월까지 열두 달의 월별 흐름만 담은 15~20페이지 압축 핵심본 PDF. 달마다 한 쪽으로 그 달의 기운과 돈·일·할 일을 정리하고, 본문에 나온 사주 용어(정관·편재·상관 등)는 그 문단이 놓인 쪽 맨 아래에 쉬운 말 풀이(각주)로 붙여 앞장을 다시 찾지 않아도 읽힙니다. 표지·여덟 글자 한눈에·열두 달 한눈에·1~12월 상세·에필로그로 구성되며, 본편 2027 정미년 신년운세(약 60쪽·28,900원)와 달리 평생 사주·10년 대운은 담지 않습니다. 19,800원 단일가, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문과 개운 배경화면 사은품은 포함하지 않습니다.",
+            "image": "https://jeopwoldang.com/store/assets/card_new2027mini-sq.webp",
+            "category": "신년운세",
+            "brand": {
+              "@type": "Brand",
+              "name": "접월당"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 19800,
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "url": "https://jeopwoldang.com/store/",
+              "seller": {
+                "@id": "https://jeopwoldang.com/#business"
+              }
+            },
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "분량",
+                "value": "15~20페이지 PDF"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "제공 형식",
+                "value": "PDF 이메일 발송"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "납기",
+                "value": "평균 6시간 · 최대 12시간 내 이메일"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "구성",
+                "value": "표지 · 여덟 글자 한눈에 · 2027 열두 달 한눈에 · 1~12월 월별 상세 · 에필로그 (쪽마다 용어 풀이 각주)"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "본편과 차이",
+                "value": "본편 2027 정미년 신년운세(약 60쪽 · 28,900원)는 평생 사주·10년 대운까지 담은 풀버전, mini는 2027년 열두 달만 담은 핵심본"
+              }
+            ]
+          }
         }
       ]
     },
@@ -4300,6 +4355,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           <li>궁합운 (커플) — 70,000원. 본인과 상대방 두 사람의 원국·오행·연애 기질과 서로 끌리는 이유, 사랑의 온도와 친밀감 성향, 반복되는 갈등의 원인과 화해법, 결혼 후 부부상과 재물 궁합, 향후 10년과 의뢰한 달부터 12개월의 애정운, 오래 사랑하기 위한 대화법까지 담은 프리미엄 8부 약 120쪽 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li>재회운 — 70,000원. 본인과 헤어진 상대방, 두 사람의 사주 원국·대운·세운·월운으로 인연의 시작과 이별 원인, 상대의 현재 운, 재회 가능성과 장애물, 재회 후 관계 지속성, 향후 3년과 의뢰한 달부터 12개월의 재접점 시기, 다시 잇는 법까지 담은 프리미엄 8부 약 120쪽 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송.</li>
           <li><a href="/#newyear">2027 정미년 신년운세</a> — 28,900원 (정가 34,900원 · 12월 한 달 진짜 마지막 할인, 2027년 1월 1일부터 정가). 1인 전용, 약 60페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문 미포함.</li>
+          <li><a href="/#newyear">2027 신년운세 mini</a> — 19,800원. 2027년 1월~12월 열두 달만 담은 15~20쪽 핵심본, 본문 사주 용어는 그 쪽 맨 아래 각주로 풀이, 평균 6시간 · 최대 12시간 내 이메일 발송, 추가 질문·개운 배경화면 사은품 미포함.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 1인</a> — 49,800원. 약 120페이지 PDF, 평균 6시간 · 최대 12시간 내 이메일 발송, 수령일부터 10일 추가 질문, 대략적인 출생시간대(시진) 필요.</li>
           <li><a href="/ziwei/">자미두수 명반 정밀 분석지 · 2인</a> — 정가 100,000원에서 추가할인 90,000원. 약 120페이지 PDF, 평균 12시간 · 최대 24시간 내 이메일 발송, 수령일부터 10일 추가 질문(2인·궁합 질문 포함), 두 분의 대략적인 출생시간대(시진) 필요.</li>
           <li>2027 사주 개운 굿노트 다이어리 · 기본형 — 19,800원. A4 가로 16페이지 PDF, 굿노트·노타빌리티용, 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내·파일별 최대 10회), 투명 PNG 스티커 24종 포함.</li>
@@ -4341,7 +4397,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
       <button class="worrybar__b" type="button" role="tab" data-worry="ziwei" aria-selected="false">자미두수</button>
       <button class="worrybar__b" type="button" role="tab" data-worry="naming" aria-selected="false">작명·택일·다이어리</button>
     </div>
-    <p class="worrynote" id="worryNote" aria-live="polite">전체 16종 · 카드를 누르면 상세와 구매 버튼이 열립니다</p>
+    <p class="worrynote" id="worryNote" aria-live="polite">전체 17종 · 카드를 누르면 상세와 구매 버튼이 열립니다</p>
     <div class="agrid" id="agrid" data-rev></div>
   </div>
 </section>
@@ -4354,10 +4410,10 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
         <span class="kicker">New Year 2027</span>
         <h2 class="h2">2027 <em>신년운세</em></h2>
       </div>
-      <p class="shead__note">12월 한 달만 28,900원 · 2027년 1월 1일부터 정가 34,900원</p>
+      <p class="shead__note">본편 28,900원(12월 한 달만) · mini 19,800원 — 같은 열두 달, 다른 두께</p>
     </div>
 
-    <div class="sgrid" data-rev>
+    <div class="sgrid sgrid--duo" data-rev>
       <article class="ncard" data-card="newyear">
         <button class="ncard__media" data-open="new2027" aria-label="2027 신년운세 상세 보기">
           <img src="assets/card_newyear-sm.webp" alt="한지 위에 붉은 해와 푸른 산, 먹선으로 그린 소나무와 붉은 말 — 2027 정미년 신년운세 표지" width="1000" height="1000" loading="lazy">
@@ -4378,6 +4434,28 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
           </div>
         </div>
       </article>
+
+      <article class="ncard">
+        <button class="ncard__media" data-open="new2027mini" aria-label="2027 신년운세 mini 상세 보기">
+          <img src="assets/card_new2027mini-sm.webp" alt="크림빛 한지에 금선 아치로 그린 정미년 산수 — 2027 신년운세 mini 표지" width="1000" height="1000" loading="lazy">
+          <span class="fbadge">NEW</span>
+        </button>
+        <div class="ncard__body">
+          <span class="fcard__cat">New Year 2027 · 1인 전용</span>
+          <h3 class="fcard__name" data-open="new2027mini">2027 신년운세 mini</h3>
+          <p class="fcard__lines">내년 열두 달만 한 쪽씩<br>낯선 사주 용어는 그 쪽 아래에<br>15~20쪽 핵심본</p>
+          <p class="fcard__spec">맞춤형 PDF 15~20쪽 · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 질문 미포함</p>
+          <div class="fcard__foot">
+            <div class="fcard__price fcard__price--row"><b>19,800원</b></div>
+            <button class="addbtn" data-add="new2027mini">담기</button>
+          </div>
+          <div class="ncard__cta">
+            <div class="ratewrap" hidden><span class="ratechip" data-rate-for="new2027mini" hidden></span></div>
+            <button class="btn btn--gold" data-open="new2027mini">자세히 보기 · 구매하기 <span class="ar">›</span></button>
+          </div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -5626,6 +5704,57 @@ const PRODUCTS = [
     notice:'※ 추가 질문은 실시간 상담이 아니므로, 분석지를 받으신 뒤 10일 안에 궁금한 점을 한 번에 모아 카카오채널로 남겨 주세요.<br>두 사람 명반 관계·궁합 질문도 함께 받습니다.' },
 ];
 
+/* ---------- 2027 신년운세 mini (19,800원 · 15~20쪽) — 2026-12-17 쥔님 확정 ----------
+   본편(2027 정미년 신년운세 · 약 60쪽 · 28,900원)과 별도 상품으로, 카드도 바로 옆에 나란히 둔다.
+   · 2027년 열두 달 월별 흐름만 담은 압축 핵심본(15~20쪽)
+   · 본문 사주 용어는 그 문단이 놓인 쪽 맨 아래 각주로 풀이 — 앞장을 다시 찾지 않게
+   · 할인 배지·취소선 없이 19,800원 단일가 · 개운 배경화면 사은품 없음 · 추가 질문 없음 */
+PRODUCTS.push({
+  id:'new2027mini', cat:'saju', catTitle:'신년운세', type:'saju', persons:1, timeRequired:false, kindLabel:'신년운세 mini',
+  name:'2027 신년운세 mini', price:19800,
+  optLabel:'15~20쪽 PDF',
+  photo:'assets/card_new2027mini-sq.webp', square:true,
+  cover:{hanja:'丁未', en:'2027 NEW YEAR · MINI', top:'NEW YEAR · MINI', sub:'열두 달 핵심본'},
+  focus:{ t:'본편 60쪽과 무엇이 다른가',
+    d:'본편 2027 신년운세(28,900원)는 평생 사주와 10년 대운까지 담은 약 60쪽 풀버전, <em>mini</em>(19,800원)는 2027년 열두 달만 한 쪽씩 담은 15~20쪽 핵심본입니다. 낯선 사주 용어는 그 쪽 맨 아래에 바로 풀이를 달아, 앞장을 다시 펴지 않아도 읽힙니다.' },
+  short:'2027년 열두 달만 한 쪽씩 — 낯선 사주 용어는 그 쪽 맨 아래에 바로 풀어 주는 15~20쪽 핵심본',
+  lead:'<span class="q">“60쪽은 부담스럽고, 내년 달별 흐름만 알고 싶어요.”</span><p>2027년 1월부터 12월까지 달마다 한 쪽. 그 달의 기운과 돈·일·할 일을 짚고, 본문에 나온 사주 용어는 그 쪽 맨 아래에 쉬운 말로 풀어 두었습니다.</p><span class="nm">접월당 2027 신년운세 mini · 15~20쪽</span>',
+  desc:'내년에 뭘 해야 할지 모르겠다면, 달력보다 먼저 볼 것은 내 사주입니다. 2027년 정미년의 열두 달을 달마다 한 쪽으로 정리했습니다.<br><br>1월부터 12월까지 그 달에 들어오는 글자(월건)와 기운을 짚고, 돈이 붙는 달과 조심할 달, 그 달에 실제로 해 둘 일을 목록으로 적었습니다. 앞쪽에는 내 여덟 글자와 2027년의 자리를 나란히 놓은 명식 쪽, 열두 달을 한 장에 모은 한눈에 쪽이 있습니다.<br><br>이 mini의 가장 큰 특징은 <b>각주</b>입니다. 정관·편재·상관처럼 낯선 사주 용어가 나오면 그 문단이 놓인 <b>바로 그 쪽 맨 아래</b>에, 처음 듣는 분도 알아듣는 말로 풀이를 달았습니다. 앞장을 다시 펴서 찾아볼 필요가 없습니다.',
+  bullets:[
+    '2027년 1월부터 12월까지, 달마다 한 쪽 — 그 달의 기운과 돈·일·할 일',
+    '낯선 사주 용어는 그 문단이 놓인 쪽 맨 아래 각주로 — 앞장을 다시 찾지 않아도 됩니다',
+    '내 여덟 글자(명식·오행 균형·일간)와 2027년의 자리를 나란히 놓은 첫 쪽',
+    '열두 달을 한 장에 모은 한눈에 표 — 돈과 일이 걸리는 달을 한 번에',
+    '15~20쪽 압축 · 평균 6시간(최대 12시간) 내 이메일 발송 · 추가 질문 없이 한 권으로 완결',
+  ],
+  tocTitle:'구성 · 15~20쪽',
+  toc:[
+    { t:'표지 — 2027 정미년, 열두 달의 흐름' },
+    { t:'여덟 글자 한눈에 — 명식·오행 균형·일간', key:true },
+    { t:'2027 열두 달 한눈에 — 월건과 이 달에 잡을 것', key:true },
+    { t:'1월 ~ 12월 — 달마다 한 쪽, 그 달의 기운·돈과 일·할 일', key:true },
+    { t:'에필로그 — 한 해를 여는 마음 + 열두 달 한 줄 정리' },
+  ],
+  meta:[
+    ['분량','15~20쪽 내외 PDF'],
+    ['발송','평균 6시간 · 최대 12시간 내 이메일'],
+    ['구성','표지 · 여덟 글자 · 열두 달 한눈에 · 1~12월 상세 · 에필로그'],
+    ['특징','본문 사주 용어를 그 쪽 맨 아래 각주로 풀이'],
+    ['본편과 차이','본편 2027 신년운세(28,900원)는 약 60쪽 풀버전 · mini는 열두 달만 담은 15~20쪽'],
+    ['사은품','없음 — 개운 배경화면 미포함'],
+    ['추가 질문','미포함'],
+  ],
+  /* 실제 조판 미리보기 4장 — 예시 원고(지안)로 렌더링한 화면(2026-12-17) */
+  preview:[
+    { src:'assets/new2027mini_pv1.webp', label:'1월 쪽 · 이 달의 기운·할 일·아래 각주', alt:'2027 신년운세 mini 1월 쪽 — 월건과 이 달의 기운, 할 일 목록, 쪽 맨 아래 용어 풀이 각주' },
+    { src:'assets/new2027mini_pv2.webp', label:'열두 달 한눈에 · 월건·나에게·잡을 것', alt:'2027 열두 달 한눈에 표 — 달마다 월건과 십성, 이 달에 잡을 것' },
+    { src:'assets/new2027mini_pv3.webp', label:'여덟 글자 한눈에 · 명식·오행·일간', alt:'여덟 글자 한눈에 — 사주 명식표와 오행 막대, 일간 풀이 카드' },
+    { src:'assets/new2027mini_pv4.webp', label:'표지', alt:'2027 신년운세 mini 표지 — 크림 한지에 금선 아치, 정미년' },
+  ],
+  notice:'※ 2027년 한 해의 열두 달만 담은 핵심본입니다. 평생 사주와 10년 대운까지 담은 본편 <b>2027 신년운세</b>(약 60쪽 · 28,900원)와 구성이 다릅니다.<br>※ 본문에 나온 사주 용어는 그 문단이 놓인 쪽 맨 아래에 풀이(각주)로 붙습니다.<br>※ 개운 배경화면 사은품과 추가 질문은 포함되지 않으며, 분석지 한 권으로 완결됩니다.',
+  birthHint:'2027 신년운세 mini는 본인 사주 원국으로 풉니다. 이름·성별·생년월일시를 적어 주세요. 태어난 시간을 모르면 일주 중심으로 봅니다.',
+});
+
 /* ---------- 연애운(솔로) · 재회운 · 궁합운(커플) · 재물운 분석지 ----------
    2026-12-02 지시로 세 상품의 구분을 정리했고, 2026-12-05 재물운(1인)을 더했다.
    - 연애운 (솔로) 50,000원 : 본인 1인 생년월일시만 받는다. 연애와 인연만 깊게 파는 프리미엄 8부 약 90쪽(2026-12-05 쥔님 지시로 30,000→50,000원).
@@ -6441,6 +6570,29 @@ PRODUCTS.push({
    ※ 11년 경력 사주명리사가 명식을 직접 해석하고 검수 — 모든 상품 공통 문구.
    ============================================================ */
 const PD_EXTRA = {
+  'new2027mini': {
+    specs:[
+      ['📖','15~20쪽','열두 달 핵심본'],
+      ['📝','각주형','용어는 그 쪽 아래에'],
+      ['⏱','6~12시간','평균 6시간 내 발송'],
+      ['🏷','19,800원','1인 전용 · 단일가'],
+    ],
+    forWho:[
+      '2027년 달별 흐름만 빠르게 알고 싶은 분',
+      '사주 용어가 낯설어 읽다 멈춘 적 있는 분',
+      '60쪽 본편은 부담스러운 분',
+      '이직·이사·계약처럼 내년에 큰일이 걸려 있는 분',
+    ],
+    caseBox:{
+      q:'“본편 60쪽은 끝까지 못 읽었어요. 내년에 이직할지, 집을 옮길지만 알고 싶어요.”',
+      body:'2027년만 따로 보고 싶다는 요청에 mini로 안내한 경우입니다. 달마다 한 쪽이라 출퇴근길에 한 달씩 읽으셨고, 표시해 둔 달의 쪽을 접어 두고 그 달에 맞춰 준비 순서를 정하셨습니다.',
+    },
+    steps:[
+      ['주문·결제','이름·성별·생년월일시를 적어 주세요. 태어난 시간을 몰라도 됩니다.'],
+      ['조판','열두 달 원고를 쪽마다 용어 풀이와 함께 조판합니다.'],
+      ['발송','평균 6시간 · 최대 12시간 내 이메일로 보내 드립니다.'],
+    ],
+  },
   saju1: {
     caseBox:{ q:'“이직할까요, 버틸까요? 3년째 같은 자리에서 막혀 있어요.”',
       body:'여덟 글자에서 지금 막히는 이유와 다음 대운이 열리는 시점을 먼저 봤습니다. 재물·직업·관계·건강을 영역별로 나눠 지금 새는 곳과 채워야 할 곳을 짚고, 올해 남은 달의 흐름을 한 장으로 정리해 드렸습니다.' },
@@ -7256,6 +7408,10 @@ const FEATURED = [
     spec:'맞춤형 PDF 60p · 결제 후 평균 6시간(최대 12시간) 내 발송',
     sale:'12월 한 달만 · 1월 1일부터 정가 34,900원',
     img:'assets/card_newyear.webp', ids:['new2027'] },
+  { key:'newmin', badge:'NEW', name:'2027 신년운세 mini', tab:'신년운세 mini', cat:'New Year 2027 · MINI',
+    lines:['내년 열두 달만 한 쪽씩','낯선 용어는 그 쪽 아래에','15~20쪽 핵심본'],
+    spec:'맞춤형 PDF 15~20쪽 · 결제 후 평균 6시간(최대 12시간) 내 발송 · 추가 질문 미포함',
+    img:'assets/card_new2027mini-wide.webp', ids:['new2027mini'], catKey:'newyear' },
   { key:'saju', badge:'인기 상품', name:'종합 사주 분석지', tab:'종합 사주', cat:'Saju Reading',
     alt:'금빛 선으로 그린 사주 명리 원반과 사계절 꽃',
     lines:['내 사주가 어디서 새는지','재물·직업·관계·시기까지','한 번에 짚는 종합 리포트'],
@@ -7347,6 +7503,7 @@ function renderFeatured(){
    · 연애운·재물운은 '한 주제만 깊게' 문구로 같은 90쪽을 왜 50,000원에 드리는지 한눈에 보이게 했다. */
 const ALL_CARDS = [
   { id:'new2027', worry:'newyear', cat:'신년운세 · 1인',  name:'2027 정미년 신년운세',  spec:'10개 챕터 · 약 60쪽 · 평균 6시간 발송',   price:'28,900원',   img:'assets/card_newyear-sq.webp', badge:'🔥 12월 마지막 할인' },
+  { id:'new2027mini', worry:'newyear', cat:'신년운세 · 1인', name:'2027 신년운세 mini', spec:'15~20쪽 · 열두 달 상세 · 쪽마다 용어 풀이', price:'19,800원', img:'assets/card_new2027mini-sm.webp', badge:'NEW' },
   { id:'love1',   worry:'love', cat:'사주 · 1인',      name:'연애운 (솔로)',         spec:'한 주제만 깊게 · 프리미엄 8부 90쪽 · 6시간', price:'50,000원',   img:'assets/card_love-sm.webp',   badge:'PREMIUM' },
   { id:'saju1',   worry:'newyear', tier:true, cat:'사주 · 1인·2인 선택', name:'종합 사주분석지', spec:'약 120쪽 · 10일 추가 질문 · 1인 6시간 / 2인 12시간',
     prices:[{l:'1인',v:'39,800원'},{l:'2인',v:'70,000원',was:'78,000원',pcut:'추가할인'}], img:'assets/card_saju-sm.webp', badge:'BEST' },
@@ -7524,6 +7681,7 @@ function campaignAutoOpenId(){
   let c = '';
   try{ c = new URLSearchParams(location.search).get('utm_campaign') || ''; }catch(e){ c = ''; }
   c = c.trim().toLowerCase();
+  if(c.indexOf('new2027mini') === 0) return 'new2027mini';   /* mini 광고 링크는 mini로 (new2027 접두어와 겹치므로 먼저 본다) */
   return c.indexOf('new2027') === 0 ? 'new2027' : '';
 }
 /* ---------- ?open=<상품id> — 링크 하나로 그 상품 상세를 바로 연다 ----------
@@ -7693,7 +7851,8 @@ function renderCart(){
       ? `${l.cover || DIARY_COVERS[0]} 표지 · ` + (p.id === 'diary-premium' ? '프리미엄 맞춤 일진형 · 365일 맞춤 표기 후 평균 6시간(최대 12시간) 내 발송' : p.birth ? '원국 기입형 · 기입 후 평균 6시간(최대 12시간) 내 발송' : '기본형 · 페이앱 결제 완료 즉시 사이트에서 다운로드(3일 이내)')
       : p.type === 'naming' ? `${p.optLabel} · 접수 확인 후 순차 발송`
       : p.guardianAdd ? `A4 PDF · 평균 6시간 · 최대 12시간 내 발송 · ${ownersOf(l) ? `추가 보호자 ${ownersOf(l)}인 (+${won(ownersOf(l) * p.guardianAdd.price)})` : '기본 보호자 1인 포함'}`
-      : (p.persons === 2 ? 'A4 PDF · 평균 12시간 · 최대 24시간 내 발송' : 'A4 PDF · 평균 6시간 · 최대 12시간 내 발송');
+      : (p.persons === 2 ? 'A4 PDF · 평균 12시간 · 최대 24시간 내 발송'
+        : (p.optLabel ? `${p.optLabel} · 평균 6시간 · 최대 12시간 내 발송` : 'A4 PDF · 평균 6시간 · 최대 12시간 내 발송'));
     return `<div class="citem">
       <div class="citem__thumb">${mediaHTML(l.cover ? Object.assign({}, p, {photo: coverCardImg(l.cover)}) : p, true)}</div>
       <div>
@@ -7897,7 +8056,8 @@ const REL_PREF = {
   'diary-premium': ['diary-saju', 'diary-basic', 'saju1', 'new2027'],
   'saju1': ['wealth1', 'love1', 'love2', 'ziwei1'],
   'saju2': ['gunghap', 'love2', 'ziwei2', 'new2027'],
-  'new2027': ['wealth1', 'love1', 'love2', 'saju1'],
+  'new2027': ['new2027mini', 'wealth1', 'love1', 'saju1'],
+  'new2027mini': ['new2027', 'saju1', 'wealth1', 'love1'],
   'ziwei1': ['ziwei2', 'saju1', 'new2027', 'diary-basic'],
   'ziwei2': ['ziwei1', 'saju2', 'new2027', 'diary-basic'],
   /* 연애운·재회운·궁합운 — 쥔님 요청(2026-12-09): 재회운·궁합운·재물운·2027 정미년 신년운세 4종 */
@@ -8073,7 +8233,7 @@ function paintProduct(){
   /* 2027 신년운세는 표지 일러스트(card_newyear) 대신 '실제 리포트 미리보기 4장'을 모달 맨 위에 세운다
      (2026-12-14 쥔님 확정 1번안 — 메타 광고로 들어온 분이 스크롤 없이 결과물부터 보게).
      아래 정보 영역에서는 같은 미리보기를 다시 그리지 않아 한 화면이 겹치지 않는다. */
-  const topPv = p.id === 'new2027' && !!(p.preview && p.preview.length);
+  const topPv = (p.id === 'new2027' || p.id === 'new2027mini') && !!(p.preview && p.preview.length);   /* mini도 결과물 미리보기를 맨 위에 (2026-12-17) */
   const mediaClass = topPv ? ' pd__media--pv' : (p.photo ? (' pd__media--photo' + (p.square ? ' pd__media--square' : '')) : '');
   /* 판매형 상세 순서 (2026-12-08): 가격·스펙 → 고민 훅 → 미리보기 → 분석 사례 → 핵심·목차 → 후기 → 이용 안내.
      caseBox가 있는 주력 8종만 이 순서를 쓰고, 나머지 상품은 기존 순서 그대로 그린다. */
@@ -9333,6 +9493,7 @@ function buildMessage(o, no){
    저장에 실패해도 고객의 주문 완료 화면은 그대로 나가야 하므로 조용히 넘어갑니다. */
 function itemOption(p){
   if(!p) return '';
+  if(p.id === 'new2027mini') return '15~20쪽 · 1인';
   if(p.type === 'saju' || p.type === 'ziwei') return `${p.persons || 1}인`;
   if(p.type === 'pet') return '반려동물 사주분석지 · 맞춤 표지 + 보호자 1인 궁합 포함 (8부 · 약 40쪽)';
   if(p.type === 'diary') return p.optLabel || (p.birth ? '원국 기입형 · 사주 1회 기입' : '기본형 · 16페이지 PDF');

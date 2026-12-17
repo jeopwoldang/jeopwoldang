@@ -808,7 +808,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p class="sec-lead" id="revealMeta" style="margin-top:10px">—</p>
       <div class="pillars" id="pillars"></div>
       <div class="chips" id="chips" style="margin-top:14px"></div>
-      <p class="calcnote">년주·월주는 입춘과 절입, 일주는 날짜, 시주는 시진 기준입니다. 적으신 생년월일은 신청하기 전까지 어디에도 보내지 않습니다.</p>
+      <p class="calcnote">년주·월주는 입춘과 절입, 일주는 날짜, 시주는 한국표준시에서 30분을 빼 시진 기준입니다. 적으신 생년월일은 신청하기 전까지 어디에도 보내지 않습니다.</p>
       <button class="cta" type="button" data-go="letter" style="margin-top:22px">감정서 펼치기 <span class="ar">›</span></button>
     </div>
     <div class="loadmask" id="loadmask" aria-live="polite">
@@ -1397,7 +1397,7 @@ function sipGroup(name) {
 
     /* 시진 12개 */
     $('askHour').innerHTML = M.SIJIN_NAME.map(function (n, i) {
-      return '<button type="button" data-si="' + i + '"><b>' + n + '</b><span>' + M.SIJIN_RANGE[i] + '시</span></button>';
+      return '<button type="button" data-si="' + i + '"><b>' + n + '</b><span>' + M.SIJIN_RANGE[i] + '</span></button>';
     }).join('');
 
     /* 장면 넘기기 */
@@ -1617,7 +1617,7 @@ function sipGroup(name) {
     var opts = ['<option value="">모름 (정오 기준)</option>'];
     M.SIJIN_NAME.forEach(function (n, i) {
       var h = String(M.SIJIN_HOUR[i]).padStart(2, '0') + ':00';
-      opts.push('<option value="' + h + '">' + n + ' · ' + M.SIJIN_RANGE[i] + '시 (' + h + ')</option>');
+      opts.push('<option value="' + h + '">' + n + ' · ' + M.SIJIN_RANGE[i] + ' (' + h + ')</option>');
     });
     t.innerHTML = opts.join('');
 

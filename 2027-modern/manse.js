@@ -295,9 +295,9 @@ function monthPillar(sol, hour){
   const seq = branch >= 2 ? branch : branch + 12;
   return { stem:(ys*2 + seq) % 10, branch };
 }
-/* 일주 — 밤 11시 이후는 다음 날로 본다(조자시) */
+/* 일주 — 한국 표준시 -30분 보정한 자시(23:30) 이후는 다음 날로 본다(조자시) */
 function dayPillar(sol, hour){
-  const adv = (hour != null && hour >= 23) ? 1 : 0;
+  const adv = (hour != null && hour * 60 >= 1410) ? 1 : 0;
   const idx = ((jdn(sol.y, sol.m, sol.d) + adv + 49) % 60 + 60) % 60;
   return { idx, stem: idx % 10, branch: idx % 12 };
 }
@@ -371,7 +371,7 @@ function computeSaju(p){
   const yidx = ganzhiYear(gy);
   const mp = monthPillar(sol, hour);
   const dp = dayPillar(sol, hour);
-  const hb = (hour == null) ? null : Math.floor((hour + 1) / 2) % 12;
+  const hb = (hour == null) ? null : Math.floor((((hour * 60 - 30 + 1440) % 1440) + 60) / 120) % 12;  /* 한국 표준시 -30분 보정 */
   const hp = (hb == null) ? null : { stem:(dp.stem*2 + hb) % 10, branch:hb };
 
   const dayStem = STEMS[dp.stem], dayElem = STEM_ELEM[dp.stem];
@@ -416,7 +416,7 @@ function computeSaju(p){
   ];
 
   const calTxt = p.cal === "lunar" ? ("음력 " + (p.leap ? "윤달 " : "")) : "";
-  const sije = hb == null ? "태어난 시 모름" : (SIJIN_NAME[hb] + " (" + SIJIN_RANGE[hb] + "시)");
+  const sije = hb == null ? "태어난 시 모름" : (SIJIN_NAME[hb] + " (" + SIJIN_RANGE[hb] + ")");
   const metaText = `${calTxt}${sol.y}년 ${sol.m}월 ${sol.d}일 · ${sije}`;
   const nm = esc(p.name || "손님");
   const dt = DAY_TEXT[dayStem];
@@ -439,7 +439,7 @@ function computeSaju(p){
 
 /* ---------- 시진 표 ---------- */
 var SIJIN_NAME = ["자시","축시","인시","묘시","진시","사시","오시","미시","신시","유시","술시","해시"];
-var SIJIN_RANGE = ["23–01","01–03","03–05","05–07","07–09","09–11","11–13","13–15","15–17","17–19","19–21","21–23"];
+var SIJIN_RANGE = ["23:30–01:30","01:30–03:30","03:30–05:30","05:30–07:30","07:30–09:30","09:30–11:30","11:30–13:30","13:30–15:30","15:30–17:30","17:30–19:30","19:30–21:30","21:30–23:30"];
 var SIJIN_HOUR = [0,2,4,6,8,10,12,14,16,18,20,22];
 
 /* ---------- 2027년 열두 달 간지 ---------- */

@@ -10722,17 +10722,22 @@ document.addEventListener('dragstart', e => {
     var yStem = ((yy2 - 4) % 10 + 10) % 10;
     var yBranch = ((yy2 - 4) % 12 + 12) % 12;
 
+    /* --- 한국 표준시 -30분 보정(경도 보정) ---
+       자시 23:30~01:30 · 축시 01:30~03:30 … 오시 11:30~13:30 · 미시 13:30~15:30 */
+    var minOfDay = (hh === null) ? null : hh * 60 + mi;
+    var effMin = (minOfDay === null) ? null : (minOfDay - 30 + 1440) % 1440;
+
     /* --- 일주: 1970-01-01 = 辛巳(17) 기준 · 조자시(야자시 미적용) ---
-       23:00~23:59는 자시가 다음 날에 속하므로 일주를 다음 날로 넘긴다. */
+       보정한 자시가 23:30에 시작하므로 23:30~23:59는 다음 날 일주로 넘긴다. */
     var dn = Math.floor(civilSec(y, mo, d, 0, 0) / 86400);
-    if (hh === 23) dn += 1;
+    if (minOfDay !== null && minOfDay >= 1410) dn += 1;
     var dIdx = ((dn - 0 + 17) % 60 + 60) % 60;
     var dStem = dIdx % 10, dBranch = dIdx % 12;
 
-    /* --- 시주 --- */
+    /* --- 시주: 보정한 시각으로 시진을 잡고 五鼠遁 --- */
     var hBranch = null, hStem = null;
-    if (hh !== null) {
-      hBranch = Math.floor(((hh + 1) % 24) / 2);
+    if (effMin !== null) {
+      hBranch = Math.floor((effMin + 60) / 120) % 12;
       hStem = (dStem * 2 + hBranch) % 10;
     }
 
@@ -10947,7 +10952,7 @@ var ILJU = [
       '<div><b>' + p.day.kr + '(' + p.day.han + ') 일주</b><p>' + (ILJU[p.dayIdx] || '') + '</p>' +
       '<span class="dayel">일간 ' + p.day.stemHan + '(' + MANSE.GAN_EL[dStem] + ') · 일지 ' + p.day.branchHan + '(' + MANSE.ZHI_EL[p.day.branch] + ')</span></div></div>' +
       '<div class="pillars">' + pillarsHTML + '</div>' +
-      '<p class="pillars-note">연주·월주는 절입 시각까지 반영했습니다(한국표준시 기준).' + (p.hour ? '' : ' 태어난 시간을 비우면 시주는 미상으로 둡니다.') + '</p>' +
+      '<p class="pillars-note">연주·월주는 절입 시각까지 반영했습니다(한국표준시 기준). 태어난 시각은 30분을 뺀 보정 시각으로 시진을 잡습니다.' + (p.hour ? '' : ' 태어난 시간을 비우면 시주는 미상으로 둡니다.') + '</p>' +
       '<div class="five">' + fiveHTML + '</div><p class="five__note">' + fiveComment + '</p>' +
       '<p class="mns-bridge">방금 세운 명식을 바탕으로, <b>11년 경력 사주명리사가 직접 1:1 분석지를 씁니다. (AI 자동 생성 아님)</b></p>' +
     '</div>';

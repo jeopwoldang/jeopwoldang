@@ -840,8 +840,6 @@ select.txt option{background:#171319;color:#F7F2EA}
         <p id="lt2"></p>
 
         <p class="sect">2027 정미년 · 올해의 핵심</p>
-        <p id="lt3"></p>
-        <div class="now" id="nowBox"></div>
         <div class="topic-ans" id="topicAnsBox" hidden></div>
 
         <div class="cutmark"><i></i><i></i><i></i><span>끊긴 대목</span></div>
@@ -1328,14 +1326,7 @@ function sipGroup(name) {
     $('lt1').innerHTML = out.lt1;
     $('lt2').innerHTML = out.lt2;
 
-    /* 2027 핵심 */
-    $('lt3').innerHTML = '2027년은 <b>정미(丁未)</b>년입니다. ' + yearLine2027(out) + ' 그래서 손님이 손댈 수 있는 자리가 어디인지부터 짚었습니다.';
-
-    var now = [];
-    now.push('<div class="row"><i>정(丁)</i><span><b>' + s2027 + '</b> — ' + (SIP2027[s2027] || '') + '</span></div>');
-    now.push('<div class="row"><i>미(未)</i><span><b>' + sJi + '</b> — ' + (SIP_JI[sJi] || '') + '</span></div>');
-    $('nowBox').innerHTML = now.join('');
-
+    /* 2027 핵심 — 고른 주제 답변만 바로 노출 */
     var ta = $('topicAnsBox');
     if (tease) {
       ta.innerHTML = '<span class="ta-tag">묻고 싶으셨던 · ' + topic + '</span><p>' + tease + '</p>';

@@ -102,7 +102,7 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,8.2vw,
   letter-spacing:-.005em;max-width:20em}
 .scene.on h1,.view.on h1{animation:rise .9s cubic-bezier(.2,.7,.3,1) both}
 .view.on .eyebrow{animation:rise .9s .05s cubic-bezier(.2,.7,.3,1) both}
-.view.on .copy p,.view.on .cta-hint{animation:rise .9s .14s cubic-bezier(.2,.7,.3,1) both}
+.view.on .copy p,.view.on .copy .s1price,.view.on .cta-hint{animation:rise .9s .14s cubic-bezier(.2,.7,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* S1 — 콘셉트 타이틀 */
@@ -452,7 +452,7 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 .offer .sub{margin:7px 0 0;font-family:var(--serif);font-size:13.5px;letter-spacing:.05em;color:var(--gold)}
 .pricelabel{margin:16px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--gold)}
 .price{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
-.price s{font-family:var(--serif);font-size:16px;font-weight:500;color:rgba(246,239,225,.48);text-decoration-thickness:1px}
+.price s{font-family:var(--serif);font-size:16px;font-weight:500;color:rgba(246,239,225,.58);text-decoration-thickness:1.5px;text-decoration-color:rgba(246,239,225,.8)}
 .price b{font-family:var(--serif);font-size:34px;font-weight:700;color:#fff8ea;letter-spacing:-.02em}
 .price span{font-size:12.5px;color:var(--ink-3)}
 .speclead{margin:10px 0 0;font-size:13px;line-height:1.72;color:#efe5d3;word-break:keep-all}
@@ -483,6 +483,15 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   background:rgba(230,200,143,.13);letter-spacing:-.01em;white-space:nowrap;
   box-shadow:0 0 20px -6px rgba(230,200,143,.35),inset 0 1px 0 rgba(255,255,255,.06)}
 .remain span{font-size:11.5px;line-height:1.4;color:rgba(246,239,225,.62);letter-spacing:.03em;white-space:nowrap}
+.s1price{display:inline-flex;align-items:center;gap:7px;margin:18px 0 0;padding:8px 14px 8px 12px;border-radius:999px;
+  border:1px solid rgba(230,200,143,.34);background:rgba(14,12,14,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:12px;line-height:1;color:rgba(246,239,225,.62);letter-spacing:.02em;white-space:nowrap;
+  box-shadow:0 12px 26px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)}
+.s1price span{font-size:11px;letter-spacing:.06em;color:rgba(246,239,225,.55)}
+.s1price s{font-family:var(--serif);font-size:13px;font-weight:500;color:rgba(246,239,225,.56);text-decoration-thickness:1px;text-decoration-color:rgba(246,239,225,.68)}
+.s1price i{font-style:normal;font-size:12px;color:rgba(230,200,143,.75)}
+.s1price b{font-family:var(--serif);font-size:16.5px;font-weight:700;color:#f0d6a2;letter-spacing:-.01em;text-shadow:0 0 16px rgba(230,200,143,.28)}
+.s1price + .remain{margin-top:10px}
 .remain--card{margin:18px 0 0}
 .remain--card b{font-size:17px;padding:8px 14px}
 .remain--card + .buy{margin-top:12px}
@@ -495,10 +504,14 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   background:linear-gradient(180deg,rgba(10,9,13,0),rgba(10,9,13,.82) 34%,rgba(10,9,13,.97));
   opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .28s ease}
 .stickycta.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.stickycta .btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:16px 12px;
+.stickycta .btn{display:flex;align-items:baseline;justify-content:center;gap:4px;width:100%;padding:16px 10px;
   border-radius:14px;background:linear-gradient(135deg,#f4ddaa,#d9b374 60%,#bf9350);color:#2a1c0f;
-  font-family:var(--serif);font-weight:700;font-size:clamp(13.6px,3.9vw,16.5px);letter-spacing:-.02em;white-space:nowrap;
+  font-family:var(--serif);font-weight:700;font-size:clamp(12.6px,3.55vw,16px);letter-spacing:-.02em;white-space:nowrap;
   box-shadow:0 14px 30px -14px rgba(201,162,94,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+.stickycta .btn s{margin-left:1px;font-size:.78em;font-weight:500;letter-spacing:-.02em;color:rgba(42,28,15,.56);
+  text-decoration-thickness:1px;text-decoration-color:rgba(42,28,15,.62)}
+.stickycta .btn .now{font-weight:700}
+.stickycta .btn .ar{font-size:1.08em;line-height:1}
 
 @media (max-height:800px){
   .askwrap{padding-top:calc(94px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
@@ -534,7 +547,7 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){
   .bg{transition:none;transform:none}
-  .view.on h1,.view.on .eyebrow,.view.on .copy p,.tap b,.teaserfoot b,.flit,.flit .wingL,.flit .wingR,.spark,.ch{animation:none!important;opacity:1!important}
+  .view.on h1,.view.on .eyebrow,.view.on .copy p,.view.on .copy .s1price,.tap b,.teaserfoot b,.flit,.flit .wingL,.flit .wingR,.spark,.ch{animation:none!important;opacity:1!important}
 }
 </style>
 
@@ -661,6 +674,7 @@ window.STORY_FB = (function(){
       <h1 data-type>태어는 났을까..<br><em>내 운명의 반쪽</em></h1>
       <p class="sub" data-type>미래의 내 배우자는 어떤 사람일까?</p>
       <p class="line" data-type>스쳐 지나간 인연 속에 있었을지, 아직 오지 않았을지.<br>사주명리와 자미두수 부처궁으로 그 사람을 먼저 만나러 갑니다.</p>
+      <div class="s1price" aria-label="정가 50,000원, 선착순 할인가 34,900원"><span>정가</span><s>50,000원</s><i>→</i><b>34,900원</b></div>
       <div class="remain" aria-label="선착순 오늘 남은 인원"><span>선착순 5명 한정 · 오늘 남은 인원</span><b>5명</b></div>
     </div>
     <div class="tap">터치하여 이야기를 시작하세요<b></b></div>
@@ -1010,7 +1024,7 @@ window.STORY_FB = (function(){
 
   <!-- ===== 하단 고정 CTA ===== -->
   <div class="stickycta" id="stickyCta" aria-hidden="true">
-    <button type="button" class="btn" id="stickyBtn">결제하고 내 운명의 짝 알아보기 · 34,900원 <span class="ar">›</span></button>
+    <button type="button" class="btn" id="stickyBtn">결제하고 내 운명의 짝 알아보기 · <s>50,000원</s> <span class="now">34,900원</span> <span class="ar">›</span></button>
   </div>
 
 </div>

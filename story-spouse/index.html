@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>접월당 · 달빛 아래, 당신의 운명 — 미래 배우자의 얼굴과 인연</title>
-<meta name="description" content="터치하며 듣는 미래 배우자 이야기 — 사주명리와 자미두수 부처궁으로 배우자궁을 먼저 읽어 드리고, 결제 후 여섯 막의 이야기와 배우자 상징 초상화 1장, 프리미엄 8부 약 60쪽 PDF로 이어집니다. 선착순 5명 한정 34,900원.">
+<title>접월당 · 태어는 났을까, 내 운명의 반쪽 — 미래 배우자의 얼굴과 인연</title>
+<meta name="description" content="미래의 내 배우자는 어떤 사람일까? — 태어는 났을까, 내 운명의 반쪽. 사주명리와 자미두수 부처궁으로 배우자궁을 먼저 읽어 드리고, 결제 후 여섯 막의 이야기와 배우자 상징 초상화 1장, 프리미엄 8부 약 60쪽 PDF로 이어집니다. 선착순 5명 한정 34,900원.">
 <link rel="canonical" href="https://jeopwoldang.com/story-spouse/">
-<meta property="og:title" content="접월당 · 달빛 아래, 당신의 운명">
-<meta property="og:description" content="아직 만나지 못한 당신에게 — 사주명리 · 자미두수 부처궁 교차 분석, 미래 배우자의 얼굴과 인연.">
+<meta property="og:title" content="접월당 · 태어는 났을까, 내 운명의 반쪽">
+<meta property="og:description" content="미래의 내 배우자는 어떤 사람일까? — 스쳐 지나간 인연 속에 있었을지, 아직 오지 않았을지. 사주명리 · 자미두수 부처궁 교차 분석, 미래 배우자의 얼굴과 인연.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="접월당 蝶月堂">
@@ -351,39 +351,52 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 
 /* ---------- S6 — 맛보기 · 여섯 막 · 상품 카드 ---------- */
 #s6 .inner{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+/* 첫 화면(첫 장 진입 전)을 한 화면으로 묶는다 — 사주 구성 블록과 편지 카드가 같은 시야에 섞이지 않게 */
+.teaserpage{display:flex;flex-direction:column;min-height:calc(100dvh - 104px - env(safe-area-inset-top))}
 .s6lead{margin:14px 0 0;font-size:14.8px;line-height:1.84;color:var(--ink-2);word-break:keep-all}
-.teaserhead{margin-top:22px}
-.teaserhead .eyebrow{margin-bottom:12px}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
-.pillar{border:1px solid rgba(230,200,143,.26);border-radius:16px;padding:13px 3px 12px;text-align:center;
-  background:linear-gradient(180deg,rgba(32,27,23,.9),rgba(17,15,15,.92));
+/* 배우자궁 미리보기 — 사주 4주·칩·기준 안내를 어두운 반투명 패널 한 블록으로 묶는다 */
+.teaserhead{margin-top:24px;padding:17px 14px 15px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(27,24,29,.74),rgba(14,12,16,.84));
+  border:1px solid rgba(230,200,143,.2);
+  box-shadow:0 24px 52px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(12px) saturate(.92);-webkit-backdrop-filter:blur(12px) saturate(.92)}
+.teaserhead .eyebrow{margin-bottom:13px;font-size:11.6px;letter-spacing:.035em;gap:7px}
+.teaserhead .eyebrow::before{width:14px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pillar{border:1px solid rgba(230,200,143,.22);border-radius:14px;padding:12px 2px 11px;text-align:center;
+  background:linear-gradient(180deg,rgba(34,29,25,.8),rgba(17,15,15,.84));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.pillar em{display:block;font-style:normal;font-size:9.8px;letter-spacing:.04em;color:rgba(230,200,143,.8);white-space:nowrap}
-.pillar.hi em{font-size:9.2px;letter-spacing:0}
-.pillar b{display:block;margin-top:9px;font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.16;color:#fdf2da;letter-spacing:.01em}
-.pillar span{display:block;margin-top:6px;font-size:10.6px;color:rgba(246,239,225,.55)}
+.pillar em{display:block;font-style:normal;font-size:9.4px;letter-spacing:.03em;color:rgba(230,200,143,.8);white-space:nowrap}
+.pillar.hi em{font-size:8.6px;letter-spacing:-.01em}
+.pillar b{display:block;margin-top:8px;font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.16;color:#fdf2da;letter-spacing:.01em}
+.pillar span{display:block;margin-top:5px;font-size:10.4px;color:rgba(246,239,225,.55)}
 .pillar.hi{border-color:rgba(230,200,143,.7);background:linear-gradient(180deg,rgba(52,40,26,.95),rgba(24,20,17,.95));
   box-shadow:0 0 0 1px rgba(230,200,143,.18),0 16px 34px -20px rgba(230,200,143,.65)}
 .pillar.hi b{color:#ffe9bd}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
-  border:1px solid rgba(230,200,143,.3);background:rgba(230,200,143,.1);font-size:12.5px;color:#f2e2c2;letter-spacing:.01em}
-.calcnote{margin:11px 0 0;font-size:11.5px;line-height:1.65;color:rgba(246,239,225,.45);letter-spacing:.005em;word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1px solid rgba(230,200,143,.26);background:rgba(230,200,143,.09);font-size:12px;color:#f2e2c2;letter-spacing:.01em}
+.calcnote{margin:12px 2px 0;font-size:11px;line-height:1.62;color:rgba(246,239,225,.36);letter-spacing:.008em;word-break:keep-all}
+/* 첫 장 아래로 이어짐을 알리는 작은 스크롤 안내 */
+.teaserfoot{margin-top:auto;padding:30px 0 10px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:11.5px;letter-spacing:.14em;color:rgba(246,239,225,.5)}
+.teaserfoot b{display:block;width:1px;height:26px;background:linear-gradient(180deg,rgba(230,200,143,.9),transparent);
+  animation:drift 2.1s ease-in-out infinite}
 
-.letter{position:relative;margin-top:16px;padding:26px 21px 22px;border-radius:20px;
+.letter{position:relative;margin-top:36px;padding:30px 23px 26px;border-radius:22px;
   background:linear-gradient(180deg,#faf2e0,#f1e6cf 62%,#eadfc6);color:#2a2118;
   box-shadow:0 30px 62px -30px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.7)}
-.letter .lh{margin:0 0 15px;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.1em;color:#8d6b2f}
-.letter p{margin:0 0 15px;font-family:var(--serif);font-size:15.2px;line-height:1.96;letter-spacing:-.004em;
+.letter .lh{margin:0 0 19px;font-family:var(--serif);font-weight:700;font-size:13.6px;letter-spacing:.08em;color:#8d6b2f}
+.letter p{margin:0 0 17px;font-family:var(--serif);font-size:16.6px;line-height:2.04;letter-spacing:-.002em;
   word-break:keep-all;color:#31271b}
 .letter p:last-of-type{margin-bottom:0}
 .letter p b{color:#7c5313;font-weight:700}
-.cutmark{display:flex;align-items:center;gap:5px;margin:22px 0 14px}
+.cutmark{display:flex;align-items:center;gap:5px;margin:26px 0 16px}
 .cutmark i{display:block;width:17px;height:13px;background:#2b2318;border-radius:1px;opacity:.9}
 .cutmark span{margin-left:8px;font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:#6b5630}
-.cutlead{margin:0 0 8px!important;font-size:15.8px!important;line-height:1.95!important;color:#241c12!important;font-weight:700}
-.letter .sig{margin:14px 0 0!important;text-align:right;font-size:13px!important;letter-spacing:.06em;color:#6d5326!important}
-.cutnote{margin:14px 2px 0;font-size:12.6px;line-height:1.75;color:rgba(246,239,225,.6);word-break:keep-all;text-align:center}
+.cutlead{margin:0 0 8px!important;font-size:17.2px!important;line-height:2!important;color:#241c12!important;font-weight:700}
+.letter .sig{margin:16px 0 0!important;text-align:right;font-size:13.5px!important;letter-spacing:.06em;color:#6d5326!important}
+.cutnote{margin:16px 2px 0;font-size:12.8px;line-height:1.78;color:rgba(246,239,225,.6);word-break:keep-all;text-align:center}
 
 .divide{display:flex;align-items:center;gap:12px;margin:24px 0 20px}
 .divide::before,.divide::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(230,200,143,.4),transparent)}
@@ -491,7 +504,7 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){
   .bg{transition:none;transform:none}
-  .view.on h1,.view.on .eyebrow,.view.on .copy p,.tap b,.flit,.flit .wingL,.flit .wingR,.spark,.ch{animation:none!important;opacity:1!important}
+  .view.on h1,.view.on .eyebrow,.view.on .copy p,.tap b,.teaserfoot b,.flit,.flit .wingL,.flit .wingR,.spark,.ch{animation:none!important;opacity:1!important}
 }
 </style>
 
@@ -615,9 +628,9 @@ window.STORY_FB = (function(){
     </div>
     <div class="copy">
       <p class="eyebrow">SCENE 01 · 운명의 문</p>
-      <h1 data-type>달빛 아래,<br><em>당신의 운명</em></h1>
-      <p class="sub" data-type>아직 만나지 못한 당신에게</p>
-      <p class="line" data-type>수많은 인연 속에서 당신과 이어질 한 사람.<br>지금부터 그 사람을 만나러 갑니다.</p>
+      <h1 data-type>태어는 났을까..<br><em>내 운명의 반쪽</em></h1>
+      <p class="sub" data-type>미래의 내 배우자는 어떤 사람일까?</p>
+      <p class="line" data-type>스쳐 지나간 인연 속에 있었을지, 아직 오지 않았을지.<br>사주명리와 자미두수 부처궁으로 그 사람을 먼저 만나러 갑니다.</p>
       <div class="remain" aria-label="선착순 오늘 남은 인원"><span>선착순 5명 한정 · 오늘 남은 인원</span><b>5명</b></div>
     </div>
     <div class="tap">터치하여 이야기를 시작하세요<b></b></div>
@@ -741,15 +754,19 @@ window.STORY_FB = (function(){
     <div class="bg" style="background-image:url('assets/red_study.webp')"></div>
     <div class="scroller">
       <div class="inner">
-        <p class="eyebrow">SCENE 06 · 이야기의 문 앞에서</p>
-        <h1 style="font-size:clamp(25px,7vw,31px)">아직 만나지 못한<br>그 사람</h1>
-        <p class="s6lead">어쩌면 이미 스쳐 지나갔을지도 모르는 사람.<br>당신과 이어질 인연은 어떤 모습일까요?</p>
+        <div class="teaserpage">
+          <p class="eyebrow">SCENE 06 · 이야기의 문 앞에서</p>
+          <h1 style="font-size:clamp(25px,7vw,31px)">아직 만나지 못한<br>그 사람</h1>
+          <p class="s6lead">어쩌면 이미 스쳐 지나갔을지도 모르는 사람.<br>당신과 이어질 인연은 어떤 모습일까요?</p>
 
-        <div class="teaserhead">
-          <p class="eyebrow" id="teaserHead">배우자궁 미리보기 · 손님</p>
-          <div class="pillars" id="pillars"></div>
-          <div class="chips" id="teaserChips"></div>
-          <p class="calcnote">년주·월주는 입춘과 절입, 일주는 날짜, 시주는 한국표준시에서 30분을 뺀 시진 기준입니다. 적으신 생년월일은 신청하시기 전에는 저장되지 않습니다.</p>
+          <div class="teaserhead">
+            <p class="eyebrow" id="teaserHead">배우자궁 미리보기 · 손님</p>
+            <div class="pillars" id="pillars"></div>
+            <div class="chips" id="teaserChips"></div>
+            <p class="calcnote">년주·월주는 입춘과 절입, 일주는 날짜, 시주는 한국표준시에서 30분을 뺀 시진 기준입니다. 적으신 생년월일은 신청하시기 전에는 저장되지 않습니다.</p>
+          </div>
+
+          <div class="teaserfoot" aria-hidden="true"><span>아래로 내려 첫 장을 읽어 보세요</span><b></b></div>
         </div>
 
         <article class="letter">
@@ -1361,6 +1378,7 @@ function computeSaju(p){
   const yBr = yidx % 12;
 
   const pillars = [
+    /* 계산 순서는 년·월·일·시 — 화면에는 한국 만세력 표준(시·일·월·년)으로 뒤집어 그린다 */
     { label:"년주", kor:STEMS[yidx % 10] + BRANCHES[yBr], hanja:STEM_HANJA[yidx % 10] + BRANCH_HANJA[yBr], hi:false },
     { label:"월주", kor:STEMS[mp.stem] + BRANCHES[mp.branch], hanja:STEM_HANJA[mp.stem] + BRANCH_HANJA[mp.branch], hi:false },
     { label:"일주", kor:dayStem + BRANCHES[dp.branch], hanja:STEM_HANJA[dp.stem] + BRANCH_HANJA[dp.branch], hi:true },
@@ -1619,7 +1637,9 @@ function enterS6(){
   const nm = PROFILE.name || "손님";
   el("teaserHead").textContent = "배우자궁 미리보기 · " + nm + " 손님의 여덟 글자";
   el("teaserWho").textContent = "첫 장 · " + nm + " 손님의 배우자궁 미리보기";
-  el("pillars").innerHTML = out.pillars.map(p =>
+  /* 한국 만세력 표준 — 왼쪽부터 시주 | 일주 · 배우자궁 | 월주 | 년주 */
+  const pillarOrder = ["시주", "일주", "월주", "년주"];
+  el("pillars").innerHTML = pillarOrder.map(label => out.pillars.find(p => p.label === label)).filter(Boolean).map(p =>
     `<div class="pillar${p.hi ? " hi" : ""}"><em>${p.label}${p.hi ? " · 배우자궁" : ""}</em><b>${p.hanja}</b><span>${p.kor}</span></div>`).join("");
   el("teaserChips").innerHTML =
     `<span class="chip">${esc(out.chipYear)}</span>` +

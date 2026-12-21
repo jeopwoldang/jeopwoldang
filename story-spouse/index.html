@@ -354,6 +354,8 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 /* 첫 화면(첫 장 진입 전)을 한 화면으로 묶는다 — 사주 구성 블록과 편지 카드가 같은 시야에 섞이지 않게 */
 .teaserpage{display:flex;flex-direction:column;min-height:calc(100dvh - 104px - env(safe-area-inset-top))}
 .s6lead{margin:14px 0 0;font-size:14.8px;line-height:1.84;color:var(--ink-2);word-break:keep-all}
+#s6 .teaserpage h1{font-size:clamp(22px,6.2vw,28px);line-height:1.46;letter-spacing:-.02em}
+#s6 .teaserpage h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 26px rgba(230,200,143,.35),0 2px 24px rgba(0,0,0,.55)}
 /* 배우자궁 미리보기 — 사주 4주·칩·기준 안내를 어두운 반투명 패널 한 블록으로 묶는다 */
 .teaserhead{margin-top:24px;padding:17px 14px 15px;border-radius:20px;
   background:linear-gradient(180deg,rgba(27,24,29,.74),rgba(14,12,16,.84));
@@ -391,6 +393,13 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   word-break:keep-all;color:#31271b}
 .letter p:last-of-type{margin-bottom:0}
 .letter p b{color:#7c5313;font-weight:700}
+.letter p:empty{display:none}
+#tl1,#tl2,#tl3{font-size:17.4px;line-height:1.9;font-weight:700;color:#241c12}
+#tl3{margin-bottom:0}
+.mask-date{display:inline-block;padding:1px .34em 2px;border-radius:.36em;font-weight:700;color:#7c5313;
+  background:linear-gradient(180deg,rgba(201,162,94,.18),rgba(201,162,94,.34));
+  box-shadow:inset 0 0 0 1px rgba(140,100,35,.34),0 4px 14px -8px rgba(140,100,35,.6);
+  letter-spacing:.03em;white-space:nowrap;text-shadow:0 0 12px rgba(201,162,94,.45)}
 .cutmark{display:flex;align-items:center;gap:5px;margin:26px 0 16px}
 .cutmark i{display:block;width:17px;height:13px;background:#2b2318;border-radius:1px;opacity:.9}
 .cutmark span{margin-left:8px;font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:#6b5630}
@@ -749,15 +758,15 @@ window.STORY_FB = (function(){
     </div>
   </section>
 
-  <!-- ===== SCENE 06 · 아직 만나지 못한 그 사람 (맛보기 · 여섯 막 · 상품 카드) ===== -->
-  <section class="view sheet" id="s6" data-view="s6" aria-label="아직 만나지 못한 그 사람">
+  <!-- ===== SCENE 06 · 당신과 결혼하게 될 사람 (맛보기 · 여섯 막 · 상품 카드) ===== -->
+  <section class="view sheet" id="s6" data-view="s6" aria-label="당신과 결혼하게 될 사람">
     <div class="bg" style="background-image:url('assets/red_study.webp')"></div>
     <div class="scroller">
       <div class="inner">
         <div class="teaserpage">
           <p class="eyebrow">SCENE 06 · 이야기의 문 앞에서</p>
-          <h1 style="font-size:clamp(25px,7vw,31px)">아직 만나지 못한<br>그 사람</h1>
-          <p class="s6lead">어쩌면 이미 스쳐 지나갔을지도 모르는 사람.<br>당신과 이어질 인연은 어떤 모습일까요?</p>
+          <h1>당신과 결혼하게 될 사람.<br><em>결국 이날 만나게 됩니다.</em></h1>
+          <p class="s6lead">사주명리와 자미두수 부처궁이 짚어낸 그 사람.<br>당신과 이어질 인연의 단서를 먼저 열어봅니다.</p>
 
           <div class="teaserhead">
             <p class="eyebrow" id="teaserHead">배우자궁 미리보기 · 손님</p>
@@ -1407,29 +1416,14 @@ function computeSaju(p){
   };
 }
 
-/* ---------- 맛보기 문장 — 일간 · 배우자궁(일지) · 배우자성 · 시간 ---------- */
+/* ---------- 맛보기 문장 — 손실 회피 · 날짜 가림 훅 ---------- */
 function buildTeaser(out, p){
   const nm = esc(p.name || "손님");
-  const dt = DAY_TEXT[out.dayStem];
-  const bK = out.dayBranchKor, bH = out.dayBranchHanja, bE = out.palaceElem;
-  const isMale = p.gender === "m";
-  const starName = isMale ? "재성" : "관성";
-  const starElem = out.spouseElem;
-  const starCount = out.elemCount[starElem] || 0;
-  const hasHour = p.hour != null;
-  const starLine = isMale
-    ? `남성의 배우자성은 내가 다루는 기운, <b>${starName}(${starElem})</b>입니다.`
-    : `여성의 배우자성은 나를 누르는 기운, <b>${starName}(${starElem})</b>입니다.`;
-  const starOpen = starCount
-    ? `명식에 ${ELEM_KO[starElem]} 기운이 ${starCount}개 보여, 배우자가 들어올 문이 사주 안에 열려 있습니다.`
-    : `명식에는 ${ELEM_KO[starElem]} 기운이 겉으로 드러나지 않아, 대운·세운에서 이 기운이 들어오는 때에 인연이 크게 열립니다.`;
   return {
-    l1: `<b>${nm} 손님.</b> 태어난 날의 하늘 글자 — 일간은 <b>${dt.h}</b>입니다. ${dt.t}`,
-    l2: `배우자궁은 태어난 날의 땅 글자, 일지 <b>${bK}(${bH}·${bE})</b>입니다. ${PALACE_TEXT[bK]}`,
-    l3: `${starLine} ${starOpen}`,
-    l4: hasHour
-      ? `태어난 시간까지 있으니 사주명리에 <b>자미두수 부처궁·삼방사정</b>을 겹쳐, 같은 방향을 가리키는 결만 추려 드립니다.`
-      : `태어난 시간을 모르시니 시주는 임의로 추정하지 않고, <b>삼주(년·월·일) 범위</b>에서 같은 8부를 정밀하게 풀어 드립니다.`
+    l1: `<b>${nm} 손님</b>, 당신과 결혼하게 될 사람.`,
+    l2: `결국 <span class="mask-date">0000년 00월 00일</span> 만나게 됩니다.`,
+    l3: `이때를 놓치면 <span class="mask-date">00</span> 뒤에 인연이 찾아오니 놓치지 마세요.`,
+    l4: ""
   };
 }
 

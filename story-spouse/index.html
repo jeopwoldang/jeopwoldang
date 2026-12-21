@@ -395,11 +395,31 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
 .letter p b{color:#7c5313;font-weight:700}
 .letter p:empty{display:none}
 #tl1,#tl2,#tl3{font-size:17.4px;line-height:1.9;font-weight:700;color:#241c12}
-#tl3{margin-bottom:0}
-.mask-date{display:inline-block;padding:1px .34em 2px;border-radius:.36em;font-weight:700;color:#7c5313;
-  background:linear-gradient(180deg,rgba(201,162,94,.18),rgba(201,162,94,.34));
-  box-shadow:inset 0 0 0 1px rgba(140,100,35,.34),0 4px 14px -8px rgba(140,100,35,.6);
-  letter-spacing:.03em;white-space:nowrap;text-shadow:0 0 12px rgba(201,162,94,.45)}
+#tl1 b{color:#7c5313;padding:0 .06em;border-radius:.2em;
+  background:linear-gradient(180deg,transparent 58%,rgba(201,162,94,.45) 58%)}
+#tl2{margin-bottom:0}
+/* 가려진 기간 — 글자와 배경 픽셀을 함께 흐린 모자이크, 선택·복사 불가 */
+.mosaic-text{display:inline-block;min-width:2.65em;padding:2px .5em 3px;border-radius:.32em;text-align:center;
+  color:#5d461e;font-weight:700;letter-spacing:.02em;
+  background:
+    linear-gradient(45deg,rgba(88,66,28,.55) 25%,transparent 25%,transparent 75%,rgba(88,66,28,.55) 75%) 0 0/8px 8px,
+    linear-gradient(45deg,rgba(88,66,28,.55) 25%,transparent 25%,transparent 75%,rgba(88,66,28,.55) 75%) 4px 4px/8px 8px,
+    #e6d3ab;
+  filter:blur(4.6px);-webkit-filter:blur(4.6px);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* 모자이크된 배우자 초상화 */
+.spousebox{position:relative;width:min(100%,216px);margin:22px auto 6px;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(140,100,35,.4);
+  box-shadow:0 20px 38px -24px rgba(70,48,12,.62),0 0 0 4px rgba(255,250,238,.55),inset 0 0 0 1px rgba(255,255,255,.5)}
+.spousebox img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.spousebox::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(24,16,8,0) 50%,rgba(18,12,6,.66) 100%)}
+.spouselock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  background:rgba(14,11,8,.8);border:1px solid rgba(230,200,143,.6);
+  font-family:var(--sans);font-size:10.6px;font-weight:600;letter-spacing:-.01em;color:#f7e9c9;
+  white-space:nowrap;box-shadow:0 6px 18px -8px rgba(0,0,0,.75);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .cutmark{display:flex;align-items:center;gap:5px;margin:26px 0 16px}
 .cutmark i{display:block;width:17px;height:13px;background:#2b2318;border-radius:1px;opacity:.9}
 .cutmark span{margin-left:8px;font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:#6b5630}
@@ -474,9 +494,9 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   background:linear-gradient(180deg,rgba(10,9,13,0),rgba(10,9,13,.82) 34%,rgba(10,9,13,.97));
   opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .28s ease}
 .stickycta.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.stickycta .btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:16px;
+.stickycta .btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:16px 12px;
   border-radius:14px;background:linear-gradient(135deg,#f4ddaa,#d9b374 60%,#bf9350);color:#2a1c0f;
-  font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:-.01em;
+  font-family:var(--serif);font-weight:700;font-size:clamp(13.6px,3.9vw,16.5px);letter-spacing:-.02em;white-space:nowrap;
   box-shadow:0 14px 30px -14px rgba(201,162,94,.7),inset 0 1px 0 rgba(255,255,255,.45)}
 
 @media (max-height:800px){
@@ -784,6 +804,11 @@ window.STORY_FB = (function(){
           <p id="tl2"></p>
           <p id="tl3"></p>
           <p id="tl4"></p>
+          <div class="spousebox">
+            <img id="spousePortrait" src="assets/spouse_male_mosaic.webp" width="480" height="600"
+                 alt="모자이크 처리된 미래 배우자 상징 초상화 — 결제 후 선명하게 공개">
+            <span class="spouselock">🔒 결제 후 선명한 배우자 초상화 공개</span>
+          </div>
           <div class="cutmark"><i></i><i></i><i></i><span>끊긴 대목</span></div>
           <p class="cutlead">그 사람의 얼굴 윤곽.<br>어떤 자리에서 처음 눈이 마주치는지…<br>이야기는 여기서 멈춥니다.</p>
           <p class="sig">— 접월당</p>
@@ -823,7 +848,7 @@ window.STORY_FB = (function(){
             <li>해석과 검수는 11년 경력 사주명리사가 직접 합니다.</li>
           </ul>
           <div class="remain remain--card" aria-label="선착순 오늘 남은 인원"><span>선착순 5명 한정 · 오늘 남은 인원</span><b>5명</b></div>
-          <button class="buy" type="button" id="buyBtn">결제 및 이야기 잠금 해제 <span class="ar">›</span></button>
+          <button class="buy" type="button" id="buyBtn">결제하고 내 운명의 짝 알아보기 <span class="ar">›</span></button>
           <p class="trust">결제는 페이앱 결제창에서 끝나고, 주문 내역은 접월당 자사몰 주문 관리로 접수됩니다.</p>
         </div>
 
@@ -984,7 +1009,7 @@ window.STORY_FB = (function(){
 
   <!-- ===== 하단 고정 CTA ===== -->
   <div class="stickycta" id="stickyCta" aria-hidden="true">
-    <button type="button" class="btn" id="stickyBtn">결제 및 이야기 잠금 해제 · 34,900원 <span class="ar">›</span></button>
+    <button type="button" class="btn" id="stickyBtn">결제하고 내 운명의 짝 알아보기 · 34,900원 <span class="ar">›</span></button>
   </div>
 
 </div>
@@ -1416,13 +1441,34 @@ function computeSaju(p){
   };
 }
 
-/* ---------- 맛보기 문장 — 손실 회피 · 날짜 가림 훅 ---------- */
+/* ---------- 맛보기 문장 — 사주 기반 결정적 만남 날짜 · 손실 회피 훅 ---------- */
+function sajuHookHash(p, out){
+  const key = [p.birth || "", p.cal || "solar", p.leap ? 1 : 0, p.hour == null ? "x" : p.hour, p.gender || ""].join("|");
+  let h = 2166136261;
+  for(let i = 0; i < key.length; i++){
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  if(out && out.dp){
+    const mix = (out.dp.idx * 61 + out.mp.stem * 13 + out.mp.branch * 7 + (out.hp ? out.hp.branch * 3 : 0) + (p.gender === "m" ? 17 : 31)) >>> 0;
+    h = Math.imul(h ^ mix, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+function spouseMeetingDate(p, out){
+  const h = sajuHookHash(p, out);
+  const start = Date.UTC(2027, 2, 1);        /* 2027-03-01 */
+  const end   = Date.UTC(2028, 11, 31);      /* 2028-12-31 */
+  const span  = Math.floor((end - start) / 86400000) + 1;
+  const d = new Date(start + (h % span) * 86400000);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), gapYears: 3 + (Math.floor(h / span) % 5) };
+}
 function buildTeaser(out, p){
-  const nm = esc(p.name || "손님");
+  const meet = spouseMeetingDate(p, out);
   return {
-    l1: `<b>${nm} 손님</b>, 당신과 결혼하게 될 사람.`,
-    l2: `결국 <span class="mask-date">0000년 00월 00일</span><br>만나게 됩니다.`,
-    l3: `이때를 놓치면 <span class="mask-date">00</span> 뒤에<br>인연이 찾아오니 놓치지 마세요.`,
+    l1: `당신과 결혼하게 될 사람.<br><b>${meet.y}년 ${meet.m}월 ${meet.d}일</b> 만나게 됩니다.`,
+    l2: `이때를 놓치면 <span class="mosaic-text" aria-label="가려진 기간">${meet.gapYears}년</span> 뒤에<br>인연이 찾아와요.`,
+    l3: "",
     l4: ""
   };
 }
@@ -1631,6 +1677,13 @@ function enterS6(){
   const nm = PROFILE.name || "손님";
   el("teaserHead").textContent = "배우자궁 미리보기 · " + nm + " 손님의 여덟 글자";
   el("teaserWho").textContent = "첫 장 · " + nm + " 손님의 배우자궁 미리보기";
+  /* 배우자 초상화 — 여성 선택이면 남성, 남성 선택이면 여성(모자이크 WebP) */
+  const spouseSex = PROFILE.gender === "m" ? "female" : "male";
+  const pimg = el("spousePortrait");
+  if(pimg){
+    pimg.src = "assets/spouse_" + spouseSex + "_mosaic.webp";
+    pimg.alt = (spouseSex === "female" ? "여성" : "남성") + " 미래 배우자 상징 초상화 — 모자이크 처리, 결제 후 선명하게 공개";
+  }
   /* 한국 만세력 표준 — 왼쪽부터 시주 | 일주 · 배우자궁 | 월주 | 년주 */
   const pillarOrder = ["시주", "일주", "월주", "년주"];
   el("pillars").innerHTML = pillarOrder.map(label => out.pillars.find(p => p.label === label)).filter(Boolean).map(p =>

@@ -84,11 +84,6 @@ a{color:inherit;text-decoration:none}
   transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
 .bars i.fill::after{transform:scaleX(1)}
 #sceneNo{font-family:var(--serif);font-size:11.5px;color:var(--gold);letter-spacing:.1em;white-space:nowrap}
-.botchrome{position:absolute;left:0;right:0;bottom:0;z-index:30;pointer-events:none;
-  display:flex;align-items:center;gap:10px;padding:0 18px calc(14px + env(safe-area-inset-bottom));
-  font-size:11px;letter-spacing:.1em;color:rgba(246,239,225,.5)}
-.botchrome i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(230,200,143,.4),transparent)}
-.botchrome span{white-space:nowrap;font-family:var(--serif);color:rgba(230,200,143,.78)}
 
 #orderBack,#homeBtn{display:none}
 body[data-view="order"] #restartBtn,body[data-view="done"] #restartBtn,body[data-view="paid"] #restartBtn,
@@ -127,7 +122,7 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,8.2vw,
 @keyframes drift{0%,100%{opacity:.35;transform:translateY(-2px)}50%{opacity:1;transform:translateY(5px)}}
 
 /* ---------- ask (장면 속 입력) ---------- */
-.askwrap{position:relative;z-index:2;padding:calc(106px + env(safe-area-inset-top)) 22px calc(84px + env(safe-area-inset-bottom))}
+.askwrap{position:relative;z-index:2;padding:calc(106px + env(safe-area-inset-top)) 22px calc(44px + env(safe-area-inset-bottom))}
 .qeyebrow{margin:0 0 13px;font-size:12.5px;letter-spacing:.1em;color:var(--gold);opacity:.95}
 .q{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,7.4vw,32px);line-height:1.44;letter-spacing:-.015em;
   text-shadow:0 2px 22px rgba(0,0,0,.5);word-break:keep-all}
@@ -176,7 +171,7 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,8.2vw,
 /* 이름 장면 — 주인장이 이름을 묻는 자리 (얼굴은 비워 두고 위·아래에 글) */
 #sname .bg::after{background:
   linear-gradient(180deg,rgba(8,7,10,.92) 0%,rgba(8,7,10,.74) 15%,rgba(8,7,10,.14) 31%,rgba(8,7,10,.02) 44%,rgba(8,7,10,.34) 58%,rgba(8,7,10,.86) 70%,rgba(8,7,10,.97) 84%,rgba(8,7,10,.99) 100%)}
-.namewrap{display:flex;flex-direction:column;min-height:100%;padding:calc(104px + env(safe-area-inset-top)) 22px calc(82px + env(safe-area-inset-bottom))}
+.namewrap{display:flex;flex-direction:column;min-height:100%;padding:calc(104px + env(safe-area-inset-top)) 22px calc(44px + env(safe-area-inset-bottom))}
 .nametop .q{font-size:clamp(23px,6.6vw,29px);line-height:1.46}
 .namebot{margin-top:auto;padding-top:18px}
 .namebot .qsub{margin:0 0 2px;font-size:13.8px;text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 28px rgba(0,0,0,.85)}
@@ -184,21 +179,38 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,8.2vw,
 .namebot .nextbtn{margin-top:14px}
 .namebot .smallprint{margin-top:12px}
 
+/* ---------- S3 — 비 오는 밤: 밝은 등불·기와 위에서도 글씨가 또렷하게 ---------- */
+#s3 .bg::after{background:
+  linear-gradient(180deg,rgba(8,7,10,.84) 0%,rgba(8,7,10,.66) 15%,rgba(8,7,10,.56) 36%,rgba(8,7,10,.52) 54%,rgba(8,7,10,.76) 72%,rgba(8,7,10,.96) 100%),
+  radial-gradient(120% 60% at 50% 100%,rgba(201,162,94,.12),transparent 70%)}
+
 /* ---------- S5 — 인연을 찾아가는 여정 (로딩) ---------- */
+#s5 .bg::after{background:
+  radial-gradient(80% 34% at 50% 46%,rgba(8,7,10,.6) 0%,rgba(8,7,10,.4) 55%,rgba(8,7,10,0) 100%),
+  linear-gradient(180deg,rgba(8,7,10,.72) 0%,rgba(8,7,10,.2) 20%,rgba(8,7,10,.12) 42%,rgba(8,7,10,.74) 72%,rgba(8,7,10,.97) 100%),
+  radial-gradient(120% 60% at 50% 100%,rgba(201,162,94,.12),transparent 70%)}
 .copy.mid{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:calc(104px + env(safe-area-inset-top)) 26px calc(88px + env(safe-area-inset-bottom))}
-.copy.mid .eyebrow{justify-content:center;font-size:11.8px;letter-spacing:.05em;white-space:nowrap;gap:0}
+  text-align:center;padding:calc(104px + env(safe-area-inset-top)) 22px calc(56px + env(safe-area-inset-bottom))}
+.s5card{position:relative;width:100%;max-width:342px;padding:30px 20px 24px;border-radius:28px;
+  background:linear-gradient(180deg,rgba(18,16,22,.66),rgba(10,9,13,.78));
+  border:1px solid rgba(230,200,143,.22);
+  box-shadow:0 34px 74px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(10px) saturate(.9);-webkit-backdrop-filter:blur(10px) saturate(.9)}
+.s5card::before{content:"";position:absolute;left:50%;top:-1px;width:64px;height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(230,200,143,.85),transparent)}
+.copy.mid .eyebrow{justify-content:center;font-size:11.8px;letter-spacing:.05em;white-space:nowrap;gap:0;
+  text-shadow:0 1px 10px rgba(0,0,0,.95)}
 .copy.mid .eyebrow::before,.copy.mid .eyebrow::after{display:none}
-.copy.mid h1{font-size:clamp(26px,7.4vw,32px);text-shadow:0 2px 26px rgba(0,0,0,.8)}
-.copy.mid p{margin:16px 0 0;max-width:19em;text-shadow:0 1px 16px rgba(0,0,0,.85)}
-.journey{margin-top:34px;width:100%;max-width:320px}
-.jbar{height:3px;border-radius:3px;background:rgba(246,239,225,.16);overflow:hidden;box-shadow:0 0 20px rgba(0,0,0,.5)}
+.copy.mid h1{font-size:clamp(26px,7.4vw,32px);text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.8)}
+.copy.mid p{margin:16px 0 0;max-width:19em;color:rgba(246,239,225,.86);text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.7)}
+.journey{margin-top:28px;width:100%;max-width:320px}
+.jbar{height:3px;border-radius:3px;background:rgba(246,239,225,.2);overflow:hidden;box-shadow:0 0 20px rgba(0,0,0,.5)}
 .jbar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,rgba(201,162,94,.75),#f2d9a2);
   box-shadow:0 0 12px rgba(230,200,143,.6)}
 .jrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px}
-.jrow span{font-size:13px;color:var(--ink-2);letter-spacing:.01em;text-align:left}
-.jrow b{font-family:var(--serif);font-size:14.5px;color:var(--gold);font-variant-numeric:tabular-nums}
-.jtag{margin:16px 0 0!important;font-size:11.2px!important;letter-spacing:.1em;color:rgba(246,239,225,.46)!important}
+.jrow span{font-size:13px;color:rgba(246,239,225,.92);letter-spacing:.01em;text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.jrow b{font-family:var(--serif);font-size:14.5px;color:#f2d9a2;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.jtag{margin:14px 0 0!important;max-width:none!important;font-size:11.2px!important;letter-spacing:.08em;text-align:center;color:rgba(246,239,225,.66)!important;text-shadow:0 1px 8px rgba(0,0,0,.9)!important}
 
 /* ---------- 나비 · 스파클 ---------- */
 .flit{position:absolute;z-index:3;pointer-events:none;will-change:transform;animation:flitPath 17s ease-in-out infinite;opacity:.8}
@@ -430,11 +442,37 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:-.01em;
   box-shadow:0 14px 30px -14px rgba(201,162,94,.7),inset 0 1px 0 rgba(255,255,255,.45)}
 
-@media (max-height:760px){
-  .askwrap{padding-top:calc(98px + env(safe-area-inset-top))}
+@media (max-height:800px){
+  .askwrap{padding-top:calc(94px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   .bigseg button{padding:22px 0}
-  .sijin button{padding:12px 2px 11px}
+  .qsub{margin-top:12px}
+  .sijin{gap:7px;margin-top:16px}
+  .sijin button{padding:9px 2px 8px}
+  .sijin button span{margin-top:3px}
+  .qfoot{margin-top:11px}
   .q{font-size:clamp(23px,6.6vw,28px)}
+}
+@media (max-height:720px){
+  .askwrap{padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .qeyebrow{margin-bottom:8px}
+  .q{font-size:clamp(22px,6.4vw,26px);line-height:1.34}
+  .qsub{margin-top:9px;font-size:13.4px;line-height:1.66}
+  .seg{margin-top:14px!important}
+  .seg button{padding:11px 0}
+  .askinput{margin-top:13px;padding:13px 15px}
+  #askName{font-size:19px}
+  .err{margin-top:4px;min-height:16px}
+  .nextbtn{margin-top:13px;padding:14px 16px;font-size:16px}
+  .nextbtn.ghostnext{margin-top:11px;padding:11px 16px;font-size:14.5px}
+  .smallprint{margin-top:9px;font-size:11.2px;line-height:1.6}
+  .sijin{gap:6px;margin-top:14px}
+  .sijin button{padding:7px 2px 6px;border-radius:12px}
+  .sijin button b{font-size:15px}
+  .sijin button span{margin-top:2px;font-size:10px}
+  .qfoot{margin-top:8px;font-size:11.6px;line-height:1.55}
+  .namewrap{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .nametop .q{font-size:clamp(21px,6.2vw,26px)}
+  .namebot .qsub{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   .bg{transition:none;transform:none}
@@ -504,26 +542,34 @@ window.STORY_FB = (function(){
     </div>
   </div>
 
-  <!-- ===== 하단 크롬 — 장면 진행도 ===== -->
-  <div class="botchrome" id="botchrome" aria-hidden="true">
-    <i></i><span id="botLabel">SCENE 01 / 06 · 운명의 문</span><i></i>
-  </div>
-
   <!-- ===== 장면 전환 — 금빛 나비 ===== -->
   <div class="flyer" id="flyer" aria-hidden="true">
     <div class="fl fl1">
-      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".46" stop-color="#F7C983"/><stop offset="1" stop-color="#E2A159"/></linearGradient></defs>
-        <g class="wingL" fill="url(#wg1)" opacity=".95"><path d="M32 32C28 20 18 12 11 15 5 18 12 30 31 33Z"/><path d="M32 35C26 40 18 47 15 53 14 57 24 54 31 44Z"/></g>
-        <g class="wingR" fill="url(#wg1)" opacity=".95"><path d="M32 32c4-12 14-20 21-17 6 3-1 15-20 18Z"/><path d="M32 35c6 5 14 12 17 18 1 4-9 1-16-9Z"/></g>
-        <ellipse cx="32" cy="34" rx="1.7" ry="8.5" fill="#FFF6E4" opacity=".9"/>
-        <path d="M31 26c-2-4-5-6-8-6.6M33 26c2-4 5-6 8-6.6" stroke="#FFF6E4" stroke-width="1" fill="none" opacity=".55" stroke-linecap="round"/>
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg1" x1=".12" y1="0" x2=".88" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".4" stop-color="#F9D08C"/><stop offset="1" stop-color="#D69148"/></linearGradient><radialGradient id="wg1g" cx=".5" cy=".5" r="50%"><stop offset="0" stop-color="#FFF9E9" stop-opacity=".85"/><stop offset="1" stop-color="#FFF9E9" stop-opacity="0"/></radialGradient></defs>
+        <g class="wingL" fill="url(#wg1)" opacity=".95"><path d="M31.3 25.0 C 28.9 17.8 22.6 8.4 14.4 5.6 C 11.9 4.8 9.3 5.2 7.7 7.1 C 3.4 11.7 4.5 19.8 10.5 24.9 C 14.7 28.4 22.8 31.1 31.4 32.0 Z"/><path d="M31.5 32.4 C 26.0 32.9 18.7 34.7 14.5 38.5 C 10.2 42.3 8.5 47.5 11.5 50.8 C 13.2 52.6 14.9 53.3 15.9 56.7 C 17.4 54.3 20.7 52.4 23.3 49.5 C 26.7 45.3 29.7 39.7 31.7 36.0 Z"/></g>
+        <g class="wingR" fill="url(#wg1)" opacity=".95"><path d="M32.7 25.0 C 35.1 17.8 41.4 8.4 49.6 5.6 C 52.1 4.8 54.7 5.2 56.3 7.1 C 60.6 11.7 59.5 19.8 53.5 24.9 C 49.3 28.4 41.2 31.1 32.6 32.0 Z"/><path d="M32.5 32.4 C 38.0 32.9 45.3 34.7 49.5 38.5 C 53.8 42.3 55.5 47.5 52.5 50.8 C 50.8 52.6 49.1 53.3 48.1 56.7 C 46.6 54.3 43.3 52.4 40.7 49.5 C 37.3 45.3 34.3 39.7 32.3 36.0 Z"/></g>
+        <circle cx="32" cy="33" r="9" fill="url(#wg1g)" opacity=".55"/>
+        <circle cx="32" cy="22.2" r="2" fill="#FFF4DD"/>
+        <path d="M32 24.2 C 31.2 25.4 30.9 27.4 31 30 C 31.1 34.5 31.3 39.8 31.7 44.6 C 31.83 46.4 32.17 46.4 32.3 44.6 C 32.7 39.8 32.9 34.5 33 30 C 33.1 27.4 32.8 25.4 32 24.2 Z" fill="#FFF3D8"/>
+        <path d="M31.4 21.4 C 29.9 17.3 27.3 13.9 24.2 12.3 M32.6 21.4 C 34.1 17.3 36.7 13.9 39.8 12.3" stroke="#FFEFD0" stroke-width="1.05" fill="none" stroke-linecap="round" opacity=".78"/>
+        <g fill="none" stroke="#FFF6E2" stroke-width=".7" stroke-linecap="round" opacity=".32">
+          <path d="M29 27 C 23 20 16 12 9.5 8.4"/><path d="M29.5 29.2 C 22 25 14 20.8 6.4 16.4"/><path d="M29.5 34.6 C 24.4 38.4 18.2 43.4 13.4 47.6"/>
+          <path d="M35 27 C 41 20 48 12 54.5 8.4"/><path d="M34.5 29.2 C 42 25 50 20.8 57.6 16.4"/><path d="M34.5 34.6 C 39.6 38.4 45.8 43.4 50.6 47.6"/>
+        </g>
       </svg>
     </div>
     <div class="fl fl2">
-      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".46" stop-color="#F7C983"/><stop offset="1" stop-color="#E2A159"/></linearGradient></defs>
-        <g class="wingL" fill="url(#wg2)" opacity=".95"><path d="M32 32C28 20 18 12 11 15 5 18 12 30 31 33Z"/><path d="M32 35C26 40 18 47 15 53 14 57 24 54 31 44Z"/></g>
-        <g class="wingR" fill="url(#wg2)" opacity=".95"><path d="M32 32c4-12 14-20 21-17 6 3-1 15-20 18Z"/><path d="M32 35c6 5 14 12 17 18 1 4-9 1-16-9Z"/></g>
-        <ellipse cx="32" cy="34" rx="1.7" ry="8.5" fill="#FFF6E4" opacity=".9"/>
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg2" x1=".12" y1="0" x2=".88" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".4" stop-color="#F9D08C"/><stop offset="1" stop-color="#D69148"/></linearGradient><radialGradient id="wg2g" cx=".5" cy=".5" r="50%"><stop offset="0" stop-color="#FFF9E9" stop-opacity=".85"/><stop offset="1" stop-color="#FFF9E9" stop-opacity="0"/></radialGradient></defs>
+        <g class="wingL" fill="url(#wg2)" opacity=".95"><path d="M31.3 25.0 C 28.9 17.8 22.6 8.4 14.4 5.6 C 11.9 4.8 9.3 5.2 7.7 7.1 C 3.4 11.7 4.5 19.8 10.5 24.9 C 14.7 28.4 22.8 31.1 31.4 32.0 Z"/><path d="M31.5 32.4 C 26.0 32.9 18.7 34.7 14.5 38.5 C 10.2 42.3 8.5 47.5 11.5 50.8 C 13.2 52.6 14.9 53.3 15.9 56.7 C 17.4 54.3 20.7 52.4 23.3 49.5 C 26.7 45.3 29.7 39.7 31.7 36.0 Z"/></g>
+        <g class="wingR" fill="url(#wg2)" opacity=".95"><path d="M32.7 25.0 C 35.1 17.8 41.4 8.4 49.6 5.6 C 52.1 4.8 54.7 5.2 56.3 7.1 C 60.6 11.7 59.5 19.8 53.5 24.9 C 49.3 28.4 41.2 31.1 32.6 32.0 Z"/><path d="M32.5 32.4 C 38.0 32.9 45.3 34.7 49.5 38.5 C 53.8 42.3 55.5 47.5 52.5 50.8 C 50.8 52.6 49.1 53.3 48.1 56.7 C 46.6 54.3 43.3 52.4 40.7 49.5 C 37.3 45.3 34.3 39.7 32.3 36.0 Z"/></g>
+        <circle cx="32" cy="33" r="9" fill="url(#wg2g)" opacity=".55"/>
+        <circle cx="32" cy="22.2" r="2" fill="#FFF4DD"/>
+        <path d="M32 24.2 C 31.2 25.4 30.9 27.4 31 30 C 31.1 34.5 31.3 39.8 31.7 44.6 C 31.83 46.4 32.17 46.4 32.3 44.6 C 32.7 39.8 32.9 34.5 33 30 C 33.1 27.4 32.8 25.4 32 24.2 Z" fill="#FFF3D8"/>
+        <path d="M31.4 21.4 C 29.9 17.3 27.3 13.9 24.2 12.3 M32.6 21.4 C 34.1 17.3 36.7 13.9 39.8 12.3" stroke="#FFEFD0" stroke-width="1.05" fill="none" stroke-linecap="round" opacity=".78"/>
+        <g fill="none" stroke="#FFF6E2" stroke-width=".7" stroke-linecap="round" opacity=".32">
+          <path d="M29 27 C 23 20 16 12 9.5 8.4"/><path d="M29.5 29.2 C 22 25 14 20.8 6.4 16.4"/><path d="M29.5 34.6 C 24.4 38.4 18.2 43.4 13.4 47.6"/>
+          <path d="M35 27 C 41 20 48 12 54.5 8.4"/><path d="M34.5 29.2 C 42 25 50 20.8 57.6 16.4"/><path d="M34.5 34.6 C 39.6 38.4 45.8 43.4 50.6 47.6"/>
+        </g>
       </svg>
     </div>
     <span class="fsp"></span><span class="fsp"></span><span class="fsp"></span><span class="fsp"></span>
@@ -539,10 +585,17 @@ window.STORY_FB = (function(){
       <span class="spark" style="left:88%;top:52%;animation-delay:3.6s"></span>
     </div>
     <div class="flit flit--a" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".46" stop-color="#F7C983"/><stop offset="1" stop-color="#E2A159"/></linearGradient></defs>
-        <g class="wingL" fill="url(#wg3)" opacity=".95"><path d="M32 32C28 20 18 12 11 15 5 18 12 30 31 33Z"/><path d="M32 35C26 40 18 47 15 53 14 57 24 54 31 44Z"/></g>
-        <g class="wingR" fill="url(#wg3)" opacity=".95"><path d="M32 32c4-12 14-20 21-17 6 3-1 15-20 18Z"/><path d="M32 35c6 5 14 12 17 18 1 4-9 1-16-9Z"/></g>
-        <ellipse cx="32" cy="34" rx="1.7" ry="8.5" fill="#FFF6E4" opacity=".9"/>
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg3" x1=".12" y1="0" x2=".88" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".4" stop-color="#F9D08C"/><stop offset="1" stop-color="#D69148"/></linearGradient><radialGradient id="wg3g" cx=".5" cy=".5" r="50%"><stop offset="0" stop-color="#FFF9E9" stop-opacity=".85"/><stop offset="1" stop-color="#FFF9E9" stop-opacity="0"/></radialGradient></defs>
+        <g class="wingL" fill="url(#wg3)" opacity=".95"><path d="M31.3 25.0 C 28.9 17.8 22.6 8.4 14.4 5.6 C 11.9 4.8 9.3 5.2 7.7 7.1 C 3.4 11.7 4.5 19.8 10.5 24.9 C 14.7 28.4 22.8 31.1 31.4 32.0 Z"/><path d="M31.5 32.4 C 26.0 32.9 18.7 34.7 14.5 38.5 C 10.2 42.3 8.5 47.5 11.5 50.8 C 13.2 52.6 14.9 53.3 15.9 56.7 C 17.4 54.3 20.7 52.4 23.3 49.5 C 26.7 45.3 29.7 39.7 31.7 36.0 Z"/></g>
+        <g class="wingR" fill="url(#wg3)" opacity=".95"><path d="M32.7 25.0 C 35.1 17.8 41.4 8.4 49.6 5.6 C 52.1 4.8 54.7 5.2 56.3 7.1 C 60.6 11.7 59.5 19.8 53.5 24.9 C 49.3 28.4 41.2 31.1 32.6 32.0 Z"/><path d="M32.5 32.4 C 38.0 32.9 45.3 34.7 49.5 38.5 C 53.8 42.3 55.5 47.5 52.5 50.8 C 50.8 52.6 49.1 53.3 48.1 56.7 C 46.6 54.3 43.3 52.4 40.7 49.5 C 37.3 45.3 34.3 39.7 32.3 36.0 Z"/></g>
+        <circle cx="32" cy="33" r="9" fill="url(#wg3g)" opacity=".55"/>
+        <circle cx="32" cy="22.2" r="2" fill="#FFF4DD"/>
+        <path d="M32 24.2 C 31.2 25.4 30.9 27.4 31 30 C 31.1 34.5 31.3 39.8 31.7 44.6 C 31.83 46.4 32.17 46.4 32.3 44.6 C 32.7 39.8 32.9 34.5 33 30 C 33.1 27.4 32.8 25.4 32 24.2 Z" fill="#FFF3D8"/>
+        <path d="M31.4 21.4 C 29.9 17.3 27.3 13.9 24.2 12.3 M32.6 21.4 C 34.1 17.3 36.7 13.9 39.8 12.3" stroke="#FFEFD0" stroke-width="1.05" fill="none" stroke-linecap="round" opacity=".78"/>
+        <g fill="none" stroke="#FFF6E2" stroke-width=".7" stroke-linecap="round" opacity=".32">
+          <path d="M29 27 C 23 20 16 12 9.5 8.4"/><path d="M29.5 29.2 C 22 25 14 20.8 6.4 16.4"/><path d="M29.5 34.6 C 24.4 38.4 18.2 43.4 13.4 47.6"/>
+          <path d="M35 27 C 41 20 48 12 54.5 8.4"/><path d="M34.5 29.2 C 42 25 50 20.8 57.6 16.4"/><path d="M34.5 34.6 C 39.6 38.4 45.8 43.4 50.6 47.6"/>
+        </g>
       </svg>
     </div>
     <div class="copy">
@@ -638,21 +691,30 @@ window.STORY_FB = (function(){
       <span class="spark" style="left:80%;top:44%;animation-delay:2.6s"></span>
     </div>
     <div class="flit flit--b" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".46" stop-color="#F7C983"/><stop offset="1" stop-color="#E2A159"/></linearGradient></defs>
-        <g class="wingL" fill="url(#wg4)" opacity=".95"><path d="M32 32C28 20 18 12 11 15 5 18 12 30 31 33Z"/><path d="M32 35C26 40 18 47 15 53 14 57 24 54 31 44Z"/></g>
-        <g class="wingR" fill="url(#wg4)" opacity=".95"><path d="M32 32c4-12 14-20 21-17 6 3-1 15-20 18Z"/><path d="M32 35c6 5 14 12 17 18 1 4-9 1-16-9Z"/></g>
-        <ellipse cx="32" cy="34" rx="1.7" ry="8.5" fill="#FFF6E4" opacity=".9"/>
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="wg4" x1=".12" y1="0" x2=".88" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".4" stop-color="#F9D08C"/><stop offset="1" stop-color="#D69148"/></linearGradient><radialGradient id="wg4g" cx=".5" cy=".5" r="50%"><stop offset="0" stop-color="#FFF9E9" stop-opacity=".85"/><stop offset="1" stop-color="#FFF9E9" stop-opacity="0"/></radialGradient></defs>
+        <g class="wingL" fill="url(#wg4)" opacity=".95"><path d="M31.3 25.0 C 28.9 17.8 22.6 8.4 14.4 5.6 C 11.9 4.8 9.3 5.2 7.7 7.1 C 3.4 11.7 4.5 19.8 10.5 24.9 C 14.7 28.4 22.8 31.1 31.4 32.0 Z"/><path d="M31.5 32.4 C 26.0 32.9 18.7 34.7 14.5 38.5 C 10.2 42.3 8.5 47.5 11.5 50.8 C 13.2 52.6 14.9 53.3 15.9 56.7 C 17.4 54.3 20.7 52.4 23.3 49.5 C 26.7 45.3 29.7 39.7 31.7 36.0 Z"/></g>
+        <g class="wingR" fill="url(#wg4)" opacity=".95"><path d="M32.7 25.0 C 35.1 17.8 41.4 8.4 49.6 5.6 C 52.1 4.8 54.7 5.2 56.3 7.1 C 60.6 11.7 59.5 19.8 53.5 24.9 C 49.3 28.4 41.2 31.1 32.6 32.0 Z"/><path d="M32.5 32.4 C 38.0 32.9 45.3 34.7 49.5 38.5 C 53.8 42.3 55.5 47.5 52.5 50.8 C 50.8 52.6 49.1 53.3 48.1 56.7 C 46.6 54.3 43.3 52.4 40.7 49.5 C 37.3 45.3 34.3 39.7 32.3 36.0 Z"/></g>
+        <circle cx="32" cy="33" r="9" fill="url(#wg4g)" opacity=".55"/>
+        <circle cx="32" cy="22.2" r="2" fill="#FFF4DD"/>
+        <path d="M32 24.2 C 31.2 25.4 30.9 27.4 31 30 C 31.1 34.5 31.3 39.8 31.7 44.6 C 31.83 46.4 32.17 46.4 32.3 44.6 C 32.7 39.8 32.9 34.5 33 30 C 33.1 27.4 32.8 25.4 32 24.2 Z" fill="#FFF3D8"/>
+        <path d="M31.4 21.4 C 29.9 17.3 27.3 13.9 24.2 12.3 M32.6 21.4 C 34.1 17.3 36.7 13.9 39.8 12.3" stroke="#FFEFD0" stroke-width="1.05" fill="none" stroke-linecap="round" opacity=".78"/>
+        <g fill="none" stroke="#FFF6E2" stroke-width=".7" stroke-linecap="round" opacity=".32">
+          <path d="M29 27 C 23 20 16 12 9.5 8.4"/><path d="M29.5 29.2 C 22 25 14 20.8 6.4 16.4"/><path d="M29.5 34.6 C 24.4 38.4 18.2 43.4 13.4 47.6"/>
+          <path d="M35 27 C 41 20 48 12 54.5 8.4"/><path d="M34.5 29.2 C 42 25 50 20.8 57.6 16.4"/><path d="M34.5 34.6 C 39.6 38.4 45.8 43.4 50.6 47.6"/>
+        </g>
       </svg>
     </div>
     <div class="scroller">
       <div class="copy mid">
-        <p class="eyebrow">SCENE 05 · 사주명리 × 자미두수 부처궁</p>
-        <h1>인연을 찾아가는 여정</h1>
-        <p>당신의 사주와 별의 흐름 속에서<br>배우자의 모습을 찾아가고 있습니다.</p>
-        <div class="journey" aria-live="polite">
-          <div class="jbar"><i id="jfill"></i></div>
-          <div class="jrow"><span id="jmsg">사주 여덟 글자를 펼치는 중…</span><b id="jpct">0%</b></div>
-          <p class="jtag">여덟 글자와 명반을 나란히 놓고 겹쳐 읽는 중</p>
+        <div class="s5card">
+          <p class="eyebrow">SCENE 05 · 사주명리 × 자미두수 부처궁</p>
+          <h1>인연을 찾아가는 여정</h1>
+          <p>당신의 사주와 별의 흐름 속에서<br>배우자의 모습을 찾아가고 있습니다.</p>
+          <div class="journey" aria-live="polite">
+            <div class="jbar"><i id="jfill"></i></div>
+            <div class="jrow"><span id="jmsg">사주 여덟 글자를 펼치는 중…</span><b id="jpct">0%</b></div>
+            <p class="jtag">여덟 글자와 명반을 나란히 놓고 겹쳐 읽는 중</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1344,7 +1406,6 @@ let typerS1 = null;
 let buySeen = false;
 
 const STEP = { s1:1, s2:2, s3:3, s4:4, sname:4, s5:5, s6:6 };
-const LABELS = { s1:"운명의 문", s2:"당신은 누구인가요?", s3:"당신이 세상에 온 날", s4:"운명이 시작된 순간", sname:"이야기의 주인공", s5:"인연을 찾아가는 여정", s6:"아직 만나지 못한 그 사람" };
 const PREV = { s2:"s1", s3:"s2", s4:"s3", sname:"s4", s5:"sname", s6:"s5" };
 
 /* ---------- 타이핑 리빌 (터치하면 스킵) ---------- */
@@ -1413,9 +1474,6 @@ function show(name){
     el("sceneNo").textContent = step + " / 6";
     eye.querySelectorAll(".bars i").forEach((b, i) => b.classList.toggle("fill", i < step));
   }
-  const botOn = ["s2","s3","s4","sname","s5"].includes(name);
-  el("botchrome").hidden = !botOn;
-  if(botOn) el("botLabel").textContent = "SCENE 0" + step + " / 06 · " + LABELS[name];
   el("prevBtn").hidden = !PREV[name];
 
   if(name !== "s6") el("stickyCta").classList.remove("on");

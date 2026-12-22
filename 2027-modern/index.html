@@ -620,8 +620,8 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p class="eyebrow">비 오는 퇴근길</p>
       <h1>오늘도 버티고
 집으로 가는 길</h1>
-      <p>한 해를 마무리하기엔 아직 시간이 남았는데, 마음은 벌써 잔뜩 지쳐 있다.
-유독 발목을 붙잡고 질질 끌던 2026년.<br>대체 언제쯤 이 답답함이 풀릴까...</p>
+      <p>해가 바뀌었는데도, 마음은 아직 그 자리에 멈춰 있다.
+유독 발목을 붙잡고 질질 끌던 2026년.<br>올해는 대체 언제쯤 이 답답함이 풀릴까...</p>
     </div>
     <div class="tap">화면을 눌러 계속</div>
   </section>
@@ -746,7 +746,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <div class="qstep" data-step="2">
         <p class="qeyebrow">두 번째 물음</p>
         <h1 class="q">태어나신 날을<br>알려 주세요</h1>
-        <p class="qsub">생년월일을 알려주시면, 2027년에 손님 기운이 어떻게 바뀔지 바로 봐드릴게요.</p>
+        <p class="qsub">생년월일을 알려주시면, 올해 2027년 손님 기운이 어떻게 흐르는지 바로 봐드릴게요.</p>
         <div class="seg" id="askCal" role="group" aria-label="양력 음력">
           <button type="button" data-cal="solar" aria-pressed="true">양력</button>
           <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
@@ -1330,7 +1330,7 @@ function sipGroup(name) {
     $('cutLead').innerHTML = CUT_BY_TOPIC[topic] || CUT_BY_TOPIC['전체 흐름'];
   }
 
-  /* 2026 병오 → 2027 정미로 넘어오는 기운과 내 일간의 관계 (스토리 랜딩과 같은 계산) */
+  /* 작년 2026 병오 → 올해 2027 정미로 이어지는 기운과 내 일간의 관계 (스토리 랜딩과 같은 계산) */
   function rel2026(out) {
     var dayElem = out.dayElem;
     var cElem = M.STEM_ELEM[ganzhi2026() % 10];
@@ -1343,8 +1343,8 @@ function sipGroup(name) {
   }
   function yearLine2027(out) {
     var r = rel2026(out);
-    if (r.cElem === r.nElem) return '2026년 ' + gz(2026) + '년과 2027년 ' + gz(2027) + '년, 모두 ' + M.ELEM_KO[r.cElem] + ' 기운이 이어지는 해입니다. ' + REL_TEXT[r.rel];
-    return '2026년 ' + gz(2026) + '년의 ' + M.ELEM_KO[r.cElem] + ' 기운에서 2027년 ' + gz(2027) + '년의 ' + M.ELEM_KO[r.nElem] + ' 기운으로 넘어갑니다. ' + REL_TEXT[r.rel];
+    if (r.cElem === r.nElem) return '작년(2026) ' + gz(2026) + '년에 이어 올해 2027 ' + gz(2027) + '년도 ' + M.ELEM_KO[r.cElem] + ' 기운이 이어지는 해입니다. ' + REL_TEXT[r.rel];
+    return '작년(2026) ' + gz(2026) + '년의 ' + M.ELEM_KO[r.cElem] + ' 기운을 지나, 올해 2027 ' + gz(2027) + '년의 ' + M.ELEM_KO[r.nElem] + ' 기운이 본격적으로 들어왔습니다. ' + REL_TEXT[r.rel];
   }
   function ganzhi2026() { return ((2026 - 4) % 60 + 60) % 60; }
   function ganzhi2027() { return ((2027 - 4) % 60 + 60) % 60; }

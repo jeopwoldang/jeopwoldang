@@ -113,7 +113,7 @@ a{color:inherit;text-decoration:none}
 .askview{display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:#08080d}
 .askview::before{content:"";position:absolute;inset:0;z-index:0;
   background:radial-gradient(120% 70% at 50% 22%,#221913 0%,#110e11 52%,#08080d 100%)}
-.askbg{position:absolute;top:0;left:0;right:0;z-index:0;pointer-events:none}
+.askbg{position:absolute;top:0;left:0;right:0;z-index:0;pointer-events:none;transition:opacity .2s ease}
 .askbg img{display:block;width:100%;height:auto;object-position:center top}
 /* 사진 아래쪽은 물음이 시작되는 자리(--scrim)에서부터 위로(--fade) 부드럽게 어둠에 잠긴다 — JS가 실측해 넣고, 없으면 360/80px 기준 */
 .askgrad{position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -551,6 +551,40 @@ select.txt option{background:#171319;color:#F7F2EA}
   #ask .smallprint{margin-top:5px;font-size:9.4px;line-height:1.4}
   .askwrap{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 }
+/* 모바일 가상 키보드가 올라와 입력 중일 때(.typing) — 물음을 화면 위쪽에 붙여
+   제목·입력칸·다음 버튼이 키보드 위 가시 영역 안에 한눈에 들어오게 한다.
+   키보드가 레이아웃을 줄이지 않고 덮기만 하는 인앱 브라우저에서도 이 규칙이 먼저 받쳐 준다. */
+#ask.typing .askbg{opacity:.16}
+#ask.typing .askgrad{background:
+    linear-gradient(180deg,rgba(6,6,11,.84) 0%,rgba(8,8,13,.93) 14%,#08080d 40%),
+    radial-gradient(130% 46% at 50% 104%,rgba(242,206,151,.08),transparent 72%)}
+#ask.typing .askwrap{padding-top:calc(82px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#ask.typing .qstep.on{margin-top:0}
+#ask.typing .qeyebrow{margin-bottom:3px;font-size:10.5px}
+#ask.typing .q{font-size:clamp(18px,5.2vw,20px);line-height:1.26}
+#ask.typing .qsub{margin-top:4px;font-size:11.4px;line-height:1.42}
+#ask.typing .qfoot{margin-top:4px;font-size:10.4px}
+#ask.typing .bigseg{margin-top:10px;gap:8px}
+#ask.typing .bigseg button{padding:10px 0;font-size:14px}
+#ask.typing .seg{margin-top:8px}
+#ask.typing .seg button{padding:8px 0;font-size:12.5px}
+#ask.typing .leap{margin-top:5px;font-size:11px}
+#ask.typing .askinput{margin-top:6px;padding:8px 12px;font-size:17px;letter-spacing:.07em;background:rgba(20,18,22,.88)}
+#ask.typing .askinput--name{font-size:16px;letter-spacing:.01em;padding:9px 12px}
+#ask.typing .nextbtn{margin-top:5px;padding:10px;font-size:14px}
+#ask.typing .prevq{top:-2px;font-size:11px}
+#ask.typing .err{font-size:11px}
+#ask.typing .err:not(:empty){margin-top:3px}
+#ask.typing .chips{gap:3px;margin-top:5px}
+#ask.typing .chips button{padding:4px 10px;font-size:11.5px}
+#ask.typing .smallprint{display:none}
+#ask.typing .sijin{gap:4px;margin-top:5px}
+#ask.typing .sijin button{padding:4px 2px;border-radius:9px}
+#ask.typing .sijin button b{font-size:12px}
+#ask.typing .sijin button span{font-size:8.5px}
+#ask.typing .timenote{margin-top:5px;padding:5px 8px;font-size:9.8px;line-height:1.4;border-radius:9px}
+/* 주문서처럼 스크롤로 입력하는 화면 — 아래 여유를 두어 포커스한 칸이 키보드 위로 올라오게 */
+#order.typing .inner{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){
   .bg,.view.on .bg{transform:none;transition:none}
   .view.on h1,.view.on .eyebrow,.view.on .copy p,.view.on .bigline,.view.on .cta,.view.on .remain,.view.reveal-anim .tap{animation:none}
@@ -1080,7 +1114,9 @@ select.txt option{background:#171319;color:#F7F2EA}
       window.JWD_FB.viewContent();
     }
     if (name !== 'letter') $('stickyCta').classList.remove('on');
+    if (name !== 'ask' && name !== 'order') blurTypingField();
     if (name === 'ask') { try { document.querySelector('#ask .askwrap').scrollTop = 0; } catch (e) {} askScrim(); requestAnimationFrame(askScrim); }
+    syncKeyboard();
   }
   window.JWD_SHOW = show;
 
@@ -1103,6 +1139,89 @@ select.txt option{background:#171319;color:#F7F2EA}
   window.addEventListener('resize', askScrim);
   window.addEventListener('orientationchange', function () { setTimeout(askScrim, 120); });
   if (document.fonts && document.fonts.ready) { try { document.fonts.ready.then(askScrim); } catch (e) {} }
+
+  /* ---------- 모바일 가상 키보드 대응 ----------
+     안드로이드 크롬·인앱 브라우저에서는 키보드가 올라와도 레이아웃(100dvh)은 그대로 두고
+     시각 뷰포트(visualViewport)만 줄어드는 경우가 있다. 그때는 #app을 시각 뷰포트 높이에
+     맞춰 줄이고, 입력 중(.typing)에는 물음 블록을 위로 붙여 입력칸과 다음 버튼이
+     키보드 위에 들어오게 한다. */
+  var vv = window.visualViewport || null;
+  var appEl = $('app');
+  var kbLock = false, kbTyping = false, kbTick = 0;
+  var touchDevice = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
+  function isEditable(el) {
+    if (!el || !el.tagName) return false;
+    var t = el.tagName;
+    if (t === 'INPUT') return !/^(checkbox|radio|button|submit|reset|hidden)$/i.test(el.type || '');
+    return t === 'TEXTAREA' || t === 'SELECT' || el.isContentEditable === true;
+  }
+  function blurTypingField() {
+    var a = document.activeElement;
+    if (a && isEditable(a) && a.blur) { try { a.blur(); } catch (e) {} }
+  }
+  function revealTypingField() {
+    var el = document.activeElement;
+    if (!isEditable(el)) return;
+    var st = el.closest ? el.closest('.qstep') : null;
+    var wrap = st ? st.closest('.askwrap') : null;
+    if (wrap && st) {
+      /* 물음 블록이 다 들어오면 그대로 두고, 아래가 넘칠 때만 넘친 만큼만 올린다 */
+      var wr = wrap.getBoundingClientRect(), sr = st.getBoundingClientRect();
+      var over = Math.round((sr.bottom + 6) - wr.bottom);
+      if (over > 0) wrap.scrollTop += over;
+      else if (sr.top < wr.top) wrap.scrollTop -= Math.round(wr.top - sr.top);
+      return;
+    }
+    try { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  function syncKeyboard() {
+    var typing = touchDevice && isEditable(document.activeElement);
+    var changed = false;
+    if (typing !== kbTyping) {
+      kbTyping = typing;
+      $('ask').classList.toggle('typing', typing && cur === 'ask');
+      $('order').classList.toggle('typing', typing && cur === 'order');
+      changed = true;
+    }
+    var full = window.innerHeight || document.documentElement.clientHeight || 0;
+    var vh = vv && vv.height ? vv.height : full;
+    var off = vv ? Math.max(0, Math.round(vv.offsetTop || 0)) : 0;
+    var shrunk = !!(typing && vv && full - vh > 110);
+    if (shrunk) {
+      appEl.style.height = Math.round(vh) + 'px';
+      appEl.style.transform = off ? 'translate3d(0,' + off + 'px,0)' : '';
+      if (!kbLock) changed = true;
+      kbLock = true;
+    } else if (kbLock) {
+      appEl.style.height = '';
+      appEl.style.transform = '';
+      kbLock = false;
+      changed = true;
+    }
+    askScrim();
+    requestAnimationFrame(askScrim);
+    if (changed && typing) setTimeout(revealTypingField, 80);
+  }
+  function onViewportChange() {
+    if (kbTick) return;
+    kbTick = requestAnimationFrame(function () { kbTick = 0; syncKeyboard(); });
+  }
+  if (vv) {
+    vv.addEventListener('resize', onViewportChange);
+    vv.addEventListener('scroll', onViewportChange);
+  }
+  window.addEventListener('resize', onViewportChange);
+  window.addEventListener('orientationchange', function () { setTimeout(syncKeyboard, 150); });
+  document.addEventListener('focusin', function (e) {
+    if (!isEditable(e.target)) return;
+    syncKeyboard();
+    setTimeout(syncKeyboard, 120);
+    setTimeout(revealTypingField, 320);
+  });
+  document.addEventListener('focusout', function () {
+    setTimeout(syncKeyboard, 90);
+  });
 
   /* ---------- 선착순 오늘 남은 자리 (5 → 1, 결제는 막지 않음) ---------- */
   var SEAT_KEY = 'jwd_2027m_seats';
@@ -1148,8 +1267,10 @@ select.txt option{background:#171319;color:#F7F2EA}
     $('askMeter').querySelector('b').textContent = P.step + ' / 4';
     var wrap = document.querySelector('#ask .askwrap');
     if (wrap) wrap.scrollTop = 0;
+    if (P.step === 1 || P.step === 3) blurTypingField();
     askScrim();
     requestAnimationFrame(askScrim);
+    syncKeyboard();
     if (P.step === 2) setTimeout(function () { try { $('askBirth').focus({ preventScroll: true }); } catch (e) {} }, 260);
     if (P.step === 4) setTimeout(function () { try { $('askName').focus({ preventScroll: true }); } catch (e) {} }, 260);
   }

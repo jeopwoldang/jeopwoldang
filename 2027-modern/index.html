@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 정미년 신년운세 · 2027년에는 어떤 흐름이 날개를 달아줄까요? | 접월당 蝶月堂</title>
-<meta name="description" content="비 오는 퇴근길, 골목 끝 불 켜진 사주방에서 시작되는 이야기. 생년월일만 적으면 내 사주와 2027년 핵심을 무료로 보여 드리고, 1월부터 12월까지 담은 60쪽 신년운세 리포트로 이어집니다. 12월 한정 28,900원.">
+<meta name="description" content="비 오는 퇴근길, 골목 끝 불 켜진 사주방에서 시작되는 이야기. 생년월일만 적으면 내 사주와 2027년 핵심을 무료로 보여 드리고, 1월부터 12월까지 담은 60쪽 신년운세 리포트로 이어집니다. 지금 선착순 34,900원.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#07070c">
 <meta property="og:title" content="접월당 · 2027년에는 어떤 흐름이 날개를 달아줄까요?">
@@ -385,8 +385,8 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
     linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   box-shadow:0 34px 70px -36px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.09)}
-.offer .tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;
-  letter-spacing:.02em;color:#241806;background:linear-gradient(180deg,#FFEECB,#E4C07E)}
+.offer .tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;
+  letter-spacing:.02em;color:#141418;background:linear-gradient(135deg,#d4af37,#f5d77f)}
 .offer h3{margin:12px 0 0;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.015em}
 .offer .meta{margin:7px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.65}
 .price{margin:15px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -848,13 +848,14 @@ select.txt option{background:#171319;color:#F7F2EA}
       </article>
 
       <div class="offer">
-        <span class="tag">12월 한정</span>
+        <span class="tag">🔥 77% 할인 · 선착순 특가</span>
         <h3>2027 정미년 신년운세</h3>
         <p class="meta">60쪽 · 10부 · 1:1 맞춤 리포트 (소장용 PDF)</p>
         <div class="price">
-          <b>28,900<small>원</small></b>
-          <s>정가 34,900원</s>
-          <span class="until">1월 1일부터 정가로 돌아갑니다</span>
+          <div style="flex:0 0 100%;margin-bottom:-2px;"><s style="font-size:14px;color:var(--ink3);">정가 150,000원</s></div>
+          <span style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:8px;background:#e11d48;color:#fff;font-weight:800;font-size:16px;letter-spacing:-0.01em;">77% 할인</span>
+          <b>34,900<small>원</small></b>
+          <span class="until">선착순 오늘 남은 인원 마감 시 정가 150,000원으로 돌아갑니다</span>
         </div>
         <ul class="specs">
           <li><b>1월부터 12월까지</b> — 달마다 흐름과 조심할 시기</li>
@@ -971,7 +972,7 @@ select.txt option{background:#171319;color:#F7F2EA}
         </div>
 
         <p class="err" id="orderErr" role="alert" style="margin-top:14px"></p>
-        <button class="submit" id="orderSubmit" type="submit">28,900원 결제하기</button>
+        <button class="submit" id="orderSubmit" type="submit">34,900원 결제하기</button>
         <p class="note">카드·간편결제는 페이앱 결제창에서 끝나고, 주문 내역은 접월당 주문 관리로 접수됩니다. 무통장 입금은 주문서를 보내면 입금 계좌가 바로 나옵니다.</p>
       </form>
     </div>
@@ -1025,7 +1026,7 @@ select.txt option{background:#171319;color:#F7F2EA}
   </section>
 
   <div class="stickycta" id="stickyCta" aria-hidden="true">
-    <button class="btn" type="button" id="stickyBtn">내 2027 감정서 받기 · 28,900원 <span class="ar">›</span></button>
+    <button class="btn" type="button" id="stickyBtn">내 2027 감정서 받기 · 34,900원 <span class="ar">›</span></button>
   </div>
 
 </div>
@@ -1050,13 +1051,13 @@ select.txt option{background:#171319;color:#F7F2EA}
       viewContent: function () {
         if (viewed) return;
         viewed = true;
-        track('ViewContent', { content_type: 'product', content_ids: [PID], content_name: '2027 정미년 신년운세', value: 28900, currency: 'KRW' });
+        track('ViewContent', { content_type: 'product', content_ids: [PID], content_name: '2027 정미년 신년운세', value: 34900, currency: 'KRW' });
       },
       initiateCheckout: function (total) {
-        track('InitiateCheckout', { content_type: 'product', content_ids: [PID], content_name: '2027 정미년 신년운세', value: total || 28900, currency: 'KRW', num_items: 1 });
+        track('InitiateCheckout', { content_type: 'product', content_ids: [PID], content_name: '2027 정미년 신년운세', value: total || 34900, currency: 'KRW', num_items: 1 });
       },
       purchase: function (value, orderId) {
-        var p = { content_type: 'product', content_ids: [PID], content_name: '2027 정미년 신년운세', value: Number(value) || 28900, currency: 'KRW', num_items: 1 };
+        var p = { content_type: 'product', content_ids: [PID], content_name: '2027 정미년 신년운세', value: Number(value) || 34900, currency: 'KRW', num_items: 1 };
         if (orderId) p.order_id = String(orderId);
         track('Purchase', p);
       }
@@ -1559,8 +1560,8 @@ function sipGroup(name) {
   var CFG = {
     PID: 'new2027',
     PNAME: '2027 정미년 신년운세',
-    PRICE: 28900,
-    ORIG: 34900,
+    PRICE: 34900,
+    ORIG: 150000,
     WEB3FORMS_KEY: 'e864e123-edd1-4ad4-90e3-c1260b73844e',
     BANK: '케이뱅크 100-301-474580',
     PAY: {

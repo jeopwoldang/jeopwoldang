@@ -1359,6 +1359,18 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   background:rgba(255,241,214,.2);border:1px solid rgba(255,241,214,.5);
   border-radius:999px;padding:2px 8px;color:#FFF6E4;
 }
+/* 12월 한정가 종료 카운트다운 — 2027 정미년 신년운세 상세(모달·/p/new2027/) 할인 띠 아래 얇은 한 줄 (2026-12-24) */
+.pd__cd{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  margin:8px 0 0;padding:7px 12px;border-radius:9px;
+  background:linear-gradient(90deg,rgba(242,216,155,.05),rgba(242,216,155,.12) 50%,rgba(242,216,155,.05));
+  border:1px solid rgba(242,216,155,.28);
+  color:#E6D8BA;font-size:11.6px;font-weight:600;line-height:1.5;letter-spacing:-.01em;text-align:center;
+  word-break:keep-all;
+}
+.pd__cd[style*="display:none"]{display:none!important}
+.pd__cd b{font-weight:800;color:#F7E4B4;font-variant-numeric:tabular-nums;letter-spacing:.005em}
+@media (max-width:420px){ .pd__cd{font-size:11px;padding:6px 8px} }
 
 /* 2027 신년운세 — 실제 리포트 미리보기 (좌우 넘기기 · 썸네일 · 크게 보기)
    모달 안에서는 아담한 카드 높이로 두고(비율 유지 · 여백은 어두운 매트), 누르면 크게 본다 */

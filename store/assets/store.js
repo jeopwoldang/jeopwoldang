@@ -111,6 +111,7 @@ const PRODUCTS = [
   { id:'new2027', cat:'saju', type:'saju', persons:1, timeRequired:false,
     name:'2027 정미년 신년운세', price:28900, orig:34900, photo:'/store/assets/card_newyear.webp',
     sale:'🔥 26년 12월 찐막 할인 · 27년 1월 1일부터 칼같이 정가 34,900원',
+    saleEnd:'2026-12-31T23:59:59+09:00',   /* 12월 한정가 마감 — 상세 카운트다운이 이 시각에 숨는다 */
     cover:{hanja:'丁未', en:'2027 NEW YEAR', top:'NEW YEAR · 2027', sub:'정미년 신년운세', variant:'sun'},
     short:'내년 이직·재물·인간관계, 언제 밀고 언제 멈춰야 후회 없을지 12달로 미리 짚어 드립니다',
     lead:'<span class="q">“2027년, 언제 움직이고 언제 멈춰야 후회 없을까?”</span><p>내년 1월부터 12월까지의 재물·직업·인연 흐름을 달마다 짚어, 약 60페이지 소장용 PDF로 1:1 직접 풀어드립니다.</p><span class="nm">접월당 2027 정미년 신년운세 · 12월 한정 28,900원</span>',
@@ -2817,6 +2818,38 @@ function consultNudgeHTML(){
   </section>`;
 }
 
+/* ---------- 12월 한정가 종료 카운트다운 (2027 정미년 신년운세 · 2026-12-24) ----------
+   상세(모달 · /p/new2027/)의 가격·할인 띠 바로 아래에 놓는 한 줄 바.
+   초 없이 '일·시간·분'만 보여 주고, '분'이 바뀔 때마다 다시 그린다.
+   마감(p.saleEnd = 2026-12-31 23:59:59 KST)이 지나면 요소를 숨긴다(display:none). */
+let saleCdTimer = null;
+function saleCdText(left){
+  const mins = Math.floor(left / 60000);
+  const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+  return `${d}일 ${String(h).padStart(2, '0')}시간 ${String(m).padStart(2, '0')}분`;
+}
+function saleCountdownHTML(p){
+  if(!p || !p.saleEnd) return '';   /* 12월 한정가가 붙은 상품 상세에만 — 겉 카드에는 넣지 않는다 */
+  const left = Date.parse(p.saleEnd) - Date.now();
+  return `<p class="pd__cd" id="pdCd" data-end="${p.saleEnd}" role="timer" aria-label="12월 한정가 종료까지 남은 시간"${left <= 0 ? ' style="display:none" aria-hidden="true"' : ''}><span>⏳ 12월 한정가 종료까지 <b id="pdCdLeft">${left > 0 ? saleCdText(left) : ''}</b> 남았어요</span></p>`;
+}
+function saleCdTick(){
+  const el = $('#pdCd'); if(!el) return 0;
+  const left = Date.parse(el.dataset.end) - Date.now();
+  if(left <= 0){ el.style.display = 'none'; el.setAttribute('aria-hidden', 'true'); return 0; }
+  el.style.display = '';
+  el.removeAttribute('aria-hidden');
+  const b = $('#pdCdLeft');
+  if(b){ const t = saleCdText(left); if(b.textContent !== t) b.textContent = t; }
+  return left;
+}
+function initSaleCountdown(){
+  if(saleCdTimer){ clearTimeout(saleCdTimer); saleCdTimer = null; }
+  const left = saleCdTick(); if(!left) return;
+  /* 다음에 '분'이 바뀌는 순간에 맞춰 한 번 예약하고, 깨어날 때마다 다음 분으로 다시 잡는다 */
+  saleCdTimer = setTimeout(initSaleCountdown, Math.max(1000, left % 60000 + 30));
+}
+
 function paintProduct(){
   const p = byId(pdId); if(!p) return;
   const tk = tierKind(pdId);
@@ -2841,7 +2874,8 @@ function paintProduct(){
           <b id="pdPriceNow">${won(p.type === 'wall' ? DEV[pdDev].price : p.price + ownerFeeOf(p, {id:p.id, owners:pdOwners}))}</b>
           ${pctLabel(p) ? `<em class="pcut">${pctLabel(p)}</em>` : ''}`}
         </div>
-        ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}`;
+        ${p.sale ? `<p class="pd__sale"><i>12월 마지막 할인</i><span>${p.sale}</span></p>` : ''}
+        ${saleCountdownHTML(p)}`;
   const hookBlock = p.lead ? `<div class="pd__lead">${p.lead}</div>` : `<p class="pd__short">${p.short}</p>`;
   /* 상단 후기 뱃지 — 제목 바로 아래 '★ 5.0 · 후기 69개'. 후기가 있는 상품에만 fillPdTopRate()가 채운다. 누르면 후기 영역으로 */
   const rateBadge = `<button type="button" class="pd__rate" id="pdTopRate" data-rate-jump="1" hidden aria-label="구매 후기로 이동"></button>`;
@@ -2935,6 +2969,7 @@ function paintProduct(){
   if(p.type === 'diary') applyCoverImg();   /* 고른 표지를 모달 상단 이미지에 유지 */
   initPv(p);                                 /* 리포트 미리보기 4장 — 좌우 넘기기 상태 다시 연결 */
   fillPdTopRate();                           /* 이미 불러온 후기가 있으면 제목 아래 뱃지를 바로 채운다 */
+  initSaleCountdown();                       /* 12월 한정가 종료 카운트다운 — 2027 신년운세 상세에만 */
 }
 
 /* ---------- 오버레이 ---------- */

@@ -264,13 +264,13 @@ PRODUCTS.push({
     { src:'/store/assets/spouse_pv3.webp', label:'본문 · 쪽 아래 각주', alt:'제1부 본문 쪽 — 사주 용어를 그 쪽 맨 아래에 풀이(각주)로 단 모습' },
     { src:'/store/assets/spouse_pv4.webp', label:'8부 · 종합 교차 분석', alt:'제8부 교차 분석 — 구분·사주명리 근거·자미두수 근거·겹치는 결론을 한 표로 정리한 모습' },
   ],
-  /* 한지 액자 배우자 상징 초상화 예시 3종 (2026-12-24) — 상세 모달 훅 아래에 슬라이드로 보여 준다 */
+  /* 붉은 실·먹색 금박 액자 배우자 상징 초상화 예시 3종 (2026-12-24) — 상세 모달 훅 아래에 슬라이드로 보여 준다 */
   samples:[
-    { src:'/store/assets/sample_cat.webp', label:'도도한 고양이상', alt:'한지 액자에 담은 도도한 고양이상 배우자 상징 초상화 예시 — 차분한 다크 재킷' },
-    { src:'/store/assets/sample_dog.webp', label:'다정한 강아지상', alt:'한지 액자에 담은 다정한 강아지상 배우자 상징 초상화 예시 — 따뜻한 아이보리 니트' },
-    { src:'/store/assets/sample_fox.webp', label:'매력적인 여우상', alt:'한지 액자에 담은 매력적인 여우상 배우자 상징 초상화 예시 — 블랙 터틀넥' },
+    { src:'/store/assets/sample_cat.webp', label:'도도한 고양이상', alt:'금선 액자에 담은 도도한 고양이상 배우자 상징 초상화 예시 — 차분한 다크 재킷' },
+    { src:'/store/assets/sample_dog.webp', label:'다정한 강아지상', alt:'금선 액자에 담은 다정한 강아지상 배우자 상징 초상화 예시 — 따뜻한 아이보리 니트' },
+    { src:'/store/assets/sample_fox.webp', label:'매력적인 여우상', alt:'금선 액자에 담은 매력적인 여우상 배우자 상징 초상화 예시 — 블랙 터틀넥' },
   ],
-  samplesNote:'결제 후 내 사주에 맞는 <b>배우자 상징 초상화 1장</b>을 한지 액자에 담아 보내드립니다. 예시 3종은 사주에 따라 얼굴형과 분위기가 달라지는 상징 그림입니다.',
+  samplesNote:'결제 후 내 사주에 맞는 <b>배우자 상징 초상화 1장</b>을 금선 액자에 담아 보내드립니다. 예시 3종은 사주에 따라 얼굴형과 분위기가 달라지는 상징 그림입니다.',
   notice:'※ 초상화는 사주에 새겨진 배우자의 결을 <b>명리학적으로 풀어낸 상징 그림</b>이며 실제 인물의 사진이 아닙니다. 실제 배우자의 얼굴·이름·직업을 단정하지 않고 명리학적 경향으로 풀어 드립니다.<br>※ 태어난 시간을 적어 주시면 <b>자미두수 부처궁·삼방사정</b>과 교차 분석하고, 시간을 모르면 사주 삼주(년·월·일) 중심으로 풀어 드립니다.<br>※ 교차 분석은 전통 역학 안에서 두 해석이 얼마나 일관되는지 살피는 것이며, 실제 인물의 신원이나 외모를 확정하거나 보증하는 것은 아닙니다.<br>※ 본인 한 분의 사주로 보는 1인 상품입니다. 지금 만나는 상대와의 궁합은 <b>궁합운 (커플)</b>에서 봅니다.<br>※ 개운 배경화면 사은품과 추가 질문은 포함되지 않으며, 분석지 한 권으로 완결됩니다.',
   birthHint:'미래 배우자의 얼굴과 인연은 본인 사주 원국으로 풉니다. 이름·성별·생년월일시를 적어 주세요. 태어난 시간을 적으면 자미두수 부처궁·삼방사정과 교차 분석해 8부 약 60쪽으로, 모르면 사주 삼주 중심으로 봅니다.',
 });
@@ -1873,7 +1873,7 @@ function initPv(p){
   }, { passive:true });
 }
 
-/* ---------- 한지 액자 · 배우자 상징 초상화 예시 3종 슬라이드 (미래 배우자의 얼굴과 인연 · 2026-12-24) ----------
+/* ---------- 붉은 실·먹색 금박 액자 · 배우자 상징 초상화 예시 3종 슬라이드 (미래 배우자의 얼굴과 인연 · 2026-12-24) ----------
    상세 모달 훅 아래에 넣는다. 좌우 화살표·점·터치 밀기로 3장을 번갈아 본다. */
 const HJS = { list:[], idx:0 };
 function samplesHTML(p){
@@ -1882,19 +1882,13 @@ function samplesHTML(p){
   return `<section class="pd__hjs" aria-label="배우자 상징 초상화 예시 ${n}종">
     <p class="hjs-diff"><b>한 장 부록이 아닙니다</b> — 배우자 한 주제만,<br><b>12년 명리 상담가</b>가 사주·자미두수로 <b>60~70쪽</b>을 직접 풀어 쓴 정밀 분석지</p>
     <div class="hjs" data-hjs>
-      <svg class="hjs-lat hjs-lat--tl" aria-hidden="true"><use href="#hjsLat"/></svg>
-      <svg class="hjs-lat hjs-lat--tr" aria-hidden="true"><use href="#hjsLat"/></svg>
-      <svg class="hjs-lat hjs-lat--bl" aria-hidden="true"><use href="#hjsLat"/></svg>
-      <svg class="hjs-lat hjs-lat--br" aria-hidden="true"><use href="#hjsLat"/></svg>
-      <p class="hjs-eyebrow">사주에 담긴 그 사람의 단서</p>
-      <p class="hjs-title">인연의 실마리</p>
+      <i class="hjs-thread hjs-thread--top" aria-hidden="true"></i>
+      <i class="hjs-thread hjs-thread--bottom" aria-hidden="true"></i>
+      <p class="hjs-eyebrow">사주와 자미두수가 짚은 짝의 모습</p>
+      <p class="hjs-title">붉은 실이 비춘 얼굴</p>
       <div class="hjs-stage">
         <div class="hjs-frame">
           ${p.samples.map((v, i) => `<img class="hjs-img${i === 0 ? ' on' : ''}" src="${v.src}" alt="${v.alt || v.label}" width="800" height="1000"${i ? ' loading="lazy"' : ''} draggable="false">`).join('')}
-          <svg class="hjs-cloud hjs-cloud--tl" aria-hidden="true"><use href="#hjsCloud"/></svg>
-          <svg class="hjs-cloud hjs-cloud--tr" aria-hidden="true"><use href="#hjsCloud"/></svg>
-          <svg class="hjs-cloud hjs-cloud--bl" aria-hidden="true"><use href="#hjsCloud"/></svg>
-          <svg class="hjs-cloud hjs-cloud--br" aria-hidden="true"><use href="#hjsCloud"/></svg>
           <div class="hjs-dots" aria-label="초상화 선택">
             ${p.samples.map((v, i) => `<button type="button" class="hjs-dot" data-hjs-go="${i}" aria-current="${i === 0}" aria-label="${v.label} 보기"></button>`).join('')}
           </div>
@@ -3042,7 +3036,7 @@ function paintProduct(){
     </div>`;
   if(p.type === 'diary') applyCoverImg();   /* 고른 표지를 모달 상단 이미지에 유지 */
   initPv(p);                                 /* 리포트 미리보기 4장 — 좌우 넘기기 상태 다시 연결 */
-  initHjs(p);                                /* 한지 액자 배우자 상징 초상화 예시 3종 슬라이드 */
+  initHjs(p);                                /* 붉은 실·먹색 금박 액자 배우자 상징 초상화 예시 3종 슬라이드 */
   fillPdTopRate();                           /* 이미 불러온 후기가 있으면 제목 아래 뱃지를 바로 채운다 */
   initSaleCountdown();                       /* 12월 한정가 종료 카운트다운 — 2027 신년운세 상세에만 */
 }

@@ -189,6 +189,11 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
   background:rgba(242,206,151,.12);white-space:nowrap;
   box-shadow:0 0 22px -8px rgba(242,206,151,.5),inset 0 1px 0 rgba(255,255,255,.1)}
 .remain span{font-size:11.4px;line-height:1.4;color:rgba(247,242,234,.6);letter-spacing:.03em;white-space:nowrap}
+/* 결과·CTA·주문서에는 초반 N명에서 한 자리 줄어든 Math.max(1, N-1)명을 보여 준다 */
+.remain--late{margin-top:16px}
+.remain--late b{font-size:16px;padding:8px 14px}
+.offer .remain--late + .buy{margin-top:12px}
+#order .remain--late{margin:18px 0 0}
 
 /* ---------- 시트(입력·감정서·주문서) ---------- */
 .sheet{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#08080d}
@@ -743,7 +748,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p class="eyebrow">골목 끝, 불이 켜진 곳</p>
       <h1>나비가 멈춘 곳.</h1>
       <p>접월당이라 적힌 조용한 공간.</p>
-      <div class="remain"><b>5명</b><span>선착순 오늘 남은 인원</span></div>
+      <div class="remain remain--early"><span>금일 선착순 할인</span><b>5명</b></div>
       <button class="cta" type="button" data-go="ask">불빛 따라 들어가 보기 <span class="ar">›</span></button>
     </div>
     <div class="tap">화면을 눌러도 들어갑니다</div>
@@ -889,7 +894,7 @@ select.txt option{background:#171319;color:#F7F2EA}
           <div style="flex:0 0 100%;margin-bottom:-2px;"><s style="font-size:14px;color:var(--ink3);">정가 150,000원</s></div>
           <span style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:8px;background:#e11d48;color:#fff;font-weight:800;font-size:16px;letter-spacing:-0.01em;">77% 할인</span>
           <b>34,900<small>원</small></b>
-          <span class="until">선착순 오늘 남은 인원 마감 시 정가 150,000원으로 돌아갑니다</span>
+          <span class="until">금일 선착순 할인 인원 마감 시 정가 150,000원으로 돌아갑니다</span>
         </div>
         <ul class="specs">
           <li><b>1월부터 12월까지</b> — 달마다 흐름과 조심할 시기</li>
@@ -897,6 +902,7 @@ select.txt option{background:#171319;color:#F7F2EA}
           <li><b>평균 6시간 · 최대 12시간</b> 내 이메일 발송</li>
           <li>받은 날부터 <b>10일간 카카오채널 1:1 추가 질문</b></li>
         </ul>
+        <div class="remain remain--late" aria-live="polite"><span>금일 선착순 할인</span><b>4명</b></div>
         <button class="buy" type="button" id="buyBtn">내 2027 감정서 받기 <span class="ar">›</span></button>
         <p class="trust2">명식은 손님 생년월일로 직접 세우고, 해석과 검수는 11년 경력 사주명리 상담가가 직접 합니다. AI는 표와 조판만 돕습니다.</p>
       </div>
@@ -1005,6 +1011,7 @@ select.txt option{background:#171319;color:#F7F2EA}
           </div>
         </div>
 
+        <div class="remain remain--late" aria-live="polite"><span>금일 선착순 할인</span><b>4명</b></div>
         <p class="err" id="orderErr" role="alert" style="margin-top:14px"></p>
         <button class="submit" id="orderSubmit" type="submit">34,900원 결제하기</button>
         <p class="note">카드·간편결제는 페이앱 결제창에서 끝나고, 주문 내역은 접월당 주문 관리로 접수됩니다. 무통장 입금은 주문서를 보내면 입금 계좌가 바로 나옵니다.</p>
@@ -1241,8 +1248,12 @@ select.txt option{background:#171319;color:#F7F2EA}
     try { localStorage.setItem(SEAT_KEY, JSON.stringify({ d: todayKey(), n: n, seen: !!seen })); } catch (e) {}
   }
   function paintSeats() {
-    var all = document.querySelectorAll('.remain b');
-    for (var i = 0; i < all.length; i++) all[i].textContent = seatNow + '명';
+    var early = document.querySelectorAll('.remain--early b');
+    for (var i = 0; i < early.length; i++) early[i].textContent = seatNow + '명';
+    /* 글 읽고 질문을 거쳐 결과·결제 화면에 도착하면 한 자리 빠진 Math.max(1, N-1)명 */
+    var late = document.querySelectorAll('.remain--late b');
+    var lateN = Math.max(1, seatNow - 1);
+    for (var j = 0; j < late.length; j++) late[j].textContent = lateN + '명';
   }
   function startSeats() {
     var rec = readSeats();

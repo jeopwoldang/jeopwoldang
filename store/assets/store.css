@@ -1414,6 +1414,67 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
   .pd__media--pv .pd__pvthumbs{margin-top:7px}
   .pd__media--pv .pd__pvthumb,.pd__media--pv .pd__pvthumb img{height:44px}
 }
+/* ---------- 한지 액자 · 배우자 상징 초상화 예시 3종 슬라이드 (미래 배우자의 얼굴과 인연 · 2026-12-24) ---------- */
+@font-face{font-family:"JWD Batang";src:url("GowunBatang-Bold.subset.woff2") format("woff2");font-weight:700;font-display:swap}
+.pd__hjs{margin:6px 0 20px}
+.hjs-diff{margin:0 0 12px;text-align:center;font-family:var(--serif);font-weight:500;font-size:13.2px;line-height:1.72;letter-spacing:-.005em;color:rgba(242,236,253,.82);word-break:keep-all}
+.hjs-diff b{color:var(--gold);font-weight:700}
+.hjs{position:relative;padding:24px 16px 16px;border-radius:5px;overflow:hidden;color:#3a2c19;
+  background:
+    radial-gradient(60% 42% at 12% 8%,rgba(255,255,255,.72),transparent 70%),
+    radial-gradient(48% 36% at 90% 20%,rgba(186,156,104,.2),transparent 72%),
+    radial-gradient(62% 46% at 80% 94%,rgba(168,136,84,.24),transparent 74%),
+    radial-gradient(42% 34% at 16% 88%,rgba(255,255,255,.42),transparent 72%),
+    linear-gradient(180deg,#f7f1e3 0%,#efe6d3 54%,#e7dcc6 100%);
+  box-shadow:0 28px 56px -28px rgba(0,0,0,.92),0 0 0 1px rgba(126,96,50,.55),inset 0 1px 0 rgba(255,255,255,.7)}
+.hjs::before{content:"";position:absolute;inset:8px;border:1px solid rgba(150,118,63,.45);border-radius:2px;pointer-events:none;z-index:1}
+.hjs-lat{position:absolute;width:22px;height:22px;color:#b39867;opacity:.92;z-index:2;pointer-events:none}
+.hjs-lat--tl{left:12px;top:12px}
+.hjs-lat--tr{right:12px;top:12px;transform:scaleX(-1)}
+.hjs-lat--bl{left:12px;bottom:12px;transform:scaleY(-1)}
+.hjs-lat--br{right:12px;bottom:12px;transform:scale(-1,-1)}
+.hjs-eyebrow{position:relative;z-index:2;margin:0;text-align:center;font-family:var(--serif);font-weight:500;font-size:12.4px;letter-spacing:.3em;color:#7a6238}
+.hjs-title{position:relative;z-index:2;margin:6px 0 0;text-align:center;font-family:var(--serif);font-weight:700;
+  font-size:clamp(31px,9vw,38px);line-height:1.2;letter-spacing:.06em;
+  background:linear-gradient(180deg,#2a1f13 0%,#4c371c 46%,#9c7738 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hjs-stage{position:relative;margin:16px auto 0;width:min(100%,286px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hjs-frame{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#c8b38e;
+  border:1px solid #b08c52;
+  box-shadow:0 0 0 3px rgba(255,251,242,.62),0 0 0 4px rgba(160,126,72,.6),0 18px 30px -20px rgba(70,46,14,.85)}
+.hjs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);
+  transition:opacity .5s ease,transform .8s ease;pointer-events:none}
+.hjs-img.on{opacity:1;transform:none}
+.hjs-cloud{position:absolute;width:46px;height:46px;z-index:2;pointer-events:none;opacity:.96;
+  filter:drop-shadow(0 1px 2px rgba(70,48,20,.35))}
+.hjs-cloud--tl{left:0;top:0}
+.hjs-cloud--tr{right:0;top:0;transform:rotate(90deg)}
+.hjs-cloud--br{right:0;bottom:0;transform:rotate(180deg)}
+.hjs-cloud--bl{left:0;bottom:0;transform:rotate(270deg)}
+.hjs-arrow{position:absolute;top:50%;z-index:5;width:36px;height:36px;margin-top:-18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0;
+  background:rgba(26,18,9,.66);border:1px solid rgba(255,246,226,.3);color:#fff7e6;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.65);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  transition:opacity .22s ease,transform .18s ease}
+.hjs-arrow svg{width:15px;height:15px;display:block}
+.hjs-arrow:active{transform:scale(.94)}
+.hjs-arrow--prev{left:8px}
+.hjs-arrow--next{right:8px}
+.hjs-arrow[disabled]{opacity:0;pointer-events:none}
+.hjs-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:flex;gap:7px;
+  padding:5px 10px;border-radius:999px;background:rgba(20,14,7,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hjs-dot{width:9px;height:9px;padding:0;border-radius:50%;border:1.4px solid rgba(255,250,238,.95);background:transparent;transition:background .2s ease,transform .2s ease}
+.hjs-dot[aria-current="true"]{background:#fffaf0;transform:scale(1.08)}
+.hjs-label{margin:15px 0 2px;text-align:center;font-family:"JWD Batang",var(--serif);font-weight:700;
+  font-size:clamp(26px,7.6vw,32px);line-height:1.24;letter-spacing:.07em;
+  background:linear-gradient(180deg,#2b2013 0%,#503a1d 50%,#9a7537 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:opacity .16s ease}
+.hjs-label.swap{opacity:0}
+.hjs-note{margin:14px 2px 0;font-size:12.6px;line-height:1.76;color:rgba(242,236,253,.66);text-align:center;word-break:keep-all}
+.hjs-note b{color:var(--gold);font-weight:600}
+@media (max-width:359px){ .hjs{padding:20px 12px 14px} .hjs-stage{width:min(100%,250px)} .hjs-cloud{width:40px;height:40px} }
+
 /* 미리보기 크게 보기 — 헤더(50)·상단 띠(210) 아래에서 열려 상품 모달(45) 위에 겹친다 */
 .pvl{position:fixed;left:0;right:0;bottom:0;top:var(--ovtop, var(--hnav));z-index:46;display:none;flex-direction:column;background:rgba(8,4,18,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pvl.is-open{display:flex}

@@ -224,7 +224,7 @@ PRODUCTS.push({
   focus:{ t:'내 사주가 부르는 사람의 얼굴과 인연',
     d:'배우자궁(일지)과 배우자성, 도화·홍염, 대운·세운을 근거로 <em>얼굴과 인연의 자리</em>를 프리미엄 8부 약 60쪽으로 풀고, 그 결을 상징 초상화 한 장으로 담았습니다. 태어난 시간까지 적어 주시면 <em>자미두수 부처궁·삼방사정</em>과 겹쳐 읽어 한 겹 더 좁힙니다.' },
   short:'내 사주가 부르는 사람의 얼굴·내면·직업·만나는 순간 — 초상화 한 장을 곁들인 프리미엄 8부 약 60쪽',
-  lead:'<span class="q">“내 사람은 어떤 얼굴로, 어디서 올까.”</span><p>얼굴과 첫인상에서 멈추지 않습니다. 미래 배우자의 내면, 직업과 경제생활, 인연이 들어오는 순간과 결혼까지를 프리미엄 8부 약 60쪽으로 풀고, 마지막 제8부에서 사주명리와 자미두수의 해석을 겹쳐 하나의 프로필로 정리합니다. 11년 경력 사주명리사가 직접 해석하고, 그 결을 상징 초상화 한 장으로 담아 드립니다.</p><span class="nm">접월당 미래 배우자 분석지 · 프리미엄 8부 · 초상화 포함</span>',
+  lead:'<span class="q">“내 사람은 어떤 얼굴로, 어디서 올까.”</span><p>얼굴과 첫인상에서 멈추지 않습니다. 미래 배우자의 내면, 직업과 경제생활, 인연이 들어오는 순간과 결혼까지를 프리미엄 8부 약 60쪽으로 풀고, 마지막 제8부에서 사주명리와 자미두수의 해석을 겹쳐 하나의 프로필로 정리합니다. 12년 명리 상담가가 직접 해석하고, 그 결을 상징 초상화 한 장으로 담아 드립니다.</p><span class="nm">접월당 미래 배우자 분석지 · 프리미엄 8부 · 초상화 포함</span>',
   desc:'사주에는 배우자가 들어오는 방이 하나 있습니다. 태어난 날의 아래 글자, <b>일지(배우자궁)</b>입니다. 이 리포트는 그 방에서 올라오는 사람을 <b>8부 약 60쪽</b>으로 깊게 풀어 쓴 프리미엄 분석지입니다.<br><br><b>제1부</b>에서 배우자궁·배우자성과 부처궁으로 인연의 뼈대를 세우고, <b>제2부</b> 첫 쪽에 <b>배우자 상징 초상화 한 장</b>을 크림빛 금선 액자에 담아 얼굴형·이목구비·체형·분위기·나이 차를 짚습니다. <b>제3부</b>는 성격·가치관·애정 표현·장단점, <b>제4부</b>는 적합 직업군 TOP 5와 경제생활, <b>제5부</b>는 인연을 만나는 장소·계기·주도권과 연·월별 흐름입니다. <b>제6부</b>는 연애에서 결혼까지, <b>제7부</b>는 상대를 알아보는 다섯 가지 특징과 피해야 할 유형, <b>제8부</b>는 사주명리와 자미두수에서 <b>공통으로 나타나는 특징과 서로 다르게 나타나는 해석</b>을 나란히 놓고 비교해 하나의 배우자 프로필로 종합합니다.<br><br><b>태어난 시간까지 적어 주신 분</b>은 부처궁과 삼방사정(관록·천이·복덕)의 주성까지 교차해, 같은 방향이면 더 또렷하게 짚어 드립니다. 태어난 시간을 모르면 사주 삼주(년·월·일)만으로 같은 8부를 채우고, 제8부는 원국·대운·세운을 겹쳐 읽는 종합 분석이 됩니다.<br><br>교차 분석은 전통 역학 안에서 두 해석이 얼마나 일관되는지 살피는 것이며, 실제 인물의 신원이나 외모를 확정하거나 보증하는 것은 아닙니다. 본문에 나온 사주·자미두수 용어(정관·편재·도화·대운, 부처궁·삼방사정·탐랑 등)는 그 문단이 놓인 <b>쪽 맨 아래에 쉬운 말 풀이(각주)</b>로 달아, 앞장을 다시 찾지 않아도 읽힙니다.',
   bullets:[
     '미래 배우자 상징 초상화 1장 — 제2부 첫 쪽 크림·금선 액자에 담아 드립니다',
@@ -264,6 +264,13 @@ PRODUCTS.push({
     { src:'/store/assets/spouse_pv3.webp', label:'본문 · 쪽 아래 각주', alt:'제1부 본문 쪽 — 사주 용어를 그 쪽 맨 아래에 풀이(각주)로 단 모습' },
     { src:'/store/assets/spouse_pv4.webp', label:'8부 · 종합 교차 분석', alt:'제8부 교차 분석 — 구분·사주명리 근거·자미두수 근거·겹치는 결론을 한 표로 정리한 모습' },
   ],
+  /* 한지 액자 배우자 상징 초상화 예시 3종 (2026-12-24) — 상세 모달 훅 아래에 슬라이드로 보여 준다 */
+  samples:[
+    { src:'/store/assets/sample_cat.webp', label:'도도한 고양이상', alt:'한지 액자에 담은 도도한 고양이상 배우자 상징 초상화 예시 — 차분한 다크 재킷' },
+    { src:'/store/assets/sample_dog.webp', label:'다정한 강아지상', alt:'한지 액자에 담은 다정한 강아지상 배우자 상징 초상화 예시 — 따뜻한 아이보리 니트' },
+    { src:'/store/assets/sample_fox.webp', label:'매력적인 여우상', alt:'한지 액자에 담은 매력적인 여우상 배우자 상징 초상화 예시 — 블랙 터틀넥' },
+  ],
+  samplesNote:'결제 후 내 사주에 맞는 <b>배우자 상징 초상화 1장</b>을 한지 액자에 담아 보내드립니다. 예시 3종은 사주에 따라 얼굴형과 분위기가 달라지는 상징 그림입니다.',
   notice:'※ 초상화는 사주에 새겨진 배우자의 결을 <b>명리학적으로 풀어낸 상징 그림</b>이며 실제 인물의 사진이 아닙니다. 실제 배우자의 얼굴·이름·직업을 단정하지 않고 명리학적 경향으로 풀어 드립니다.<br>※ 태어난 시간을 적어 주시면 <b>자미두수 부처궁·삼방사정</b>과 교차 분석하고, 시간을 모르면 사주 삼주(년·월·일) 중심으로 풀어 드립니다.<br>※ 교차 분석은 전통 역학 안에서 두 해석이 얼마나 일관되는지 살피는 것이며, 실제 인물의 신원이나 외모를 확정하거나 보증하는 것은 아닙니다.<br>※ 본인 한 분의 사주로 보는 1인 상품입니다. 지금 만나는 상대와의 궁합은 <b>궁합운 (커플)</b>에서 봅니다.<br>※ 개운 배경화면 사은품과 추가 질문은 포함되지 않으며, 분석지 한 권으로 완결됩니다.',
   birthHint:'미래 배우자의 얼굴과 인연은 본인 사주 원국으로 풉니다. 이름·성별·생년월일시를 적어 주세요. 태어난 시간을 적으면 자미두수 부처궁·삼방사정과 교차 분석해 8부 약 60쪽으로, 모르면 사주 삼주 중심으로 봅니다.',
 });
@@ -1865,6 +1872,72 @@ function initPv(p){
     });
   }, { passive:true });
 }
+
+/* ---------- 한지 액자 · 배우자 상징 초상화 예시 3종 슬라이드 (미래 배우자의 얼굴과 인연 · 2026-12-24) ----------
+   상세 모달 훅 아래에 넣는다. 좌우 화살표·점·터치 밀기로 3장을 번갈아 본다. */
+const HJS = { list:[], idx:0 };
+function samplesHTML(p){
+  if(!p || !p.samples || !p.samples.length) return '';
+  const n = p.samples.length;
+  return `<section class="pd__hjs" aria-label="배우자 상징 초상화 예시 ${n}종">
+    <p class="hjs-diff"><b>한 장 부록이 아닙니다</b> — 배우자 한 주제만,<br><b>12년 명리 상담가</b>가 사주·자미두수로 <b>60~70쪽</b>을 직접 풀어 쓴 정밀 분석지</p>
+    <div class="hjs" data-hjs>
+      <svg class="hjs-lat hjs-lat--tl" aria-hidden="true"><use href="#hjsLat"/></svg>
+      <svg class="hjs-lat hjs-lat--tr" aria-hidden="true"><use href="#hjsLat"/></svg>
+      <svg class="hjs-lat hjs-lat--bl" aria-hidden="true"><use href="#hjsLat"/></svg>
+      <svg class="hjs-lat hjs-lat--br" aria-hidden="true"><use href="#hjsLat"/></svg>
+      <p class="hjs-eyebrow">사주에 담긴 그 사람의 단서</p>
+      <p class="hjs-title">인연의 실마리</p>
+      <div class="hjs-stage">
+        <div class="hjs-frame">
+          ${p.samples.map((v, i) => `<img class="hjs-img${i === 0 ? ' on' : ''}" src="${v.src}" alt="${v.alt || v.label}" width="800" height="1000"${i ? ' loading="lazy"' : ''} draggable="false">`).join('')}
+          <svg class="hjs-cloud hjs-cloud--tl" aria-hidden="true"><use href="#hjsCloud"/></svg>
+          <svg class="hjs-cloud hjs-cloud--tr" aria-hidden="true"><use href="#hjsCloud"/></svg>
+          <svg class="hjs-cloud hjs-cloud--bl" aria-hidden="true"><use href="#hjsCloud"/></svg>
+          <svg class="hjs-cloud hjs-cloud--br" aria-hidden="true"><use href="#hjsCloud"/></svg>
+          <div class="hjs-dots" aria-label="초상화 선택">
+            ${p.samples.map((v, i) => `<button type="button" class="hjs-dot" data-hjs-go="${i}" aria-current="${i === 0}" aria-label="${v.label} 보기"></button>`).join('')}
+          </div>
+        </div>
+        <button type="button" class="hjs-arrow hjs-arrow--prev" data-hjs-step="-1" aria-label="이전 초상화" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="hjs-arrow hjs-arrow--next" data-hjs-step="1" aria-label="다음 초상화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="hjs-label">${p.samples[0].label}</p>
+    </div>
+    ${p.samplesNote ? `<p class="hjs-note">${p.samplesNote}</p>` : ''}
+  </section>`;
+}
+function hjsMark(i){
+  const root = document.querySelector('.pd__hjs [data-hjs]'); const n = HJS.list.length;
+  if(!root || !n) return;
+  const k = Math.max(0, Math.min(n - 1, i)); HJS.idx = k;
+  root.querySelectorAll('.hjs-img').forEach((im, j) => im.classList.toggle('on', j === k));
+  root.querySelectorAll('.hjs-dot').forEach((b, j) => b.setAttribute('aria-current', String(j === k)));
+  const lb = root.querySelector('.hjs-label');
+  if(lb && lb.textContent !== HJS.list[k].label){
+    lb.classList.add('swap');
+    setTimeout(() => { lb.textContent = HJS.list[k].label; lb.classList.remove('swap'); }, 150);
+  }
+  const pv = root.querySelector('.hjs-arrow--prev'), nx = root.querySelector('.hjs-arrow--next');
+  if(pv) pv.disabled = k === 0;
+  if(nx) nx.disabled = k === n - 1;
+}
+function initHjs(p){
+  HJS.list = (p && p.samples) || [];
+  const root = document.querySelector('.pd__hjs [data-hjs]');
+  if(!root || !HJS.list.length) return;
+  HJS.idx = 0; hjsMark(0);
+  root.querySelectorAll('[data-hjs-step]').forEach(b => b.addEventListener('click', () => hjsMark(HJS.idx + Number(b.dataset.hjsStep))));
+  root.querySelectorAll('[data-hjs-go]').forEach(b => b.addEventListener('click', () => hjsMark(Number(b.dataset.hjsGo))));
+  const stage = root.querySelector('.hjs-stage');
+  let sx = 0, sy = 0, sw = false;
+  stage.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sw = true; }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if(!sw) return; sw = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) hjsMark(HJS.idx + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+}
 function pvGoTo(i){
   const tr = $('#pvTrack'); if(!tr) return;
   const n = PV.list.length; if(!n) return;
@@ -2906,6 +2979,7 @@ function paintProduct(){
     ? `${priceBlock}
         ${specsHTML(p)}
         ${hookBlock}
+        ${samplesHTML(p)}
         ${topPv ? '' : previewHTML(p)}
         ${petGuardPicker(p)}
         ${diaryBlock}
@@ -2968,6 +3042,7 @@ function paintProduct(){
     </div>`;
   if(p.type === 'diary') applyCoverImg();   /* 고른 표지를 모달 상단 이미지에 유지 */
   initPv(p);                                 /* 리포트 미리보기 4장 — 좌우 넘기기 상태 다시 연결 */
+  initHjs(p);                                /* 한지 액자 배우자 상징 초상화 예시 3종 슬라이드 */
   fillPdTopRate();                           /* 이미 불러온 후기가 있으면 제목 아래 뱃지를 바로 채운다 */
   initSaleCountdown();                       /* 12월 한정가 종료 카운트다운 — 2027 신년운세 상세에만 */
 }

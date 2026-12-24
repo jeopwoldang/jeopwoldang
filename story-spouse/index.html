@@ -420,6 +420,67 @@ details.termsbox p b{color:#f0e2c6;font-weight:600}
   font-family:var(--sans);font-size:10.6px;font-weight:600;letter-spacing:-.01em;color:#f7e9c9;
   white-space:nowrap;box-shadow:0 6px 18px -8px rgba(0,0,0,.75);
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+/* ---------- 한지 액자 · 배우자 상징 초상화 예시 3종 슬라이드 (S6) ---------- */
+@font-face{font-family:"JWD Batang";src:url("assets/GowunBatang-Bold.subset.woff2") format("woff2");font-weight:700;font-display:swap}
+.hjs-sec{margin:26px 0 2px}
+.hjs{position:relative;padding:24px 16px 16px;border-radius:5px;overflow:hidden;color:#3a2c19;
+  background:
+    radial-gradient(60% 42% at 12% 8%,rgba(255,255,255,.72),transparent 70%),
+    radial-gradient(48% 36% at 90% 20%,rgba(186,156,104,.2),transparent 72%),
+    radial-gradient(62% 46% at 80% 94%,rgba(168,136,84,.24),transparent 74%),
+    radial-gradient(42% 34% at 16% 88%,rgba(255,255,255,.42),transparent 72%),
+    linear-gradient(180deg,#f7f1e3 0%,#efe6d3 54%,#e7dcc6 100%);
+  box-shadow:0 28px 56px -28px rgba(0,0,0,.92),0 0 0 1px rgba(126,96,50,.55),inset 0 1px 0 rgba(255,255,255,.7)}
+.hjs::before{content:"";position:absolute;inset:8px;border:1px solid rgba(150,118,63,.45);border-radius:2px;pointer-events:none;z-index:1}
+.hjs-lat{position:absolute;width:22px;height:22px;color:#b39867;opacity:.92;z-index:2;pointer-events:none}
+.hjs-lat--tl{left:12px;top:12px}
+.hjs-lat--tr{right:12px;top:12px;transform:scaleX(-1)}
+.hjs-lat--bl{left:12px;bottom:12px;transform:scaleY(-1)}
+.hjs-lat--br{right:12px;bottom:12px;transform:scale(-1,-1)}
+.hjs-eyebrow{position:relative;z-index:2;margin:0;text-align:center;font-family:var(--serif);font-weight:500;font-size:12.4px;letter-spacing:.3em;color:#7a6238}
+.hjs-title{position:relative;z-index:2;margin:6px 0 0;text-align:center;font-family:var(--serif);font-weight:700;
+  font-size:clamp(31px,9vw,38px);line-height:1.2;letter-spacing:.06em;
+  background:linear-gradient(180deg,#2a1f13 0%,#4c371c 46%,#9c7738 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hjs-stage{position:relative;margin:16px auto 0;width:min(100%,286px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hjs-frame{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#c8b38e;
+  border:1px solid #b08c52;
+  box-shadow:0 0 0 3px rgba(255,251,242,.62),0 0 0 4px rgba(160,126,72,.6),0 18px 30px -20px rgba(70,46,14,.85)}
+.hjs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);
+  transition:opacity .5s ease,transform .8s ease;pointer-events:none}
+.hjs-img.on{opacity:1;transform:none}
+.hjs-cloud{position:absolute;width:46px;height:46px;z-index:2;pointer-events:none;opacity:.96;
+  filter:drop-shadow(0 1px 2px rgba(70,48,20,.35))}
+.hjs-cloud--tl{left:0;top:0}
+.hjs-cloud--tr{right:0;top:0;transform:rotate(90deg)}
+.hjs-cloud--br{right:0;bottom:0;transform:rotate(180deg)}
+.hjs-cloud--bl{left:0;bottom:0;transform:rotate(270deg)}
+.hjs-arrow{position:absolute;top:50%;z-index:5;width:36px;height:36px;margin-top:-18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(26,18,9,.66);border:1px solid rgba(255,246,226,.3);color:#fff7e6;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.65);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  transition:opacity .22s ease,transform .18s ease}
+.hjs-arrow svg{width:15px;height:15px;display:block}
+.hjs-arrow:active{transform:scale(.94)}
+.hjs-arrow--prev{left:8px}
+.hjs-arrow--next{right:8px}
+.hjs-arrow[disabled]{opacity:0;pointer-events:none}
+.hjs-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:flex;gap:7px;
+  padding:5px 10px;border-radius:999px;background:rgba(20,14,7,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hjs-dot{width:9px;height:9px;padding:0;border-radius:50%;border:1.4px solid rgba(255,250,238,.95);background:transparent;transition:background .2s ease,transform .2s ease}
+.hjs-dot[aria-current="true"]{background:#fffaf0;transform:scale(1.08)}
+.hjs-label{margin:15px 0 2px;text-align:center;font-family:"JWD Batang",var(--serif);font-weight:700;
+  font-size:clamp(26px,7.6vw,32px);line-height:1.24;letter-spacing:.07em;
+  background:linear-gradient(180deg,#2b2013 0%,#503a1d 50%,#9a7537 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:opacity .16s ease}
+.hjs-label.swap{opacity:0}
+.hjs-diff{margin:0 0 12px;text-align:center;font-family:var(--serif);font-weight:500;font-size:13.2px;line-height:1.72;letter-spacing:-.005em;color:rgba(246,239,225,.8);word-break:keep-all}
+.hjs-diff b{color:var(--gold);font-weight:700}
+.hjs-note{margin:14px 2px 0;font-size:12.6px;line-height:1.76;color:rgba(246,239,225,.62);text-align:center;word-break:keep-all}
+.hjs-note b{color:#f0d6a2;font-weight:600}
+@media (max-width:359px){ .hjs{padding:20px 12px 14px} .hjs-stage{width:min(100%,250px)} .hjs-cloud{width:40px;height:40px} }
+
 .cutmark{display:flex;align-items:center;gap:5px;margin:26px 0 16px}
 .cutmark i{display:block;width:17px;height:13px;background:#2b2318;border-radius:1px;opacity:.9}
 .cutmark span{margin-left:8px;font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:#6b5630}
@@ -830,6 +891,57 @@ window.STORY_FB = (function(){
         </article>
         <p class="cutnote">여섯 막의 이야기와 상징 초상화 1장은 결제 후 이메일로 보내드리는 8부 약 60쪽 PDF에서 펼쳐집니다.</p>
 
+        <!-- 한지 액자 · 배우자 상징 초상화 예시 3종 슬라이드 -->
+        <section class="hjs-sec" aria-label="배우자 상징 초상화 예시 3종 — 좌우로 넘겨 보세요">
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
+            <defs>
+              <symbol id="hjsLat" viewBox="0 0 44 44"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13"/><rect x="17" y="1.5" width="13" height="13"/><rect x="1.5" y="17" width="13" height="13"/><rect x="17" y="17" width="13" height="13"/></g></symbol>
+              <symbol id="hjsCloud" viewBox="0 0 90 90">
+                <g fill="#f8f3e7">
+                  <path d="M0 0h34c0 13-8 22-21 27-4 9-10 15-13 19Z"/>
+                  <circle cx="35" cy="35" r="18"/>
+                  <circle cx="63" cy="24" r="10"/>
+                  <circle cx="24" cy="63" r="10"/>
+                </g>
+                <g fill="none" stroke="#b79c6e" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M35 35c0-7 6-12 12-12s11 5 11 11-5 9-9 9-8-4-8-7 3-6 6-6"/>
+                  <path d="M63 24c0-4 3-6 7-6s6 2 6 5-2 5-5 5"/>
+                  <path d="M24 63c0-4 3-6 7-6s6 2 6 5-2 5-5 5"/>
+                </g>
+              </symbol>
+            </defs>
+          </svg>
+          <p class="hjs-diff"><b>한 장 부록이 아닙니다</b> — 배우자 한 주제만,<br><b>12년 명리 상담가</b>가 사주·자미두수로 <b>60~70쪽</b>을 직접 풀어 쓴 정밀 분석지</p>
+          <div class="hjs" id="hjs">
+            <svg class="hjs-lat hjs-lat--tl" aria-hidden="true"><use href="#hjsLat"/></svg>
+            <svg class="hjs-lat hjs-lat--tr" aria-hidden="true"><use href="#hjsLat"/></svg>
+            <svg class="hjs-lat hjs-lat--bl" aria-hidden="true"><use href="#hjsLat"/></svg>
+            <svg class="hjs-lat hjs-lat--br" aria-hidden="true"><use href="#hjsLat"/></svg>
+            <p class="hjs-eyebrow">사주에 담긴 그 사람의 단서</p>
+            <p class="hjs-title">인연의 실마리</p>
+            <div class="hjs-stage">
+              <div class="hjs-frame" id="hjsFrame">
+                <img class="hjs-img on" src="assets/sample_cat.webp" width="800" height="1000" alt="도도한 고양이상 배우자 상징 초상화 예시 — 차분한 다크 재킷" draggable="false">
+                <img class="hjs-img" src="assets/sample_dog.webp" width="800" height="1000" alt="다정한 강아지상 배우자 상징 초상화 예시 — 따뜻한 아이보리 니트" loading="lazy" draggable="false">
+                <img class="hjs-img" src="assets/sample_fox.webp" width="800" height="1000" alt="매력적인 여우상 배우자 상징 초상화 예시 — 블랙 터틀넥" loading="lazy" draggable="false">
+                <svg class="hjs-cloud hjs-cloud--tl" aria-hidden="true"><use href="#hjsCloud"/></svg>
+                <svg class="hjs-cloud hjs-cloud--tr" aria-hidden="true"><use href="#hjsCloud"/></svg>
+                <svg class="hjs-cloud hjs-cloud--bl" aria-hidden="true"><use href="#hjsCloud"/></svg>
+                <svg class="hjs-cloud hjs-cloud--br" aria-hidden="true"><use href="#hjsCloud"/></svg>
+                <div class="hjs-dots" id="hjsDots" aria-label="초상화 선택">
+                  <button type="button" class="hjs-dot" data-hjs-go="0" aria-current="true" aria-label="도도한 고양이상 보기"></button>
+                  <button type="button" class="hjs-dot" data-hjs-go="1" aria-current="false" aria-label="다정한 강아지상 보기"></button>
+                  <button type="button" class="hjs-dot" data-hjs-go="2" aria-current="false" aria-label="매력적인 여우상 보기"></button>
+                </div>
+              </div>
+              <button type="button" class="hjs-arrow hjs-arrow--prev" aria-label="이전 초상화" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="hjs-arrow hjs-arrow--next" aria-label="다음 초상화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <p class="hjs-label" id="hjsLabel">도도한 고양이상</p>
+          </div>
+          <p class="hjs-note">결제 후 내 사주에 맞는 <b>배우자 상징 초상화 1장</b>을 한지 액자에 담아 보내드립니다.<br>예시 3종은 사주에 따라 얼굴형과 분위기가 달라지는 상징 그림입니다.</p>
+        </section>
+
         <div class="divide"><span>결제 후 펼쳐지는 이야기</span></div>
 
         <div class="toc">
@@ -860,7 +972,7 @@ window.STORY_FB = (function(){
           <ul class="notes">
             <li>배우자 초상화는 실제 미래 인물의 얼굴을 예측한 사진이 아니라 명리학적 해석을 시각화한 상징 이미지입니다.</li>
             <li>출생시간을 모르시는 경우 시주를 임의로 추정하지 않고 삼주 범위로 정밀 분석합니다.</li>
-            <li>해석과 검수는 11년 경력 사주명리사가 직접 합니다.</li>
+            <li>해석과 검수는 12년 명리 상담가가 직접 합니다.</li>
           </ul>
           <div class="remain remain--card" aria-label="선착순 할인 남은 인원"><span>선착순 할인 남은 인원</span><b>5명</b></div>
           <button class="buy" type="button" id="buyBtn">결제하고 내 운명의 짝 알아보기 <span class="ar">›</span></button>
@@ -1844,10 +1956,48 @@ function startSeats(){
 }
 window.JWD_SPOUSE_SEATS = { left: () => seatNow };
 
+/* ---------- S6 — 한지 액자 배우자 상징 초상화 예시 3종 슬라이드 ---------- */
+const HJS_LABELS = ["도도한 고양이상","다정한 강아지상","매력적인 여우상"];
+let hjsIdx = 0;
+function hjsGo(i){
+  const n = HJS_LABELS.length;
+  const k = Math.max(0, Math.min(n - 1, i));
+  hjsIdx = k;
+  document.querySelectorAll("#hjsFrame .hjs-img").forEach((im, j) => im.classList.toggle("on", j === k));
+  document.querySelectorAll("#hjsDots .hjs-dot").forEach((b, j) => b.setAttribute("aria-current", String(j === k)));
+  const lb = el("hjsLabel");
+  if(lb && lb.textContent !== HJS_LABELS[k]){
+    lb.classList.add("swap");
+    setTimeout(() => { lb.textContent = HJS_LABELS[k]; lb.classList.remove("swap"); }, 150);
+  }
+  const pv = document.querySelector("#hjs .hjs-arrow--prev"), nx = document.querySelector("#hjs .hjs-arrow--next");
+  if(pv) pv.disabled = k === 0;
+  if(nx) nx.disabled = k === n - 1;
+}
+function initHjs(){
+  if(!el("hjs")) return;
+  el("hjs").querySelector(".hjs-arrow--prev").addEventListener("click", () => hjsGo(hjsIdx - 1));
+  el("hjs").querySelector(".hjs-arrow--next").addEventListener("click", () => hjsGo(hjsIdx + 1));
+  el("hjsDots").addEventListener("click", e => {
+    const b = e.target.closest(".hjs-dot"); if(!b) return;
+    hjsGo(Number(b.dataset.hjsGo));
+  });
+  const stage = el("hjs").querySelector(".hjs-stage");
+  let sx = 0, sy = 0, sw = false;
+  stage.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sw = true; }, {passive:true});
+  stage.addEventListener("touchend", e => {
+    if(!sw) return; sw = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) hjsGo(hjsIdx + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  hjsGo(0);
+}
+
 /* ---------- 시작 ---------- */
 function init(){
   typerS1 = makeTyper(el("s1"));
   bindEvents();
+  initHjs();
   startSeats();
   const s6sc = el("s6").querySelector(".scroller");
   s6sc.addEventListener("scroll", updCta, {passive:true});

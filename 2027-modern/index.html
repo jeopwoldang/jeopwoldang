@@ -419,6 +419,27 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
 .stickycta .btn{width:100%;padding:16px;border-radius:14px;font-size:15.5px;font-weight:700;color:#1E1408;
   background:linear-gradient(135deg,#FFEECF,#F0CB94 56%,#DDAF6F);box-shadow:0 14px 30px -16px rgba(242,206,151,.5)}
 
+/* ---------- 실시간 후기 플로팅 알림 ---------- */
+.review-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;
+  width:min(356px,calc(100vw - 28px));z-index:90;pointer-events:none;
+  transform:translateX(-50%) translateY(10px);opacity:0;visibility:hidden;
+  background:rgba(20,17,15,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(212,175,106,.35);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.45);
+  color:#f7f2ea;padding:11px 14px;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.3,1),bottom .4s cubic-bezier(.3,.7,.3,1),visibility 0s linear .45s}
+.review-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.3,1),bottom .4s cubic-bezier(.3,.7,.3,1),visibility 0s}
+.review-toast.is-top{top:calc(78px + env(safe-area-inset-top));bottom:auto}
+/* 감정서 하단 고정 버튼(#stickyCta.on)이 떠 있으면 그 위로 부드럽게 올린다 */
+#stickyCta.on ~ .review-toast:not(.is-top){bottom:calc(78px + env(safe-area-inset-bottom))}
+.review-toast__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.review-toast__who{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;line-height:1.3}
+.review-toast__stars{color:#e7c67e;font-size:12px;letter-spacing:1px;line-height:1;white-space:nowrap}
+.review-toast__name{font-weight:700;color:#f7f2ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-toast__label{flex:0 0 auto;font-size:10.5px;color:rgba(247,242,234,.48);letter-spacing:.02em;white-space:nowrap}
+.review-toast__body{margin:6px 0 0;font-size:12.8px;line-height:1.5;color:rgba(247,242,234,.88);
+  word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
 /* ---------- 주문서 ---------- */
 .field{margin-bottom:14px}
 .field:last-of-type{margin-bottom:4px}
@@ -1068,6 +1089,18 @@ select.txt option{background:#171319;color:#F7F2EA}
 
   <div class="stickycta" id="stickyCta" aria-hidden="true">
     <button class="btn" type="button" id="stickyBtn">내 2027 감정서 받기 · 34,900원 <span class="ar">›</span></button>
+  </div>
+
+  <!-- 실시간 후기 플로팅 알림 — 날짜 없음 · 우측 라벨은 '실제 구매 후기'로 통일 -->
+  <div class="review-toast" id="reviewToast" aria-hidden="true">
+    <div class="review-toast__top">
+      <div class="review-toast__who">
+        <span class="review-toast__stars" id="rvToastStars" aria-hidden="true"></span>
+        <b class="review-toast__name" id="rvToastName"></b>
+      </div>
+      <span class="review-toast__label">실제 구매 후기</span>
+    </div>
+    <p class="review-toast__body" id="rvToastBody"></p>
   </div>
 
 </div>
@@ -2099,6 +2132,220 @@ function sipGroup(name) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fire);
   else fire();
+})();
+</script>
+
+<script>
+/* =========================================================
+   실시간 후기 플로팅 알림 — 자사몰 Supabase(product_reviews)의
+   2027 신년운세(new2027) 승인 후기를 한 건씩 순환 표시
+   · 날짜(created_at)는 불러오지도, 표시하지도 않는다
+   · 체험단/실구매자 구분 없이 우측 라벨은 '실제 구매 후기'로 통일
+   · v0~v3·ask·reveal·letter에서 표시, #order·#done·#paid와
+     질문 화면의 키보드 입력 중(#ask.typing)에는 숨긴다
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var PID = 'new2027';
+  var QUERY = 'product_reviews?select=author_name,rating,content' +
+              '&status=eq.approved&product_id=eq.' + PID +
+              '&order=created_at.desc&limit=100';
+  var SHOW_VIEWS = { v0: 1, v1: 1, v2: 1, v3: 1, ask: 1, reveal: 1, letter: 1 };
+  var SCENE_VIEWS = { v0: 1, v1: 1, v2: 1, v3: 1 };
+  var HOLD_MS = 4000;
+  var GAP_MS = 800;
+  var BOTTOM_DEFAULT = 20;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var toast, starsEl, nameEl, bodyEl, askEl, letterEl, revealEl, ctaEl;
+  var rows = [], idx = 0, lastRow = null, timer = 0, running = false, placeTimers = [];
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function currentView() {
+    var on = document.querySelector('.view.on');
+    if (on && on.id) return on.id;
+    return document.body.dataset.view || 'v0';
+  }
+
+  function toastHeight() { return toast.offsetHeight || 86; }
+
+  function placeToast() {
+    var v = currentView();
+    toast.classList.remove('is-top');
+    toast.style.bottom = '';
+
+    if (SCENE_VIEWS[v]) {
+      /* 0~3장: 상단 로고·진행 막대 아래(장면 아트 여백)에 띄운다 */
+      toast.classList.add('is-top');
+      var viewEl = $(v);
+      var copy = viewEl ? viewEl.querySelector('.copy') : null;
+      if (!copy) return true;
+      return (toast.getBoundingClientRect().bottom + 6) <= copy.getBoundingClientRect().top;
+    }
+    if (v === 'ask') {
+      /* 질문: 물음 블록 바로 위에 띄운다. 위쪽 공간이 모자라면(짧은 화면) 숨김
+         물음이 나타날 때 rise 애니메이션(translateY)이 있어, transform에 영향받지 않는 offsetTop으로 자리를 잡는다 */
+      var st = askEl.querySelector('.qstep.on');
+      if (!st) return false;
+      var wrap = askEl.querySelector('.askwrap');
+      var qTop = st.getBoundingClientRect().top;
+      if (wrap && st.offsetParent === wrap) {
+        qTop = wrap.getBoundingClientRect().top + st.offsetTop - wrap.scrollTop;
+      }
+      var bottomPx = Math.round(window.innerHeight - qTop + 10);
+      toast.style.bottom = bottomPx + 'px';
+      var topPx = window.innerHeight - bottomPx - toastHeight();
+      return topPx >= 86;
+    }
+    if (v === 'reveal') {
+      /* 여덟 글자: 본문·CTA 아래 여백에 띄운다. 버튼과 겹치면 숨김 */
+      var inner = revealEl.querySelector('.inner');
+      if (!inner) return true;
+      var padB = parseFloat(getComputedStyle(inner).paddingBottom) || 0;
+      var contentBottom = inner.getBoundingClientRect().bottom - padB;
+      var topPx2 = window.innerHeight - BOTTOM_DEFAULT - toastHeight();
+      return topPx2 >= contentBottom + 8;
+    }
+    /* 감정서: 하단 기본 자리. #stickyCta.on이면 CSS가 그 위(78px)로 올린다 */
+    return true;
+  }
+
+  function eligible() {
+    if (!rows.length) return false;
+    var v = currentView();
+    if (!SHOW_VIEWS[v]) return false;
+    if (v === 'ask' && askEl.classList.contains('typing')) return false;
+    return true;
+  }
+
+  function hideToast() {
+    toast.classList.remove('show');
+    toast.setAttribute('aria-hidden', 'true');
+  }
+
+  /* 화면 전환·단계 전환 직후에는 글꼴·여백이 한 박자 늦게 자리 잡는 경우가 있어
+     (특히 #ask.typing 해제 직후) 한 번 더 자리를 재어 준다 */
+  function reposition() {
+    if (!running || !eligible()) return;
+    if (!placeToast()) {
+      running = false;
+      clearTimeout(timer); timer = 0;
+      hideToast();
+    }
+  }
+  function deferPlace() {
+    placeTimers.forEach(clearTimeout);
+    placeTimers = [];
+    if (window.requestAnimationFrame) requestAnimationFrame(reposition);
+    placeTimers.push(setTimeout(reposition, 300));
+    placeTimers.push(setTimeout(reposition, 680));
+  }
+
+  function fill(r) {
+    var n = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+    starsEl.textContent = new Array(n + 1).join('★');
+    nameEl.textContent = String(r.author_name || '').trim() + '님';
+    bodyEl.textContent = String(r.content || '').trim();
+  }
+
+  function showNext() {
+    timer = 0;
+    if (!running || !eligible()) return;
+    if (idx >= rows.length) {
+      shuffle(rows);
+      if (rows.length > 1 && rows[0] === lastRow) { var t = rows[0]; rows[0] = rows[1]; rows[1] = t; }
+      idx = 0;
+    }
+    var r = rows[idx++];
+    lastRow = r;
+    fill(r);
+    if (!placeToast()) { hideToast(); timer = setTimeout(showNext, GAP_MS); return; }
+    toast.classList.add('show');
+    toast.setAttribute('aria-hidden', 'false');
+    deferPlace();
+    timer = setTimeout(function () {
+      timer = 0;
+      hideToast();
+      timer = setTimeout(showNext, GAP_MS);
+    }, HOLD_MS);
+  }
+
+  function start() {
+    if (!rows.length || running) return;
+    running = true;
+    clearTimeout(timer); timer = 0;
+    showNext();
+  }
+
+  function stop() {
+    running = false;
+    clearTimeout(timer); timer = 0;
+    hideToast();
+  }
+
+  function sync() {
+    if (!eligible()) { stop(); return; }
+    if (!placeToast()) {
+      if (running) { running = false; clearTimeout(timer); timer = 0; hideToast(); }
+      return;
+    }
+    if (!running) start();
+    deferPlace();
+  }
+
+  function load() {
+    var api = window.JWDOrders && window.JWDOrders.rest;
+    if (!api) { console.warn('[reviews-toast] JWDOrders를 찾지 못했습니다.'); return; }
+    api(QUERY).then(function (data) {
+      var list = (Array.isArray(data) ? data : []).map(function (r) {
+        return { author_name: r.author_name, rating: r.rating, content: r.content };
+      }).filter(function (r) {
+        return String(r.author_name || '').trim() && String(r.content || '').trim();
+      });
+      if (!list.length) return;
+      shuffle(list);
+      rows = list; idx = 0;
+      sync();
+    })['catch'](function (e) {
+      console.warn('[reviews-toast] 후기를 불러오지 못했습니다.', e);
+    });
+  }
+
+  function init() {
+    toast = $('reviewToast'); starsEl = $('rvToastStars'); nameEl = $('rvToastName'); bodyEl = $('rvToastBody');
+    askEl = $('ask'); letterEl = $('letter'); revealEl = $('reveal'); ctaEl = $('stickyCta');
+    if (!toast || !askEl || !letterEl || !revealEl || !ctaEl) return;
+
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function () { sync(); });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+      mo.observe(askEl, { attributes: true, attributeFilter: ['class', 'data-step'], subtree: true });
+      mo.observe(ctaEl, { attributes: true, attributeFilter: ['class'] });
+    } else {
+      setInterval(sync, 800);
+    }
+    window.addEventListener('resize', function () { sync(); });
+    window.addEventListener('orientationchange', function () { setTimeout(sync, 150); });
+    revealEl.addEventListener('scroll', function () {
+      if (currentView() === 'reveal') sync();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else sync();
+    });
+
+    load();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 </body>

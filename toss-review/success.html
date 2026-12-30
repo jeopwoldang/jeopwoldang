@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191233">
+<meta name="robots" content="noindex, nofollow">
+<title>결제 테스트 완료 (심사 확인용) | 접월당</title>
+<meta name="description" content="접월당 토스페이먼츠 전자결제 심사 확인용 결제 테스트 결과 화면입니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23191233'/><path d='M34 12a20 20 0 1 0 16 33A22 22 0 0 1 34 12Z' fill='%23B8924A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#191233; --bg2:#201742;
+  --ink:#FAF7FF;
+  --gold:#F2D89B; --gold-l:#FBEFD0; --gold-d:#DDB877;
+  --purple:#C9B2F7;
+  --tx:#F2ECFD; --tx2:#C6B8E3; --mut:#9E8FC2;
+  --line:rgba(216,192,255,.16); --line-2:rgba(216,192,255,.27);
+  --gbd:rgba(216,192,255,.22);
+  --card:linear-gradient(165deg,rgba(62,46,116,.60) 0%,rgba(38,27,78,.74) 100%);
+  --sh:0 26px 54px -34px rgba(4,1,16,.92);
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  --disp:"Cormorant Garamond","Noto Serif KR",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{
+  margin:0;min-height:100vh;color:var(--tx);
+  font-family:var(--sans);font-size:16px;line-height:1.68;word-break:keep-all;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  background:
+    radial-gradient(1100px 620px at 84% -6%, rgba(150,108,230,.34), transparent 66%),
+    radial-gradient(900px 540px at 0% 6%, rgba(122,86,196,.22), transparent 70%),
+    radial-gradient(1000px 700px at 50% 104%, rgba(96,62,172,.24), transparent 72%),
+    linear-gradient(180deg,#191233 0%,#201742 40%,#241a4d 68%,#1a1236 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1.6px 1.6px at 14% 16%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 33% 42%, rgba(255,255,255,.30), transparent 60%),
+    radial-gradient(1.4px 1.4px at 57% 9%, rgba(255,255,255,.26), transparent 60%),
+    radial-gradient(1.1px 1.1px at 72% 58%, rgba(255,255,255,.24), transparent 60%),
+    radial-gradient(1.8px 1.8px at 88% 33%, rgba(242,216,155,.30), transparent 60%),
+    radial-gradient(1.2px 1.2px at 46% 76%, rgba(255,255,255,.22), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 64%, rgba(242,216,155,.22), transparent 60%);
+  opacity:.7;
+}
+::selection{background:rgba(242,216,155,.34);color:#2A1B44}
+h1,h2,p,dl,dd,dt{margin:0}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+.notice{
+  background:linear-gradient(90deg,rgba(57,42,106,.94),rgba(96,70,162,.80) 50%,rgba(57,42,106,.94));
+  border-bottom:1px solid rgba(242,216,155,.22);
+  color:#E4D8F8;font-size:12.5px;text-align:center;padding:10px 16px;line-height:1.5;
+}
+.notice b{color:var(--gold-l);font-weight:700}
+
+.hd{padding:22px 0 4px}
+.hd__in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand__moon{width:24px;height:24px;flex:none;color:var(--gold)}
+.brand__name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.04em;color:var(--ink)}
+.brand__han{font-family:var(--disp);font-size:13px;color:var(--gold-d);letter-spacing:.12em;transform:translateY(1px)}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold-l);
+  border:1px solid rgba(242,216,155,.48);border-radius:999px;padding:6px 12px;
+  background:linear-gradient(135deg,rgba(242,216,155,.14),rgba(140,100,220,.16));
+  white-space:nowrap;
+}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,216,155,.9)}
+
+.main{padding:26px 0 30px}
+.card{
+  border:1px solid var(--gbd);border-radius:24px;padding:34px 30px 30px;
+  background:var(--card);box-shadow:var(--sh);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  text-align:center;
+}
+.mark{
+  width:74px;height:74px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;color:#2A1B44;
+  background:linear-gradient(135deg,#FCEDCB 0%,#E9CC97 48%,#CFAA6E 100%);
+  box-shadow:0 18px 36px -18px rgba(196,150,78,.85), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.eyebrow{font-family:var(--disp);font-size:12.5px;letter-spacing:.22em;color:var(--gold-d);text-transform:uppercase}
+h1{margin-top:8px;font-family:var(--serif);font-weight:900;font-size:clamp(23px,4.4vw,30px);line-height:1.36;color:var(--ink);letter-spacing:-.01em}
+.lead{margin:12px auto 0;max-width:480px;font-size:14px;line-height:1.72;color:var(--tx2)}
+
+.details{
+  margin-top:24px;padding:4px 18px;border-radius:16px;text-align:left;
+  border:1px solid var(--line);background:rgba(10,6,28,.34);
+}
+.detail{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.detail:last-child{border-bottom:0}
+.detail dt{font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+.detail dd{font-size:13.5px;color:var(--ink);line-height:1.55;min-width:0}
+.detail dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;letter-spacing:0;word-break:break-all;color:var(--tx2)}
+.detail dd.amount{font-size:19px;font-weight:800;color:var(--gold-l);letter-spacing:-.01em}
+.detail[hidden]{display:none}
+
+.empty{
+  margin-top:24px;padding:18px;border-radius:16px;text-align:left;
+  border:1px dashed rgba(216,192,255,.32);background:rgba(10,6,28,.28);
+  font-size:13.5px;line-height:1.7;color:var(--tx2);
+}
+.empty b{color:var(--gold-l)}
+
+.actions{margin-top:24px;display:flex;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:14px;padding:15px 28px;font-size:14.5px;font-weight:700;text-decoration:none;
+  color:#2A1B44;
+  background:linear-gradient(135deg,#FCEDCB 0%,#E9CC97 44%,#CFAA6E 100%);
+  box-shadow:0 16px 32px -16px rgba(196,150,78,.7),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 22px 40px -18px rgba(224,178,100,.8),inset 0 1px 0 rgba(255,255,255,.7)}
+
+.testnote{margin:18px auto 0;max-width:470px;font-size:12px;line-height:1.68;color:var(--mut)}
+.testnote b{color:var(--tx2);font-weight:600}
+
+.ftr{padding:8px 0 44px;text-align:center;font-size:11.5px;line-height:1.8;color:var(--mut)}
+.ftr a{color:var(--tx2);text-decoration:none;border-bottom:1px solid rgba(216,192,255,.32)}
+
+@media (max-width:520px){
+  .card{padding:28px 18px 24px;border-radius:20px}
+  .details{padding:4px 14px}
+  .detail{grid-template-columns:1fr;gap:2px;padding:11px 0}
+  .brand__han{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">
+  <b>토스페이먼츠 전자결제 심사 확인용 페이지 · 테스트 모드(실제 청구 없음)</b>
+</div>
+
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="./" aria-label="접월당 토스페이먼츠 결제 테스트 페이지">
+      <svg class="brand__moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.4 2.4a9.6 9.6 0 1 0 8 15.2 10.6 10.6 0 0 1-8-15.2Z" fill="currentColor" opacity=".9"/></svg>
+      <span class="brand__name">접월당</span>
+      <span class="brand__han">蝶月堂</span>
+    </a>
+    <span class="pill"><i aria-hidden="true"></i>TEST MODE</span>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section class="card" aria-labelledby="hDone">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+        <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M14.5 24.6l6.4 6.4L33.6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Test Payment · Success</p>
+    <h1 id="hDone">결제 테스트가 완료되었습니다</h1>
+    <p class="lead">토스페이먼츠 테스트 결제창에서 인증이 끝나 이 화면으로 이동했습니다. 심사 확인용 페이지로 실제 승인(결제 확정) API는 호출하지 않으며, 실제 청구는 발생하지 않습니다.</p>
+
+    <dl class="details" id="details">
+      <div class="detail" id="rowOrderId"><dt>주문번호</dt><dd class="mono" id="orderId">—</dd></div>
+      <div class="detail" id="rowAmount"><dt>결제 금액</dt><dd class="amount" id="amount">—</dd></div>
+      <div class="detail" id="rowPaymentKey"><dt>결제키 (paymentKey)</dt><dd class="mono" id="paymentKey">—</dd></div>
+      <div class="detail" id="rowPaymentType" hidden><dt>결제 타입</dt><dd class="mono" id="paymentType">—</dd></div>
+    </dl>
+
+    <div class="empty" id="empty" hidden>
+      <b>결제 정보가 없습니다.</b><br>
+      결제창을 거치지 않고 이 페이지를 직접 열었습니다. 테스트 페이지에서 상품과 주문자 정보를 입력하고 <b>결제하기</b>를 눌러 주세요.
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="./">다시 테스트 페이지로 돌아가기</a>
+    </div>
+
+    <p class="testnote">
+      <b>테스트 모드 안내</b> — 여기 표시된 결제키는 토스페이먼츠 테스트 환경에서 발급된 값이며, 실제 결제 승인·정산은 이루어지지 않습니다.
+    </p>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    접월당 · 대표 심송이 · 사업자등록번호 344-61-00750 · 고객센터 010-3767-6464<br>
+    © 2026 접월당 蝶月堂 · <a href="https://jeopwoldang.com/store/" rel="noopener">공식 스토어</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(window.location.search);
+  var orderId = q.get('orderId');
+  var amount = q.get('amount');
+  var paymentKey = q.get('paymentKey');
+  var paymentType = q.get('paymentType');
+
+  var details = document.getElementById('details');
+  var empty = document.getElementById('empty');
+
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el && text) el.textContent = text;
+  }
+
+  function formatAmount(raw) {
+    if (raw === null || raw === '') return '';
+    var n = Number(String(raw).replace(/[^0-9.-]/g, ''));
+    if (!isFinite(n)) return String(raw);
+    return n.toLocaleString('ko-KR') + '원';
+  }
+
+  var hasAnything = !!(orderId || amount || paymentKey);
+
+  if (!hasAnything) {
+    details.hidden = true;
+    empty.hidden = false;
+    return;
+  }
+
+  if (orderId) setText('orderId', orderId); else document.getElementById('rowOrderId').hidden = true;
+  if (amount !== null && amount !== '') setText('amount', formatAmount(amount)); else document.getElementById('rowAmount').hidden = true;
+  if (paymentKey) setText('paymentKey', paymentKey); else document.getElementById('rowPaymentKey').hidden = true;
+
+  if (paymentType) {
+    document.getElementById('rowPaymentType').hidden = false;
+    setText('paymentType', paymentType);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191233">
+<meta name="robots" content="noindex, nofollow">
+<title>토스페이먼츠 결제 테스트 (심사 확인용) | 접월당</title>
+<meta name="description" content="접월당 토스페이먼츠 전자결제 심사 확인용 결제 테스트 페이지입니다. 테스트 모드로 실제 청구는 발생하지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23191233'/><path d='M34 12a20 20 0 1 0 16 33A22 22 0 0 1 34 12Z' fill='%23B8924A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#191233; --bg2:#201742; --bg3:#2B1F56;
+  --ink:#FAF7FF;
+  --gold:#F2D89B; --gold-l:#FBEFD0; --gold-d:#DDB877;
+  --purple:#C9B2F7; --purple-d:#6B4FBF;
+  --tx:#F2ECFD; --tx2:#C6B8E3; --mut:#9E8FC2;
+  --line:rgba(216,192,255,.16); --line-2:rgba(216,192,255,.27);
+  --gbd:rgba(216,192,255,.22);
+  --card:linear-gradient(165deg,rgba(62,46,116,.60) 0%,rgba(38,27,78,.74) 100%);
+  --sh:0 26px 54px -34px rgba(4,1,16,.92);
+  --err:#FF9E97;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  --disp:"Cormorant Garamond","Noto Serif KR",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{
+  margin:0;min-height:100vh;color:var(--tx);
+  font-family:var(--sans);font-size:16px;line-height:1.68;word-break:keep-all;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  background:
+    radial-gradient(1100px 620px at 84% -6%, rgba(150,108,230,.34), transparent 66%),
+    radial-gradient(900px 540px at 0% 6%, rgba(122,86,196,.22), transparent 70%),
+    radial-gradient(1000px 700px at 50% 104%, rgba(96,62,172,.24), transparent 72%),
+    linear-gradient(180deg,#191233 0%,#201742 40%,#241a4d 68%,#1a1236 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1.6px 1.6px at 14% 16%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 33% 42%, rgba(255,255,255,.30), transparent 60%),
+    radial-gradient(1.4px 1.4px at 57% 9%, rgba(255,255,255,.26), transparent 60%),
+    radial-gradient(1.1px 1.1px at 72% 58%, rgba(255,255,255,.24), transparent 60%),
+    radial-gradient(1.8px 1.8px at 88% 33%, rgba(242,216,155,.30), transparent 60%),
+    radial-gradient(1.2px 1.2px at 46% 76%, rgba(255,255,255,.22), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 64%, rgba(242,216,155,.22), transparent 60%);
+  opacity:.7;
+}
+::selection{background:rgba(242,216,155,.34);color:#2A1B44}
+h1,h2,h3,p,dl,dd,dt,figure{margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ---------- 상단 안내 배너 ---------- */
+.notice{
+  position:relative;z-index:5;
+  background:linear-gradient(90deg,rgba(57,42,106,.94),rgba(96,70,162,.80) 50%,rgba(57,42,106,.94));
+  border-bottom:1px solid rgba(242,216,155,.22);
+  color:#E4D8F8;font-size:12.5px;letter-spacing:.01em;text-align:center;
+  padding:10px 16px;line-height:1.5;
+}
+.notice b{color:var(--gold-l);font-weight:700}
+
+/* ---------- 헤더 ---------- */
+.hd{padding:24px 0 6px}
+.hd__in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand__moon{width:24px;height:24px;flex:none;color:var(--gold)}
+.brand__name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.04em;color:var(--ink)}
+.brand__han{font-family:var(--disp);font-size:13px;color:var(--gold-d);letter-spacing:.12em;transform:translateY(1px)}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold-l);
+  border:1px solid rgba(242,216,155,.48);border-radius:999px;padding:6px 12px;
+  background:linear-gradient(135deg,rgba(242,216,155,.14),rgba(140,100,220,.16));
+  white-space:nowrap;
+}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,216,155,.9)}
+
+/* ---------- 인트로 ---------- */
+.main{padding-top:26px}
+.intro__eyebrow{font-family:var(--disp);font-size:13px;letter-spacing:.22em;color:var(--gold-d);text-transform:uppercase}
+.intro h1{
+  margin-top:10px;font-family:var(--serif);font-weight:900;
+  font-size:clamp(27px,4.2vw,38px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);
+}
+.intro h1 small{display:inline-block;font-family:var(--sans);font-weight:600;font-size:.42em;letter-spacing:.02em;color:var(--gold);vertical-align:middle;margin-left:10px;border:1px solid rgba(242,216,155,.4);border-radius:999px;padding:4px 11px;transform:translateY(-2px)}
+.intro__lead{margin-top:12px;max-width:640px;font-size:14.5px;line-height:1.72;color:var(--tx2)}
+
+/* ---------- 레이아웃 ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.86fr);gap:22px;align-items:start;margin-top:24px}
+.card{
+  border:1px solid var(--gbd);border-radius:22px;padding:26px 24px;
+  background:var(--card);box-shadow:var(--sh);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.sec + .sec{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.sec__title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.sec__title .num{
+  font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--gold);
+  border:1px solid rgba(242,216,155,.42);border-radius:999px;padding:1px 8px;line-height:1.55;flex:none;
+}
+.sec__hint{margin-top:5px;font-size:12.5px;color:var(--mut)}
+
+/* ---------- 상품 선택 ---------- */
+.prods{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.prod{position:relative;display:block;cursor:pointer}
+.prod input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.prod__box{
+  display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:14px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.035);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.prod:hover .prod__box{border-color:rgba(216,192,255,.46);background:rgba(255,255,255,.06)}
+.prod input:checked + .prod__box{
+  border-color:rgba(242,216,155,.72);
+  background:linear-gradient(135deg,rgba(242,216,155,.15),rgba(140,100,220,.20));
+  box-shadow:inset 0 0 0 1px rgba(242,216,155,.34),0 12px 26px -20px rgba(242,216,155,.7);
+}
+.prod input:focus-visible + .prod__box{outline:2px solid var(--gold);outline-offset:2px}
+.prod__radio{
+  flex:none;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid rgba(216,192,255,.5);display:grid;place-items:center;transition:border-color .2s;
+}
+.prod input:checked + .prod__box .prod__radio{border-color:var(--gold)}
+.prod input:checked + .prod__box .prod__radio::after{
+  content:"";width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,#FCEDCB,#CFAA6E);
+}
+.prod__body{flex:1;min-width:0}
+.prod__name{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.prod__desc{margin-top:2px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.tag{
+  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#2A1B44;
+  background:linear-gradient(135deg,#FCEDCB,#E0BD82);border-radius:999px;padding:2px 7px;line-height:1.4;
+}
+.prod__price{flex:none;text-align:right;white-space:nowrap;font-size:15px;font-weight:700;color:var(--gold-l);line-height:1.35}
+.prod__price s{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+
+/* ---------- 주문자 정보 ---------- */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field--full{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:600;color:var(--tx2);letter-spacing:.02em}
+.field label em{font-style:normal;color:var(--gold);margin-left:3px}
+.field input{
+  width:100%;height:48px;padding:0 14px;border-radius:12px;
+  border:1px solid var(--line-2);background:rgba(10,6,28,.44);color:var(--ink);
+  font:inherit;font-size:15px;letter-spacing:0;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field input::placeholder{color:rgba(158,143,194,.62)}
+.field input:focus{outline:none;border-color:rgba(242,216,155,.78);box-shadow:0 0 0 3px rgba(242,216,155,.16);background:rgba(10,6,28,.6)}
+
+/* ---------- 결제수단 ---------- */
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.method{position:relative;display:block;cursor:pointer}
+.method input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.method__box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:62px;padding:10px 6px;text-align:center;border-radius:13px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.035);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.method:hover .method__box{border-color:rgba(216,192,255,.46);background:rgba(255,255,255,.06)}
+.method input:checked + .method__box{
+  border-color:rgba(242,216,155,.72);
+  background:linear-gradient(135deg,rgba(242,216,155,.16),rgba(140,100,220,.20));
+  box-shadow:inset 0 0 0 1px rgba(242,216,155,.34);
+}
+.method input:focus-visible + .method__box{outline:2px solid var(--gold);outline-offset:2px}
+.method__box b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4}
+.method__box span{font-size:11px;color:var(--mut);letter-spacing:.01em}
+
+/* ---------- 요약 / 결제하기 ---------- */
+.sum{position:sticky;top:20px}
+.sum__eyebrow{font-family:var(--disp);font-size:12px;letter-spacing:.2em;color:var(--gold-d);text-transform:uppercase}
+.sum__prod{margin-top:10px;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.45;color:var(--ink)}
+.sum__note{margin-top:4px;font-size:12.5px;color:var(--mut);line-height:1.55}
+.sum__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(216,192,255,.32)}
+.sum__row span{font-size:13.5px;color:var(--tx2)}
+.sum__row strong{font-size:26px;font-weight:800;letter-spacing:-.01em;color:var(--gold-l);line-height:1.2}
+.sum__pay{margin-top:16px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:14px;padding:17px 22px;cursor:pointer;
+  font:inherit;font-size:16px;font-weight:700;letter-spacing:.01em;
+  transition:transform .2s,box-shadow .2s,background .2s,opacity .2s;
+}
+.btn--gold{
+  width:100%;color:#2A1B44;
+  background:linear-gradient(135deg,#FCEDCB 0%,#E9CC97 44%,#CFAA6E 100%);
+  box-shadow:0 16px 32px -16px rgba(196,150,78,.7),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn--gold:hover{transform:translateY(-1px);box-shadow:0 22px 40px -18px rgba(224,178,100,.8),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn--gold:active{transform:translateY(0)}
+.btn--gold:disabled{opacity:.62;cursor:progress;transform:none}
+.btn--line{
+  border:1px solid rgba(242,216,155,.46);color:var(--gold);text-decoration:none;
+  background:linear-gradient(135deg,rgba(242,216,155,.14),rgba(140,100,220,.16));
+}
+.btn--line:hover{background:linear-gradient(135deg,rgba(242,216,155,.24),rgba(140,100,220,.24));transform:translateY(-1px)}
+.testnote{margin-top:12px;font-size:12px;line-height:1.65;color:var(--mut)}
+.testnote b{color:var(--tx2);font-weight:600}
+.policy-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(242,216,155,.42)}
+.policy-link:hover{color:var(--gold-l)}
+.errbox{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  background:rgba(255,120,110,.12);border:1px solid rgba(255,158,151,.42);
+  color:#FFD3CF;font-size:13px;line-height:1.6;
+}
+
+/* ---------- 사업자 정보 / 환불 규정 ---------- */
+.ftr{margin-top:44px;padding-bottom:44px}
+.ftr__card{
+  border:1px solid var(--line);border-radius:22px;padding:26px 24px;
+  background:linear-gradient(165deg,rgba(40,30,78,.62),rgba(26,18,54,.72));
+}
+.ftr__title{font-size:15px;font-weight:700;color:var(--gold-l);letter-spacing:.01em;margin-bottom:16px}
+.biz{display:flex;flex-direction:column;gap:9px}
+.biz__row{display:grid;grid-template-columns:138px minmax(0,1fr);gap:12px;font-size:13px;line-height:1.65}
+.biz dt{color:var(--mut)}
+.biz dd{color:var(--tx)}
+.biz dd a{color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(242,216,155,.35)}
+.biz dd a:hover{color:#fff}
+.ftr__note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--mut)}
+.ftr__note a{color:var(--tx2);text-decoration:none;border-bottom:1px solid rgba(216,192,255,.32)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .sum{position:static}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hd{padding-top:18px}
+  .brand__han{display:none}
+  .card{padding:22px 18px;border-radius:18px}
+  .fields{grid-template-columns:1fr}
+  .method__box b{font-size:12.5px}
+  .method__box span{font-size:10.5px}
+  .prod__box{padding:13px 12px;gap:11px}
+  .prod__name{font-size:13.5px}
+  .biz__row{grid-template-columns:1fr;gap:1px}
+  .biz__row dd{padding-bottom:7px}
+  .ftr__card{padding:22px 18px}
+  .btn--gold{font-size:15.5px;padding:16px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">
+  <b>토스페이먼츠 전자결제 심사 확인용 페이지 · 테스트 모드(실제 청구 없음)</b>
+</div>
+
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="./" aria-label="접월당 토스페이먼츠 결제 테스트 페이지">
+      <svg class="brand__moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.4 2.4a9.6 9.6 0 1 0 8 15.2 10.6 10.6 0 0 1-8-15.2Z" fill="currentColor" opacity=".9"/></svg>
+      <span class="brand__name">접월당</span>
+      <span class="brand__han">蝶月堂</span>
+    </a>
+    <span class="pill"><i aria-hidden="true"></i>TEST MODE</span>
+  </div>
+</header>
+
+<main class="wrap main">
+  <div class="intro">
+    <p class="intro__eyebrow">Toss Payments · Review Checkout</p>
+    <h1>결제 테스트 <small>심사 확인용</small></h1>
+    <p class="intro__lead">접월당의 실제 판매 상품으로 토스페이먼츠 결제창 호출을 확인하는 전자결제 심사용 페이지입니다. 테스트 클라이언트 키로 요청되므로 실제 결제·청구는 발생하지 않습니다.</p>
+  </div>
+
+  <form id="payForm" novalidate>
+    <div class="grid">
+
+      <div class="card">
+
+        <section class="sec" aria-labelledby="hProduct">
+          <h2 class="sec__title" id="hProduct"><span class="num">01</span>상품 선택</h2>
+          <p class="sec__hint">접월당에서 실제 판매 중인 PDF 사주 분석지 중 하나를 선택해 주세요.</p>
+          <div class="prods" role="radiogroup" aria-labelledby="hProduct">
+
+            <label class="prod">
+              <input type="radio" name="product" value="newyear2027" checked
+                     data-name="2027 정미년 신년운세 (PDF 분석지)"
+                     data-price="28900"
+                     data-note="약 60쪽 · 2027년 총운·월별·분야별 흐름">
+              <span class="prod__box">
+                <span class="prod__radio" aria-hidden="true"></span>
+                <span class="prod__body">
+                  <span class="prod__name">2027 정미년 신년운세 (PDF 분석지) <span class="tag">12월 한정</span></span>
+                  <span class="prod__desc">약 60쪽 · 2027년 총운·월별·분야별 흐름</span>
+                </span>
+                <span class="prod__price">28,900원<s>정가 34,900원</s></span>
+              </span>
+            </label>
+
+            <label class="prod">
+              <input type="radio" name="product" value="saju1"
+                     data-name="종합 사주분석지 · 1인 (PDF 분석지)"
+                     data-price="39800"
+                     data-note="약 120쪽 · 평생 사주·10년 대운">
+              <span class="prod__box">
+                <span class="prod__radio" aria-hidden="true"></span>
+                <span class="prod__body">
+                  <span class="prod__name">종합 사주분석지 · 1인 (PDF 분석지)</span>
+                  <span class="prod__desc">약 120쪽 · 평생 사주·10년 대운</span>
+                </span>
+                <span class="prod__price">39,800원</span>
+              </span>
+            </label>
+
+            <label class="prod">
+              <input type="radio" name="product" value="newyear2027mini"
+                     data-name="2027 신년운세 mini (PDF 분석지)"
+                     data-price="19800"
+                     data-note="15~20쪽 · 2027년 열두 달 핵심본">
+              <span class="prod__box">
+                <span class="prod__radio" aria-hidden="true"></span>
+                <span class="prod__body">
+                  <span class="prod__name">2027 신년운세 mini (PDF 분석지)</span>
+                  <span class="prod__desc">15~20쪽 · 2027년 열두 달 핵심본</span>
+                </span>
+                <span class="prod__price">19,800원</span>
+              </span>
+            </label>
+
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="hCustomer">
+          <h2 class="sec__title" id="hCustomer"><span class="num">02</span>주문자 정보</h2>
+          <p class="sec__hint">결제창에 그대로 전달되는 테스트용 주문자 정보입니다. 실제 개인정보는 입력하지 않아도 됩니다.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="customerName">이름 <em aria-hidden="true">*</em></label>
+              <input type="text" id="customerName" name="customerName" autocomplete="name" placeholder="예) 홍길동" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="customerMobilePhone">휴대폰 번호 <em aria-hidden="true">*</em></label>
+              <input type="tel" id="customerMobilePhone" name="customerMobilePhone" autocomplete="tel" inputmode="numeric" placeholder="예) 01012341234" maxlength="20" required>
+            </div>
+            <div class="field field--full">
+              <label for="customerEmail">이메일 <em aria-hidden="true">*</em></label>
+              <input type="email" id="customerEmail" name="customerEmail" autocomplete="email" inputmode="email" placeholder="예) test@example.com" maxlength="100" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="hMethod">
+          <h2 class="sec__title" id="hMethod"><span class="num">03</span>결제수단 선택</h2>
+          <p class="sec__hint">선택한 결제수단의 토스페이먼츠 테스트 결제창이 열립니다.</p>
+          <div class="methods" role="radiogroup" aria-labelledby="hMethod">
+            <label class="method">
+              <input type="radio" name="method" value="CARD" checked>
+              <span class="method__box"><b>신용·체크카드</b><span>CARD</span></span>
+            </label>
+            <label class="method">
+              <input type="radio" name="method" value="TRANSFER">
+              <span class="method__box"><b>계좌이체</b><span>TRANSFER</span></span>
+            </label>
+            <label class="method">
+              <input type="radio" name="method" value="VIRTUAL_ACCOUNT">
+              <span class="method__box"><b>가상계좌</b><span>VIRTUAL_ACCOUNT</span></span>
+            </label>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="card sum" aria-labelledby="hSummary">
+        <p class="sum__eyebrow">Order Summary</p>
+        <h2 class="sum__prod" id="hSummary"><span id="sumName">2027 정미년 신년운세 (PDF 분석지)</span></h2>
+        <p class="sum__note" id="sumNote">약 60쪽 · 2027년 총운·월별·분야별 흐름</p>
+        <div class="sum__row">
+          <span>결제 금액</span>
+          <strong id="sumAmount">28,900원</strong>
+        </div>
+
+        <div class="sum__pay">
+          <button type="submit" class="btn btn--gold" id="payBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M2.5 9.6h19" stroke="currentColor" stroke-width="1.9"/><path d="M6 14.6h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span class="paybtn__label">결제하기</span>
+          </button>
+        </div>
+
+        <div class="errbox" id="formError" role="alert" hidden></div>
+
+        <p class="testnote">
+          <b>테스트 안내</b> — 토스페이먼츠 테스트 클라이언트 키(<code>test_ck_…</code>)로 호출되어 실제 청구·결제가 발생하지 않습니다. 결제창에서 테스트 결제를 완료하면 결과 화면으로 이동합니다.
+        </p>
+        <a class="policy-link" href="#policy">결제 전 환불·취소 규정 확인하기 ↓</a>
+      </aside>
+
+    </div>
+  </form>
+</main>
+
+<footer class="ftr" id="policy">
+  <div class="wrap">
+    <div class="ftr__card">
+      <h2 class="ftr__title">사업자 정보 및 환불·취소 규정</h2>
+      <dl class="biz">
+        <div class="biz__row"><dt>상호 · 대표</dt><dd>접월당 · 대표 심송이</dd></div>
+        <div class="biz__row"><dt>사업자등록번호</dt><dd>344-61-00750</dd></div>
+        <div class="biz__row"><dt>통신판매업 신고번호</dt><dd>제 2026-서울강남-06334 호</dd></div>
+        <div class="biz__row"><dt>주소</dt><dd>서울 강남구 언주로134길 18 (논현동)</dd></div>
+        <div class="biz__row"><dt>고객센터</dt><dd><a href="tel:01037676464">010-3767-6464</a> · <a href="mailto:jeopwoldang@naver.com">jeopwoldang@naver.com</a></dd></div>
+        <div class="biz__row"><dt>서비스 제공기간</dt><dd>결제 확인 후 평균 6시간 · 최대 12시간 내 이메일(PDF) 발송</dd></div>
+        <div class="biz__row"><dt>환불·취소 규정</dt><dd>제작 착수 전 취소 시 작업비 50% 공제 후 환불, 디지털 파일(PDF) 발송 후 단순 변심 환불 불가(판매자 귀책 시 전액 환불 및 재작성)</dd></div>
+      </dl>
+      <p class="ftr__note">
+        본 페이지는 토스페이먼츠 전자결제 심사 확인용 테스트 페이지이며, 실제 주문·결제는 접월당 공식 스토어(<a href="https://jeopwoldang.com/store/" rel="noopener">jeopwoldang.com/store</a>)에서 진행합니다. © 2026 접월당 蝶月堂.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://js.tosspayments.com/v2/standard"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CLIENT_KEY = 'test_ck_c19wgo0vrEdLAedq2EuU33aXRNZc7N3m8y';
+  var SUCCESS_URL = 'https://jeopwoldang.com/toss-review/success.html';
+  var FAIL_URL = 'https://jeopwoldang.com/toss-review/fail.html';
+
+  var form = document.getElementById('payForm');
+  var payBtn = document.getElementById('payBtn');
+  var payLabel = payBtn ? payBtn.querySelector('.paybtn__label') : null;
+  var errBox = document.getElementById('formError');
+  var sumName = document.getElementById('sumName');
+  var sumNote = document.getElementById('sumNote');
+  var sumAmount = document.getElementById('sumAmount');
+
+  if (!form) return;
+
+  function formatWon(n) {
+    return Number(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function selectedProduct() {
+    var el = form.querySelector('input[name="product"]:checked');
+    if (!el) return null;
+    return {
+      name: el.getAttribute('data-name'),
+      price: Number(el.getAttribute('data-price')),
+      note: el.getAttribute('data-note') || ''
+    };
+  }
+
+  function selectedMethod() {
+    var el = form.querySelector('input[name="method"]:checked');
+    return el ? el.value : '';
+  }
+
+  function updateSummary() {
+    var p = selectedProduct();
+    if (!p) return;
+    sumName.textContent = p.name;
+    sumNote.textContent = p.note;
+    sumAmount.textContent = formatWon(p.price);
+  }
+
+  function hideError() {
+    if (errBox) errBox.hidden = true;
+  }
+
+  function showError(msg, focusEl) {
+    if (!errBox) return;
+    errBox.textContent = msg;
+    errBox.hidden = false;
+    if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+    if (typeof errBox.scrollIntoView === 'function') {
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function randomString(len) {
+    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var out = '';
+    var arr = new Uint8Array(len);
+    (window.crypto || window.msCrypto).getRandomValues(arr);
+    for (var i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
+    return out;
+  }
+
+  function getCustomerKey() {
+    var KEY = 'jwd_toss_review_customer_key';
+    var fallback = 'jwdreview' + randomString(24);
+    try {
+      var saved = window.sessionStorage.getItem(KEY);
+      if (saved && saved.length >= 22) return saved;
+      window.sessionStorage.setItem(KEY, fallback);
+      return fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function makeOrderId() {
+    return 'TOSSREVIEW-' + Date.now() + '-' + randomString(6);
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'product') updateSummary();
+    hideError();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideError();
+
+    var p = selectedProduct();
+    var nameEl = form.elements.customerName;
+    var emailEl = form.elements.customerEmail;
+    var phoneEl = form.elements.customerMobilePhone;
+
+    var name = (nameEl.value || '').trim();
+    var email = (emailEl.value || '').trim();
+    var phone = (phoneEl.value || '').replace(/[^0-9]/g, '');
+    var method = selectedMethod();
+
+    if (!p) { showError('상품을 선택해 주세요.'); return; }
+    if (!name) { showError('주문자 이름을 입력해 주세요.', nameEl); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('이메일 주소를 정확하게 입력해 주세요. (예: test@example.com)', emailEl); return; }
+    if (phone.length < 8 || phone.length > 15) { showError('휴대폰 번호를 숫자 8~15자리로 입력해 주세요. (예: 01012341234)', phoneEl); return; }
+    if (!method) { showError('결제수단을 선택해 주세요.'); return; }
+
+    if (typeof window.TossPayments !== 'function') {
+      showError('토스페이먼츠 결제 모듈을 불러오지 못했습니다. 네트워크 확인 후 잠시 뒤 다시 시도해 주세요.');
+      return;
+    }
+
+    var params = {
+      method: method,
+      amount: { currency: 'KRW', value: p.price },
+      orderId: makeOrderId(),
+      orderName: p.name,
+      successUrl: SUCCESS_URL,
+      failUrl: FAIL_URL,
+      customerName: name,
+      customerEmail: email,
+      customerMobilePhone: phone,
+      windowTarget: 'self'
+    };
+
+    if (method === 'CARD') {
+      params.card = { useEscrow: false, flowMode: 'DEFAULT', useCardPoint: false, useAppCardOnly: false };
+    } else if (method === 'TRANSFER') {
+      params.transfer = { useEscrow: false };
+    } else if (method === 'VIRTUAL_ACCOUNT') {
+      params.virtualAccount = { useEscrow: false, validHours: 24 };
+    }
+
+    var originalLabel = payLabel ? payLabel.textContent : '결제하기';
+    payBtn.disabled = true;
+    if (payLabel) payLabel.textContent = '결제창 여는 중…';
+
+    var restore = function () {
+      payBtn.disabled = false;
+      if (payLabel) payLabel.textContent = originalLabel;
+    };
+
+    try {
+      var tossPayments = window.TossPayments(CLIENT_KEY);
+      var payment = tossPayments.payment({ customerKey: getCustomerKey() });
+      Promise.resolve(payment.requestPayment(params)).then(function () {
+        // windowTarget:'self'이면 결제창 페이지로 이동하므로 보통 여기까지 오지 않습니다.
+        restore();
+      }).catch(function (err) {
+        restore();
+        console.error('[toss-review] requestPayment error', err);
+        var code = err && err.code ? '[' + err.code + '] ' : '';
+        var message = err && err.message ? err.message : '결제창을 여는 중 알 수 없는 오류가 발생했습니다.';
+        showError('결제창 호출 중 오류가 발생했습니다. ' + code + message);
+      });
+    } catch (err) {
+      restore();
+      console.error('[toss-review] init error', err);
+      var code = err && err.code ? '[' + err.code + '] ' : '';
+      var message = err && err.message ? err.message : '결제 모듈을 초기화하지 못했습니다.';
+      showError('결제창 호출 중 오류가 발생했습니다. ' + code + message);
+    }
+  });
+
+  updateSummary();
+})();
+</script>
+</body>
+</html>

@@ -858,7 +858,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     <section class="panel salsum" aria-label="월별·일별 매출 및 예상 정산">
       <div class="panel__head">
         <div class="stpanel__title">월별 · 일별 매출 · 예상 정산 <span>KST 기준 · 입금·결제 확인 주문만 (입금대기 · 취소·환불 제외)</span></div>
-        <div class="sttools"><span class="salnote">페이앱 실차감 4.4% 기준 예상치</span></div>
+        <div class="sttools"><span class="salnote">페이앱 실차감 4.4% · 무통장 0% 기준</span></div>
       </div>
       <div class="salsum__grid">
         <div class="salsum__col">
@@ -881,7 +881,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
           <div class="salmorewrap"><button type="button" class="btn btn--ghost btn--sm" id="salDailyMore" hidden aria-expanded="false">이전 날짜 더 보기</button></div>
         </div>
       </div>
-      <p class="sthint salfoot">예상 정산액 = 결제금액 − (결제금액 × 4.4% 원 단위 내림) · 페이앱 실차감 4.4%(수수료 4% + 부가세 포함) 기준 예상치입니다. 실제 정산액은 페이앱 정산 내역으로 확인해 주세요.</p>
+      <p class="sthint salfoot">예상 정산액 = 카드·간편결제는 결제금액 − (결제금액 × 4.4% 원 단위 내림), 무통장 입금은 결제금액 그대로(수수료 0%) · 페이앱 실차감 4.4%(수수료 4% + 부가세 포함) 기준 예상치입니다. 실제 정산액은 페이앱 정산 내역으로 확인해 주세요.</p>
     </section>
 
     <section class="panel" aria-label="주문 목록">
@@ -1775,11 +1775,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
      - 상단 「총 매출」과 같은 기준: DONE_SET(결제완료·입금확인·제작·분석중·발송완료)만
        입금대기 · 취소·환불 제외
      - 날짜·월은 KST 기준 (입금·결제일 paidAt 우선, 없으면 주문일 orderedAt)
-     - 페이앱 실차감 4.4%(수수료 4% + 부가세) — 건별 amount - Math.floor(amount * 0.044)
+     - 카드·간편결제(페이앱 경유)만 실차감 4.4%(수수료 4% + 부가세) — 건별 amount - Math.floor(amount * 0.044)
+     - 무통장 입금(bank · 무통장 · 계좌이체 등)은 페이앱 수수료가 없어 0% — amount 그대로
      ============================================================ */
   const SAL_FEE = 0.044;
   const SAL_TOP = 10;                        /* 일별 표 기본 노출 일수 (넘으면 더 보기) */
-  const salNet = n => { const v = Math.max(0, Number(n) || 0); return v - Math.floor(v * SAL_FEE); };
+  /* 무통장 계열 판별 — payMethod 'bank', 또는 예전 주문의 '계좌이체'·'무통장' 표기 */
+  const SAL_BANK_RE = /bank|무통장|계좌|transfer|deposit/i;
+  const salIsBank = o => SAL_BANK_RE.test(String((o && (o.payMethod ?? o.payment_method)) || ''));
+  const salNet = (n, o) => {
+    const v = Math.max(0, Number(n) || 0);
+    return salIsBank(o) ? v : v - Math.floor(v * SAL_FEE);
+  };
   const salKst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
   let salDailyAll = false;
 
@@ -1791,7 +1798,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       const day = salKst.format(dt);          /* YYYY-MM-DD (KST) */
       const mon = day.slice(0, 7);            /* YYYY-MM */
       const amt = Number(o.total) || 0;
-      const net = salNet(amt);
+      const net = salNet(amt, o);
       if (!months[mon]) months[mon] = { n: 0, amt: 0, net: 0 };
       months[mon].n++; months[mon].amt += amt; months[mon].net += net;
       if (!days[day]) days[day] = { n: 0, amt: 0, net: 0 };

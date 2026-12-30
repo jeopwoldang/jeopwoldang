@@ -675,6 +675,34 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .stnote{width:100%}
 }
 
+/* ---------- 매출·정산 요약 (주문 관리) ---------- */
+.salnote{font-size:11.5px;font-weight:600;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc-bd);border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap}
+.salsum__grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.salsum__col{padding:14px 16px 10px;min-width:0}
+.salsum__col + .salsum__col{border-left:1px solid var(--line)}
+.salsum__h{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.salsum__h span{font-size:11.5px;font-weight:500;color:var(--mut)}
+.salbl{font-size:14px}
+.salbl thead th{font-size:11px}
+.salbl th,.salbl td{padding:11px 12px}
+.salbl td.per{font-weight:600;color:var(--ink)}
+.salbl td.cnt{font-weight:600;color:var(--ink-2)}
+.salbl td.amt{font-weight:700;color:var(--ink)}
+.salbl td.net{font-weight:700;color:var(--acc)}
+.salnow{display:inline-block;font-size:10.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc-bd);border-radius:999px;padding:0 6px;margin-left:5px;line-height:1.6;vertical-align:1px}
+.salfoot{padding:2px 16px 14px;margin:0}
+.salmorewrap{padding:0 12px 8px}
+@media (max-width:900px){
+  .salsum__grid{grid-template-columns:1fr}
+  .salsum__col + .salsum__col{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .salsum__col{padding:12px 10px 8px}
+  .salbl{font-size:13.5px}
+  .salbl th,.salbl td{padding:9px 7px}
+  .salnote{white-space:normal}
+}
+
 /* ================= 분석지 메일 발송 ================= */
 .mailwrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start;padding:0 14px 16px}
 @media (max-width:1020px){ .mailwrap{grid-template-columns:1fr;padding-bottom:8px} }
@@ -825,6 +853,36 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 
     <div id="viewOrders">
     <section class="kpis" id="kpis" aria-label="요약 지표"></section>
+
+    <!-- ================= 매출·정산 요약 (월별 · 일별) ================= -->
+    <section class="panel salsum" aria-label="월별·일별 매출 및 예상 정산">
+      <div class="panel__head">
+        <div class="stpanel__title">월별 · 일별 매출 · 예상 정산 <span>KST 기준 · 입금·결제 확인 주문만 (입금대기 · 취소·환불 제외)</span></div>
+        <div class="sttools"><span class="salnote">페이앱 실차감 4.4% 기준 예상치</span></div>
+      </div>
+      <div class="salsum__grid">
+        <div class="salsum__col">
+          <div class="salsum__h">월별 매출 · 정산 <span>최신순</span></div>
+          <div class="stscroll">
+            <table class="stbl salbl" id="salMonthly">
+              <thead><tr><th>연-월</th><th>건수</th><th>매출액</th><th>예상 정산액</th></tr></thead>
+              <tbody><tr><td colspan="4" class="stempty">불러오는 중…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="salsum__col">
+          <div class="salsum__h">일별 매출 · 정산 <span>최신순 · 입금·결제일 기준</span></div>
+          <div class="stscroll">
+            <table class="stbl salbl" id="salDaily">
+              <thead><tr><th>날짜</th><th>건수</th><th>매출액</th><th>예상 정산액</th></tr></thead>
+              <tbody><tr><td colspan="4" class="stempty">불러오는 중…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="salmorewrap"><button type="button" class="btn btn--ghost btn--sm" id="salDailyMore" hidden aria-expanded="false">이전 날짜 더 보기</button></div>
+        </div>
+      </div>
+      <p class="sthint salfoot">예상 정산액 = 결제금액 − (결제금액 × 4.4% 원 단위 내림) · 페이앱 실차감 4.4%(수수료 4% + 부가세 포함) 기준 예상치입니다. 실제 정산액은 페이앱 정산 내역으로 확인해 주세요.</p>
+    </section>
 
     <section class="panel" aria-label="주문 목록">
       <div class="panel__head">
@@ -1712,6 +1770,67 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     $('#kpis').innerHTML = cards.join('');
   }
 
+  /* ============================================================
+     매출 · 예상 정산 요약 (월별 · 일별)
+     - 상단 「총 매출」과 같은 기준: DONE_SET(결제완료·입금확인·제작·분석중·발송완료)만
+       입금대기 · 취소·환불 제외
+     - 날짜·월은 KST 기준 (입금·결제일 paidAt 우선, 없으면 주문일 orderedAt)
+     - 페이앱 실차감 4.4%(수수료 4% + 부가세) — 건별 amount - Math.floor(amount * 0.044)
+     ============================================================ */
+  const SAL_FEE = 0.044;
+  const SAL_TOP = 10;                        /* 일별 표 기본 노출 일수 (넘으면 더 보기) */
+  const salNet = n => { const v = Math.max(0, Number(n) || 0); return v - Math.floor(v * SAL_FEE); };
+  const salKst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+  let salDailyAll = false;
+
+  function salGroup() {
+    const months = {}, days = {};
+    orders.filter(o => DONE_SET.includes(o.status)).forEach(o => {
+      const dt = new Date(o.paidAt || o.orderedAt || 0);
+      if (isNaN(dt.getTime())) return;
+      const day = salKst.format(dt);          /* YYYY-MM-DD (KST) */
+      const mon = day.slice(0, 7);            /* YYYY-MM */
+      const amt = Number(o.total) || 0;
+      const net = salNet(amt);
+      if (!months[mon]) months[mon] = { n: 0, amt: 0, net: 0 };
+      months[mon].n++; months[mon].amt += amt; months[mon].net += net;
+      if (!days[day]) days[day] = { n: 0, amt: 0, net: 0 };
+      days[day].n++; days[day].amt += amt; days[day].net += net;
+    });
+    const rows = map => Object.keys(map).sort().reverse().map(k => Object.assign({ key: k }, map[k]));
+    return { months: rows(months), days: rows(days) };
+  }
+
+  function renderSalesSummary() {
+    const mt = document.querySelector('#salMonthly tbody');
+    const dt = document.querySelector('#salDaily tbody');
+    if (!mt || !dt) return;
+    const { months, days } = salGroup();
+    const today = salKst.format(new Date());
+    const money = n => `${(Number(n) || 0).toLocaleString('ko-KR')}원`;
+    const emptyRow = '<tr><td colspan="4" class="stempty">아직 입금·결제 확인된 매출이 없습니다.<br>결제·입금이 확인되면 월별·일별로 자동 집계됩니다.</td></tr>';
+
+    mt.innerHTML = months.length ? months.map(r => {
+      const lab = `${r.key.slice(0, 4)}. ${r.key.slice(5, 7)}`;
+      return `<tr><td class="per">${lab}</td><td class="cnt">${r.n}건</td><td class="amt">${money(r.amt)}</td><td class="net">${money(r.net)}</td></tr>`;
+    }).join('') : emptyRow;
+
+    const shown = salDailyAll ? days : days.slice(0, SAL_TOP);
+    dt.innerHTML = shown.length ? shown.map(r => {
+      const lab = `${r.key.slice(0, 4)}. ${r.key.slice(5, 7)}. ${r.key.slice(8, 10)}.`;
+      const isToday = r.key === today;
+      return `<tr><td class="per${isToday ? ' today' : ''}">${lab}${isToday ? '<b class="salnow">오늘</b>' : ''}</td><td class="cnt">${r.n}건</td><td class="amt">${money(r.amt)}</td><td class="net">${money(r.net)}</td></tr>`;
+    }).join('') : emptyRow;
+
+    const more = document.querySelector('#salDailyMore');
+    if (more) {
+      const extra = days.length - SAL_TOP;
+      more.hidden = extra <= 0;
+      more.textContent = salDailyAll ? `최근 ${SAL_TOP}일만 보기` : `이전 ${extra}일 더 보기`;
+      more.setAttribute('aria-expanded', String(salDailyAll));
+    }
+  }
+
   function renderTabs() {
     const counts = { '전체': orders.length };
     STATUSES.forEach(s => counts[s] = orders.filter(o => o.status === s).length);
@@ -1826,6 +1945,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 
   function render() {
     renderKpis();
+    renderSalesSummary();
     renderTabs();
     renderList();
     if (currentId && orders.some(o => o.id === currentId)) fillDetail();
@@ -3538,6 +3658,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   });
 
   $('#btnCsv').addEventListener('click', exportCSV);
+  const salMoreBtn = $('#salDailyMore');
+  if (salMoreBtn) salMoreBtn.addEventListener('click', () => { salDailyAll = !salDailyAll; renderSalesSummary(); });
 
   $('#btnSeed').addEventListener('click', async () => {
     try {

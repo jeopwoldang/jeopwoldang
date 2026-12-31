@@ -28,7 +28,7 @@
 
 ## 결제·저장
 
-- 주문은 자사몰과 같은 Supabase `orders` 테이블(`/store/jwd-orders.js`), 상품 ID `new2027`, 28,900원.
+- 주문은 자사몰과 같은 Supabase `orders` 테이블(`/store/jwd-orders.js`), 상품 ID `new2027`, 34,900원.
 - 카드·간편결제는 페이앱(`payapp-feedback`), 무통장은 케이뱅크 100-301-474580.
 - Meta 픽셀 `1820403989189679` — PageView · ViewContent(감정서) · InitiateCheckout(결제 버튼) · Purchase(결제 복귀).
 - `noindex,nofollow` — 검색에는 노출하지 않습니다.

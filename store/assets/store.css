@@ -2721,7 +2721,7 @@ details[id]{scroll-margin-top:calc(var(--hnav) + 14px)}
 }
 
 /* ============================================================
-   대표 약력 · 증명서 (상단 '11년 경력 사주명리사 직접 상담' 배지 → 모달)
+   대표 약력 · 증명서 (상단 '12년 경력 사주명리사 직접 상담' 배지 → 모달)
    ============================================================ */
 /* 배지를 버튼으로 — 기존 알약 모양(.credo__in)은 그대로 두고 눌리는 느낌만 더한다 */
 .credo__in[data-cred]{font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 정미년 신년운세 · 2027년에는 어떤 흐름이 날개를 달아줄까요? | 접월당 蝶月堂</title>
-<meta name="description" content="비 오는 퇴근길, 골목 끝 불 켜진 사주방에서 시작되는 이야기. 생년월일만 적으면 내 사주와 2027년 핵심을 무료로 보여 드리고, 1월부터 12월까지 담은 60쪽 신년운세 리포트로 이어집니다. 지금 선착순 34,900원.">
+<meta name="description" content="비 오는 퇴근길, 골목 끝 불 켜진 사주방에서 시작되는 이야기. 생년월일만 적으면 내 사주와 2027년 핵심을 무료로 보여 드리고, 1월부터 12월까지 담은 90쪽 신년운세 리포트로 이어집니다. 지금 선착순 34,900원.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#07070c">
 <meta property="og:title" content="접월당 · 2027년에는 어떤 흐름이 날개를 달아줄까요?">
-<meta property="og:description" content="2026년이 유독 발목을 붙잡던 당신에게. 12년 경력 사주명리 상담가가 1:1로 직접 읽은 60쪽 신년운세 리포트.">
+<meta property="og:description" content="2026년이 유독 발목을 붙잡던 당신에게. 12년 경력 사주명리 상담가가 1:1로 직접 읽은 90쪽 신년운세 리포트.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="접월당 蝶月堂">
@@ -178,6 +178,16 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .cta--ghost{color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--hair-gold);
   box-shadow:0 14px 34px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+/* 1~3장에서 바로 사주 입력으로 건너뛰는 얇은 보조 버튼 */
+.skipcta{display:inline-flex;align-items:center;gap:5px;margin:15px 0 0;padding:8px 15px 8px 16px;border-radius:999px;
+  font-size:12.8px;font-weight:600;letter-spacing:-.005em;color:var(--gold);
+  background:rgba(242,206,151,.07);border:1px solid rgba(242,206,151,.42);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s;
+  text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.skipcta .ar{margin-left:-1px;font-size:15px;line-height:1;opacity:.9}
+.skipcta:active{background:rgba(242,206,151,.18);transform:translateY(1px)}
+#v3 .skipcta{display:flex;width:fit-content;margin:11px auto 0}
+.view.on .skipcta{animation:rise .95s .25s cubic-bezier(.2,.7,.3,1) both}
 
 .tap{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:5;text-align:center;
   font-size:12px;letter-spacing:.14em;color:rgba(247,242,234,.56)}
@@ -419,27 +429,6 @@ h1 em{font-style:normal;background:linear-gradient(120deg,#FFF3DC,#F2CE97 44%,#E
 .stickycta .btn{width:100%;padding:16px;border-radius:14px;font-size:15.5px;font-weight:700;color:#1E1408;
   background:linear-gradient(135deg,#FFEECF,#F0CB94 56%,#DDAF6F);box-shadow:0 14px 30px -16px rgba(242,206,151,.5)}
 
-/* ---------- 실시간 후기 플로팅 알림 ---------- */
-.review-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;
-  width:min(356px,calc(100vw - 28px));z-index:90;pointer-events:none;
-  transform:translateX(-50%) translateY(10px);opacity:0;visibility:hidden;
-  background:rgba(20,17,15,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(212,175,106,.35);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.45);
-  color:#f7f2ea;padding:11px 14px;
-  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.3,1),bottom .4s cubic-bezier(.3,.7,.3,1),visibility 0s linear .45s}
-.review-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
-  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.3,1),bottom .4s cubic-bezier(.3,.7,.3,1),visibility 0s}
-.review-toast.is-top{top:calc(78px + env(safe-area-inset-top));bottom:auto}
-/* 감정서 하단 고정 버튼(#stickyCta.on)이 떠 있으면 그 위로 부드럽게 올린다 */
-#stickyCta.on ~ .review-toast:not(.is-top){bottom:calc(78px + env(safe-area-inset-bottom))}
-.review-toast__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.review-toast__who{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;line-height:1.3}
-.review-toast__stars{color:#e7c67e;font-size:12px;letter-spacing:1px;line-height:1;white-space:nowrap}
-.review-toast__name{font-weight:700;color:#f7f2ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.review-toast__label{flex:0 0 auto;font-size:10.5px;color:rgba(247,242,234,.48);letter-spacing:.02em;white-space:nowrap}
-.review-toast__body{margin:6px 0 0;font-size:12.8px;line-height:1.5;color:rgba(247,242,234,.88);
-  word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
 /* ---------- 주문서 ---------- */
 .field{margin-bottom:14px}
 .field:last-of-type{margin-bottom:4px}
@@ -495,6 +484,41 @@ select.txt option{background:#171319;color:#F7F2EA}
 .ghostbtn{width:100%;margin-top:11px;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
   background:rgba(255,255,255,.04);font-size:13.5px;color:var(--ink2)}
 
+
+/* ---------- 결제 전 실제 분석지 미리보기 ---------- */
+.pv{margin-top:15px}
+.pv__title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.8px;font-weight:700;color:#FFE9C8;letter-spacing:-.005em}
+.pv__title::before{content:"";width:16px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.pv__title span{margin-left:auto;font-family:var(--disp);font-size:12px;font-weight:500;color:var(--gold2);letter-spacing:.08em}
+.pv__track{display:flex;gap:8px;margin:0 -19px;padding:2px 19px 4px;list-style:none;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.pv__track::-webkit-scrollbar{display:none}
+.pv__track li{flex:0 0 46%;min-width:0;scroll-snap-align:start}
+.pv__item{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(242,206,151,.3);border-radius:10px;
+  overflow:hidden;background:#f4efe4;line-height:0;box-shadow:0 14px 28px -18px rgba(0,0,0,.95)}
+.pv__item img{display:block;width:100%;height:auto}
+.pv__item:active{opacity:.92}
+.pv__item::after{content:"크게 보기";position:absolute;right:5px;bottom:5px;padding:2px 6px;border-radius:999px;
+  font-size:9px;line-height:1.5;color:#F7F2EA;background:rgba(10,8,12,.72);border:1px solid rgba(255,255,255,.18)}
+.pv__cap{display:block;margin-top:5px;font-size:10.6px;line-height:1.35;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv__hint{margin:7px 0 0;font-size:10.4px;line-height:1.5;color:rgba(247,242,234,.46);word-break:keep-all}
+
+/* ---------- 미리보기 크게 보기(라이트박스) ---------- */
+.pvl{position:fixed;inset:0;z-index:100;display:none;grid-template-rows:auto 1fr auto;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(5,5,10,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pvl.is-open{display:grid}
+.pvl__bar{display:flex;align-items:center;gap:10px;padding:2px 2px 10px}
+.pvl__cap{min-width:0;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvl__count{margin-left:auto;font-family:var(--disp);font-size:13px;color:var(--gold2);white-space:nowrap}
+.pvl__x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.06);color:var(--ink);font-size:15px;line-height:1}
+.pvl__stage{display:grid;place-items:center;min-height:0;overflow:auto;overscroll-behavior:contain}
+.pvl__stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;box-shadow:0 30px 80px -30px #000}
+.pvl__nav{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
+.pvl__nav button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(242,206,151,.3);
+  background:rgba(242,206,151,.08);color:var(--gold);font-size:13px}
+.pvl__nav button[disabled]{opacity:.3}
 
 /* ---------- 나비 · 반짝이 (0·2·3장) ---------- */
 .flit{position:absolute;z-index:3;pointer-events:none;will-change:transform;
@@ -614,7 +638,7 @@ select.txt option{background:#171319;color:#F7F2EA}
 @media (prefers-reduced-motion:reduce){
   .bg,.view.on .bg{transform:none;transition:none}
   .view.on h1,.view.on .eyebrow,.view.on .copy p,.view.on .bigline,.view.on .cta,.view.on .remain,.view.reveal-anim .tap{animation:none}
-  .view.on .cta .ar,.loadmask .ring,.flit,.flit .wingL,.flit .wingR,.spark{animation:none}
+  .view.on .cta .ar,.loadmask .ring,.flit,.flit .wingL,.flit .wingR,.spark,.view.on .skipcta{animation:none}
 }
 </style>
 </head>
@@ -682,6 +706,7 @@ select.txt option{background:#171319;color:#F7F2EA}
 집으로 가는 길</h1>
       <p>해가 바뀌었는데도, 마음은 아직 그 자리에 멈춰 있다.
 유독 발목을 붙잡고 질질 끌던 2026년.<br>올해는 대체 언제쯤 이 답답함이 풀릴까...</p>
+      <button class="skipcta" type="button" data-go="ask">바로 내 사주 보기 <span class="ar" aria-hidden="true">›</span></button>
     </div>
     <div class="tap">화면을 눌러 계속</div>
   </section>
@@ -726,6 +751,7 @@ select.txt option{background:#171319;color:#F7F2EA}
 나비 한 마리가 빛났다</h1>
       <p>비 오는 밤에 웬 나비지. 홀린 듯 고개를 들었더니,
 골목 안쪽을 향해 천천히 날아가기 시작했다.</p>
+      <button class="skipcta" type="button" data-go="ask">바로 내 사주 보기 <span class="ar" aria-hidden="true">›</span></button>
     </div>
     <div class="tap">따라가 보기</div>
   </section>
@@ -771,6 +797,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <p>접월당이라 적힌 조용한 공간.</p>
       <div class="remain remain--early"><span>금일 선착순 할인</span><b>5명</b></div>
       <button class="cta" type="button" data-go="ask">불빛 따라 들어가 보기 <span class="ar">›</span></button>
+      <button class="skipcta" type="button" data-go="ask">바로 내 사주 보기 <span class="ar" aria-hidden="true">›</span></button>
     </div>
     <div class="tap">화면을 눌러도 들어갑니다</div>
   </section>
@@ -910,7 +937,7 @@ select.txt option{background:#171319;color:#F7F2EA}
       <div class="offer">
         <span class="tag">🔥 77% 할인 · 선착순 특가</span>
         <h3>2027 정미년 신년운세</h3>
-        <p class="meta">60쪽 · 10부 · 1:1 맞춤 리포트 (소장용 PDF)</p>
+        <p class="meta">90쪽 · 10부 · 1:1 맞춤 리포트 (소장용 PDF)</p>
         <div class="price">
           <div style="flex:0 0 100%;margin-bottom:-2px;"><s style="font-size:14px;color:var(--ink3);">정가 150,000원</s></div>
           <span style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:8px;background:#e11d48;color:#fff;font-weight:800;font-size:16px;letter-spacing:-0.01em;">77% 할인</span>
@@ -924,6 +951,36 @@ select.txt option{background:#171319;color:#F7F2EA}
           <li><b>1년 동안 꺼내 볼 수 있는</b> 소장용 PDF 완결본</li>
         </ul>
         <div class="remain remain--late" aria-live="polite"><span>금일 선착순 할인</span><b>4명</b></div>
+        <div class="pv" id="pvGallery">
+          <p class="pv__title">실제 90쪽 분석지 미리보기 <span>PREVIEW</span></p>
+          <ul class="pv__track" id="pvTrack" aria-label="실제 분석지 미리보기">
+            <li>
+              <button type="button" class="pv__item" data-i="0" data-full="../store/assets/new2027_pv1.webp" data-cap="차례 · 제1부~제10부 구성" aria-label="차례 크게 보기">
+                <img src="../store/assets/new2027_pv1.webp" alt="2027 정미년 신년운세 리포트 차례 — 제1부 나의 사주팔자부터 제10부 열두 달 운세까지" width="875" height="1240" decoding="async">
+              </button>
+              <span class="pv__cap">차례</span>
+            </li>
+            <li>
+              <button type="button" class="pv__item" data-i="1" data-full="../store/assets/new2027_pv2.webp" data-cap="2027년 한 장 · 흐름 그래프·신호표" aria-label="2027년 한 장 크게 보기">
+                <img src="../store/assets/new2027_pv2.webp" alt="2027년 한 장 — 한 해 바람 흐름 그래프와 재물·일·인연·몸·사람 신호표" width="875" height="1240" decoding="async">
+              </button>
+              <span class="pv__cap">2027년 한 장</span>
+            </li>
+            <li>
+              <button type="button" class="pv__item" data-i="2" data-full="../store/assets/new2027_pv3.webp" data-cap="여덟 글자 한눈에 · 명식표·오행 막대" aria-label="여덟 글자 한눈에 크게 보기">
+                <img src="../store/assets/new2027_pv3.webp" alt="여덟 글자 한눈에 — 사주 명식표와 오행 기운 막대, 용신 자리" width="875" height="1240" decoding="async">
+              </button>
+              <span class="pv__cap">여덟 글자 한눈에</span>
+            </li>
+            <li>
+              <button type="button" class="pv__item" data-i="3" data-full="../store/assets/new2027_pv4.webp" data-cap="열두 달 한눈에 · 월별 요약표" aria-label="열두 달 한눈에 크게 보기">
+                <img src="../store/assets/new2027_pv4.webp" alt="열두 달 한눈에 — 2027년 1월부터 12월까지 달별 흐름과 분야 신호 요약표" width="875" height="1240" decoding="async">
+              </button>
+              <span class="pv__cap">열두 달 한눈에</span>
+            </li>
+          </ul>
+          <p class="pv__hint">옆으로 넘기거나 눌러서 크게 볼 수 있어요. 이름·생년월일은 가린 편집 예시입니다.</p>
+        </div>
         <button class="buy" type="button" id="buyBtn">내 2027 감정서 받기 <span class="ar">›</span></button>
         <p class="trust2">명식은 손님 생년월일로 직접 세우고, 해석과 검수는 12년 경력 사주명리 상담가가 직접 합니다. AI는 표와 조판만 돕습니다.</p>
       </div>
@@ -1091,16 +1148,18 @@ select.txt option{background:#171319;color:#F7F2EA}
     <button class="btn" type="button" id="stickyBtn">내 2027 감정서 받기 · 34,900원 <span class="ar">›</span></button>
   </div>
 
-  <!-- 실시간 후기 플로팅 알림 — 날짜 없음 · 우측 라벨은 '실제 구매 후기'로 통일 -->
-  <div class="review-toast" id="reviewToast" aria-hidden="true">
-    <div class="review-toast__top">
-      <div class="review-toast__who">
-        <span class="review-toast__stars" id="rvToastStars" aria-hidden="true"></span>
-        <b class="review-toast__name" id="rvToastName"></b>
-      </div>
-      <span class="review-toast__label">실제 구매 후기</span>
+  <!-- 결제 전 미리보기 확대(라이트박스) -->
+  <div class="pvl" id="pvLightbox" role="dialog" aria-modal="true" aria-label="분석지 미리보기 크게 보기" aria-hidden="true">
+    <div class="pvl__bar">
+      <span class="pvl__cap" id="pvCap"></span>
+      <span class="pvl__count" id="pvCount"></span>
+      <button class="pvl__x" id="pvClose" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="review-toast__body" id="rvToastBody"></p>
+    <div class="pvl__stage" id="pvStage"><img id="pvImg" alt="" width="875" height="1240" decoding="async"></div>
+    <div class="pvl__nav">
+      <button type="button" id="pvPrev">‹ 이전</button>
+      <button type="button" id="pvNext">다음 ›</button>
+    </div>
   </div>
 
 </div>
@@ -1569,7 +1628,7 @@ function sipGroup(name) {
     /* 장면 넘기기 */
     SCENES.forEach(function (id, i) {
       $(id).addEventListener('click', function (e) {
-        if (e.target.closest('.restart') || e.target.closest('.cta')) return;
+        if (e.target.closest('.restart') || e.target.closest('.cta') || e.target.closest('.skipcta')) return;
         if (id === 'v0') show('v1');
         else if (id === 'v1') show('v2');
         else if (id === 'v2') show('v3');
@@ -1820,7 +1879,7 @@ function sipGroup(name) {
     var gTxt = groupVal($('segGender'), 'g') === 'm' ? '남성' : '여성';
     var nm = $('oName').value.trim() || '—';
     $('recap').innerHTML =
-      '<div class="r"><span>상품</span><b>' + CFG.PNAME + ' · 60쪽</b></div>' +
+      '<div class="r"><span>상품</span><b>' + CFG.PNAME + ' · 90쪽</b></div>' +
       '<div class="r"><span>사주</span><b>' + nm + ' · ' + gTxt + '</b></div>' +
       '<div class="r"><span>생년월일</span><b>' + birthTxt + ' (' + calTxt + ')</b></div>' +
       '<div class="r"><span>태어난 시간</span><b>' + timeTxt + '</b></div>' +
@@ -2137,211 +2196,80 @@ function sipGroup(name) {
 
 <script>
 /* =========================================================
-   실시간 후기 플로팅 알림 — 자사몰 Supabase(product_reviews)의
-   2027 신년운세(new2027) 승인 후기를 한 건씩 순환 표시
-   · 날짜(created_at)는 불러오지도, 표시하지도 않는다
-   · 체험단/실구매자 구분 없이 우측 라벨은 '실제 구매 후기'로 통일
-   · v0~v3·ask·reveal·letter에서 표시, #order·#done·#paid와
-     질문 화면의 키보드 입력 중(#ask.typing)에는 숨긴다
+   결제 전 미리보기 — 탭하면 크게 보기(라이트박스)
+   · .pv__item 버튼을 누르면 원본 이미지를 크게 띄우고
+     이전/다음 · 바깥 탭 · ✕ · Esc · 좌우 스와이프로 닫고 넘긴다
    ========================================================= */
 (function () {
   'use strict';
-
-  var PID = 'new2027';
-  var QUERY = 'product_reviews?select=author_name,rating,content' +
-              '&status=eq.approved&product_id=eq.' + PID +
-              '&order=created_at.desc&limit=100';
-  var SHOW_VIEWS = { v0: 1, v1: 1, v2: 1, v3: 1, ask: 1, reveal: 1, letter: 1 };
-  var SCENE_VIEWS = { v0: 1, v1: 1, v2: 1, v3: 1 };
-  var HOLD_MS = 4000;
-  var GAP_MS = 800;
-  var BOTTOM_DEFAULT = 20;
-
   var $ = function (id) { return document.getElementById(id); };
-  var toast, starsEl, nameEl, bodyEl, askEl, letterEl, revealEl, ctaEl;
-  var rows = [], idx = 0, lastRow = null, timer = 0, running = false, placeTimers = [];
+  var lb, img, cap, cnt, prev, next, close, stage, items = [], idx = 0, lastFocus = null;
 
-  function shuffle(arr) {
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-    }
-    return arr;
+  function paint() {
+    var it = items[idx];
+    if (!it) return;
+    img.src = it.full;
+    img.alt = it.alt;
+    cap.textContent = it.cap;
+    cnt.textContent = (idx + 1) + ' / ' + items.length;
+    prev.disabled = idx === 0;
+    next.disabled = idx === items.length - 1;
   }
-
-  function currentView() {
-    var on = document.querySelector('.view.on');
-    if (on && on.id) return on.id;
-    return document.body.dataset.view || 'v0';
+  function open(i) {
+    idx = i; lastFocus = document.activeElement;
+    paint();
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    try { close.focus({ preventScroll: true }); } catch (e) {}
   }
-
-  function toastHeight() { return toast.offsetHeight || 86; }
-
-  function placeToast() {
-    var v = currentView();
-    toast.classList.remove('is-top');
-    toast.style.bottom = '';
-
-    if (SCENE_VIEWS[v]) {
-      /* 0~3장: 상단 로고·진행 막대 아래(장면 아트 여백)에 띄운다 */
-      toast.classList.add('is-top');
-      var viewEl = $(v);
-      var copy = viewEl ? viewEl.querySelector('.copy') : null;
-      if (!copy) return true;
-      return (toast.getBoundingClientRect().bottom + 6) <= copy.getBoundingClientRect().top;
-    }
-    if (v === 'ask') {
-      /* 질문: 물음 블록 바로 위에 띄운다. 위쪽 공간이 모자라면(짧은 화면) 숨김
-         물음이 나타날 때 rise 애니메이션(translateY)이 있어, transform에 영향받지 않는 offsetTop으로 자리를 잡는다 */
-      var st = askEl.querySelector('.qstep.on');
-      if (!st) return false;
-      var wrap = askEl.querySelector('.askwrap');
-      var qTop = st.getBoundingClientRect().top;
-      if (wrap && st.offsetParent === wrap) {
-        qTop = wrap.getBoundingClientRect().top + st.offsetTop - wrap.scrollTop;
-      }
-      var bottomPx = Math.round(window.innerHeight - qTop + 10);
-      toast.style.bottom = bottomPx + 'px';
-      var topPx = window.innerHeight - bottomPx - toastHeight();
-      return topPx >= 86;
-    }
-    if (v === 'reveal') {
-      /* 여덟 글자: 본문·CTA 아래 여백에 띄운다. 버튼과 겹치면 숨김 */
-      var inner = revealEl.querySelector('.inner');
-      if (!inner) return true;
-      var padB = parseFloat(getComputedStyle(inner).paddingBottom) || 0;
-      var contentBottom = inner.getBoundingClientRect().bottom - padB;
-      var topPx2 = window.innerHeight - BOTTOM_DEFAULT - toastHeight();
-      return topPx2 >= contentBottom + 8;
-    }
-    /* 감정서: 하단 기본 자리. #stickyCta.on이면 CSS가 그 위(78px)로 올린다 */
-    return true;
+  function shut() {
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
-
-  function eligible() {
-    if (!rows.length) return false;
-    var v = currentView();
-    if (!SHOW_VIEWS[v]) return false;
-    if (v === 'ask' && askEl.classList.contains('typing')) return false;
-    return true;
+  function go(step) {
+    var n = idx + step;
+    if (n < 0 || n >= items.length) return;
+    idx = n; paint();
   }
-
-  function hideToast() {
-    toast.classList.remove('show');
-    toast.setAttribute('aria-hidden', 'true');
-  }
-
-  /* 화면 전환·단계 전환 직후에는 글꼴·여백이 한 박자 늦게 자리 잡는 경우가 있어
-     (특히 #ask.typing 해제 직후) 한 번 더 자리를 재어 준다 */
-  function reposition() {
-    if (!running || !eligible()) return;
-    if (!placeToast()) {
-      running = false;
-      clearTimeout(timer); timer = 0;
-      hideToast();
-    }
-  }
-  function deferPlace() {
-    placeTimers.forEach(clearTimeout);
-    placeTimers = [];
-    if (window.requestAnimationFrame) requestAnimationFrame(reposition);
-    placeTimers.push(setTimeout(reposition, 300));
-    placeTimers.push(setTimeout(reposition, 680));
-  }
-
-  function fill(r) {
-    var n = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
-    starsEl.textContent = new Array(n + 1).join('★');
-    nameEl.textContent = String(r.author_name || '').trim() + '님';
-    bodyEl.textContent = String(r.content || '').trim();
-  }
-
-  function showNext() {
-    timer = 0;
-    if (!running || !eligible()) return;
-    if (idx >= rows.length) {
-      shuffle(rows);
-      if (rows.length > 1 && rows[0] === lastRow) { var t = rows[0]; rows[0] = rows[1]; rows[1] = t; }
-      idx = 0;
-    }
-    var r = rows[idx++];
-    lastRow = r;
-    fill(r);
-    if (!placeToast()) { hideToast(); timer = setTimeout(showNext, GAP_MS); return; }
-    toast.classList.add('show');
-    toast.setAttribute('aria-hidden', 'false');
-    deferPlace();
-    timer = setTimeout(function () {
-      timer = 0;
-      hideToast();
-      timer = setTimeout(showNext, GAP_MS);
-    }, HOLD_MS);
-  }
-
-  function start() {
-    if (!rows.length || running) return;
-    running = true;
-    clearTimeout(timer); timer = 0;
-    showNext();
-  }
-
-  function stop() {
-    running = false;
-    clearTimeout(timer); timer = 0;
-    hideToast();
-  }
-
-  function sync() {
-    if (!eligible()) { stop(); return; }
-    if (!placeToast()) {
-      if (running) { running = false; clearTimeout(timer); timer = 0; hideToast(); }
-      return;
-    }
-    if (!running) start();
-    deferPlace();
-  }
-
-  function load() {
-    var api = window.JWDOrders && window.JWDOrders.rest;
-    if (!api) { console.warn('[reviews-toast] JWDOrders를 찾지 못했습니다.'); return; }
-    api(QUERY).then(function (data) {
-      var list = (Array.isArray(data) ? data : []).map(function (r) {
-        return { author_name: r.author_name, rating: r.rating, content: r.content };
-      }).filter(function (r) {
-        return String(r.author_name || '').trim() && String(r.content || '').trim();
-      });
-      if (!list.length) return;
-      shuffle(list);
-      rows = list; idx = 0;
-      sync();
-    })['catch'](function (e) {
-      console.warn('[reviews-toast] 후기를 불러오지 못했습니다.', e);
-    });
-  }
-
   function init() {
-    toast = $('reviewToast'); starsEl = $('rvToastStars'); nameEl = $('rvToastName'); bodyEl = $('rvToastBody');
-    askEl = $('ask'); letterEl = $('letter'); revealEl = $('reveal'); ctaEl = $('stickyCta');
-    if (!toast || !askEl || !letterEl || !revealEl || !ctaEl) return;
-
-    if ('MutationObserver' in window) {
-      var mo = new MutationObserver(function () { sync(); });
-      mo.observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
-      mo.observe(askEl, { attributes: true, attributeFilter: ['class', 'data-step'], subtree: true });
-      mo.observe(ctaEl, { attributes: true, attributeFilter: ['class'] });
-    } else {
-      setInterval(sync, 800);
+    lb = $('pvLightbox'); img = $('pvImg'); cap = $('pvCap'); cnt = $('pvCount');
+    prev = $('pvPrev'); next = $('pvNext'); close = $('pvClose'); stage = $('pvStage');
+    if (!lb || !img) return;
+    var btns = document.querySelectorAll('.pv__item');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b, n) {
+        var im = b.querySelector('img');
+        items.push({ full: b.dataset.full || (im ? im.currentSrc || im.src : ''), cap: b.dataset.cap || '', alt: im ? im.alt : '' });
+        b.addEventListener('click', function (e) { e.stopPropagation(); open(n); });
+      })(btns[i], i);
     }
-    window.addEventListener('resize', function () { sync(); });
-    window.addEventListener('orientationchange', function () { setTimeout(sync, 150); });
-    revealEl.addEventListener('scroll', function () {
-      if (currentView() === 'reveal') sync();
-    }, { passive: true });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else sync();
+    if (!items.length) return;
+    close.addEventListener('click', shut);
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target === stage) shut();
     });
-
-    load();
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); shut(); }
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') go(1);
+    });
+    /* 좌우 스와이프 — 모바일에서 사진을 밀어 넘긴다 */
+    var sx = 0, sy = 0, tracking = false;
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -4438,6 +4438,8 @@ async function startPayApp(o, no){
   await loadPayApp();
   /* 결제 완료 화면에서 '10일 추가 질문' 안내를 띄울지 — 결제창에서 돌아온 뒤에도 알 수 있게 남긴다 */
   try{ localStorage.setItem('jwd_qna_' + no, hasQnA(o) ? '1' : '0'); }catch(e){ /* 저장 실패 시 안내만 생략 */ }
+  /* 결제 완료 화면의 '표지 사진 보내기' 버튼을 띄울지 — 반려동물(pet1) 주문일 때만 1 */
+  try{ localStorage.setItem('jwd_pet_' + no, hasPet(o) ? '1' : '0'); }catch(e){ /* 저장 실패 시 복귀 주소의 pet=1 로 대신 */ }
   /* 결제 완료 화면의 '결제 확인 메일' 안내에 실제 받는 주소를 보여 주기 위해 남긴다 */
   try{ localStorage.setItem('jwd_mail_' + no, o.email || ''); }catch(e){}
   /* 메타 픽셀 Purchase — 결제창에서 돌아온 화면에서 쓸 상품·금액을 주문번호로 남겨 둔다 */
@@ -4445,7 +4447,7 @@ async function startPayApp(o, no){
         ids: Array.from(new Set((o.items || []).map(i => i.id))),
         value: o.total,
         num: (o.items || []).reduce((n, i) => n + (Number(i.qty) || 1), 0) })); }catch(e){}
-  const back = location.origin + '/store/?order_download=' + encodeURIComponent(no) + '&amt=' + encodeURIComponent(o.total) + (hasQnA(o) ? '&q=1' : '');
+  const back = location.origin + '/store/?order_download=' + encodeURIComponent(no) + '&amt=' + encodeURIComponent(o.total) + (hasQnA(o) ? '&q=1' : '') + (hasPet(o) ? '&pet=1' : '');
   PayApp.setDefault({
     userid: CFG.PAY.userid,
     shopname: CFG.PAY.shopname,
@@ -4482,6 +4484,26 @@ const qnaNoteHTML = () => `<div class="paydl"><b>10일 추가 질문 안내</b>
   <span>분석지를 전달받으신 후 10일간 카카오채널 ‘접월당’으로 추가 질문이 가능합니다.</span>
   <span>실시간 상담이 아니므로, 추가 질문들은 한 번에 모아서 정리해 남겨 주세요.</span></div>`;
 
+/* ---------- 반려동물 사주분석지(pet1) 표지 사진 보내기 안내 (2027-01-02) ----------
+   결제 완료 화면에서 사진을 보낼 곳을 바로 누를 수 있게 카카오채널(1순위)·메일 버튼을 띄운다.
+   무통장은 주문 객체로, 카드·간편결제는 결제창을 열기 전에 주문번호 키로 남긴 표시
+   (jwd_pet_)·복귀 주소의 pet=1·상품 id(jwd_meta_)로 판별한다. pet1 이 없으면 아무것도 그리지 않는다. */
+const PET_KAKAO_URL = 'https://pf.kakao.com/_ubiBX';
+const PET_MAIL_ADDR = 'jeopwoldang@naver.com';
+const hasPet = o => (o && Array.isArray(o.items) ? o.items : []).some(i => i && i.id === 'pet1');
+const petPhotoNoteHTML = (no) => {
+  const orderTxt = no ? `주문번호(${no})` : '주문번호(예: JWD-...)';
+  const subject = encodeURIComponent('[접월당] 반려동물 사진 · ' + (no || ''));
+  return `<div class="petphoto">
+  <b class="petphoto__t">🐾 우리 아이 표지 사진 보내기</b>
+  <span class="petphoto__d">결제해 주셔서 감사합니다! 한지 수묵담채풍 맞춤 표지를 만들 수 있게 얼굴이 잘 보이는 사진 1~2장을 아래 버튼으로 보내 주세요. ${orderTxt}를 함께 적어 주시면 바로 확인됩니다.</span>
+  <span class="petphoto__btns">
+    <a class="btn btn--gold" href="${PET_KAKAO_URL}" target="_blank" rel="noopener">카카오채널로 사진 바로 보내기 <span class="ar" aria-hidden="true">›</span></a>
+    <a class="btn btn--ghost" href="mailto:${PET_MAIL_ADDR}?subject=${subject}">메일로 사진 보내기</a>
+  </span>
+</div>`;
+};
+
 /* ---------- 페이앱 결제창에서 돌아온 화면 ---------- */
 (function paidReturn(){
   const q = new URLSearchParams(location.search);
@@ -4502,7 +4524,19 @@ const qnaNoteHTML = () => `<div class="paydl"><b>10일 추가 질문 안내</b>
   if(qset){
     let needQna = q.get('q') === '1';
     try{ needQna = needQna || localStorage.getItem('jwd_qna_' + no) === '1'; }catch(e){}
-    qset.innerHTML = needQna ? qnaNoteHTML() : '';
+    /* 반려동물 주문이면 표지 사진을 보낼 카카오채널·메일 버튼을 함께 보여 준다.
+       다른 기기·브라우저로 돌아와 표시가 없으면 그냥 그리지 않는다(기존 화면 그대로). */
+    let needPet = q.get('pet') === '1';
+    if(!needPet){
+      try{
+        if(localStorage.getItem('jwd_pet_' + no) === '1') needPet = true;
+        else{
+          const m = JSON.parse(localStorage.getItem('jwd_meta_' + no) || '{}') || {};
+          needPet = Array.isArray(m.ids) && m.ids.includes('pet1');
+        }
+      }catch(e){}
+    }
+    qset.innerHTML = (needQna ? qnaNoteHTML() : '') + (needPet ? petPhotoNoteHTML(no) : '');
   }
   const box = $('#paidDigital');
   if(box){
@@ -4661,7 +4695,7 @@ function showDone(o, no){
          ${legalAllHTML()}` : '';
   }
   const qbox = $('#doneQnA');
-  if(qbox) qbox.innerHTML = hasQnA(o) ? qnaNoteHTML() : '';
+  if(qbox) qbox.innerHTML = (hasQnA(o) ? qnaNoteHTML() : '') + (hasPet(o) ? petPhotoNoteHTML(no) : '');
   $('#bankAccount').textContent = CFG.BANK;
   $('#bankAmount').textContent = won(o.total);
   $('#orderNo').textContent = no;

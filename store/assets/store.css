@@ -952,6 +952,15 @@ body:has(.checkout.is-open) .topbar.tkbar{display:none}
 .paydl{margin:4px 0 16px;padding:13px 15px;border:1px solid rgba(242,216,155,.4);border-radius:12px;background:rgba(242,216,155,.08)}
 .paydl b{display:block;font-size:13px;color:var(--gold);margin-bottom:6px}
 .paydl span{display:block;font-size:12px;line-height:1.75;color:var(--ink)}
+/* 주문·결제 완료 화면: 반려동물(pet1) 표지 사진 보내기 버튼 (2027-01-02) */
+.petphoto{margin:4px 0 16px;padding:16px 16px 15px;border:1px solid rgba(242,216,155,.55);border-radius:14px;background:linear-gradient(135deg,rgba(242,216,155,.17) 0%,rgba(140,100,220,.14) 100%);box-shadow:0 18px 40px -28px rgba(224,178,100,.85)}
+.petphoto__t{display:block;font-size:15px;font-weight:800;color:var(--gold);margin-bottom:8px;letter-spacing:-.01em;line-height:1.45}
+.petphoto__d{display:block;font-size:12.5px;line-height:1.8;color:var(--ink);margin-bottom:13px}
+.petphoto__btns{display:flex;flex-direction:column;gap:9px}
+.petphoto__btns .btn{width:100%;padding:15px 14px;font-size:14.5px;line-height:1.35;white-space:normal;text-align:center}
+.petphoto__btns .btn--gold{font-weight:800}
+.petphoto__btns .btn .ar{font-size:1.2em;font-weight:700}
+@media (max-width:380px){.petphoto__btns .btn{font-size:13.5px;padding:14px 10px}}
 /* 주문·결제 완료 화면: 결제 확인 메일 안내 (2026-12-02) */
 .mailnote{
   display:flex;gap:11px;align-items:flex-start;margin:22px 0 0;padding:15px 17px;
